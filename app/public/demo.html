@@ -11,14 +11,14 @@
 <body>
 <header class="bar">
   <b>ทดลองระบบตรวจสิทธิ์ <span class="sub muted">· Option 3 Hybrid · ข้อมูลสังเคราะห์</span></b>
-  <nav><a href="/">สรุป</a><a href="/demo.html" aria-current="page">ทดลองระบบ</a></nav>
+  <nav><a href="/">สรุป</a><a href="/report.html">รายงาน</a><a href="/demo.html" aria-current="page">ทดลองระบบ</a></nav>
 </header>
-<main>
+<main class="wrap">
   <p class="note">ทุกเลขบัตรในหน้านี้สร้างขึ้นเอง ผ่านแค่ checksum ไม่ใช่ข้อมูลจริง DOPA และ อผศ. เป็นระบบจำลอง ดัชนีทหารผ่านศึกมี <span class="num" id="rows">–</span> แถว เก็บเฉพาะค่า HMAC กุญแจสุ่มใหม่ทุกครั้งที่เปิดเซิร์ฟเวอร์ <span class="en">Synthetic data only. DOPA and WVO are simulated.</span></p>
 
   <div class="console">
     <section aria-labelledby="h-form">
-      <h2 id="h-form" class="first">คำขอลงทะเบียน</h2><span class="en">What Paotang would send</span>
+      <h2 id="h-form">คำขอลงทะเบียน <span class="en">What Paotang would send</span></h2>
       <form class="reg" id="form">
         <label>เลขประจำตัวประชาชน 13 หลัก<input class="num" name="cid" inputmode="numeric" autocomplete="off" maxlength="17" required></label>
         <div class="row2">
@@ -30,26 +30,26 @@
           <label>วันที่ลงทะเบียน (ค.ศ.)<input class="num" name="registered_at" type="date" value="2026-12-15"></label>
         </div>
         <label>สิทธิ์ที่ขอ<select name="requested_type"><option value="AUTO">อัตโนมัติ (AUTO)</option><option value="SENIOR_60">ผู้สูงอายุ 60+</option><option value="VETERAN">ทหารผ่านศึก</option></select></label>
-        <div class="actions flush">
+        <div class="actions">
           <button class="btn" type="submit">ตรวจสิทธิ์</button>
           <label class="switch"><input type="checkbox" id="dopa-down"> จำลอง DOPA ขัดข้อง</label>
         </div>
       </form>
-      <h3 class="gap">สถานการณ์ทดสอบ <span class="en">Scenarios: one per reason code</span></h3>
+      <h3>สถานการณ์ทดสอบ <span class="en">One per reason code</span></h3>
       <div class="chips" id="chips"></div>
       <div class="actions"><button class="btn sm ghost" id="reset" type="button">ล้างข้อมูลทดลอง</button></div>
     </section>
 
     <section aria-labelledby="h-result">
-      <h2 id="h-result" class="first">ผลการตรวจ</h2><span class="en">Decision returned to Paotang</span>
+      <h2 id="h-result">ผลการตรวจ <span class="en">Decision returned to Paotang</span></h2>
       <div class="outcome" id="outcome" aria-live="polite"><p class="empty">เลือกสถานการณ์ทางซ้าย หรือกรอกคำขอแล้วกด ตรวจสิทธิ์</p></div>
       <ol class="trace" id="trace"></ol>
 
-      <h2>คิวเจ้าหน้าที่ตรวจ</h2><span class="en">Manual-review queue — CID masked</span>
-      <div class="scroll-x"><table class="log" id="reviews"></table></div>
+      <h2 class="gap">คิวเจ้าหน้าที่ตรวจ <span class="en">Manual review, CID masked</span></h2>
+      <ol class="cases" id="reviews"></ol>
 
-      <h2>บันทึกตรวจสอบ</h2><span class="en" id="chain">Audit log</span>
-      <div class="scroll-x"><table class="log" id="audit"></table></div>
+      <h2 class="gap">บันทึกตรวจสอบ <span class="en" id="chain">Audit log</span></h2>
+      <div class="scroll-x"><table class="t log" id="audit"></table></div>
     </section>
   </div>
 </main>

@@ -1,0 +1,110 @@
+/* Report. Screen: 12-col grid, text 7 + figures/notes 5, figure 1 across 12. Print: A4, two-column flow.
+   Same tokens, sizes and families as style.css (see ../STYLE.md); the field is the masthead only. */
+
+/* ---------- Masthead (the one companion field on this surface) ---------- */
+.masthead { padding: var(--s6) 0; }
+.masthead .kicker { font-size: 13px; color: var(--field-muted); margin: 0 0 var(--s3); max-width: none; }
+.masthead h1 { font-size: 40px; line-height: 1.25; max-width: 24ch; }
+.masthead .dek { color: var(--field-muted); margin: var(--s3) 0 0; }
+.masthead .answer-line { margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid rgba(185, 194, 208, 0.35); max-width: 70ch; }
+.masthead .answer-line b { color: var(--amber-lit); font-weight: 600; margin-right: var(--s2); }
+
+/* ---------- Sections ---------- */
+.doc { padding-bottom: var(--s7); }
+.rs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s3); padding-top: var(--s7); align-items: start; }
+.rs > h2 { grid-column: 1 / -1; margin: 0; padding-bottom: var(--s2); border-bottom: 1px solid var(--ink); }
+.rs h2 .no { font: 500 24px var(--lat); color: var(--muted); margin-right: var(--s3); font-variant-numeric: tabular-nums; }
+.rs-body { grid-column: span 7; }
+.rs-side { grid-column: span 5; margin: 0; }
+.rs-wide > .fig.wide, .rs-wide > .scroll-x, .rs-wide > .src, .rs-wide > .refs { grid-column: 1 / -1; }
+.rs.last { padding-bottom: 0; }
+.rs h3 { margin-top: var(--s4); }
+.rs-side h3:first-child { margin-top: 0; }
+.lede { font-weight: 500; }
+ol.points { margin: 0 0 var(--s3); padding-left: var(--s5); }
+ol.points li { margin-bottom: var(--s2); max-width: 65ch; }
+
+.keyfacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s5); margin: 0; }
+.keyfacts div { border-top: 1px solid var(--rule); padding-top: var(--s2); }
+.keyfacts dt { font-size: 13px; color: var(--muted); }
+.keyfacts dd { margin: 0; font: 500 24px/1.2 var(--lat); }
+.rs-side .facts { font-size: 13px; }
+
+/* ---------- Figures ---------- */
+.fig { margin: 0; }
+.fig figcaption { font-weight: 500; margin: 0 0 var(--s3); max-width: 65ch; }
+.fig figcaption b { font-family: var(--lat); font-weight: 600; margin-right: var(--s2); }
+.fig.wide { padding: var(--s3) 0 var(--s4); }
+.fig.wide figcaption { max-width: none; }
+svg.diagram { display: block; width: 100%; min-width: 400px; height: auto; font-family: var(--th); }
+svg.diagram text { font-size: 13px; fill: var(--ink); }
+svg.diagram text.s { fill: var(--muted); }
+svg.diagram text.mid { text-anchor: middle; }
+svg.diagram .box rect { fill: #fff; stroke: var(--ink); stroke-width: 1; }
+svg.diagram .box.main rect { stroke-width: 2; }
+svg.diagram .edge path, svg.diagram .axis path, svg.diagram path.dash { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+svg.diagram .dash { stroke-dasharray: 5 4; }
+svg.diagram .axis .hair { stroke: var(--muted); stroke-dasharray: 2 3; }
+svg.diagram .axis .strong { stroke-width: 2; }
+svg.diagram rect.solid { fill: var(--ink); }
+svg.diagram rect.hollow { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+
+/* Decision order: a spine of checks, each with the outcomes it can end on */
+ol.flow { list-style: none; margin: 0; padding: 0; counter-reset: f; border-left: 2px solid var(--ink); }
+ol.flow li { counter-increment: f; position: relative; padding: 0 0 var(--s3) var(--s4); font-size: 13px; }
+ol.flow li::before { content: counter(f); position: absolute; left: -11px; top: 0; width: 20px; height: 20px; background: var(--paper); border: 2px solid var(--ink); border-radius: 50%; font: 600 13px/16px var(--lat); text-align: center; }
+ol.flow li > span { display: block; font-size: 16px; font-weight: 500; margin-bottom: 2px; }
+ol.flow b { display: inline-block; font-weight: 500; margin: 0 var(--s3) 2px 0; color: var(--muted); }
+ol.flow b.pass { color: var(--pass); }
+ol.flow li:last-child { padding-bottom: 0; }
+
+ol.cats, ol.refs { margin: 0; padding-left: var(--s5); font-size: 13px; }
+ol.cats li, ol.refs li { margin-bottom: var(--s2); }
+ol.cats b { font-weight: 500; }
+ol.refs a { word-break: break-all; color: var(--muted); }
+table.team td:nth-child(2), .nw { white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .masthead h1 { font-size: 24px; }
+  .rs-body, .rs-side { grid-column: 1 / -1; }
+  .rs { padding-top: var(--s6); }
+  .keyfacts dd { font-size: 16px; }
+  svg.diagram { min-width: 0; } /* whole drawing at ~0.8 scale beats a clipped one behind a scroll */
+}
+
+/* ---------- Print: A4, two columns ---------- */
+@page { size: A4; margin: 14mm 13mm 16mm; }
+@media print {
+  :root { --paper: #fff; }
+  html, body { background: #fff; }
+  body.report { font-size: 10pt; line-height: 1.55; }
+  .no-print, .bar { display: none !important; }
+  .field { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  .masthead { padding: 8mm 7mm 7mm; }
+  .masthead h1 { font-size: 20pt; max-width: 30ch; }
+  .masthead .kicker, .src, .rs-side, ol.flow li, ol.cats, ol.refs, table.t, ul.plain, .keyfacts dt, .rc-key, .rc-axis, .rc-row .v, .rc-name .en { font-size: 8pt; }
+  .masthead .dek, .masthead .answer-line, .fig figcaption, .rc-name, ol.flow li > span { font-size: 10pt; }
+  p, ol.points li, .fig figcaption { max-width: none; }
+  .rs { display: block; columns: 2; column-gap: 8mm; padding-top: 6mm; }
+  .rs > h2 { column-span: all; font-size: 14pt; margin-bottom: 3mm; }
+  .rs h2 .no { font-size: 14pt; }
+  .rs-body, .rs-side { display: block; }
+  .rs-side { margin-top: 3mm; }
+  .rs-wide > .fig.wide, .rs-wide > .scroll-x, .rs-wide > .refs { column-span: all; }
+  /* figures may cross a column or page; their parts may not (a whole-figure avoid left half-blank pages) */
+  svg.diagram, tr, .keyfacts, ol.flow li, .rc-group { break-inside: avoid; }
+  .rs-side.fig:has(svg) { break-inside: avoid; } /* the small side figures fit a column; keep caption with drawing */
+  .rs > h2 + * { break-before: avoid; }
+  .fig.wide > .src { break-before: avoid; } /* figure 1's source stays under its last row */
+  dl.facts { break-inside: avoid; }
+  .rc-group.is-rec { margin-left: 0; }
+  table.t td.q { font-size: 9pt; }
+  h2, h3, figcaption { break-after: avoid; break-inside: avoid; }
+  p, li { orphans: 2; widows: 2; }
+  .keyfacts dd { font-size: 14pt; }
+  .scroll-x { overflow: visible; }
+  svg.diagram { min-width: 0; }
+  a { text-decoration: none; }
+  .rc-row .v { background: #fff; }
+}

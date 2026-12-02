@@ -1,6 +1,6 @@
 {
   "asof": "3 ธ.ค. 2569 (3 Dec 2026)",
-  "status": "Draft for Dr Non. P0 audit fixes and the first review's findings applied; second independent review pending. Nothing has been sent to OTP.",
+  "status": "Draft for Dr Non. P0 audit fixes and four rounds of independent review applied; the reviewer signed off 00, 06 and 07 and approved the demo for local use. Nothing has been sent to OTP.",
   "ask": {
     "th": "ผอ. สนข. ขอทีมและค่าใช้จ่ายสำหรับเขียนโค้ดตรวจสิทธิ์ผู้สูงอายุ 60+ กับ DOPA และทหารผ่านศึก ~200,000 ราย สำหรับการลงทะเบียนตั๋วร่วม 17–45 เพราะกรุงไทยไม่ตรวจฐานข้อมูลให้",
     "en": "The OTP Director-General asked for a team and a cost to verify 60+ citizens (DOPA) and ~200,000 veterans (WVO) for 17–45 common-ticket registration, because Krungthai will not run the database check.",
@@ -123,7 +123,7 @@
       },
       {
         "id": "option3",
-        "th": "Option 3: Hybrid (แนะนำ) + SLA 12 เดือน",
+        "th": "Option 3: Hybrid + SLA 12 เดือน",
         "en": "Hybrid, recommended + 12-month SLA",
         "days": "76–106",
         "weeks": "5–6",
@@ -321,6 +321,10 @@
       [
         "R1",
         "Reviewer findings: date handling, identity-first, replay binding, cost gate, F4 disclosure, launch claim, 07 notes"
+      ],
+      [
+        "F19",
+        "README governance block now states build, review and sign-off as they happened"
       ]
     ],
     "open": [
@@ -332,62 +336,68 @@
       [
         "F10",
         "P1",
-        "Lot A not self-contained (DOPA adapter, review console in Lot B)"
+        "Lot A not self-contained (DOPA adapter, review console in Lot B)",
+        "ระยะแรก (Lot A) ยังพึ่งงานที่ตั้งราคาไว้ใน Lot B: ตัวเชื่อม DOPA และหน้าจอเจ้าหน้าที่ตรวจ"
       ],
       [
         "F11",
         "P1",
-        "No 3-month Lot C variant for the fast track"
+        "No 3-month Lot C variant for the fast track",
+        "TOR มีแต่ Lot C แบบ 12 เดือน ยังไม่มีแบบ 3 เดือนสำหรับทางเร่งด่วน"
       ],
       [
         "F12",
         "P1",
-        "'≥40 test cases' not enumerated"
+        "'≥40 test cases' not enumerated",
+        "เกณฑ์ตรวจรับ \"อย่างน้อย 40 กรณีทดสอบ\" ยังไม่ได้แจกแจงรายการ"
       ],
       [
         "F13",
         "P1",
-        "RPO/RTO missing from the RFP SLA"
+        "RPO/RTO missing from the RFP SLA",
+        "SLA ใน TOR ยังไม่ระบุเป้าการกู้คืนระบบ (RPO/RTO) ตามข้อกำหนด NFR-06"
       ],
       [
         "F14",
         "P1",
-        "Three schedule numbers across 03, 04, 06"
+        "Three schedule numbers across 03, 04, 06",
+        "ระยะเวลาพัฒนาในเอกสาร 03, 04 และ 06 ยังไม่ตรงกัน"
       ],
       [
         "F15",
         "P1",
-        "DPIA framing cites §41/§42 loosely"
+        "DPIA framing cites §41/§42 loosely",
+        "การอ้างมาตรา 41/42 PDPA ในเรื่อง DPIA ยังเขียนไม่แม่น"
       ],
       [
         "F16",
         "P1",
-        "Zero-copy pepper path not resolved"
+        "Zero-copy pepper path not resolved",
+        "วิธีใช้กุญแจ HMAC โดยไม่ให้เลขบัตรจริงหรือกุญแจออกนอก สนข. ยังไม่ได้ข้อยุติ (เอกสาร 02 §5)"
       ],
       [
         "F17b",
         "P1",
-        "otp.go.th source retrieval status"
+        "otp.go.th source retrieval status",
+        "ประกาศ otp.go.th เปิดไม่ได้ขณะตรวจทาน จึงอ้างจาก Thai PBS แทน"
       ],
       [
         "F18",
         "P2",
-        "No single source of truth per fact"
-      ],
-      [
-        "F19",
-        "P2",
-        "README claims a review that has not happened"
+        "No single source of truth per fact",
+        "ข้อเท็จจริงชุดเดียวกันยังเขียนซ้ำในหลายเอกสาร ยังไม่กำหนดเอกสารหลักของแต่ละเรื่อง"
       ],
       [
         "F23",
         "P3",
-        "Age cut-off not listed as an assumption"
+        "Age cut-off not listed as an assumption",
+        "เกณฑ์ตัดอายุ ณ วันลงทะเบียนยังไม่ได้ระบุเป็นสมมติฐานที่รอ ผอ. ตัดสิน"
       ],
       [
         "F24",
         "P3",
-        "E7 prefix wording"
+        "E7 prefix wording",
+        "ถ้อยคำเรื่องเลขบัตรขึ้นต้น 0/6/7/8 อาจทำให้ผู้รับจ้างตัดสิทธิ์จากหลักแรก (ต้องใช้รหัสสัญชาติของ DOPA)"
       ]
     ]
   },

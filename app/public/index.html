@@ -10,59 +10,99 @@
 </head>
 <body>
 <header class="bar">
-  <b>ตั๋วร่วม 17–45 <span class="sub muted">· ตรวจสิทธิ์ 60+ และทหารผ่านศึก</span></b>
-  <nav><a href="/" aria-current="page">สรุป</a><a href="/demo.html">ทดลองระบบ</a></nav>
+  <b>ตั๋วร่วม 17–45 <span class="sub muted">· ตรวจสิทธิ์ 60+ และทหารผ่านศึก · ร่างสำหรับ ดร.นน</span></b>
+  <nav><a href="/" aria-current="page">สรุป</a><a href="/report.html">รายงาน</a><a href="/demo.html">ทดลองระบบ</a></nav>
 </header>
 <main>
-  <section class="lead" aria-labelledby="answer">
-    <div class="count num" id="count">–<small id="count-label">วันก่อนเปิดลงทะเบียน</small></div>
-    <div>
-      <h1 id="answer"></h1>
-      <p id="answer-th"></p>
-      <p class="en" id="answer-en"></p>
-      <ul class="dates" id="dates"></ul>
-      <div class="actions">
-        <a class="btn" href="/demo.html">ลองระบบตรวจสิทธิ์</a>
-        <a class="btn ghost" href="#reply">ร่างข้อความถึง ผอ.</a>
+  <!-- Entry: the cost picture. Exit: the recommendation and the two actions. -->
+  <section class="field lead" aria-labelledby="answer">
+    <div class="wrap">
+      <div class="lead-top">
+        <h2>ค่าใช้จ่ายแต่ละทางเลือก เทียบเพดานวิธีเฉพาะเจาะจง <span class="en">THB · estimate, not a quote</span></h2>
+        <p class="countdown"><b id="count">–</b><span id="count-label"></span></p>
+      </div>
+      <div id="chart"><p class="muted">กำลังโหลด…</p></div>
+      <p class="src" id="cost-src"></p>
+      <div class="grid answer">
+        <div class="c7">
+          <h1 id="answer"></h1>
+          <div class="actions">
+            <a class="btn" href="/report.html">อ่านรายงานฉบับเต็ม</a>
+            <a class="btn ghost" href="#reply">ร่างข้อความถึง ผอ.</a>
+          </div>
+        </div>
+        <div class="c5">
+          <p id="answer-th"></p>
+          <p class="en" id="answer-en"></p>
+          <ul class="dates" id="dates"></ul>
+        </div>
+        <p class="src c12" id="cost-note"></p>
       </div>
     </div>
   </section>
-  <p class="src" id="status"></p>
 
-  <h2>คำขอ</h2><span class="en">The request</span>
-  <p id="ask"></p>
-  <dl class="facts" id="scheme"></dl>
-  <p class="src" id="scheme-src"></p>
+  <div class="wrap">
+    <section class="sec" aria-labelledby="h-ask">
+      <div class="grid">
+        <div class="c7">
+          <h2 id="h-ask">คำขอ <span class="en">The request</span></h2>
+          <p id="ask"></p>
+          <dl class="facts" id="scheme"></dl>
+          <p class="src" id="scheme-src"></p>
+        </div>
+        <aside class="c5 aside" aria-label="สถานะเอกสาร">
+          <p><b>สถานะ</b> <span id="status"></span></p>
+          <p><b>ระบบทดลอง</b> เครื่องตรวจสิทธิ์ตามแนวทาง Option 3 ใช้ข้อมูลสังเคราะห์เท่านั้น ลองได้ที่ <a href="/demo.html">หน้าทดลองระบบ</a></p>
+          <p><b>ตัวเลข</b> ทุกช่วงราคาในหน้านี้คำนวณซ้ำด้วย <span class="code">tools/cost_model.py --check</span> ไม่ได้พิมพ์เอง</p>
+        </aside>
+      </div>
+    </section>
 
-  <h2>ค่าใช้จ่ายเทียบเพดาน 500,000 บาท</h2><span class="en">Cost bands (THB) against the specific-selection ceiling — estimate, not a quote</span>
-  <div class="scroll-x"><table class="cost" id="cost"></table></div>
-  <p class="src" id="cost-src"></p>
+    <section class="sec" aria-labelledby="h-opt">
+      <h2 id="h-opt">เทียบ 3 ทางเลือก <span class="en">Three architecture options</span></h2>
+      <div class="scroll-x"><table class="t compare" id="compare"></table></div>
+      <p class="src" id="compare-src"></p>
+    </section>
 
-  <h2>เทียบ 3 ทางเลือก</h2><span class="en">Three architecture options</span>
-  <div class="scroll-x"><table class="compare" id="compare"></table></div>
-  <p class="src" id="compare-src"></p>
+    <section class="sec" aria-labelledby="h-q">
+      <h2 id="h-q">คำถามที่ต้องได้คำตอบก่อนตั้งราคา <span class="en">Highest impact first</span></h2>
+      <div class="scroll-x"><table class="t" id="questions"></table></div>
+      <p class="src" id="questions-src"></p>
+    </section>
 
-  <h2>คำถามที่ต้องได้คำตอบก่อนตั้งราคา</h2><span class="en">Questions to settle before pricing, highest impact first</span>
-  <ol class="q" id="questions"></ol>
-  <p class="src" id="questions-src"></p>
+    <section class="sec" id="reply" aria-labelledby="h-reply">
+      <div class="grid">
+        <div class="c7">
+          <h2 id="h-reply">ร่างข้อความถึง ผอ. สนข. <span class="en">Draft, not sent</span></h2>
+          <div class="draft" id="draft">กำลังโหลด…</div>
+        </div>
+        <aside class="c5 aside sticky" aria-labelledby="h-notes">
+          <div class="draft-head"><button class="btn sm" id="copy" type="button">คัดลอกข้อความ</button><span class="muted" id="copy-state" aria-live="polite"></span></div>
+          <h3 id="h-notes">หมายเหตุสำหรับ ดร.นน <span class="en">Not part of the message</span></h3>
+          <div id="notes"></div>
+          <p><a href="/docs/07-draft-reply-to-dg-th.md">ต้นฉบับ 07</a></p>
+        </aside>
+      </div>
+    </section>
 
-  <h2 id="reply">ร่างข้อความถึง ผอ. สนข.</h2><span class="en">Draft reply — not sent; Dr Non edits and sends it</span>
-  <div class="draft-head"><button class="btn sm" id="copy" type="button">คัดลอกข้อความ</button><span class="muted" id="copy-state" aria-live="polite"></span><a href="/docs/07-draft-reply-to-dg-th.md">ต้นฉบับ 07</a></div>
-  <div class="draft" id="draft">กำลังโหลด…</div>
+    <section class="sec" aria-labelledby="h-audit">
+      <h2 id="h-audit">สถานะการตรวจทาน <span class="en">Audit: 24 defects found by a separate agent</span></h2>
+      <div class="grid">
+        <div class="c6"><h3>แก้แล้ว <span class="en">Fixed</span></h3><ul class="plain" id="fixed"></ul></div>
+        <div class="c6"><h3>ยังเปิดอยู่ <span class="en">Open</span></h3><ul class="plain" id="open"></ul></div>
+      </div>
+      <p class="src" id="audit-src"></p>
+    </section>
 
-  <h2>สถานะการตรวจทาน</h2><span class="en">Audit status (24 defects found by a separate agent)</span>
-  <div class="two">
-    <div><h3>แก้แล้ว <span class="en">Fixed</span></h3><ul class="plain" id="fixed"></ul></div>
-    <div><h3>ยังเปิดอยู่ <span class="en">Open</span></h3><ul class="plain" id="open"></ul></div>
-  </div>
-  <p class="src" id="audit-src"></p>
-
-  <h2>เอกสารและแหล่งอ้างอิง</h2><span class="en">Package documents and sources</span>
-  <div class="two">
-    <ul class="plain" id="docs"></ul>
-    <ul class="plain" id="sources"></ul>
+    <section class="sec last" aria-labelledby="h-docs">
+      <h2 id="h-docs">เอกสารและแหล่งอ้างอิง <span class="en">Package documents and sources</span></h2>
+      <div class="grid">
+        <ul class="plain c6" id="docs"></ul>
+        <ul class="plain c6" id="sources"></ul>
+      </div>
+    </section>
   </div>
 </main>
-<script src="/brief.js"></script>
+<script type="module" src="/brief.js"></script>
 </body>
 </html>

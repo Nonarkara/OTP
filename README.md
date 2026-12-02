@@ -2,7 +2,9 @@
 
 > **Prepared for:** Dr. Non Arkaraprasertkul  
 > **Prepared on:** 3 December 2026 (3 ธันวาคม 2569)  
-> **Workflow Governance:** Built by main Builder Agent (`Gemini 4 Carbon`); audited independently by a separate flaw-seeking Reviewer Agent per workflow rule (*one agent builds, a different agent reviews*). Final human sign-off remains with Dr. Non.
+> **Build:** documents 00–07 by a builder agent (`Gemini 4 Carbon`); P0 fixes, `tools/cost_model.py` and `app/` by Claude Opus 5.5.  
+> **Review:** a separate reviewer agent, four rounds on the P0 fixes and `app/` (commits 392df3d, bc83a06, ce365b5, 026f8ca); it signed off 00, 06 and 07 and approved `app/` as a local demo. Documents 01–05 and audit items P1–P3 have not been re-reviewed.  
+> **Sign-off:** Dr. Non — pending.
 
 ---
 
@@ -26,11 +28,12 @@
 Local only. Node 26, no dependencies.
 
 ```bash
-cd app && npm start        # http://localhost:4517  (briefing at /, demo at /demo.html)
+cd app && npm start        # http://localhost:4517  (briefing at /, report at /report.html, demo at /demo.html)
 cd app && npm test         # engine, audit-chain, and briefing drift tests
-python3 tools/cost_model.py --check   # 06 §2/§4.1 cell by cell, verdicts vs margins, every range in 00/06 §6/07 tied to its option; fails on drift
+python3 tools/cost_model.py --check   # 06 §2/§4.1 cell by cell, verdicts vs margins, every range in 00/06 §6/07/report tied to its option; fails on drift
 ```
 
+- `app/public/report.html`: the two-column report (Thai) with four figures; prints to A4. `report.pdf` at the repo root is its headless-Chrome export, regenerate after edits. Design rules: `app/STYLE.md`.
 - `app/engine.js`: Option 3 hybrid decision engine producing all 15 reason codes. Stores `cid_hmac` only; hash-chained audit log.
   - Implemented: FR-01 (required fields, checksum, Gregorian Bangkok registration date), FR-02 (identity matched before any status is revealed), FR-03 (age, BE dates, Feb 29, partial `00` DOBs), FR-04 (HMAC index, card class, expiry), FR-05 duplicate check and payload-bound idempotency, FR-06 outcomes and codes, 01 §4 review queue with masked CID.
   - Not implemented: FR-07 periodic re-verification, the FR-05 revoke/re-bind endpoint, 01 §4 auto-retry before human review (outages go straight to the queue), reviewer maker–checker, document upload and purge.

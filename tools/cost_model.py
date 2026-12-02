@@ -151,13 +151,19 @@ def check(root):
     # 00 summary matrix and 07: every cost figure quoted must be one the model produces
     figs = every_figure()
     q00 = (root / "00-open-questions.md").read_text(encoding="utf-8").split("## Summary Decision Matrix")[1]
-    for name, text in (("00 summary matrix", q00), ("07", (root / "07-draft-reply-to-dg-th.md").read_text(encoding="utf-8"))):
+    for name, text in (("00 summary matrix", q00), ("07", (root / "07-draft-reply-to-dg-th.md").read_text(encoding="utf-8")),
+                       ("report.html", _report(root))):
         for x in NUM.findall(text):
             v = _n(x)
             if v >= 100_000 and v not in NOT_COSTS and v not in figs:
                 bad.append(f"{name}: {x} is not a figure the model produces")
     bad += check_ranges(root, full)
     return bad
+
+
+def _report(root):
+    """The report's prose with markup removed (its chart is drawn from briefing.json, which the tests guard)."""
+    return re.sub(r"<[^>]+>", " ", (root / "app/public/report.html").read_text(encoding="utf-8"))
 
 
 LABEL = re.compile(r"Lot A|Option ([123])|ระบบสมบูรณ์")
@@ -176,7 +182,7 @@ def check_ranges(root, full06):
     s6 = full06.split("\n## 6.")[1].split("\n## 7.")[0]
     # Only the copyable message counts; the notes for Dr Non below it must not satisfy a check.
     t07 = (root / "07-draft-reply-to-dg-th.md").read_text(encoding="utf-8").split("\n## ")[1]
-    for name, text in (("00 summary matrix", q00), ("06 §6", s6), ("07", t07)):
+    for name, text in (("00 summary matrix", q00), ("06 §6", s6), ("07", t07), ("report.html", _report(root))):
         for r in RANGE.finditer(text):
             x, y = _n(r[1]), _n(r[2])
             if y < 100_000 or y in NOT_COSTS:
@@ -217,5 +223,5 @@ if __name__ == "__main__":
     print(f"security reviewer under ว 44 §4.2.2 (salary only): {round(lo/22):,} – {round(hi/22):,} THB/day")
     if "--check" in sys.argv:
         bad = check(root)
-        print("\n".join(bad) or "OK: 06 §2 rates, §4.1 cells, margins, verdicts, and every figure in 00/07 match the model")
+        print("\n".join(bad) or "OK: 06 §2 rates, §4.1 cells, margins, verdicts, and every figure in 00/07/report match the model")
         sys.exit(1 if bad else 0)
