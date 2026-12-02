@@ -1,7 +1,8 @@
 """Reproduce every THB band in 06-cost-estimate.md from its published inputs.
 
 Run: python3 tools/cost_model.py          -> prints bands
-     python3 tools/cost_model.py --check  -> asserts bands still match 06 (exit 1 on drift)
+     python3 tools/cost_model.py --check  -> compares 06 §2 and §4.1 cell by cell, plus figures quoted in 00 and 07
+     python3 tools/cost_model.py --json   -> bands as JSON (used by app/engine.test.js)
 
 Inputs are copied from 06 §2 (PDMO Table 4/6 basic salaries) and 06 §3 (person-days).
 Factors per PDMO กค 0410/ว 44 §4: company key 2.475 (0 credentials) .. 2.640 (all 3),
@@ -76,28 +77,98 @@ def build_only(option, provider):
     return (int(round(lo, -3)), int(round(hi, -3)))
 
 
-def check(doc):
-    text = doc.read_text(encoding="utf-8")
+ROW_LABEL = {"lot_a": "| **Lot A", "option2": "| **Option 2", "option3": "| **Option 3", "option1": "| **Option 1"}
+ROLE_ROW = {"tech_lead": "| **1.", "backend": "| **2.", "security": "| **3.", "qa": "| **4.", "pm": "| **5.", "legal": "| **6."}
+RANGE = re.compile(r"([\d,]+) – ([\d,]+)")
+NUM = re.compile(r"\b\d{1,3}(?:,\d{3})+\b")
+NOT_COSTS = {200_000, 500_000}  # veteran count and the ceiling, quoted as context
+
+
+def _n(x):
+    return int(x.replace(",", ""))
+
+
+def _row(text, prefix):
+    rows = [l for l in text.splitlines() if l.startswith(prefix)]
+    if len(rows) != 1:
+        raise ValueError(f"expected one row starting {prefix!r}, found {len(rows)}")
+    return [c.strip() for c in rows[0].split("|")[1:-1]]
+
+
+def every_figure():
+    figs = set()
+    for o in DAYS:
+        for p in FACTORS:
+            figs.update(band(o, p)); figs.update(build_only(o, p))
+        figs.update(commercial(o))
+    return figs
+
+
+def check(root):
+    """Cell-by-cell comparison of 06 §2 and §4.1 with the model, plus every cost figure quoted in 00 and 07."""
     bad = []
-    for o, ps in all_bands().items():
-        for p, (lo, hi) in ps.items():
-            for v in (lo, hi):
-                if f"{v:,}" not in text:
-                    bad.append(f"{o}/{p}: {v:,} not found in {doc.name}")
+    full = (root / "06-cost-estimate.md").read_text(encoding="utf-8")
+    sec2 = full.split("\n## 2.")[1].split("\n## 3.")[0]
+    sec4 = full.split("\n## 4.")[1].split("\n## 5.")[0]
+    doc = sec2
+    # §2 day rates
+    for role, prefix in ROLE_ROW.items():
+        cells = _row(doc, prefix)
+        for col, provider in ((3, "univ"), (4, "firm")):
+            got = tuple(_n(x) for x in RANGE.search(cells[col]).groups())
+            want = (rate(role, provider, 0), rate(role, provider, 1))
+            if got != want:
+                bad.append(f"06 §2 {role}/{provider}: {got} != model {want}")
+    # §4.1 bands, build-only, margins, verdict
+    doc = sec4
+    for o, prefix in ROW_LABEL.items():
+        cells = _row(doc, prefix)
+        want = {"A": band(o, "univ"), "B": band(o, "firm"), "C": commercial(o)}
+        for i, k in ((1, "A"), (2, "B"), (3, "C")):
+            got = tuple(_n(x) for x in RANGE.search(cells[i]).groups())
+            if got != want[k]:
+                bad.append(f"06 §4.1 {o}/{k}: {got} != model {want[k]}")
+        for i, p in ((1, "univ"), (2, "firm")):
+            m = re.search(r"Build only: (\d+)k–(\d+)k", cells[i])
+            if m and (int(m[1]) * 1000, int(m[2]) * 1000) != build_only(o, p):
+                bad.append(f"06 §4.1 {o}/{p} build-only: {m[1]}k–{m[2]}k != model {build_only(o, p)}")
+        margins = [int(x.replace("−", "-").replace(",", "")) for x in re.findall(r"[+−-][\d,]+", cells[4])]
+        want_m = [CEILING - want[k][1] for k in "ABC"]
+        if margins != want_m:
+            bad.append(f"06 §4.1 {o} margins: {margins} != model {want_m}")
+        fits = [m >= 0 for m in want_m]
+        verdict = cells[5]
+        if not any(fits) and not verdict.startswith("**No**"):
+            bad.append(f"06 §4.1 {o} verdict should start **No**: {verdict[:40]}")
+        if any(fits) and not verdict.startswith("**Yes"):
+            bad.append(f"06 §4.1 {o} verdict should start **Yes: {verdict[:40]}")
+    # 00 summary matrix and 07: every cost figure quoted must be one the model produces
+    figs = every_figure()
+    q00 = (root / "00-open-questions.md").read_text(encoding="utf-8").split("## Summary Decision Matrix")[1]
+    for name, text in (("00 summary matrix", q00), ("07", (root / "07-draft-reply-to-dg-th.md").read_text(encoding="utf-8"))):
+        for x in NUM.findall(text):
+            v = _n(x)
+            if v >= 100_000 and v not in NOT_COSTS and v not in figs:
+                bad.append(f"{name}: {x} is not a figure the model produces")
     return bad
 
 
 if __name__ == "__main__":
+    import json
+    root = pathlib.Path(__file__).resolve().parent.parent
+    if "--json" in sys.argv:
+        print(json.dumps({o: {"A": band(o, "univ"), "B": band(o, "firm"), "C": commercial(o)} for o in DAYS}))
+        sys.exit(0)
     for o, ps in all_bands().items():
         for p, (lo, hi) in ps.items():
-            margin = CEILING - hi
             b = build_only(o, p)
-            print(f"{o:8} {p:5} {lo:>10,} – {hi:>10,}   margin vs 500k: {margin:+,}   build-only {b[0]:,}–{b[1]:,}")
+            print(f"{o:8} {p:5} {lo:>10,} – {hi:>10,}   margin vs 500k: {CEILING - hi:+,}   build-only {b[0]:,}–{b[1]:,}")
         c = commercial(o)
         print(f"{o:8} comm  {c[0]:>10,} – {c[1]:>10,}   margin vs 500k: {CEILING - c[1]:+,}")
     lo, hi, _ = ROLES["security"]
     print(f"security reviewer under ว 44 §4.2.1 (1.430): {round(lo*1.43/22):,} – {round(hi*1.43/22):,} THB/day")
+    print(f"security reviewer under ว 44 §4.2.2 (salary only): {round(lo/22):,} – {round(hi/22):,} THB/day")
     if "--check" in sys.argv:
-        bad = check(pathlib.Path(__file__).resolve().parent.parent / "06-cost-estimate.md")
-        print("\n".join(bad) or "OK: every band appears in 06-cost-estimate.md")
+        bad = check(root)
+        print("\n".join(bad) or "OK: 06 §2 rates, §4.1 cells, margins, verdicts, and every figure in 00/07 match the model")
         sys.exit(1 if bad else 0)

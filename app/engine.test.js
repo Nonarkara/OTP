@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cidChecksumOk, withChecksum, ageStatus, parseBeDate, normName, REASONS } from './engine.js';
+import { execFileSync } from 'node:child_process';
+import { cidChecksumOk, withChecksum, ageStatus, parseBeDate, normName, registrationDate, REASONS } from './engine.js';
 import { buildWorld } from './synthetic.js';
 
 test('every reason code is produced by its scenario', () => {
@@ -67,6 +68,8 @@ test('audit log holds no raw CID, name or DOB; tampering breaks the chain', () =
   for (const s of scenarios) {
     assert.ok(!dump.includes(s.request.cid), `raw CID leaked for ${s.id}`);
     if (s.request.last_name) assert.ok(!dump.includes(s.request.last_name), `name leaked for ${s.id}`);
+    if (s.request.first_name) assert.ok(!dump.includes(s.request.first_name), `first name leaked for ${s.id}`);
+    if (s.request.dob) assert.ok(!dump.includes(s.request.dob), `DOB leaked for ${s.id}`);
   }
   assert.equal(engine.verifyChain().ok, true);
   const copy = structuredClone(engine.audit);
@@ -88,12 +91,48 @@ test('manual review: approve grants once, then duplicate', () => {
   assert.equal(engine.verifyChain().ok, true);
 });
 
-test('briefing drift: every PDMO figure on the site appears in 06-cost-estimate.md', () => {
+test('briefing drift: every cost cell on the site equals the cost model, row by row', () => {
+  const model = JSON.parse(execFileSync('python3', [new URL('../tools/cost_model.py', import.meta.url).pathname, '--json'], { encoding: 'utf8' }));
   const brief = JSON.parse(readFileSync(new URL('./data/briefing.json', import.meta.url)));
-  const doc = readFileSync(new URL('../06-cost-estimate.md', import.meta.url), 'utf8');
-  for (const row of brief.costs.rows) {
-    for (const col of ['A', 'B', 'C']) {
-      for (const v of row[col]) assert.ok(doc.includes(v.toLocaleString('en-US')), `${row.id}/${col}: ${v} not in 06`);
-    }
+  assert.deepEqual(brief.costs.rows.map((r) => r.id).sort(), Object.keys(model).sort());
+  for (const row of brief.costs.rows) for (const col of ['A', 'B', 'C']) assert.deepEqual(row[col], model[row.id][col], `${row.id}/${col}`);
+});
+
+test('registration date: Buddhist-era and malformed values are rejected; timestamps use Bangkok time', () => {
+  assert.throws(() => registrationDate('2569-12-15'), /not Gregorian/);
+  assert.throws(() => registrationDate('zz'), /Gregorian date/);
+  assert.throws(() => registrationDate('2026-02-30'), /not a real date/);
+  // 01:00 Bangkok on 15 Dec is 18:00 UTC on 14 Dec; the Bangkok date must win.
+  assert.equal(registrationDate('2026-12-14T18:00:00Z').iso, '2026-12-15');
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  const young = scenarios.find((x) => x.id === 'young');
+  assert.throws(() => engine.verify({ ...young.request, registered_at: '2569-12-15' }), /not Gregorian/);
+});
+
+test('a CID alone reveals no status: wrong name gets the generic identity review', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  for (const id of ['deceased', 'foreign', 'duplicate']) {
+    const s = scenarios.find((x) => x.id === id);
+    const r = engine.verify({ ...s.request, first_name: 'x', last_name: 'y', request_id: `probe-${id}` });
+    assert.equal(r.reason_code, 'REVIEW_IDENTITY_NAME_MISMATCH', id);
   }
+});
+
+test('request_id reused with a different payload is refused, not replayed', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  engine.verify({ ...scenarios.find((x) => x.id === 'senior').request, request_id: 'k' });
+  assert.throws(() => engine.verify({ ...scenarios.find((x) => x.id === 'young').request, request_id: 'k' }), /different request/);
+});
+
+test('required fields are enforced', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  const s = scenarios.find((x) => x.id === 'senior');
+  assert.throws(() => engine.verify({ ...s.request, dob: '' }), /dob is required/);
+});
+
+test('review approval code must fit the case: a legacy veteran case cannot be approved as senior', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  const r = engine.verify({ ...scenarios.find((x) => x.id === 'legacy').request, request_id: 'l1' });
+  assert.throws(() => engine.decide(r.case_id, { decision: 'APPROVE', reason_code: 'PASS_SENIOR_60' }), /PASS_VETERAN/);
+  assert.equal(engine.decide(r.case_id, { decision: 'APPROVE', reason_code: 'PASS_VETERAN' }).entitlement_tier, 'DISCOUNT_50_VETERAN');
 });

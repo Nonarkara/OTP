@@ -33,6 +33,11 @@ async function api(req, res, path) {
   if (req.method === 'GET' && path === '/api/review') return send(res, 200, engine.reviews());
   if (req.method === 'GET' && path === '/api/audit') return send(res, 200, { chain: engine.verifyChain(), tail: engine.audit.slice(-15).reverse() });
   if (req.method !== 'POST') return send(res, 404, { error: 'not found' });
+  // CSRF guard: a page on another origin can't send application/json without a preflight we never answer,
+  // and a browser that does send Origin must match this host.
+  if (!String(req.headers['content-type'] || '').startsWith('application/json')) return send(res, 415, { error: 'content-type must be application/json' });
+  const origin = req.headers.origin;
+  if (origin && origin.replace(/^https?:\/\//, '') !== req.headers.host) return send(res, 403, { error: 'cross-origin request refused' });
 
   const body = await readJson(req);
   if (path === '/api/verify') return send(res, 200, engine.verify(body));
@@ -70,6 +75,10 @@ http.createServer(async (req, res) => {
     if (path.startsWith('/api/')) return await api(req, res, path);
     return await staticFile(res, path);
   } catch (e) {
-    return send(res, 400, { error: e.message });
+    // Only input errors carry their message to the caller; anything else is logged, not echoed.
+    if (e.status) return send(res, e.status, { error: e.message });
+    if (/body too large|invalid JSON/.test(e.message)) return send(res, 400, { error: e.message });
+    console.error(e);
+    return send(res, 500, { error: 'internal error' });
   }
 }).listen(PORT, '127.0.0.1', () => console.log(`OTP 17-45 demo on http://localhost:${PORT}`));

@@ -69,7 +69,8 @@ export function buildWorld({ hmacKey = process.env.OTP_HMAC_KEY || randomBytes(3
     wvoIndex.set(hmac(cidGen(bulk, 1 + Math.floor(bulk() * 5))), { holder: 'VETERAN', klass: 1 + Math.floor(bulk() * 4), status: bulk() < 0.97 ? 'ACTIVE' : 'REVOKED', valid_until: '2028-12-31' });
   }
 
-  const engine = createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config });
+  // The demo world lets a request simulate a DOPA outage; a real deployment leaves allowSimulation off.
+  const engine = createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config: { allowSimulation: true, ...config } });
   for (const s of scenarios) if (s.preRegistered) engine.verify({ ...s.request, request_id: `seed-${s.id}` });
 
   const publicScenarios = scenarios.map(({ id, th, en, expect, request }) => ({ id, th, en, expect, request }));

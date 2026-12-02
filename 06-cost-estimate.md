@@ -34,7 +34,9 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 | **5. Project Manager / BA** | Table 4 (ICT), Main Assistant: B.Sc. 8 – 10 yrs *(F4: one tier at both ends)* | `55,080 – 63,110` | `3,745 – 4,291` | `5,646 – 6,469` |
 | **6. PDPA / Data Protection Adviser** | Table 6 (Law), Key Staff: LL.M. 8 – 12 yrs | `46,870 – 58,110` | `3,750 – 4,649` | `5,273 – 6,973` |
 
-**Factor applied per role (F4).** Key staff (Tech Lead, Security Reviewer, PDPA Adviser): university `1.760`; firm `2.475` at the low end (0 of 3 credentials) to `2.640` at the high end (all 3). Main assistants (Backend, QA, PM/BA): university `1.496`; firm `2.255` at both ends. Daily rates are rounded to whole baht before multiplying by days, which reproduces every pre-fix figure to the baht (`tools/cost_model.py`).
+**Factor applied per role (F4).** Key staff (Tech Lead, Security Reviewer, PDPA Adviser): university `1.760`; firm `2.475` at the low end (0 of 3 credentials) to `2.640` at the high end (all 3). Main assistants (Backend, QA, PM/BA): university `1.496`; firm `2.255` at both ends. Daily rates are rounded to whole baht before multiplying by days. With the pre-fix PM factor (2.475 at the firm high end) this rounding reproduces every figure the previous version published, to the baht; with the F4 PM tier it produces the figures below (`tools/cost_model.py`).
+
+**Why the PM is priced as a main assistant (F4).** The university column already priced the PM at the assistant factor (`1.496`) at both ends; only the firm column switched from assistant (`2.255`) at the low end to key staff (`2.475`) at the high end, which no single PDMO formula produces. Putting the firm column on the same tier as the university column is the consistent choice. It was not chosen to fit the ceiling: if OTP classes the PM as key staff, use `2.475` at both ends and the firm and commercial bands rise (Option 2 (B) then exceeds 500,000).
 
 **Mark-up factors in both circulars (F3) — which set governs FY2569 is an open question (`00` Q9):**
 
@@ -47,7 +49,7 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 | Independent consultant (§4.2.1) | `1.430` | `1.430` |
 | Individual engaged directly by a state agency (§4.2.2) | basic salary only | — |
 
-**Security reviewer alternative (F4).** `05` requires the reviewer to be independent of the build team, which is the §4.2 case. Engaged as an independent consultant at `1.430`, the reviewer costs `4,010 – 4,529` THB/day instead of `6,940 – 8,360`. The bands in §4 keep the firm tier (the conservative case).
+**Security reviewer alternative (F4).** `05` requires the reviewer to be independent of the build team, which is the §4.2 case. Engaged as an independent consultant at `1.430` (§4.2.1), the reviewer costs `4,010 – 4,529` THB/day instead of `6,940 – 8,360`; engaged directly by OTP at basic salary only (§4.2.2), `2,804 – 3,167` THB/day. The bands in §4 keep the firm tier (the conservative case).
 
 > **[ASSUMPTION — Commercial Fixed-Price Hire-of-Work (`จ้างทำของ`) Spread]:**  
 > Notice on printed page 20 (PDF page 25) of `medium_price_new.pdf` that PDMO's ICT basic salary table is extrapolated from a **B.E. 2556 (2013)** salary baseline adjusted only by headline CPI inflation (`-0.9%` to `6.1%`). When OTP procures commercial software houses under a **fixed-price turnkey contract (`จ้างทำของพัฒนาระบบ`)** carrying liquidated-damages risk (`ค่าปรับรายวัน`), external VA/pentest tool licensing, and 24x7 launch-month standby, private software vendors frequently quote **above** bare CPI-indexed PDMO consulting rates. We therefore show **three transparent columns** below:
@@ -85,7 +87,20 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 | **Option 3: Hybrid — Recommended** *(Build 46–66d + 12m SLA 30–40d)* | **`269,178 – 452,651`** *(Build only: 168k–287k)* | **`421,999 – 728,770`** *(Build only: 262k–462k)* | **`570,000 – 1,202,000`** | `+47,349` / `−228,770` / `−702,000` | **Yes under (A) only**; (B) and (C) exceed `500k` at the high end |
 | **Option 1: Full Real-Time API** *(Build 66–94d + 12m 24x7 SLA 42–60d)* | **`382,215 – 657,018`** *(Build only: 242k–408k)* | **`599,685 – 1,057,858`** *(Build only: 378k–657k)* | **`810,000 – 1,745,000`** | `−157,018` / `−557,858` / `−1,245,000` | **No** (requires e-bidding or specialized consulting route) |
 
-*(Figures are recomputed, not hand-typed: `python3 tools/cost_model.py --check` regenerates every band from the inputs in §2–§3 and fails if this table drifts. **F1/F4 note:** the previous version showed Option 2 (B) as `278,420 – 500,566` and marked it compliant; 500,566 breached the ceiling by 566 THB. That high end came from pricing the PM at the key-staff tier at one end only. With the PM on one tier (assistant, both ends) the high end is 495,165, inside the ceiling by 4,835 THB. If the PM is priced as key staff, Option 2 (B) is over.)*
+*(Figures are recomputed, not hand-typed: `python3 tools/cost_model.py --check` compares every cell above, the §2 day rates, the margins and the verdict wording with the model, and every cost figure quoted in `00` and `07`, and fails on any mismatch.)*
+
+**Bands moved by the F4 PM change** (all at the high end; low ends and the university column are unchanged):
+
+| Band | Previous version | Now |
+|---|---:|---:|
+| Lot A (B) | `281,925` | `279,224` |
+| Option 2 (B) | `500,566` — over the ceiling by 566 | `495,165` — inside by 4,835 |
+| Option 3 (B) | `736,872` | `728,770` |
+| Option 1 (B) | `1,070,011` | `1,057,858` |
+| Lot A / Option 2 / Option 3 / Option 1 (C) | `465,000` / `826,000` / `1,216,000` / `1,766,000` | `461,000` / `817,000` / `1,202,000` / `1,745,000` |
+| Build-only (B), Option 2 / 3 / 1 | `298k` / `467k` / `665k` | `295k` / `462k` / `657k` |
+
+The previous version also marked Option 2 (B) as fitting the ceiling while its own figure (500,566) exceeded it (F1).
 
 ---
 
@@ -105,4 +120,4 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 1. **If speed is paramount (launch window 15 Dec 2569 / 1 Jan 2570):**  
    Procure **Lot A Fast-Track MVP (`231,000 – 461,000 THB` commercial, or `109,792 – 279,224 THB` PDMO)** or **Option 3 Hybrid via a Public University Center (`269,178 – 452,651 THB` VAT-exempt)** — both stay **legally within the `<= 500,000 THB` Specific-Selection (`วิธีเฉพาะเจาะจง`) ceiling** and avoid multi-month e-bidding delays.
 2. **If procuring a full commercial turnkey system + 12-month SLA (`Option 3 Hybrid` via Private Software House):**  
-   Budget **`421,999 – 1,202,000 THB` (incl. VAT)** (or **`599,685 – 1,745,000 THB`** if full synchronous Real-Time API + 24x7 SLA or citizen UI is added), which exceeds `500,000 THB` and must follow standard e-bidding or specialized consulting procedures.
+   Budget **`421,999 – 1,202,000 THB` (incl. VAT)** (or **`599,685 – 1,745,000 THB`** if full synchronous Real-Time API + 24x7 SLA or citizen UI is added). The upper end exceeds `500,000 THB`, so plan for e-bidding or a specialized consulting route unless the final quote lands under the ceiling.
