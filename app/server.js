@@ -1,0 +1,75 @@
+// Local demo server: eligibility API + static briefing/demo pages. Zero dependencies.
+import http from 'node:http';
+import { readFile, readdir } from 'node:fs/promises';
+import { join, extname, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildWorld } from './synthetic.js';
+import { REASONS } from './engine.js';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PKG = join(HERE, '..');
+const PORT = Number(process.env.PORT || 4517);
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml' };
+
+let world = buildWorld();
+
+const send = (res, code, body, type = TYPES['.json']) => {
+  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+  res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+};
+
+function readJson(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', (c) => { raw += c; if (raw.length > 10_000) { reject(new Error('body too large')); req.destroy(); } });
+    req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('invalid JSON')); } });
+  });
+}
+
+async function api(req, res, path) {
+  const { engine, scenarios } = world;
+  if (req.method === 'GET' && path === '/api/scenarios') return send(res, 200, { scenarios, reasons: REASONS });
+  if (req.method === 'GET' && path === '/api/state') return send(res, 200, { ...engine.stats(), dopaDown: engine.isUpstreamDown(), chain: engine.verifyChain() });
+  if (req.method === 'GET' && path === '/api/review') return send(res, 200, engine.reviews());
+  if (req.method === 'GET' && path === '/api/audit') return send(res, 200, { chain: engine.verifyChain(), tail: engine.audit.slice(-15).reverse() });
+  if (req.method !== 'POST') return send(res, 404, { error: 'not found' });
+
+  const body = await readJson(req);
+  if (path === '/api/verify') return send(res, 200, engine.verify(body));
+  if (path === '/api/upstream') { engine.setUpstreamDown(body.dopaDown); return send(res, 200, { dopaDown: engine.isUpstreamDown() }); }
+  if (path === '/api/reset') { world = buildWorld(); return send(res, 200, { ok: true }); }
+  const m = /^\/api\/review\/([\w-]+)$/.exec(path);
+  if (m) {
+    const c = world.engine.decide(m[1], body);
+    return c ? send(res, 200, c) : send(res, 404, { error: 'no open case with that id' });
+  }
+  return send(res, 404, { error: 'not found' });
+}
+
+async function staticFile(res, path) {
+  // Package docs, read-only: only 00–07 and README from the package root.
+  const doc = /^\/docs\/((?:\d\d-[\w-]+|README)\.md)$/.exec(path);
+  if (doc) {
+    const names = await readdir(PKG);
+    if (!names.includes(doc[1])) return send(res, 404, 'not found', TYPES['.md']);
+    return send(res, 200, await readFile(join(PKG, doc[1])), TYPES['.md']);
+  }
+  const rel = path === '/' ? '/index.html' : path;
+  if (!/^\/[\w.-]+(\/[\w.-]+)?$/.test(rel) || rel.includes('..')) return send(res, 404, 'not found', 'text/plain');
+  const base = rel.startsWith('/data/') ? HERE : join(HERE, 'public');
+  try {
+    return send(res, 200, await readFile(join(base, rel)), TYPES[extname(rel)] || 'application/octet-stream');
+  } catch {
+    return send(res, 404, 'not found', 'text/plain');
+  }
+}
+
+http.createServer(async (req, res) => {
+  const path = new URL(req.url, 'http://x').pathname;
+  try {
+    if (path.startsWith('/api/')) return await api(req, res, path);
+    return await staticFile(res, path);
+  } catch (e) {
+    return send(res, 400, { error: e.message });
+  }
+}).listen(PORT, '127.0.0.1', () => console.log(`OTP 17-45 demo on http://localhost:${PORT}`));

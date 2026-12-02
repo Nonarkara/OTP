@@ -1,0 +1,9 @@
+{
+  "name": "otp-1745-eligibility-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
