@@ -59,14 +59,19 @@ Before asking OTP, the following facts are publicly verifiable as of 3 December 
    - **ผู้ที่มีทั้ง 2 สิทธิ์ (อายุ 60+ และเป็นทหารผ่านศึก):** รับสิทธิ์ลดหย่อน 50% เพียงสิทธิ์เดียว (ไม่ซ้อนทับ) ใช่หรือไม่ครับ?
    - **สูตรคำนวณส่วนลด 50% บนเพดาน 17–45 บาท:** คิดลด 50% จากอัตราปกติของแต่ละสายก่อนเทียบเพดาน หรือคิดลดกึ่งหนึ่งจากเรต 17–45 บาทครับ? (แม้กรุงไทยเป็นผู้คำนวณเงินคืน แต่รหัสสิทธิ์ `Entitlement Tier Code` ที่ส่งกลับให้กรุงไทยต้องแยกประเภทหรือไม่ครับ?)
 
+### Priority 6 — Pricing basis *(Changes every published rate; for OTP procurement, not the DG)*
+9. **ชุดตัวคูณราคากลางที่ใช้ในปีงบประมาณ 2569 (PDMO factor set):**
+   สนข. ใช้ตัวคูณตามหนังสือ `กค 0410/ว 44` (22 ส.ค. 2567) หรือตารางฉบับใหม่ใน `กค 0410/ว 73` (7 พ.ย. 2568) ครับ — โดยเฉพาะ `1.490` แทน `1.496` (หน่วยงานรัฐ/สถาบันการศึกษา ผู้ช่วย) และ `2.475` แทน `2.255` (บริษัท ผู้ช่วย) หรือไม่
+   *Why it matters:* every rate and band in `06` §2–§4 moves with this answer (audit F3). Bands today use the ว 44 §4 set.
+
 ---
 
 ## Summary Decision Matrix: How Answers Shift Price & Option Choice
 
-*(All cost bands below match `06-cost-estimate.md`, anchored to PDMO FY2569 ICT/Legal circular `กค 0910/ว 44` plus labeled commercial turnkey assumptions; excludes hosting/MPLS circuits.)*
+*(All cost bands below match `06-cost-estimate.md`, anchored to PDMO FY2569 ICT/Legal circular `กค 0410/ว 44` plus labeled commercial turnkey assumptions; excludes hosting/MPLS circuits.)*
 
 | If OTP Answers... | Recommended Technical Option | Indicative Effort & Cost Band (Build + SLA, Incl. VAT where applicable) |
 |---|---|---|
-| **Batch OK (24h turnaround) + KTB handles UI + WVO gives encrypted file + GDCC/OTP server ready** | **Lot A MVP** (`30–40d`) or **Option 2 Nightly Batch** (`50–72d` w/ 12m SLA) | **Lot A MVP:** `~110,000 – 282,000 THB` (PDMO) or `~231,000 – 465,000 THB` (assumed commercial) — **fits `<= 500,000 THB` specific selection**.<br>**Option 2 (w/ 12m SLA):** `~178,000 – 501,000 THB` (PDMO) or `~376,000 – 826,000 THB` (commercial). |
-| **Real-time age/ID check + Keyed-HMAC WVO index + KTB calls OTP API** | **Option 3 (Hybrid — Recommended Target State)** (`46–66d` build + `30–40d` 12m SLA) | **`~269,000 – 453,000 THB`** (Public Univ., VAT-exempt — fits `<= 500k`), **`~422,000 – 737,000 THB`** (PDMO private + VAT), or **`~570,000 – 1,216,000 THB`** (assumed commercial turnkey). |
-| **Full Real-time API to both DOPA & WVO + Manual-Review Admin Portal + 24x7 SLA** | **Option 1 (Full Real-Time API)** (`66–94d` build + `42–60d` 24x7 SLA) | **`~382,000 – 657,000 THB`** (Public Univ.), **`~600,000 – 1,070,000 THB`** (PDMO private + VAT), or **`~810,000 – 1,766,000 THB`** (assumed commercial turnkey; requires e-bidding / consulting route). |
+| **Batch OK (24h turnaround) + KTB handles UI + WVO gives encrypted file + GDCC/OTP server ready** | **Lot A MVP** (`30–40d`) or **Option 2 Nightly Batch** (`50–72d` w/ 12m SLA) | **Lot A MVP:** `109,792 – 279,224 THB` (PDMO) or `231,000 – 461,000 THB` (assumed commercial) — **fits `<= 500,000 THB` specific selection**.<br>**Option 2 (w/ 12m SLA):** `177,662 – 307,566 THB` (PDMO public university — fits) or `278,420 – 495,165 THB` (PDMO private + VAT — inside the ceiling by only 4,835 THB; route via a public university or plan for e-bidding), or `376,000 – 817,000 THB` (commercial — exceeds). |
+| **Real-time age/ID check + Keyed-HMAC WVO index + KTB calls OTP API** | **Option 3 (Hybrid — Recommended Target State)** (`46–66d` build + `30–40d` 12m SLA) | **`269,178 – 452,651 THB`** (Public Univ., VAT-exempt — fits `<= 500k`), **`421,999 – 728,770 THB`** (PDMO private + VAT — exceeds at the high end), or **`570,000 – 1,202,000 THB`** (assumed commercial turnkey). |
+| **Full Real-time API to both DOPA & WVO + Manual-Review Admin Portal + 24x7 SLA** | **Option 1 (Full Real-Time API)** (`66–94d` build + `42–60d` 24x7 SLA) | **`382,215 – 657,018 THB`** (Public Univ.), **`599,685 – 1,057,858 THB`** (PDMO private + VAT), or **`810,000 – 1,745,000 THB`** (assumed commercial turnkey; requires e-bidding / consulting route). |

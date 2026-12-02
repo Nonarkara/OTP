@@ -9,19 +9,19 @@
 ## 1. Official Government Benchmark Used (แหล่งอ้างอิงอัตราค่าตอบแทนที่ใช้เป็นฐานคำนวณ — ไม่เมคตัวเลขตลาด)
 
 To avoid invented day rates, all baseline labor calculations below are anchored to the **official Thai Ministry of Finance / Public Debt Management Office (PDMO — สำนักงานบริหารหนี้สาธารณะ) Standard Pricing Guidelines for Consulting Services**, effective **from Fiscal Year B.E. 2569 (1 Oct 2025) onwards**:
-- **Primary Source 1:** PDMO Circular `ที่ กค 0910/ว 44` dated 22 August 2567, *หลักเกณฑ์ราคากลางการจ้างที่ปรึกษา (สิงหาคม 2567)* — `https://www.consultant.pdmo.go.th/docs/medium_price_new.pdf`
+- **Primary Source 1:** PDMO Circular `ที่ กค 0410/ว 44` dated 22 August 2567, *หลักเกณฑ์ราคากลางการจ้างที่ปรึกษา (สิงหาคม 2567)* — `https://www.consultant.pdmo.go.th/docs/medium_price_new.pdf`
   - **Section 2.6 (p. 2):** `1 man-month = 22 working days = 176 hours` (`1 man-day = 8 hours`).
   - **Section 4.1 & 4.3 (pp. 3–5) Mark-up Factors (`ตัวคูณอัตราค่าตอบแทน`):**
     - **Public University / State Agency (`องค์กรของรัฐและสถาบันการศึกษาของรัฐ`):** Key Professional Staff = **`1.760`**, Main Assistant = **`1.496`** (VAT-exempt under Section 8.1).
     - **Private Consulting Firm (`บริษัทนิติบุคคล`):** Key Professional Staff = **`2.475`** (0 company credentials) to **`2.640`** (all 3 credentials: ISO, 100% licensed software, >=30M THB PI insurance); Main Assistant = **`2.255`** (plus **7% VAT** under Section 8.1).
   - **Table 4 (p. 12 / PDF p. 17):** Basic Monthly Salaries for **ICT Profession (`กลุ่มวิชาชีพเทคโนโลยีสารสนเทศและการสื่อสาร`)**.
   - **Table 6 (p. 14 / PDF p. 19):** Basic Monthly Salaries for **Legal Profession (`กลุ่มวิชาชีพกฎหมาย`)**.
-- **Primary Source 2:** PDMO Clarification Circular `ที่ กค 0902/ว 73` dated 7 November 2568 — `https://www.consultant.pdmo.go.th/docs/new_guidelines.pdf`
+- **Primary Source 2:** PDMO Clarification Circular `ที่ กค 0410/ว 73` dated 7 November 2568 — `https://www.consultant.pdmo.go.th/docs/new_guidelines.pdf`
 - **Primary Source 3 (Procurement Threshold):** Ministerial Regulation under the Public Procurement and Supplies Administration Act B.E. 2560 (*กฎกระทรวงกำหนดวงเงินการจัดซื้อจัดจ้างพัสดุโดยวิธีเฉพาะเจาะจงฯ พ.ศ. 2560*), setting the **Specific Selection (`วิธีเฉพาะเจาะจง`)** ceiling at **`<= 500,000 THB`** for general hire-of-work/services and general consulting.
 
 ---
 
-## 2. Role-by-Role Daily Rate Derivation (การคำนวณอัตราต่อวันทำงานตามเกณฑ์ สบน. ปีงบประมาณ 2569)
+## 2. Role-by-Role Daily Rate Derivation (การคำนวณอัตราต่อวันทำงานตามเกณฑ์ สนง. ปีงบประมาณ 2569)
 
 Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \text{Mark-up Factor}}{22\text{ days}}$ (excluding 7% VAT).
 
@@ -31,11 +31,26 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 | **2. Backend Engineer (1–2 staff)** | Table 4 (ICT), Main Assistant: B.Sc. 5 – 8 yrs | `41,310 – 55,080` | `2,809 – 3,745` | `4,234 – 5,646` |
 | **3. Independent Security Reviewer** | Table 4 (ICT), Key Staff: M.Sc. 8 yrs – B.Sc. 11 yrs | `61,690 – 69,670` | `4,935 – 5,574` | `6,940 – 8,360` |
 | **4. QA & Load-Test Engineer** | Table 4 (ICT), Main Assistant: B.Sc. 4 – 6 yrs | `37,820 – 45,820` | `2,572 – 3,116` | `3,877 – 4,697` |
-| **5. Project Manager / BA** | Table 4 (ICT), Asst/Key: B.Sc. 8 – 10 yrs | `55,080 – 63,110` | `3,745 – 4,291` | `5,646 – 7,100` |
+| **5. Project Manager / BA** | Table 4 (ICT), Main Assistant: B.Sc. 8 – 10 yrs *(F4: one tier at both ends)* | `55,080 – 63,110` | `3,745 – 4,291` | `5,646 – 6,469` |
 | **6. PDPA / Data Protection Adviser** | Table 6 (Law), Key Staff: LL.M. 8 – 12 yrs | `46,870 – 58,110` | `3,750 – 4,649` | `5,273 – 6,973` |
 
+**Factor applied per role (F4).** Key staff (Tech Lead, Security Reviewer, PDPA Adviser): university `1.760`; firm `2.475` at the low end (0 of 3 credentials) to `2.640` at the high end (all 3). Main assistants (Backend, QA, PM/BA): university `1.496`; firm `2.255` at both ends. Daily rates are rounded to whole baht before multiplying by days, which reproduces every pre-fix figure to the baht (`tools/cost_model.py`).
+
+**Mark-up factors in both circulars (F3) — which set governs FY2569 is an open question (`00` Q9):**
+
+| Provider type / staff tier | กค 0410/ว 44 §4 (22 ส.ค. 2567) | กค 0410/ว 73 new-version table (7 พ.ย. 2568) |
+|---|---:|---:|
+| Company, key staff — 3 / 2 / 1 / 0 credentials (ISO, 100% licensed software, PI ≥ 30M) | `2.640` / `2.585` / `2.530` / `2.475` | `2.640` (top) · `2.475` (company/foundation/association) |
+| Company, main assistant | `2.255` | not restated — confirm whether `2.475` replaces it |
+| Public body / public university, key staff | `1.760` | `1.760` |
+| Public body / public university, main assistant | `1.496` | `1.490` ("กรณีมีสถาบันการศึกษา") — confirm whether it replaces `1.496` |
+| Independent consultant (§4.2.1) | `1.430` | `1.430` |
+| Individual engaged directly by a state agency (§4.2.2) | basic salary only | — |
+
+**Security reviewer alternative (F4).** `05` requires the reviewer to be independent of the build team, which is the §4.2 case. Engaged as an independent consultant at `1.430`, the reviewer costs `4,010 – 4,529` THB/day instead of `6,940 – 8,360`. The bands in §4 keep the firm tier (the conservative case).
+
 > **[ASSUMPTION — Commercial Fixed-Price Hire-of-Work (`จ้างทำของ`) Spread]:**  
-> Notice on PDF page 26 of `medium_price_new.pdf` that PDMO's ICT basic salary table is extrapolated from a **B.E. 2556 (2013)** salary baseline adjusted only by headline CPI inflation (`-0.9%` to `6.1%`). When OTP procures commercial software houses under a **fixed-price turnkey contract (`จ้างทำของพัฒนาระบบ`)** carrying liquidated-damages risk (`ค่าปรับรายวัน`), external VA/pentest tool licensing, and 24x7 launch-month standby, private software vendors frequently quote **above** bare CPI-indexed PDMO consulting rates. We therefore show **three transparent columns** below:
+> Notice on printed page 20 (PDF page 25) of `medium_price_new.pdf` that PDMO's ICT basic salary table is extrapolated from a **B.E. 2556 (2013)** salary baseline adjusted only by headline CPI inflation (`-0.9%` to `6.1%`). When OTP procures commercial software houses under a **fixed-price turnkey contract (`จ้างทำของพัฒนาระบบ`)** carrying liquidated-damages risk (`ค่าปรับรายวัน`), external VA/pentest tool licensing, and 24x7 launch-month standby, private software vendors frequently quote **above** bare CPI-indexed PDMO consulting rates. We therefore show **three transparent columns** below:
 > 1. **PDMO Public University Center (VAT-exempt)** — verified statutory formula.
 > 2. **PDMO Private Consulting Ceiling (incl. 7% VAT)** — verified statutory formula.
 > 3. **Assumed Commercial Turnkey Software Spread (`[ASSUMPTION: 1.35x – 1.65x of PDMO private rate, incl. 7% VAT]`)** — clearly labeled planning assumption, not a verified market quote.
@@ -63,14 +78,14 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 
 ### 4.1 Build-Only vs. Full Package (Build + Warranty/SLA)
 
-| Scope / Architecture Option | (A) PDMO Public University Center *(VAT-Exempt)* | (B) PDMO Private Consulting Benchmark *(Incl. 7% VAT)* | (C) Assumed Commercial Turnkey Software Spread *(`[ASSUMPTION: 1.35x–1.65x B]`, Incl. 7% VAT)* | Fits `<= 500,000 THB` Specific Selection (*วิธีเฉพาะเจาะจง*)? |
-|---|---:|---:|---:|---|
-| **Lot A Only: Fast-Track MVP** *(Batch + Keyed-HMAC + 3m Warranty, 30–40d)* | **`110,000 – 173,000`** | **`171,000 – 282,000`** | **`231,000 – 465,000`** | **Yes (under all 3 models)** |
-| **Option 2: Nightly Batch + Admin Review** *(Build 30–42d + 12m Daytime SLA 20–30d)* | **`178,000 – 308,000`** *(Build only: 110k–183k)* | **`278,000 – 501,000`** *(Build only: 172k–298k)* | **`376,000 – 826,000`** | **Yes** under (A) & (B); borderline under (C) |
-| **Option 3: Hybrid — Recommended** *(Build 46–66d + 12m SLA 30–40d)* | **`269,000 – 453,000`** *(Build only: 168k–287k)* | **`422,000 – 737,000`** *(Build only: 262k–467k)* | **`570,000 – 1,216,000`** | **Yes** under Public Univ. (A); exceeds `500k` for full commercial + 12m SLA |
-| **Option 1: Full Real-Time API** *(Build 66–94d + 12m 24x7 SLA 42–60d)* | **`382,000 – 657,000`** *(Build only: 242k–408k)* | **`600,000 – 1,070,000`** *(Build only: 378k–665k)* | **`810,000 – 1,766,000`** | **No** (requires e-bidding or specialized consulting route) |
+| Scope / Architecture Option | (A) PDMO Public University Center *(VAT-Exempt)* | (B) PDMO Private Consulting Benchmark *(Incl. 7% VAT)* | (C) Assumed Commercial Turnkey Software Spread *(`[ASSUMPTION: 1.35x–1.65x B]`, Incl. 7% VAT, rounded to 1,000)* | Margin vs `500,000` at the high end (A / B / C) | Fits `<= 500,000 THB` Specific Selection (*วิธีเฉพาะเจาะจง*)? |
+|---|---:|---:|---:|---|---|
+| **Lot A Only: Fast-Track MVP** *(Batch + Keyed-HMAC + 3m Warranty, 30–40d)* | **`109,792 – 173,472`** | **`171,104 – 279,224`** | **`231,000 – 461,000`** | `+326,528` / `+220,776` / `+39,000` | **Yes under all 3 models** |
+| **Option 2: Nightly Batch + Admin Review** *(Build 30–42d + 12m Daytime SLA 20–30d)* | **`177,662 – 307,566`** *(Build only: 110k–183k)* | **`278,420 – 495,165`** *(Build only: 172k–295k)* | **`376,000 – 817,000`** | `+192,434` / `+4,835` / `−317,000` | **Yes under (A).** (B) fits by only 4,835 THB (< 1%): any change in tier, days or factor set tips it over, so route Option 2 via (A) or plan for e-bidding. No under (C). |
+| **Option 3: Hybrid — Recommended** *(Build 46–66d + 12m SLA 30–40d)* | **`269,178 – 452,651`** *(Build only: 168k–287k)* | **`421,999 – 728,770`** *(Build only: 262k–462k)* | **`570,000 – 1,202,000`** | `+47,349` / `−228,770` / `−702,000` | **Yes under (A) only**; (B) and (C) exceed `500k` at the high end |
+| **Option 1: Full Real-Time API** *(Build 66–94d + 12m 24x7 SLA 42–60d)* | **`382,215 – 657,018`** *(Build only: 242k–408k)* | **`599,685 – 1,057,858`** *(Build only: 378k–657k)* | **`810,000 – 1,745,000`** | `−157,018` / `−557,858` / `−1,245,000` | **No** (requires e-bidding or specialized consulting route) |
 
-*(Exact unrounded PDMO Python-verified figures: Lot A Univ `109,792–173,472`, Firm+VAT `171,104–281,925`; Option 2 Univ `177,662–307,566`, Firm+VAT `278,420–500,566`; Option 3 Univ `269,178–452,651`, Firm+VAT `421,999–736,872`; Option 1 Univ `382,215–657,018`, Firm+VAT `599,685–1,070,011`.)*
+*(Figures are recomputed, not hand-typed: `python3 tools/cost_model.py --check` regenerates every band from the inputs in §2–§3 and fails if this table drifts. **F1/F4 note:** the previous version showed Option 2 (B) as `278,420 – 500,566` and marked it compliant; 500,566 breached the ceiling by 566 THB. That high end came from pricing the PM at the key-staff tier at one end only. With the PM on one tier (assistant, both ends) the high end is 495,165, inside the ceiling by 4,835 THB. If the PM is priced as key staff, Option 2 (B) is over.)*
 
 ---
 
@@ -88,6 +103,6 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 ## 6. Practical Procurement Takeaway for Dr. Non & OTP
 
 1. **If speed is paramount (launch window 15 Dec 2569 / 1 Jan 2570):**  
-   Procure **Lot A Fast-Track MVP (`~230,000 – 465,000 THB` commercial, or `~110,000 – 282,000 THB` PDMO)** or **Option 3 Hybrid via a Public University Center (`~270,000 – 453,000 THB` VAT-exempt)** — both stay **legally within the `<= 500,000 THB` Specific-Selection (`วิธีเฉพาะเจาะจง`) ceiling** and avoid multi-month e-bidding delays.
+   Procure **Lot A Fast-Track MVP (`231,000 – 461,000 THB` commercial, or `109,792 – 279,224 THB` PDMO)** or **Option 3 Hybrid via a Public University Center (`269,178 – 452,651 THB` VAT-exempt)** — both stay **legally within the `<= 500,000 THB` Specific-Selection (`วิธีเฉพาะเจาะจง`) ceiling** and avoid multi-month e-bidding delays.
 2. **If procuring a full commercial turnkey system + 12-month SLA (`Option 3 Hybrid` via Private Software House):**  
-   Budget **`~600,000 – 1,200,000 THB` (incl. VAT)** (or **`~800,000 – 1,750,000 THB`** if full synchronous Real-Time API + 24x7 SLA or citizen UI is added), which exceeds `500,000 THB` and must follow standard e-bidding or specialized consulting procedures.
+   Budget **`421,999 – 1,202,000 THB` (incl. VAT)** (or **`599,685 – 1,745,000 THB`** if full synchronous Real-Time API + 24x7 SLA or citizen UI is added), which exceeds `500,000 THB` and must follow standard e-bidding or specialized consulting procedures.

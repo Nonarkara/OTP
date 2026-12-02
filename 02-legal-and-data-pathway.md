@@ -72,7 +72,7 @@ Under **Section 40 para 3**, OTP **must** execute a written Data Processing Agre
 ### 3.2 Verified Formal & Technical Route via BORA Linkage Center / DGA GDX
 Per BORA/DOPA's official March 2026 *Linkage Center* procedure (`https://www.bora.dopa.go.th/wp-content/uploads/2026/03/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%82%E0%B8%AD%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%82%E0%B8%A2%E0%B8%87%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A-Linkage-Center.pdf`) and DGA's GDX standard (`https://standard.dga.or.th/tc3-linkage-ph/`):
 
-1. **Crucial Mode Distinction (Page 3 of DOPA Guide):**
+1. **Mode Distinction (Page 3 of DOPA Guide):**
    - **Citizen-Right Mode (`ใช้สิทธิของประชาชน`):** Designed for walk-in counters where the citizen **physically inserts their Smart Card** into a reader to waive paper photocopies. **Cannot** be used for headless mobile-app registration on Paotang.
    - **Agency Server-to-Server Linkage / GDX Mode:** Required for online backend verification without a physical Smart Card reader.
 2. **Four-Step Formal Process (Pages 1–2 of DOPA Guide):**
