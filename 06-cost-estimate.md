@@ -21,7 +21,7 @@ To avoid invented day rates, all baseline labor calculations below are anchored 
 
 ---
 
-## 2. Role-by-Role Daily Rate Derivation (การคำนวณอัตราต่อวันทำงานตามเกณฑ์ สนง. ปีงบประมาณ 2569)
+## 2. Role-by-Role Daily Rate Derivation (การคำนวณอัตราต่อวันทำงานตามเกณฑ์ สบน. ปีงบประมาณ 2569)
 
 Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \text{Mark-up Factor}}{22\text{ days}}$ (excluding 7% VAT).
 

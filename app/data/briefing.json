@@ -68,12 +68,12 @@
     "columns": [
       {
         "id": "A",
-        "th": "มหาวิทยาลัยรัฐ (เกณฑ์ สนง., ยกเว้น VAT)",
+        "th": "มหาวิทยาลัยรัฐ (เกณฑ์ สบน., ยกเว้น VAT)",
         "en": "Public university, PDMO, VAT-exempt"
       },
       {
         "id": "B",
-        "th": "บริษัทเอกชน (เกณฑ์ สนง., รวม VAT)",
+        "th": "บริษัทเอกชน (เกณฑ์ สบน., รวม VAT)",
         "en": "Private firm, PDMO, incl. VAT"
       },
       {
@@ -299,10 +299,6 @@
         "Batch-24h framed as a question; 'ไม่ซับซ้อน' removed"
       ],
       [
-        "F8",
-        "สนง. (not สบน.)"
-      ],
-      [
         "F9",
         "Exact baht in the reply"
       ],
@@ -324,6 +320,11 @@
       ]
     ],
     "open": [
+      [
+        "F8",
+        "—",
+        "Withdrawn: สบน. is PDMO's correct abbreviation; the audit's proposed fix was wrong"
+      ],
       [
         "F10",
         "P1",
