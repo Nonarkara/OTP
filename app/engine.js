@@ -97,7 +97,8 @@ export function registrationDate(v) {
   else if (/^\d{4}-\d{2}-\d{2}$/.test(String(v))) iso = String(v);
   else {
     // A timestamp without Z or an offset is Bangkok local time, never the server's zone.
-    const str = /T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(String(v)) ? `${v}+07:00` : String(v);
+    const raw = String(v).replace(/^(\d{4}-\d{2}-\d{2}) (\d)/, '$1T$2');
+    const str = /T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(raw) ? `${raw}+07:00` : raw;
     const t = new Date(str);
     if (Number.isNaN(t.getTime())) throw new InputError('registered_at must be a Gregorian date (YYYY-MM-DD) or ISO timestamp');
     iso = t.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
@@ -113,7 +114,8 @@ const fingerprint = (req) => sha256(JSON.stringify(['cid', 'first_name', 'last_n
 // ---------- engine ----------
 
 export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {} }) {
-  const cfg = { allowFamilyClass1: false, allowSimulation: false, ...config };
+  // registrationOpens: 15 Dec 2569 (AGENT_PROMPT §1). clockSkewDays: allowance for a caller's clock running ahead.
+  const cfg = { allowFamilyClass1: false, allowSimulation: false, registrationOpens: '2026-12-15', clockSkewDays: 1, ...config };
   const hmac = (s) => createHmac('sha256', hmacKey).update(s).digest('hex');
   const grants = new Set();          // cid_hmac with an ACTIVE entitlement
   const byRequest = new Map();       // request_id -> result (idempotency, FR-05)
@@ -144,7 +146,8 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
     if (outcome === 'MANUAL_REVIEW') {
       // One open case per person and reason: repeated probes do not pile up cases.
       const open = [...reviews.values()].find((c) => c.status === 'OPEN' && c.cid_hmac === ctx.cidHmac && c.reason_code === code);
-      if (open) r.case_id = open.case_id;
+      // Refresh the registry finding from this probe, so a stale first probe never decides the case.
+      if (open) { r.case_id = open.case_id; Object.assign(open, approvalFor(code, ctx.hidden)); }
       else {
         const case_id = randomUUID().slice(0, 8);
         reviews.set(case_id, { case_id, cid_masked: ctx.masked, cid_hmac: ctx.cidHmac, reason_code: code, reason_th: th, requested: ctx.requested, ...approvalFor(code, ctx.hidden), created: new Date().toISOString(), status: 'OPEN' });
@@ -171,6 +174,11 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
     // FR-01: required fields and an unambiguous registration date (E2).
     for (const f of ['first_name', 'last_name', 'dob']) if (!String(req[f] || '').trim()) throw new InputError(`${f} is required`);
     const reg = registrationDate(req.registered_at);
+    // The caller's date decides age and card expiry, so it must sit in the window the scheme can have reached:
+    // not before registration opened, not after today (Bangkok) plus a small clock allowance.
+    const today = registrationDate().iso;
+    const latest = new Date(Date.parse(today > cfg.registrationOpens ? today : cfg.registrationOpens) + cfg.clockSkewDays * 864e5).toISOString().slice(0, 10);
+    if (reg.iso < cfg.registrationOpens || reg.iso > latest) throw new InputError(`registered_at ${reg.iso} is outside the registration window ${cfg.registrationOpens} to ${latest}`);
 
     const trace = [];
     const step = (s, extra = {}) => trace.push({ step: s, at_ms: Number(ms().toFixed(3)), ...extra });
@@ -244,8 +252,8 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
     if (code === 'REVIEW_LEGACY_VETERAN_NO_CID') return { approve_as: 'PASS_VETERAN' };
     if (code === 'REVIEW_UPSTREAM_UNAVAILABLE') return { approve_as: null, registry_finding: 'NOT_CHECKED_RESUBMIT' };
     // Name or DOB mismatch: approval only if the registry record itself is eligible.
-    const fromHidden = { REVIEW_PARTIAL_DOB_BOUNDARY: 'PASS_SENIOR_60', REVIEW_LEGACY_VETERAN_NO_CID: 'PASS_VETERAN' }[hidden]
-      || (REASONS[hidden]?.[0] === 'PASS' ? hidden : null);
+    // A hidden REVIEW (partial DOB, legacy veteran) is a second open question: one click must not settle both.
+    const fromHidden = REASONS[hidden]?.[0] === 'PASS' ? hidden : null;
     return { approve_as: fromHidden, registry_finding: hidden };
   }
 

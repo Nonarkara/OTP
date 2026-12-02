@@ -141,7 +141,8 @@ def check(root):
         for k, m in zip("ABC", want_m):  # a fit by under 2% of the ceiling must be called out with its margin
             if 0 <= m < CEILING * 0.02 and f"{m:,}" not in verdict:
                 bad.append(f"06 §4.1 {o}/{k}: thin margin {m:,} not stated in the verdict")
-            if m < 0 and f"Yes under ({k})" in verdict:
+            yes = re.search(r"Yes under ([^.;]*)", verdict)
+            if m < 0 and yes and f"({k})" in yes[1]:
                 bad.append(f"06 §4.1 {o}/{k}: verdict says it fits but margin is {m:,}")
         if not any(fits) and not verdict.startswith("**No**"):
             bad.append(f"06 §4.1 {o} verdict should start **No**: {verdict[:40]}")
@@ -170,11 +171,11 @@ def check_ranges(root, full06):
     """Every cost range X – Y quoted in 00's matrix, 06 §6 and 07 must be a low and a high of the option named
     nearest before it; 07's within/over-ceiling wording must match Y; 07's pentest range must equal 06 §5."""
     bad = []
-    lows = {o: {band(o, "univ")[0], band(o, "firm")[0], commercial(o)[0]} for o in DAYS}
-    highs = {o: {band(o, "univ")[1], band(o, "firm")[1], commercial(o)[1]} for o in DAYS}
+    pairs = {o: {band(o, "univ"), band(o, "firm"), commercial(o)} for o in DAYS}  # low and high from one column
     q00 = (root / "00-open-questions.md").read_text(encoding="utf-8").split("## Summary Decision Matrix")[1]
     s6 = full06.split("\n## 6.")[1].split("\n## 7.")[0]
-    t07 = (root / "07-draft-reply-to-dg-th.md").read_text(encoding="utf-8")
+    # Only the copyable message counts; the notes for Dr Non below it must not satisfy a check.
+    t07 = (root / "07-draft-reply-to-dg-th.md").read_text(encoding="utf-8").split("\n## ")[1]
     for name, text in (("00 summary matrix", q00), ("06 §6", s6), ("07", t07)):
         for r in RANGE.finditer(text):
             x, y = _n(r[1]), _n(r[2])
@@ -185,13 +186,12 @@ def check_ranges(root, full06):
                 bad.append(f"{name}: {r[0]} has no option label before it")
                 continue
             o = _option(labels[-1])
-            if x not in lows[o] or y not in highs[o]:
-                bad.append(f"{name}: {r[0]} is not a low/high of {o} (nearest label '{labels[-1][0]}')")
+            if (x, y) not in pairs[o]:
+                bad.append(f"{name}: {r[0]} is not one column's band for {o} (nearest label '{labels[-1][0]}')")
     for line in t07.splitlines():
         ys = [_n(r[2]) for r in RANGE.finditer(line) if _n(r[2]) >= 100_000 and _n(r[2]) not in NOT_COSTS]
-        if ys and "อยู่ในวงเงิน" in line and max(ys) > CEILING and "เกิน" not in line:
-            bad.append(f"07: says within the ceiling but quotes {max(ys):,}: {line[:60]}")
-        if ys and max(ys) > CEILING and "เกิน" not in line:
+        over = re.search(r"(?<!ไม่)เกิน", line)
+        if ys and max(ys) > CEILING and not over:
             bad.append(f"07: quotes {max(ys):,} without saying it exceeds 500,000: {line[:60]}")
     pen06 = RANGE.search(full06.split("Third-Party Accredited Pentest")[1].splitlines()[0])
     pen07 = [(_n(r[1]), _n(r[2])) for r in RANGE.finditer(t07) if _n(r[2]) == 200_000]

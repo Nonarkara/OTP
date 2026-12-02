@@ -169,3 +169,20 @@ test('a timestamp without an offset is read as Bangkok time', () => {
   assert.equal(registrationDate('2026-12-15T01:00').iso, '2026-12-15');
   assert.equal(registrationDate('2026-12-15T01:00:00+07:00').iso, '2026-12-15');
 });
+
+test('registered_at must sit in the registration window; it cannot buy age or an unexpired card', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  const req = (id) => scenarios.find((x) => x.id === id).request;
+  assert.throws(() => engine.verify({ ...req('young'), registered_at: '2045-01-01', request_id: 'w1' }), /outside the registration window/);
+  assert.throws(() => engine.verify({ ...req('expired'), registered_at: '2020-01-01', request_id: 'w2' }), /outside the registration window/);
+  assert.equal(registrationDate('2026-12-15 01:00').iso, '2026-12-15');
+});
+
+test('a name typo on a partial-DOB record leaves the age question open: no one-click approval', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  const s = scenarios.find((x) => x.id === 'partial');
+  const r = engine.verify({ ...s.request, last_name: s.request.last_name + 'x', request_id: 'pd1' });
+  const c = engine.reviews().find((x) => x.case_id === r.case_id);
+  assert.equal(c.registry_finding, 'REVIEW_PARTIAL_DOB_BOUNDARY');
+  assert.equal(c.approve_as, null);
+});
