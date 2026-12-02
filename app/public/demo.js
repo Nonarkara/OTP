@@ -32,9 +32,9 @@ async function refresh() {
     ? `<thead><tr><th>เคส</th><th>เลขบัตร</th><th>เหตุผล</th><th>สถานะ</th><th></th></tr></thead><tbody>${rev.map((c) => `<tr>
         <td class="mono">${esc(c.case_id)}</td><td class="mono">${esc(c.cid_masked)}</td><td>${esc(c.reason_code)}</td>
         <td class="st-${esc(c.status)}">${esc(c.status)}${c.final_reason ? `<br><span class="mono">${esc(c.final_reason)}</span>` : ''}</td>
-        <td>${c.status === 'OPEN' ? `<div class="actions" style="margin:0">
+        <td>${c.status === 'OPEN' ? `<div class="actions tight">
           <button class="btn sm" data-case="${esc(c.case_id)}" data-d="APPROVE" data-code="${c.requested === 'VETERAN' ? 'PASS_VETERAN' : 'PASS_SENIOR_60'}">อนุมัติ</button>
-          <select aria-label="เหตุผลที่ไม่อนุมัติ" data-for="${esc(c.case_id)}" style="height:32px;width:auto;font-size:13px">${fails.map((f) => `<option>${f}</option>`).join('')}</select>
+          <select aria-label="เหตุผลที่ไม่อนุมัติ" data-for="${esc(c.case_id)}" class="sm">${fails.map((f) => `<option>${f}</option>`).join('')}</select>
           <button class="btn sm ghost" data-case="${esc(c.case_id)}" data-d="REJECT">ไม่อนุมัติ</button></div>` : ''}</td></tr>`).join('')}</tbody>`
     : '<tbody><tr><td class="muted">ยังไม่มีเคส</td></tr></tbody>';
   $('chain').textContent = aud.chain.ok
@@ -60,7 +60,8 @@ $('reviews').onclick = async (ev) => {
   const b = ev.target.closest('button[data-case]');
   if (!b) return;
   const code = b.dataset.d === 'APPROVE' ? b.dataset.code : document.querySelector(`select[data-for="${b.dataset.case}"]`).value;
-  await api(`/api/review/${b.dataset.case}`, { decision: b.dataset.d, reason_code: code });
+  try { await api(`/api/review/${b.dataset.case}`, { decision: b.dataset.d, reason_code: code }); }
+  catch (e) { $('outcome').innerHTML = `<p class="empty">ตรวจเคสไม่สำเร็จ: ${esc(e.message)}</p>`; }
   refresh();
 };
 $('dopa-down').onchange = async (ev) => { await api('/api/upstream', { dopaDown: ev.target.checked }); refresh(); };
@@ -70,6 +71,7 @@ $('reset').onclick = async () => {
   refresh();
 };
 
+document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 (async () => {
   const { scenarios, reasons: rs } = await api('/api/scenarios');
   reasons = rs;

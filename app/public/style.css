@@ -1,4 +1,4 @@
-/* Grid: 12-column, 4px spacing scale (4 8 12 16 24 32 48). Accent amber has one job: the 500,000 THB ceiling and the recommendation. */
+/* Grid: 12-column, 4px spacing scale (4 8 12 16 24 32 48). Accent amber has two jobs: the 500,000 THB ceiling (and margins close to it) and the recommended option. */
 :root {
   --paper: #f6f4ef; --ink: #161616; --muted: #565656; --rule: #d6d1c6; --rule-2: #ebe7de;
   --amber: #c27a00; --amber-ink: #7a4a00;
@@ -56,7 +56,7 @@ p { margin: 0 0 12px; max-width: 65ch; }
 .cost tr.rec th { border-left: 3px solid var(--amber); padding-left: 8px; }
 .track { position: relative; height: 12px; background: var(--rule-2); margin-top: 6px; min-width: 120px; }
 .track i { position: absolute; top: 0; bottom: 0; background: var(--ink); }
-.track i.over { background: repeating-linear-gradient(90deg, var(--fail) 0 3px, transparent 3px 5px); }
+.track i.over { background: var(--fail); opacity: 0.55; }
 .track .ceil { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--amber); }
 .tag { font-size: 12px; white-space: nowrap; }
 .tag.ok { color: var(--pass); } .tag.over { color: var(--fail); } .tag.thin { color: var(--amber-ink); }
@@ -126,3 +126,9 @@ table.log th { font-weight: 500; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 h2 { scroll-margin-top: 64px; }
 table.log .mono { white-space: nowrap; }
+
+.console h2.first { margin-top: 16px; }
+.console h3.gap { margin-top: 24px; }
+.actions.tight { margin: 0; }
+.actions.flush { margin-top: 4px; }
+select.sm { height: 32px; width: auto; font-size: 13px; }

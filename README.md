@@ -28,9 +28,12 @@ Local only. Node 26, no dependencies.
 ```bash
 cd app && npm start        # http://localhost:4517  (briefing at /, demo at /demo.html)
 cd app && npm test         # engine, audit-chain, and briefing drift tests
-python3 tools/cost_model.py --check   # regenerates every THB band in 06 and fails on drift
+python3 tools/cost_model.py --check   # compares 06 §2/§4.1 cell by cell and figures in 00/07; fails on drift
 ```
 
-- `app/engine.js`: Option 3 hybrid decision engine (01 FR-01..FR-07, all 15 reason codes). Stores `cid_hmac` only; hash-chained audit log.
+- `app/engine.js`: Option 3 hybrid decision engine producing all 15 reason codes. Stores `cid_hmac` only; hash-chained audit log.
+  - Implemented: FR-01 (required fields, checksum, Gregorian Bangkok registration date), FR-02 (identity matched before any status is revealed), FR-03 (age, BE dates, Feb 29, partial `00` DOBs), FR-04 (HMAC index, card class, expiry), FR-05 duplicate check and payload-bound idempotency, FR-06 outcomes and codes, 01 §4 review queue with masked CID.
+  - Not implemented: FR-07 periodic re-verification, the FR-05 revoke/re-bind endpoint, 01 §4 auto-retry before human review (outages go straight to the queue), reviewer maker–checker, document upload and purge.
+  - Demo limits: the hash chain proves internal consistency only (nothing anchors its head, and `/api/reset` replaces it); `simulate_dopa_down` is accepted only because the demo world enables `allowSimulation`; fonts load from Google Fonts.
 - `app/synthetic.js`: synthetic DOPA/WVO world (checksum-valid generated IDs, 200,000 HMAC veteran rows). No real data. HMAC key from `OTP_HMAC_KEY` or random per run.
 - `app/data/briefing.json`: every figure carries its source doc; the drift test fails if a cost band disagrees with 06.

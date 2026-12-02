@@ -26,7 +26,7 @@ function costTable(c, ceiling) {
   };
   $('cost').innerHTML = `<thead><tr><th>ขอบเขต</th>${c.columns.map((k) => `<th class="${k.id === 'C' ? 'hide-s' : ''}">${k.id} · ${esc(k.th)}</th>`).join('')}</tr></thead>
     <tbody>${c.rows.map((r) => `<tr class="${r.recommended ? 'rec' : ''}">
-      <th>${esc(r.th)}<br><span class="en">${r.days} คน-วัน · ${r.weeks} สัปดาห์</span></th>
+      <th>${esc(r.th)}<br><span class="en">${esc(r.days)} คน-วัน · ${esc(r.weeks)} สัปดาห์</span></th>
       <td>${cell(...r.A)}</td><td>${cell(...r.B)}</td><td class="hide-s">${cell(...r.C)}</td></tr>`).join('')}</tbody>`;
   $('cost-src').textContent = `${c.note} แถบสีอำพัน = เพดาน 500,000 บาท. ที่มา: ${c.src}`;
 }
@@ -62,12 +62,13 @@ async function draft() {
   $('scheme-src').textContent = `ที่มา: ${b.scheme_src}`;
   costTable(b.costs, b.ceiling);
   compare(b.options);
-  $('questions').innerHTML = b.questions.map((q) => `<li><span class="id">${q.id}</span><span>${esc(q.th)}</span><span class="who">${esc(q.who)}</span><span class="why">${esc(q.why)}</span></li>`).join('');
+  $('questions').innerHTML = b.questions.map((q) => `<li><span class="id">${esc(q.id)}</span><span>${esc(q.th)}</span><span class="who">${esc(q.who)}</span><span class="why">${esc(q.why)}</span></li>`).join('');
   $('questions-src').textContent = `ที่มา: ${b.questions_src}`;
-  $('fixed').innerHTML = b.audit.fixed.map(([id, t]) => `<li><span class="id">${id}</span>${esc(t)}</li>`).join('');
-  $('open').innerHTML = b.audit.open.map(([id, p, t]) => `<li><span class="id">${id}</span>${p} · ${esc(t)}</li>`).join('');
+  $('fixed').innerHTML = b.audit.fixed.map(([id, t]) => `<li><span class="id">${esc(id)}</span>${esc(t)}</li>`).join('');
+  $('open').innerHTML = b.audit.open.map(([id, p, t]) => `<li><span class="id">${esc(id)}</span>${esc(p)} · ${esc(t)}</li>`).join('');
   $('audit-src').textContent = `ที่มา: ${b.audit.src}`;
-  $('docs').innerHTML = b.docs.map(([f, th, en]) => `<li><a href="/docs/${f}">${esc(th)}</a> <span class="en">${esc(en)}</span></li>`).join('');
+  $('docs').innerHTML = b.docs.map(([f, th, en]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a> <span class="en">${esc(en)}</span></li>`).join('');
   $('sources').innerHTML = b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('');
   draft();
+  document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 })();
