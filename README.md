@@ -18,3 +18,19 @@
 | [`05-vendor-scorecard.md`](./05-vendor-scorecard.md) | OTP Evaluation Committee (TH) | Pass/Fail gates, 100-point technical rubric, technical red flags, 6-role team shape, and non-endorsed vendor categories to vet. |
 | [`06-cost-estimate.md`](./06-cost-estimate.md) | Dr. Non & OTP Budget Owner (EN/TH) | Transparent cost ranges derived from PDMO FY2569 Circular `กค 0410/ว 44` (`medium_price_new.pdf`) vs. labeled commercial `จ้างทำของ` assumptions, mapped against the `500,000 THB` specific-selection threshold. |
 | [`07-draft-reply-to-dg-th.md`](./07-draft-reply-to-dg-th.md) | Dr. Non -> OTP DG (TH text draft) | Polite, natural Thai message ready to paste and send with light edits (draft only — never sent externally). |
+
+---
+
+## Briefing site and demo engine (`app/`)
+
+Local only. Node 26, no dependencies.
+
+```bash
+cd app && npm start        # http://localhost:4517  (briefing at /, demo at /demo.html)
+cd app && npm test         # engine, audit-chain, and briefing drift tests
+python3 tools/cost_model.py --check   # regenerates every THB band in 06 and fails on drift
+```
+
+- `app/engine.js`: Option 3 hybrid decision engine (01 FR-01..FR-07, all 15 reason codes). Stores `cid_hmac` only; hash-chained audit log.
+- `app/synthetic.js`: synthetic DOPA/WVO world (checksum-valid generated IDs, 200,000 HMAC veteran rows). No real data. HMAC key from `OTP_HMAC_KEY` or random per run.
+- `app/data/briefing.json`: every figure carries its source doc; the drift test fails if a cost band disagrees with 06.

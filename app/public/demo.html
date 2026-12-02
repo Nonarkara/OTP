@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทดลองระบบตรวจสิทธิ์ — ตั๋วร่วม 17–45 (ข้อมูลสังเคราะห์)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Prompt:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <b>ทดลองระบบตรวจสิทธิ์ <span class="sub muted">· Option 3 Hybrid · ข้อมูลสังเคราะห์</span></b>
+  <nav><a href="/">สรุป</a><a href="/demo.html" aria-current="page">ทดลองระบบ</a></nav>
+</header>
+<main>
+  <p class="note">ทุกเลขบัตรในหน้านี้สร้างขึ้นเอง ผ่านแค่ checksum ไม่ใช่ข้อมูลจริง DOPA และ อผศ. เป็นระบบจำลอง ดัชนีทหารผ่านศึกมี <span class="num" id="rows">–</span> แถว เก็บเฉพาะค่า HMAC กุญแจสุ่มใหม่ทุกครั้งที่เปิดเซิร์ฟเวอร์ <span class="en">Synthetic data only. DOPA and WVO are simulated.</span></p>
+
+  <div class="console">
+    <section aria-labelledby="h-form">
+      <h2 id="h-form" style="margin-top:16px">คำขอลงทะเบียน</h2><span class="en">What Paotang would send</span>
+      <form class="reg" id="form">
+        <label>เลขประจำตัวประชาชน 13 หลัก<input class="num" name="cid" inputmode="numeric" autocomplete="off" maxlength="17" required></label>
+        <div class="row2">
+          <label>ชื่อ<input name="first_name" autocomplete="off"></label>
+          <label>นามสกุล<input name="last_name" autocomplete="off"></label>
+        </div>
+        <div class="row2">
+          <label>วันเกิด (พ.ศ. ปปปป-ดด-วว)<input class="num" name="dob" placeholder="2500-05-12" autocomplete="off"></label>
+          <label>วันที่ลงทะเบียน (ค.ศ.)<input class="num" name="registered_at" type="date" value="2026-12-15"></label>
+        </div>
+        <label>สิทธิ์ที่ขอ<select name="requested_type"><option value="AUTO">อัตโนมัติ (AUTO)</option><option value="SENIOR_60">ผู้สูงอายุ 60+</option><option value="VETERAN">ทหารผ่านศึก</option></select></label>
+        <div class="actions" style="margin-top:4px">
+          <button class="btn" type="submit">ตรวจสิทธิ์</button>
+          <label class="switch"><input type="checkbox" id="dopa-down"> จำลอง DOPA ขัดข้อง</label>
+        </div>
+      </form>
+      <h3 style="margin-top:24px">สถานการณ์ทดสอบ <span class="en">Scenarios: one per reason code</span></h3>
+      <div class="chips" id="chips"></div>
+      <div class="actions"><button class="btn sm ghost" id="reset" type="button">ล้างข้อมูลทดลอง</button></div>
+    </section>
+
+    <section aria-labelledby="h-result" aria-live="polite">
+      <h2 id="h-result" style="margin-top:16px">ผลการตรวจ</h2><span class="en">Decision returned to Paotang</span>
+      <div class="outcome" id="outcome"><p class="empty">เลือกสถานการณ์ทางซ้าย หรือกรอกคำขอแล้วกด ตรวจสิทธิ์</p></div>
+      <ol class="trace" id="trace"></ol>
+
+      <h2>คิวเจ้าหน้าที่ตรวจ</h2><span class="en">Manual-review queue — CID masked</span>
+      <div class="scroll-x"><table class="log" id="reviews"></table></div>
+
+      <h2>บันทึกตรวจสอบ</h2><span class="en" id="chain">Audit log</span>
+      <div class="scroll-x"><table class="log" id="audit"></table></div>
+    </section>
+  </div>
+</main>
+<script src="/demo.js"></script>
+</body>
+</html>

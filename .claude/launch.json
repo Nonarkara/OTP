@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "otp-1745", "runtimeExecutable": "node", "runtimeArgs": ["app/server.js"], "port": 4517 }
+  ]
+}

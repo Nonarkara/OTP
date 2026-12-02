@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตั๋วร่วม 17–45 · ตรวจสิทธิ์ 60+ และทหารผ่านศึก — สรุปสำหรับ ดร.นน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Prompt:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <b>ตั๋วร่วม 17–45 <span class="sub muted">· ตรวจสิทธิ์ 60+ และทหารผ่านศึก</span></b>
+  <nav><a href="/" aria-current="page">สรุป</a><a href="/demo.html">ทดลองระบบ</a></nav>
+</header>
+<main>
+  <section class="lead" aria-labelledby="answer">
+    <div class="count num" id="count">–<small id="count-label">วันก่อนเปิดลงทะเบียน</small></div>
+    <div>
+      <h1 id="answer"></h1>
+      <p id="answer-th"></p>
+      <p class="en" id="answer-en"></p>
+      <ul class="dates" id="dates"></ul>
+      <div class="actions">
+        <a class="btn" href="/demo.html">ลองระบบตรวจสิทธิ์</a>
+        <a class="btn ghost" href="#reply">ร่างข้อความถึง ผอ.</a>
+      </div>
+    </div>
+  </section>
+  <p class="src" id="status"></p>
+
+  <h2>คำขอ</h2><span class="en">The request</span>
+  <p id="ask"></p>
+  <dl class="facts" id="scheme"></dl>
+  <p class="src" id="scheme-src"></p>
+
+  <h2>ค่าใช้จ่ายเทียบเพดาน 500,000 บาท</h2><span class="en">Cost bands (THB) against the specific-selection ceiling — estimate, not a quote</span>
+  <div class="scroll-x"><table class="cost" id="cost"></table></div>
+  <p class="src" id="cost-src"></p>
+
+  <h2>เทียบ 3 ทางเลือก</h2><span class="en">Three architecture options</span>
+  <div class="scroll-x"><table class="compare" id="compare"></table></div>
+  <p class="src" id="compare-src"></p>
+
+  <h2>คำถามที่ต้องได้คำตอบก่อนตั้งราคา</h2><span class="en">Questions to settle before pricing, highest impact first</span>
+  <ol class="q" id="questions"></ol>
+  <p class="src" id="questions-src"></p>
+
+  <h2 id="reply">ร่างข้อความถึง ผอ. สนข.</h2><span class="en">Draft reply — not sent; Dr Non edits and sends it</span>
+  <div class="draft-head"><button class="btn sm" id="copy" type="button">คัดลอกข้อความ</button><span class="muted" id="copy-state" aria-live="polite"></span><a href="/docs/07-draft-reply-to-dg-th.md">ต้นฉบับ 07</a></div>
+  <div class="draft" id="draft">กำลังโหลด…</div>
+
+  <h2>สถานะการตรวจทาน</h2><span class="en">Audit status (24 defects found by a separate agent)</span>
+  <div class="two">
+    <div><h3>แก้แล้ว <span class="en">Fixed</span></h3><ul class="plain" id="fixed"></ul></div>
+    <div><h3>ยังเปิดอยู่ <span class="en">Open</span></h3><ul class="plain" id="open"></ul></div>
+  </div>
+  <p class="src" id="audit-src"></p>
+
+  <h2>เอกสารและแหล่งอ้างอิง</h2><span class="en">Package documents and sources</span>
+  <div class="two">
+    <ul class="plain" id="docs"></ul>
+    <ul class="plain" id="sources"></ul>
+  </div>
+</main>
+<script src="/brief.js"></script>
+</body>
+</html>
