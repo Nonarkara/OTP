@@ -136,3 +136,36 @@ test('review approval code must fit the case: a legacy veteran case cannot be ap
   assert.throws(() => engine.decide(r.case_id, { decision: 'APPROVE', reason_code: 'PASS_SENIOR_60' }), /PASS_VETERAN/);
   assert.equal(engine.decide(r.case_id, { decision: 'APPROVE', reason_code: 'PASS_VETERAN' }).entitlement_tier, 'DISCOUNT_50_VETERAN');
 });
+
+test('N1: a name typo cannot turn a deceased, non-Thai or under-60 person into a grant', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  const typo = (id) => { const s = scenarios.find((x) => x.id === id); return { ...s.request, last_name: s.request.last_name + 'x' }; };
+  for (const [id, finding] of [['deceased', 'FAIL_DECEASED'], ['foreign', 'FAIL_NON_THAI_NATIONAL'], ['young', 'FAIL_UNDER_60_NOT_VETERAN']]) {
+    const r = engine.verify({ ...typo(id), request_id: `n1-${id}` });
+    assert.equal(r.reason_code, 'REVIEW_IDENTITY_NAME_MISMATCH', id);
+    const c = engine.reviews().find((x) => x.case_id === r.case_id);
+    assert.equal(c.approve_as, null, id);
+    assert.equal(c.registry_finding, finding, id);
+    for (const code of ['PASS_SENIOR_60', 'PASS_VETERAN']) assert.throws(() => engine.decide(r.case_id, { decision: 'APPROVE', reason_code: code }), /cannot be approved/, id);
+  }
+  assert.equal(engine.stats().grants, 1); // only the seeded prior registration
+  // an eligible senior with a typo can be approved, and only as a senior
+  const r = engine.verify({ ...typo('senior'), request_id: 'n1-senior' });
+  assert.throws(() => engine.decide(r.case_id, { decision: 'APPROVE', reason_code: 'PASS_VETERAN' }), /PASS_SENIOR_60/);
+  assert.equal(engine.decide(r.case_id, { decision: 'APPROVE', reason_code: 'PASS_SENIOR_60' }).status, 'APPROVE');
+});
+
+test('repeated probes of one person reuse the open case; an outage case must be resubmitted, not approved', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  const s = scenarios.find((x) => x.id === 'deceased');
+  const a = engine.verify({ ...s.request, last_name: 'x', request_id: 'p1' });
+  const b = engine.verify({ ...s.request, last_name: 'y', request_id: 'p2' });
+  assert.equal(a.case_id, b.case_id);
+  const o = engine.verify({ ...scenarios.find((x) => x.id === 'outage').request, request_id: 'o1' });
+  assert.throws(() => engine.decide(o.case_id, { decision: 'APPROVE', reason_code: 'PASS_SENIOR_60' }), /cannot be approved/);
+});
+
+test('a timestamp without an offset is read as Bangkok time', () => {
+  assert.equal(registrationDate('2026-12-15T01:00').iso, '2026-12-15');
+  assert.equal(registrationDate('2026-12-15T01:00:00+07:00').iso, '2026-12-15');
+});

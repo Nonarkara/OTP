@@ -12,6 +12,7 @@ const PORT = Number(process.env.PORT || 4517);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml' };
 
 let world = buildWorld();
+const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`]);
 
 const send = (res, code, body, type = TYPES['.json']) => {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
@@ -22,7 +23,12 @@ function readJson(req) {
   return new Promise((resolve, reject) => {
     let raw = '';
     req.on('data', (c) => { raw += c; if (raw.length > 10_000) { reject(new Error('body too large')); req.destroy(); } });
-    req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error('invalid JSON')); } });
+    req.on('end', () => {
+      let v;
+      try { v = raw ? JSON.parse(raw) : {}; } catch { return reject(new Error('invalid JSON')); }
+      if (!v || typeof v !== 'object' || Array.isArray(v)) return reject(new Error('body must be a JSON object'));
+      resolve(v);
+    });
   });
 }
 
@@ -70,6 +76,8 @@ async function staticFile(res, path) {
 }
 
 http.createServer(async (req, res) => {
+  // DNS-rebinding guard: this demo answers only to localhost names.
+  if (!ALLOWED_HOSTS.has(String(req.headers.host || ''))) return send(res, 421, { error: 'unknown host' });
   const path = new URL(req.url, 'http://x').pathname;
   try {
     if (path.startsWith('/api/')) return await api(req, res, path);
@@ -77,7 +85,7 @@ http.createServer(async (req, res) => {
   } catch (e) {
     // Only input errors carry their message to the caller; anything else is logged, not echoed.
     if (e.status) return send(res, e.status, { error: e.message });
-    if (/body too large|invalid JSON/.test(e.message)) return send(res, 400, { error: e.message });
+    if (/body too large|invalid JSON|JSON object/.test(e.message)) return send(res, 400, { error: e.message });
     console.error(e);
     return send(res, 500, { error: 'internal error' });
   }

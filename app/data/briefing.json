@@ -64,7 +64,7 @@
   "ceiling": 500000,
   "ceiling_src": "กฎกระทรวงกำหนดวงเงินการจัดซื้อจัดจ้างฯ โดยวิธีเฉพาะเจาะจง พ.ศ. 2560 — 06 §1",
   "costs": {
-    "src": "06 §4.1 (checked cell by cell by tools/cost_model.py --check). Estimate, not a quote. Excludes hosting, network circuits and an external pentest (80,000–200,000 THB if OTP requires one, 06 §5 item 4), which would push Option 3 (A) over the ceiling.",
+    "src": "06 §4.1 (checked cell by cell by tools/cost_model.py --check). Estimate, not a quote. Excludes hosting, network circuits and an external pentest (80,000–200,000 THB if OTP requires one, 06 §5 item 4), which could push the high end of Lot A (C) and Option 3 (A) over the ceiling if bought in the same contract.",
     "columns": [
       {
         "id": "A",

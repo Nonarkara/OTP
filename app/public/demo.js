@@ -30,11 +30,12 @@ async function refresh() {
   const fails = Object.keys(reasons).filter((k) => reasons[k][0] === 'FAIL' && k !== 'FAIL_INVALID_CID_FORMAT');
   $('reviews').innerHTML = rev.length
     ? `<thead><tr><th>เคส</th><th>เลขบัตร</th><th>เหตุผล</th><th>สถานะ</th><th></th></tr></thead><tbody>${rev.map((c) => `<tr>
-        <td class="mono">${esc(c.case_id)}</td><td class="mono">${esc(c.cid_masked)}</td><td>${esc(c.reason_code)}</td>
+        <td class="mono">${esc(c.case_id)}</td><td class="mono">${esc(c.cid_masked)}</td>
+        <td>${esc(c.reason_code)}${c.registry_finding ? `<br><span class="mono muted">ทะเบียน: ${esc(c.registry_finding)}</span>` : ''}</td>
         <td class="st-${esc(c.status)}">${esc(c.status)}${c.final_reason ? `<br><span class="mono">${esc(c.final_reason)}</span>` : ''}</td>
         <td>${c.status === 'OPEN' ? `<div class="actions tight">
-          <button class="btn sm" data-case="${esc(c.case_id)}" data-d="APPROVE" data-code="${c.requested === 'VETERAN' ? 'PASS_VETERAN' : 'PASS_SENIOR_60'}">อนุมัติ</button>
-          <select aria-label="เหตุผลที่ไม่อนุมัติ" data-for="${esc(c.case_id)}" class="sm">${fails.map((f) => `<option>${f}</option>`).join('')}</select>
+          ${c.approve_as ? `<button class="btn sm" data-case="${esc(c.case_id)}" data-d="APPROVE" data-code="${esc(c.approve_as)}">อนุมัติเป็น ${c.approve_as === 'PASS_VETERAN' ? 'ทหารผ่านศึก' : '60+'}</button>` : ''}
+          <select aria-label="เหตุผลที่ไม่อนุมัติ" data-for="${esc(c.case_id)}" class="sm">${fails.map((f) => `<option${f === c.registry_finding ? ' selected' : ''}>${f}</option>`).join('')}</select>
           <button class="btn sm ghost" data-case="${esc(c.case_id)}" data-d="REJECT">ไม่อนุมัติ</button></div>` : ''}</td></tr>`).join('')}</tbody>`
     : '<tbody><tr><td class="muted">ยังไม่มีเคส</td></tr></tbody>';
   $('chain').textContent = aud.chain.ok

@@ -96,7 +96,9 @@ export function registrationDate(v) {
   if (v === undefined || v === null || v === '') iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
   else if (/^\d{4}-\d{2}-\d{2}$/.test(String(v))) iso = String(v);
   else {
-    const t = new Date(String(v));
+    // A timestamp without Z or an offset is Bangkok local time, never the server's zone.
+    const str = /T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(String(v)) ? `${v}+07:00` : String(v);
+    const t = new Date(str);
     if (Number.isNaN(t.getTime())) throw new InputError('registered_at must be a Gregorian date (YYYY-MM-DD) or ISO timestamp');
     iso = t.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
   }
@@ -140,9 +142,14 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
     const r = { request_id: ctx.request_id, outcome, reason_code: code, reason_th: th, reason_en: en, entitlement_tier: tier, trace: ctx.trace };
     if (outcome === 'PASS') grants.add(ctx.cidHmac);
     if (outcome === 'MANUAL_REVIEW') {
-      const case_id = randomUUID().slice(0, 8);
-      reviews.set(case_id, { case_id, cid_masked: ctx.masked, cid_hmac: ctx.cidHmac, reason_code: code, reason_th: th, requested: ctx.requested, created: new Date().toISOString(), status: 'OPEN' });
-      r.case_id = case_id;
+      // One open case per person and reason: repeated probes do not pile up cases.
+      const open = [...reviews.values()].find((c) => c.status === 'OPEN' && c.cid_hmac === ctx.cidHmac && c.reason_code === code);
+      if (open) r.case_id = open.case_id;
+      else {
+        const case_id = randomUUID().slice(0, 8);
+        reviews.set(case_id, { case_id, cid_masked: ctx.masked, cid_hmac: ctx.cidHmac, reason_code: code, reason_th: th, requested: ctx.requested, ...approvalFor(code, ctx.hidden), created: new Date().toISOString(), status: 'OPEN' });
+        r.case_id = case_id;
+      }
     }
     log('VERIFY', { cid_hmac: ctx.cidHmac || null, outcome, reason_code: code, upstreams: ctx.trace.filter((t) => t.upstream).map((t) => t.upstream) });
     byRequest.set(ctx.request_id, { fp: ctx.fp, r });
@@ -184,22 +191,33 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
     if (!p) return result('FAIL_DOPA_NOT_FOUND', ctx);
     const nameOk = normName(req.first_name) === normName(p.first) && normName(req.last_name) === normName(p.last);
     const dobOk = String(req.dob).trim() === p.dob_be;
-    if (!nameOk || !dobOk) { step(`Identity match: ${nameOk ? '' : 'name '}${dobOk ? '' : 'dob '}differs`); return result('REVIEW_IDENTITY_NAME_MISMATCH', ctx); }
+    if (!nameOk || !dobOk) {
+      step(`Identity match: ${nameOk ? '' : 'name '}${dobOk ? '' : 'dob '}differs`);
+      // The caller learns nothing more. The officer's case carries what the registry says, so a
+      // deceased, non-Thai or ineligible person cannot be approved on the strength of a typo.
+      ctx.hidden = evaluate(p, ctx, reg, () => {});
+      return result('REVIEW_IDENTITY_NAME_MISMATCH', ctx);
+    }
     step('Identity match: name and DOB agree with DOPA');
-    if (!p.alive) return result('FAIL_DECEASED', ctx);
-    if (p.nationality !== 'THA') return result('FAIL_NON_THAI_NATIONAL', ctx);
+    return result(evaluate(p, ctx, reg, step), ctx);
+  }
+
+  // Eligibility rules on a DOPA record (FR-02..FR-05, E5). Returns a reason code; records nothing.
+  function evaluate(p, ctx, reg, step) {
+    if (!p.alive) return 'FAIL_DECEASED';
+    if (p.nationality !== 'THA') return 'FAIL_NON_THAI_NATIONAL';
 
     // FR-05: one person, one right.
-    if (grants.has(ctx.cidHmac)) { step('Duplicate check: active grant exists'); return result('FAIL_DUPLICATE_ACTIVE', ctx); }
+    if (grants.has(ctx.cidHmac)) { step('Duplicate check: active grant exists'); return 'FAIL_DUPLICATE_ACTIVE'; }
     step('Duplicate check: none');
 
     // FR-03: age on the registration date (Asia/Bangkok), from the DOPA DOB.
     const age = ageStatus(parseBeDate(p.dob_be), reg);
     step(`Age ≥ 60 on ${reg.iso} (Bangkok): ${age}`);
-    if (age === 'BOUNDARY') return result('REVIEW_PARTIAL_DOB_BOUNDARY', ctx);
+    if (age === 'BOUNDARY') return 'REVIEW_PARTIAL_DOB_BOUNDARY';
 
     // E5: a 60+ citizen passes without touching veteran data, unless they claimed veteran status.
-    if (age === 'YES' && ctx.requested !== 'VETERAN') { step('Veteran index: not queried (data minimisation)'); return result('PASS_SENIOR_60', ctx); }
+    if (age === 'YES' && ctx.requested !== 'VETERAN') { step('Veteran index: not queried (data minimisation)'); return 'PASS_SENIOR_60'; }
 
     // FR-04: keyed-HMAC lookup in the WVO index.
     const t1 = process.hrtime.bigint();
@@ -208,30 +226,40 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
     step(`WVO HMAC index (${wvoIndex.size.toLocaleString()} rows): ${v ? 'match' : 'no match'} in ${lookupMs.toFixed(3)} ms`, { upstream: 'WVO-index' });
 
     const vetOk = v && v.status === 'ACTIVE' && v.valid_until >= reg.iso && (v.holder === 'VETERAN' || cfg.allowFamilyClass1);
-    if (age === 'YES') return result(vetOk ? 'PASS_DUAL_ELIGIBLE' : 'PASS_SENIOR_60', ctx);
+    if (age === 'YES') return vetOk ? 'PASS_DUAL_ELIGIBLE' : 'PASS_SENIOR_60';
     if (!v) {
       const legacy = legacyIndex.has(hmac(`${normName(p.first)}|${normName(p.last)}|${p.dob_be}`));
       step(`Legacy WVO list (no CID): ${legacy ? 'name+DOB match' : 'no match'}`, { upstream: 'WVO-legacy' });
-      return result(legacy ? 'REVIEW_LEGACY_VETERAN_NO_CID' : 'FAIL_UNDER_60_NOT_VETERAN', ctx);
+      return legacy ? 'REVIEW_LEGACY_VETERAN_NO_CID' : 'FAIL_UNDER_60_NOT_VETERAN';
     }
-    if (v.holder !== 'VETERAN' && !cfg.allowFamilyClass1) return result('FAIL_VETERAN_CLASS_EXCLUDED', ctx);
-    if (v.status !== 'ACTIVE' || v.valid_until < reg.iso) return result('FAIL_VETERAN_INACTIVE_OR_EXPIRED', ctx);
-    return result('PASS_VETERAN', ctx);
+    if (v.holder !== 'VETERAN' && !cfg.allowFamilyClass1) return 'FAIL_VETERAN_CLASS_EXCLUDED';
+    if (v.status !== 'ACTIVE' || v.valid_until < reg.iso) return 'FAIL_VETERAN_INACTIVE_OR_EXPIRED';
+    return 'PASS_VETERAN';
   }
 
-  // Manual review (01 §4): reviewer sees a masked CID only; the approval code must fit the case type.
-  const APPROVABLE = {
-    REVIEW_PARTIAL_DOB_BOUNDARY: ['PASS_SENIOR_60'],
-    REVIEW_LEGACY_VETERAN_NO_CID: ['PASS_VETERAN'],
-  };
+  // Manual review (01 §4). Each case carries the one PASS code the registry supports (approve_as), or null.
+  // registry_finding is what DOPA/WVO say once identity is set aside; the officer sees it, the applicant never does.
+  function approvalFor(code, hidden) {
+    if (code === 'REVIEW_PARTIAL_DOB_BOUNDARY') return { approve_as: 'PASS_SENIOR_60' };
+    if (code === 'REVIEW_LEGACY_VETERAN_NO_CID') return { approve_as: 'PASS_VETERAN' };
+    if (code === 'REVIEW_UPSTREAM_UNAVAILABLE') return { approve_as: null, registry_finding: 'NOT_CHECKED_RESUBMIT' };
+    // Name or DOB mismatch: approval only if the registry record itself is eligible.
+    const fromHidden = { REVIEW_PARTIAL_DOB_BOUNDARY: 'PASS_SENIOR_60', REVIEW_LEGACY_VETERAN_NO_CID: 'PASS_VETERAN' }[hidden]
+      || (REASONS[hidden]?.[0] === 'PASS' ? hidden : null);
+    return { approve_as: fromHidden, registry_finding: hidden };
+  }
+
   function decide(case_id, { decision, reason_code, reviewer = 'officer-demo', note = '' }) {
     const c = reviews.get(case_id);
     if (!c || c.status !== 'OPEN') return null;
     if (!['APPROVE', 'REJECT'].includes(decision)) throw new InputError('decision must be APPROVE or REJECT');
-    const allowed = decision === 'APPROVE'
-      ? (APPROVABLE[c.reason_code] || Object.keys(REASONS).filter((k) => REASONS[k][0] === 'PASS'))
-      : Object.keys(REASONS).filter((k) => REASONS[k][0] === 'FAIL' && k !== 'FAIL_INVALID_CID_FORMAT');
-    if (!allowed.includes(reason_code)) throw new InputError(`reason_code must be one of: ${allowed.join(', ')}`);
+    if (decision === 'APPROVE') {
+      if (!c.approve_as) throw new InputError(`this case cannot be approved (registry finding: ${c.registry_finding}); reject it or resubmit the request`, 409);
+      if (reason_code !== c.approve_as) throw new InputError(`reason_code must be ${c.approve_as}`);
+    } else {
+      const fails = Object.keys(REASONS).filter((k) => REASONS[k][0] === 'FAIL' && k !== 'FAIL_INVALID_CID_FORMAT');
+      if (!fails.includes(reason_code)) throw new InputError(`reason_code must be one of: ${fails.join(', ')}`);
+    }
     if (decision === 'APPROVE' && grants.has(c.cid_hmac)) throw new InputError('this person already holds an active entitlement', 409);
     if (decision === 'APPROVE') grants.add(c.cid_hmac);
     // The free-text note stays on the case (purgeable with it) and never enters the permanent audit log.

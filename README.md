@@ -28,7 +28,7 @@ Local only. Node 26, no dependencies.
 ```bash
 cd app && npm start        # http://localhost:4517  (briefing at /, demo at /demo.html)
 cd app && npm test         # engine, audit-chain, and briefing drift tests
-python3 tools/cost_model.py --check   # compares 06 §2/§4.1 cell by cell and figures in 00/07; fails on drift
+python3 tools/cost_model.py --check   # 06 §2/§4.1 cell by cell, verdicts vs margins, every range in 00/06 §6/07 tied to its option; fails on drift
 ```
 
 - `app/engine.js`: Option 3 hybrid decision engine producing all 15 reason codes. Stores `cid_hmac` only; hash-chained audit log.
