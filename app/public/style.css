@@ -20,13 +20,14 @@ p { margin: 0 0 var(--s3); max-width: 65ch; }
 .src { font-size: 13px; line-height: 1.5; color: var(--muted); margin: var(--s2) 0 0; max-width: 65ch; }
 
 /* Chrome: one line, 48px (5.3% of 900) */
-.bar { position: sticky; top: 0; z-index: 2; display: flex; gap: var(--s4); align-items: center; height: 48px; padding: 0 max(var(--s5), calc((100% - 1200px) / 2)); /* on the .wrap content edge */ background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 13px; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; gap: var(--s4); align-items: center; height: 48px; padding: 0 max(var(--wrap-pad), calc((100% - 1200px) / 2)); /* on the .wrap content edge */ background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 13px; }
 .bar b, .bar h1.bar-t { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar nav { margin-left: auto; display: flex; gap: var(--s2); }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); text-decoration: none; white-space: nowrap; }
 .bar nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
 
-.wrap { max-width: 1248px; margin: 0 auto; padding: 0 var(--s5); }
+.wrap { max-width: 1248px; margin: 0 auto; padding: 0 var(--wrap-pad); }
+:root { --wrap-pad: var(--s5); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); }
 .c7 { grid-column: span 7; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c12 { grid-column: 1 / -1; }
 
@@ -178,7 +179,7 @@ details summary { cursor: pointer; font-weight: 500; min-height: 32px; }
 
 /* ---------- Phone and narrow tablet ---------- */
 @media (max-width: 860px) {
-  .wrap { padding: 0 var(--s4); }
+  :root { --wrap-pad: var(--s4); }
   .c7, .c5, .c6 { grid-column: 1 / -1; }
   .lead h1 { font-size: 24px; }
   .sec { padding-top: var(--s6); }
@@ -221,7 +222,7 @@ ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--
 .load-err { max-width: none; padding-top: var(--s3); padding-bottom: var(--s3); font-weight: 500; border-bottom: 1px solid var(--ink); }
 .phone-only { display: none; }
 @media (max-width: 860px) { .phone-only { display: block; } }
-@media (max-width: 360px) { .bar { gap: var(--s2); padding: 0 var(--s3); } }
+@media (max-width: 360px) { .bar { gap: var(--s2); } }
 /* Thai line-height floor (field guide TH-02): body text and controls 1.5, headings 1.4. Placed last so font shorthands above cannot reset it. */
 h1 { line-height: 1.4; }
 .rc-row .v, .rc-axis, .rc-name, .dateline, dd, .bar b, .bar h1.bar-t, option, select, input, .btn, .chip, .src, .count, ol.trace, table.t, ol.flow b, .reg-be { line-height: 1.5; }
