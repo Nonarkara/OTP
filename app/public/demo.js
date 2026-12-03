@@ -40,6 +40,8 @@ async function refresh() {
   $('dopa-down').checked = st.dopaDown;
   const fails = Object.keys(reasons).filter((k) => reasons[k][0] === 'FAIL' && k !== 'FAIL_INVALID_CID_FORMAT');
   // One block per case: who and why on the first lines, the officer's actions together on the last.
+  const open = rev.filter((c) => c.status === 'OPEN').length;
+  $('n-cases').textContent = rev.length ? `${rev.length} เคส · รอตรวจ ${open}` : '';
   $('reviews').innerHTML = rev.length ? rev.map((c) => `<li>
       <p class="case-head"><span class="code">${esc(c.case_id)}</span><span class="code">${esc(c.cid_masked)}</span><b class="st-${esc(c.status)}">${esc(c.status)}</b>${c.final_reason ? `<span class="code">${esc(c.final_reason)}</span>` : ''}</p>
       <p class="code">${esc(c.reason_code)}${c.registry_finding ? ` <span class="muted">· ทะเบียน: ${esc(c.registry_finding)}</span>` : ''}</p>
@@ -51,10 +53,13 @@ async function refresh() {
   $('chain').textContent = aud.chain.ok
     ? `Audit log · hash chain valid · ${aud.chain.length} entries · stores cid_hmac only`
     : `Audit log · CHAIN BROKEN at entry ${aud.chain.brokenAt}`;
-  $('audit').innerHTML = `<thead><tr><th>#</th><th>เวลา</th><th>เหตุการณ์</th><th>cid_hmac</th><th>ผล</th><th>hash</th></tr></thead><tbody>${aud.tail.map((e) => `<tr>
-    <td class="num">${e.seq}</td><td class="code">${esc(e.ts.slice(11, 19))}</td><td>${esc(e.event)}</td>
-    <td class="code">${e.cid_hmac ? esc(e.cid_hmac.slice(0, 10)) + '…' : '—'}</td>
-    <td class="st-${esc(e.outcome || e.decision || '')}">${esc(e.reason_code || e.dopa || '')}</td><td class="code">${esc(e.hash.slice(0, 8))}</td></tr>`).join('')}</tbody>`;
+  $('n-log').textContent = aud.chain.length ? `ล่าสุด ${aud.tail.length} จาก ${aud.chain.length} รายการ` : '';
+  // three stacked columns so the log fits its panel; reason codes may break after an underscore
+  const wb = (s) => esc(s).replace(/_/g, '_<wbr>');
+  $('audit').innerHTML = `<thead><tr><th>#<br>เวลา</th><th>เหตุการณ์<br>ผล</th><th>cid_hmac<br>hash</th></tr></thead><tbody>${aud.tail.map((e) => `<tr>
+    <td class="num">${e.seq}<br>${esc(e.ts.slice(11, 19))}</td>
+    <td>${esc(e.event)}<br><span class="code st-${esc(e.outcome || e.decision || '')}">${wb(e.reason_code || e.dopa || '')}</span></td>
+    <td class="code">${e.cid_hmac ? esc(e.cid_hmac.slice(0, 10)) + '…' : '—'}<br>${esc(e.hash.slice(0, 8))}</td></tr>`).join('')}</tbody>`;
 }
 
 form.onsubmit = async (ev) => {
@@ -90,6 +95,7 @@ document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
   await api('/api/reset', {});
   const { scenarios, reasons: rs } = await api('/api/scenarios');
   reasons = rs;
+  $('n-chips').textContent = `${scenarios.length} กรณี`;
   $('chips').innerHTML = scenarios.map((s, i) => `<button type="button" class="chip" data-i="${i}" title="${esc(s.en)} → ${esc(s.expect)}">${esc(s.th)}</button>`).join('');
   $('chips').onclick = (ev) => {
     const c = ev.target.closest('.chip');

@@ -23,7 +23,7 @@ p { margin: 0 0 var(--s3); max-width: 65ch; }
 /* Chrome: one line, 48px (5.3% of 900) */
 .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: var(--s4); align-items: center; height: 48px; padding: 0 var(--s4); background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 13px; }
 .bar b, .bar h1.bar-t { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar nav { margin-left: auto; display: flex; gap: var(--s1); }
+.bar nav { margin-left: auto; display: flex; gap: var(--s2); }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); text-decoration: none; white-space: nowrap; }
 .bar nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
 
@@ -160,13 +160,18 @@ select.sm { height: 32px; width: auto; font-size: 13px; padding: 0 var(--s2); }
 @media (min-width: 861px) { .console > section:first-child { grid-row: span 2; } .console > section:nth-child(3) { grid-column: 2; } }
 @media (min-width: 1200px) {
   .console { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); }
+  /* one screen: the console takes the height left under the bar and note (126px at this width); each list grows into what is left of its column and scrolls there */
+  .console { height: calc(100dvh - 126px); grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .console > section { display: flex; flex-direction: column; min-height: 0; }
+  .console .chips, .console ol.cases, .console .log-wrap, .console ol.trace { flex: 1 1 0; min-height: 4rem; max-height: none; overflow-y: auto; align-content: flex-start; }
+  .outcome .big { font-size: 40px; }
   .console > section:first-child { grid-row: auto; } .console > section:nth-child(3) { grid-column: 3; }
   .console > section:nth-child(3) > h2:first-child { margin-top: 0; }
   .console { padding-bottom: var(--s4); }
 }
 @media (min-width: 861px) { .log-wrap { max-height: 12rem; overflow-y: auto; } ol.cases { max-height: 16rem; overflow-y: auto; } .chips { max-height: 10rem; overflow-y: auto; } .console { padding-bottom: var(--s5); } }
 .console input[type=date], .console input[name=dob] { max-width: 100%; }
-.draft p, .draft li { max-width: 65ch; } .src { max-width: 90ch; }
+.draft p, .draft li { max-width: 65ch; }
 details summary { cursor: pointer; font-weight: 500; min-height: 32px; }
 .reg-be { display: block; font-size: 13px; color: var(--muted); margin-top: var(--s1); }
 
@@ -199,9 +204,9 @@ h2 .en, h3 .en { position: absolute; width: 1px; height: 1px; overflow: hidden; 
 
 /* list links are tap targets: 32px dense rows (MSH dense-control rule) */
 ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--s1) 0; }
-/* phone hierarchy on the 13/16/24 scale: h1 24, h2 16/600 (1.5x step), h3 13/600 */
+/* phone hierarchy: h1 32, h2 20/600, h3 16/600 over 16px body (scale on phone 13/16/20/32, see STYLE) */
 @media (max-width: 860px) {
-  h2 { font-size: 16px; font-weight: 600; } h3 { font-size: 13px; }
+  .lead h1 { font-size: 32px; } h2 { font-size: 20px; font-weight: 600; } h3 { font-size: 16px; }
   .bar b, .bar h1.bar-t { white-space: normal; line-height: 1.3; }
   .lead { padding: var(--s4) 0 var(--s5); }
 }
@@ -211,3 +216,7 @@ ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--
   svg.diagram { min-width: 440px; }
   .fig .scroll-x + .src::before { content: "เลื่อนภาพไปทางขวาเพื่อดูทั้งหมด · "; color: var(--ink); }
 }
+.count { font: 400 13px var(--lat); color: var(--muted); margin-left: var(--s2); }
+.load-err { max-width: none; padding-top: var(--s3); padding-bottom: var(--s3); color: var(--fail); font-weight: 500; }
+.phone-only { display: none; }
+@media (max-width: 860px) { .phone-only { display: block; } }

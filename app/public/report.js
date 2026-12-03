@@ -16,6 +16,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
   $('print').onclick = () => window.print();
   document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 })().catch(() => {
-  // the page's numbers all come from briefing.json; without it, say so instead of loading forever
-  $('chart').innerHTML = '<p class="empty">โหลดข้อมูลไม่สำเร็จ <a class="btn sm ghost" href="">ลองใหม่</a></p>';
+  // the page's numbers all come from briefing.json and 07; if either fails, say so at the top and in every slot still waiting
+  document.querySelector('main').insertAdjacentHTML('afterbegin', '<p class="load-err wrap" role="alert">โหลดข้อมูลบางส่วนไม่สำเร็จ ตัวเลขในหน้านี้อาจไม่ครบ <a class="btn sm ghost" href="">ลองใหม่</a></p>');
+  document.querySelectorAll('#chart, #draft').forEach((e) => { if (/กำลังโหลด/.test(e.textContent)) e.textContent = 'โหลดไม่สำเร็จ'; });
 });

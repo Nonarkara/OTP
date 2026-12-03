@@ -37,7 +37,7 @@
           <label class="switch"><input type="checkbox" id="dopa-down"> จำลอง DOPA ขัดข้อง</label>
         </div>
       </form>
-      <div class="chips-head"><h3>สถานการณ์ทดสอบ <span class="en">One per reason code</span></h3><button class="btn ghost" id="reset" type="button">ล้างข้อมูลทดลอง</button></div>
+      <div class="chips-head"><h3>สถานการณ์ทดสอบ <span class="count" id="n-chips"></span> <span class="en">One per reason code</span></h3><button class="btn ghost" id="reset" type="button">ล้างข้อมูลทดลอง</button></div>
       <div class="chips" id="chips"></div>
     </section>
 
@@ -48,10 +48,10 @@
     </section>
 
     <section aria-labelledby="h-queue">
-      <h2 class="gap" id="h-queue">คิวเจ้าหน้าที่ตรวจ <span class="en">Manual review, CID masked</span></h2>
+      <h2 class="gap" id="h-queue">คิวเจ้าหน้าที่ตรวจ <span class="count" id="n-cases"></span> <span class="en">Manual review, CID masked</span></h2>
       <ol class="cases" id="reviews"></ol>
 
-      <h2 class="gap">บันทึกตรวจสอบ <span class="en" id="chain">Audit log</span></h2>
+      <h2 class="gap">บันทึกตรวจสอบ <span class="count" id="n-log"></span> <span class="en" id="chain">Audit log</span></h2>
       <div class="scroll-x log-wrap"><table class="t log" id="audit"></table></div>
     </section>
   </div>

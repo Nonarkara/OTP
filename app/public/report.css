@@ -43,7 +43,7 @@ ol.points li { margin-bottom: var(--s2); max-width: 65ch; }
 .fig figcaption { font-weight: 500; margin: 0 0 var(--s3); max-width: 65ch; }
 .fig figcaption b { font-family: var(--lat); font-weight: 600; margin-right: var(--s2); }
 .fig.wide { padding: var(--s3) 0 var(--s4); }
-.fig.wide figcaption { max-width: none; }
+.fig.wide > figcaption { max-width: none; }
 svg.diagram { display: block; width: 100%; min-width: 400px; height: auto; font-family: var(--th); }
 svg.diagram text { font-size: 13px; fill: var(--ink); }
 svg.diagram text.s { fill: var(--muted); }
@@ -77,11 +77,11 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
 
 @media (max-width: 860px) {
   .rs.s1 ol.points, .keyfacts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rs.s9 ul.plain { columns: 1; }
-  .masthead h1 { font-size: 24px; }
   .rs-body, .rs-side { grid-column: 1 / -1; }
   .rs { padding-top: var(--s6); }
   .keyfacts dd { font-size: 16px; }
-  .rs h2 .no { font-size: 16px; }
+  .masthead h1 { font-size: 32px; } .rs h2 .no { font-size: 20px; }
+  svg.diagram { min-width: 440px; } /* drawn size: 13px labels; the note under each figure says it scrolls */
   .masthead { padding: var(--s4) 0; }
   .masthead .dek { font-size: 13px; }
   .masthead .actions a.ghost { display: none; } /* the bar's "สรุป" link already goes back; one action keeps the answer on the first screen */
@@ -139,13 +139,12 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
   .rs-side.fig:has(ol.flow), table.team { break-inside: avoid; }
 }
 @media print {
-  /* Figure 4 spans the page as two columns of steps, so neither column is left empty beside it */
-  .rs-side.fig:has(ol.flow) { column-span: all; margin-top: 3mm; }
-  ol.flow { columns: 2; column-gap: 8mm; border-left: 0; }
+  /* Figure 4 spans the page, so neither column is left empty beside it */
+  .rs-side.fig:has(ol.flow) { column-span: all; margin-top: 3mm; break-inside: auto; }
+  ol.flow { border-left: 0; padding-left: 12px; } /* full width: each step is one line, and the list may break between steps */
   ol.flow li { border-left: 2px solid var(--ink); }
   dl.facts + .src { break-before: avoid; }
 }
 @media print {
   .src { break-inside: avoid; }   /* a source note never leaves one line behind in another column */
-  .rs.s9 { break-inside: avoid; } /* five short limits read as one block */
 }

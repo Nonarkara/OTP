@@ -24,7 +24,7 @@ Report on screen: each section is 7 + 5 (text + figure or notes); figure 1 and t
 ## Type
 
 Two families: **Prompt** (Thai, non-looped; body and headings) and **Jost** (Latin, numerals with tabular figures). No monospace family: hashes and reason codes use Jost with tabular figures.
-Sizes: 13 (sources, meta), 16 (body), 24 (section heads), 40 (headline/display). Steps 16→24 = 1.5×, 24→40 = 1.67×. The demo's outcome word is the one 56 px display size. Five sizes per surface at most.
+Sizes: 13 (sources, meta), 16 (body), 24 (section heads), 40 (headline/display). Steps 16→24 = 1.5×, 24→40 = 1.67×. The demo's outcome word is the one 56 px display size. Five sizes per surface at most. Phone (≤860 px): 13 / 16 body and h3 (600) / 20 h2 (600) / 32 h1, so each heading level sits above body text and h1 is 1.6× h2. The demo outcome word is 40 px in the three-column console (1200 px+).
 Reason for keeping 13: every figure and claim carries a visible source line, and those lines must not compete with body text.
 
 ## Colour (Wada chord)
