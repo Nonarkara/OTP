@@ -61,14 +61,16 @@ h3 { font-size: 16px; font-weight: 600; margin: 0 0 var(--s2); }
 .hero h1 .h1-main { display: block; }
 .hero h1 .band { display: inline; margin-top: var(--s2); padding: 0 var(--s2); background: var(--hot); color: var(--navy); font-size: 28px; font-weight: 700; line-height: 1.7; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .ph { display: inline-block; } .keep { white-space: nowrap; } /* Thai: break between phrases; inside one only if it alone is wider than the column */
+/* the headline phrases are Thai: 1.3 clipped the tone marks below the line box (SP-12) */
+.hero h1 .h1-main .ph { line-height: 1.5; }
 .hero .sum { margin: var(--s4) 0 0; color: #dde3f1; max-width: 62ch; }
 .hero-art { grid-area: art; margin: 0; padding: var(--s5) var(--s5) var(--s5) 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s4); }
 .hero-strip { grid-area: strip; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) max-content; gap: var(--s4) var(--s6); align-items: end; padding: var(--s4) var(--s6) var(--s5); background: var(--paper); color: var(--ink); border-top: 3px solid var(--navy); }
 .fact { margin: 0; }
 .fact p { margin: 0; }
 .fact .k { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.fact b { display: block; font: 700 24px/1.4 var(--th); color: var(--navy); }
-.fact.win .price { font: 700 32px/1.3 var(--lat); color: var(--navy); font-variant-numeric: tabular-nums; }
+.fact b { display: block; font: 700 24px/1.5 var(--th); color: var(--navy); }
+.fact.win .price { font: 700 32px/1.5 var(--lat); color: var(--navy); font-variant-numeric: tabular-nums; }
 .fact.win a { color: var(--ink); }
 .budget-range { position: relative; max-width: 22rem; height: 10px; margin: var(--s2) 0; background: var(--rule-2); border: 2px solid var(--navy); }
 .budget-range i { position: absolute; inset-block: 0; background: var(--hybrid); }

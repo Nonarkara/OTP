@@ -125,7 +125,13 @@ async function init() {
   const { scenarios, reasons: rs, scenarioOnly } = await api('/api/scenarios');
   reasons = rs;
   // Reuse this tab's session across reloads; ask for a new one only when it is missing or expired.
+  // A missing session must be created BEFORE the first read: calling the data endpoints
+  // without one answered 410 three times on every fresh load.
   session = sessionStorage.getItem('otp-session');
+  if (!session) {
+    ({ session } = await api('/api/session', {}));
+    sessionStorage.setItem('otp-session', session);
+  }
   try { await refresh(); } catch {
     ({ session } = await api('/api/session', {}));
     sessionStorage.setItem('otp-session', session);

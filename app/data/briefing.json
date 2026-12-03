@@ -1,6 +1,6 @@
 {
   "asof": "3 ธ.ค. 2569 (3 Dec 2026)",
-  "status": "ร่างสำหรับ ดร.นน แก้ข้อบกพร่องระดับ P0 และผ่านการตรวจทานโดยผู้ตรวจแยกจากผู้สร้างสี่รอบ ผู้ตรวจรับรองเอกสาร 00, 06 และ 07 และอนุญาตให้ใช้ระบบทดลองในเครื่อง ยังไม่ได้ส่งอะไรให้ สนข.",
+  "status": "ร่างสำหรับ ดร.นน · เผยแพร่สาธารณะที่ otp.nonarkara.org · ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ ยังไม่ได้ส่งให้ สนข. กรุงไทย DOPA อผศ. หรือผู้รับจ้างใด ๆ · ผู้ตรวจอนุมัติระบบทดลองเฉพาะในเครื่อง ยังไม่เคยตรวจสิ่งที่เผยแพร่บนเว็บ",
   "ask": {
     "th": "ผอ. สนข. ขอทีมและค่าใช้จ่ายสำหรับเขียนโค้ดตรวจสิทธิ์ผู้สูงอายุ 60+ กับ DOPA และทหารผ่านศึก ~200,000 ราย สำหรับการลงทะเบียนตั๋วร่วม 17–45 เพราะกรุงไทยไม่ตรวจฐานข้อมูลให้",
     "en": "The OTP Director-General asked for a team and a cost to verify 60+ citizens (DOPA) and ~200,000 veterans (WVO) for 17–45 common-ticket registration, because Krungthai will not run the database check.",
@@ -272,11 +272,11 @@
     "fixed": [
       [
         "F1",
-        "Option 2 (B) ceiling compliance shown with margin"
+        "Ceiling margin shown per band"
       ],
       [
         "F2",
-        "Circular numbers corrected to กค 0410/ว 44, ว 73"
+        "Circular numbers corrected to กค 0410/ว 44 / ว 73"
       ],
       [
         "F3",
@@ -288,7 +288,7 @@
       ],
       [
         "F5",
-        "ดร.นน"
+        "Owner name written as ดร.นน"
       ],
       [
         "F6",
@@ -327,16 +327,32 @@
         "README governance block now states build, review and sign-off as they happened"
       ],
       [
+        "F10",
+        "Lot A re-scoped and self-contained"
+      ],
+      [
         "F11",
-        "Lot C-A (3-month warranty) added with its payment variant"
+        "Lot C-A 3-month warranty added with its payment variant"
+      ],
+      [
+        "F12",
+        "The 40 acceptance cases enumerated as 04 Annex ก with their acceptance stage"
+      ],
+      [
+        "F13",
+        "RPO ≤ 1 h and RTO ≤ 4 h added to the SLA and milestone 4"
       ],
       [
         "F14",
-        "One canonical calendar in 04 §3.1; 03 and 06 now cite it"
+        "One canonical calendar in 04 §3.1; 03 and 06 cite it"
       ],
       [
         "F15",
-        "DPIA wording now separates §37(1) duty, §41(1)–(2) appointment and §42 duties"
+        "DPIA wording separates §37(1), §41(1)–(2) and §42"
+      ],
+      [
+        "F16",
+        "Non-exportable key path chosen; transient raw-CID condition stated"
       ],
       [
         "F17b",
@@ -348,37 +364,33 @@
       ],
       [
         "F23",
-        "The age cut-off is now assumption A4, cross-referenced to 00 Q8"
+        "The age cut-off is now assumption A4"
       ],
       [
         "F24",
-        "E7 wording: the prefix is a hint, the decision is DOPA's nationality code"
+        "E7 wording: the prefix is a hint, the decision is DOPA's code"
+      ],
+      [
+        "F26",
+        "Each of the 40 cases now states its acceptance stage"
+      ],
+      [
+        "F27",
+        "The restore drill must now evidence ≤ 1 h of data loss"
       ]
     ],
     "open": [
       [
-        "F10",
+        "F25",
         "P1",
-        "ต้องยืนยันหลักฐานเทียบชื่อกับทะเบียนราษฎรและผู้รับผิดชอบเมื่อชื่อไม่ตรง",
-        "ต้องยืนยันหลักฐานเทียบชื่อกับทะเบียนราษฎรและผู้รับผิดชอบเมื่อชื่อไม่ตรง"
+        "Name-match evidence and the accountable owner are not yet specified",
+        "ยังไม่กำหนดหลักฐานที่ใช้ยืนยันตัวตนและผู้รับผิดชอบ เมื่อชื่อไม่ตรงกับทะเบียนราษฎร — ย้ายไปเป็นคำถามข้อ 8 ในเอกสาร 00 แล้ว รอคำตอบ ผอ."
       ],
       [
-        "F12",
+        "F28",
         "P1",
-        "มีรายการทดสอบ 40 กรณีแล้ว ต้องระบุว่าแต่ละกรณีใช้ตรวจรับงานระยะใด",
-        "มีรายการทดสอบ 40 กรณีแล้ว ต้องระบุว่าแต่ละกรณีใช้ตรวจรับงานระยะใด"
-      ],
-      [
-        "F13",
-        "P1",
-        "ต้องพิสูจน์ว่ากู้รายการกลับมาโดยสูญเสียข้อมูลย้อนหลังไม่เกินหนึ่งชั่วโมง",
-        "ต้องพิสูจน์ว่ากู้รายการกลับมาโดยสูญเสียข้อมูลย้อนหลังไม่เกินหนึ่งชั่วโมง"
-      ],
-      [
-        "F16",
-        "P1",
-        "ต้องยืนยันช่องทางส่งข้อมูลที่ได้รับอนุญาตและผู้ควบคุมกุญแจกับเจ้าของข้อมูล",
-        "ต้องยืนยันช่องทางส่งข้อมูลที่ได้รับอนุญาตและผู้ควบคุมกุญแจกับเจ้าของข้อมูล"
+        "The permitted data channel and the key controller need confirming",
+        "ยังไม่ยืนยันช่องทางเข้าถึง DOPA ที่ได้รับอนุญาต และการถือกุญแจ HMAC โดย สนข. ในฐานะผู้ควบคุมข้อมูลส่วนบุคคล — ย้ายไปเป็นคำถามข้อ 4 ในเอกสาร 00 แล้ว รอคำตอบ ผอ."
       ],
       [
         "F8",

@@ -2,8 +2,9 @@
 
 > **Prepared for:** Dr. Non Arkaraprasertkul  
 > **Prepared on:** 3 December 2026 (3 ธันวาคม 2569)  
-> **Build:** documents 00–07 by a builder agent (`Gemini 4 Carbon`); P0 fixes, `tools/cost_model.py` and `app/` by Claude Opus 5.5.  
-> **Review:** a separate reviewer agent, four rounds on the P0 fixes and `app/` (commits 392df3d, bc83a06, ce365b5, 026f8ca); it signed off 00, 06 and 07 and approved `app/` as a local demo. Documents 01–05 and audit items P1–P3 have not been re-reviewed.  
+> **Build:** documents 00–07 by a builder agent (`Gemini 4 Carbon`); P0 fixes, `tools/cost_model.py` and `app/` by Claude Opus 5.5; the comic-broadsheet redesign, per-visitor sessions, the release tooling and the art-slot brief by a further builder agent on 4 December 2026.  
+> **Review:** a separate reviewer agent, four rounds on the P0 fixes and `app/` (commits 392df3d, bc83a06, ce365b5, 026f8ca); it signed off 00, 06 and 07 and approved `app/` **as a local demo**. Documents 01–05 and audit items P1–P3 have not been re-reviewed.  
+> **Public posture:** the site at `otp.nonarkara.org` is **world-readable**, and the reviewer never saw it deployed — it approved a local demo. Every byte on it is synthetic: no real citizen, veteran or agency record is in it, and nothing has been sent to สนข., กรุงไทย, DOPA, อผศ. or any vendor. The demo's own page lists what it does **not** implement.  
 > **Sign-off:** Dr. Non — pending.
 
 ---

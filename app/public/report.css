@@ -4,7 +4,7 @@
 /* ---------- Masthead, on paper: title left 7, proposal and actions right 5 ---------- */
 .masthead { padding: var(--s5) 0 0; }
 .masthead .grid { background: var(--navy); color: #fff; border: 3px solid var(--navy); padding: var(--s6); margin: 0; }
-.masthead h1 { font-size: 40px; line-height: 1.4; font-weight: 800; color: #fff; }
+.masthead h1 { font-size: 40px; line-height: 1.5; font-weight: 800; color: #fff; }
 .masthead .dateline, .masthead .dek { color: #dde3f1; }
 .masthead .dateline b { color: #fff; }
 .masthead .say { grid-template-columns: 96px minmax(0, 1fr); margin: 0 0 var(--s4); }
