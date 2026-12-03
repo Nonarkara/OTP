@@ -13,6 +13,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
     <tbody>${b.questions.map((q) => `<tr><td class="id">${esc(q.id)}</td><td class="q">${esc(q.th)}</td><td>${esc(q.why)}</td><td>${esc(q.who)}</td></tr>`).join('')}</tbody>`;
   $('questions-src').textContent = `ที่มา: ${b.questions_src}`;
   $('sources').innerHTML = b.sources.map(([t, u]) => `<li>${esc(t)} <a href="${esc(u)}" rel="noopener" target="_blank">${esc(u)}</a></li>`).join('');
+  $('q-n').textContent = b.questions.length;
+  $('src-n').textContent = b.sources.length;
   $('print').onclick = () => window.print();
   document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 })().catch(() => {

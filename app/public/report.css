@@ -23,7 +23,7 @@
 .rs > h2 { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); margin: 0; padding-bottom: var(--s3); border-bottom: 3px solid var(--navy); font-weight: 800; color: var(--navy); }
 .rs-body { grid-column: span 7; }
 .rs-side { grid-column: span 5; margin: 0; }
-.rs-wide > .fig.wide, .rs-wide > .scroll-x, .rs-wide > .src, .rs-wide > .refs { grid-column: 1 / -1; }
+.rs-wide > .fig.wide, .rs-wide > .scroll-x, .rs-wide > .src, .rs-wide > .refs, .rs-wide > details.ref { grid-column: 1 / -1; }
 .rs.last { padding-bottom: 0; }
 .rs h3 { margin-top: var(--s4); }
 .rs-side h3:first-child { margin-top: 0; }
@@ -74,6 +74,19 @@ ol.flow b { display: inline-block; max-width: 100%; overflow-wrap: anywhere; fon
 ol.flow b.pass { color: var(--pass); }
 ol.flow li:last-child { padding-bottom: 0; }
 
+/* Two reference blocks collapse behind one click on the SCREEN: the questions
+   table and the source list. The A4 document must still carry them, so print
+   opens every details (Chrome hides a closed details' content with
+   content-visibility, and that is what this undoes). */
+details.ref { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 var(--s3); }
+details.ref > summary { cursor: pointer; font-weight: 500; color: var(--navy); min-height: 44px; display: flex; align-items: center; padding: var(--s2) 0; }
+details.ref > summary:hover { text-decoration: underline; }
+details.ref > *:not(summary) { padding-bottom: var(--s3); }
+@media print {
+  details.ref::details-content { content-visibility: visible !important; }
+  details.ref > summary { display: none !important; }
+  details.ref { border-top: 0; border-bottom: 0; }
+}
 ol.cats, ol.refs { margin: 0; padding-left: var(--s5); font-size: 13px; }
 ol.cats li, ol.refs li { margin-bottom: var(--s2); max-width: 65ch; }
 .rs ul.plain li { max-width: 65ch; }
@@ -113,7 +126,7 @@ table.team td, table.team th { overflow-wrap: anywhere; }
   .rs h2 .no { width: 8mm; height: 8mm; font-size: 12pt; border-width: 2px; }
   .rs-body, .rs-side { display: block; }
   .rs-side { margin-top: 3mm; }
-  .rs-wide > .fig.wide, .rs-wide > .scroll-x, .rs-wide > .refs { column-span: all; }
+  .rs-wide > .fig.wide, .rs-wide > .scroll-x, .rs-wide > .refs, .rs-wide > details.ref { column-span: all; }
   /* figures may cross a column or page; their parts may not (a whole-figure avoid left half-blank pages) */
   svg.diagram, tr, .keyfacts, ol.flow li, .rc-group { break-inside: avoid; }
   .rs-side.fig:has(svg) { break-inside: avoid; } /* the small side figures fit a column; keep caption with drawing */

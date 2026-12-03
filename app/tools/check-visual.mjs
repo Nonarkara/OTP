@@ -18,12 +18,13 @@
 //     MSH-02 (too many boxes on the first screen), SP-01 (horizontal
 //     overflow), AX-06 (zoom locked), LG-01 (boxed logo), FM-01 (unzoomed
 //     field), CH-01 (chrome cost)
-//   * REPORT without failing: SP-02 (page height). The ratio is published for
-//     every surface and width. The landing surface has a budget (the
-//     briefing at 390 px must be <= 10 screens); the report is the screen
-//     twin of a printed A4 document and its height is the document's height,
-//     so it is published rather than gated. That is a scope decision of the
-//     owner, written down here and in the record — not a silent exemption.
+//   * REPORT without failing: SP-02 (page height), with the number printed for
+//     every surface and width. Every surface has a budget: the briefing at
+//     390 px must be <= 10 screens, the demo <= 3, and the report <= 13 —
+//     the report's budget is the owner's decision of 4 December 2026, made
+//     together with moving the report's two reference blocks behind one click
+//     on screen. A budget that only exists for some surfaces is a hole, so
+//     all three are written down here and in the record.
 //
 // usage: node tools/check-visual.mjs [--url http://127.0.0.1:4599] [--json out.json]
 import { spawn } from 'node:child_process';
@@ -58,7 +59,13 @@ const GATED_S1 = new Set([
   'TH-02', 'SP-12', 'SP-03', 'MSH-02', 'SP-01', 'AX-02', 'AX-06', 'LG-01', 'FM-01', 'CH-01',
 ]);
 // SP-02 budgets, in screens, per surface (null = published, not gated).
-const SP02_BUDGET = { briefing: 10, report: null, demo: 3 };
+//
+// The report's budget was the OWNER'S decision on 4 December 2026: the report
+// gets a phone budget, and its two reference blocks — the questions table and
+// the source list — move behind one click on screen. Measured 12.2 screens
+// collapsed, 14.2 with both blocks opened; the cap is 13 on the collapsed
+// reading, and the print still carries everything (08-audit-record.md §5).
+const SP02_BUDGET = { briefing: 10, report: 13, demo: 3 };
 
 function findChrome() {
   if (CHROME && existsSync(CHROME)) return CHROME;
