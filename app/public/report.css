@@ -79,7 +79,7 @@ ol.flow li:last-child { padding-bottom: 0; }
    opens every details (Chrome hides a closed details' content with
    content-visibility, and that is what this undoes). */
 details.ref { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 var(--s3); }
-details.ref > summary { cursor: pointer; font-weight: 500; color: var(--navy); min-height: 44px; display: flex; align-items: center; padding: var(--s2) 0; }
+details.ref > summary { cursor: pointer; font-weight: 500; color: var(--navy); min-height: 44px; padding: var(--s2) 0; }
 details.ref > summary:hover { text-decoration: underline; }
 details.ref > *:not(summary) { padding-bottom: var(--s3); }
 @media print {
