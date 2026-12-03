@@ -22,7 +22,7 @@ p { margin: 0 0 var(--s3); max-width: 65ch; }
 
 /* Chrome: one line, 48px (5.3% of 900) */
 .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: var(--s4); align-items: center; height: 48px; padding: 0 var(--s4); background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 13px; }
-.bar b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar b, .bar h1.bar-t { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar nav { margin-left: auto; display: flex; }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); text-decoration: none; white-space: nowrap; }
 .bar nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
@@ -177,6 +177,13 @@ details summary { cursor: pointer; font-weight: 500; min-height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 [id] { scroll-margin-top: 64px; }
+/* geometry baseline (field guide §11): long strings wrap, paragraphs avoid one-word last lines */
+h1, h2, h3, p, li, td, th, dd { overflow-wrap: break-word; }
+p, li { text-wrap: pretty; }
 
 /* Thai-first: heading glosses in English stay in the markup for screen readers but are not shown */
 h2 .en, h3 .en { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* list links are tap targets: 32px dense rows (MSH dense-control rule) */
+ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: 6px 0; }
+@media (max-width: 860px) { h2, .rs h2 .no { font-size: 20px; } }

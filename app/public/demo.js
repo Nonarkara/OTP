@@ -85,6 +85,8 @@ $('reset').onclick = async () => {
 
 document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 (async () => {
+  // ponytail: one local demo, so a fresh load starts from a clean registry and every chip shows its named outcome
+  await api('/api/reset', {});
   const { scenarios, reasons: rs } = await api('/api/scenarios');
   reasons = rs;
   $('chips').innerHTML = scenarios.map((s, i) => `<button type="button" class="chip" data-i="${i}" title="${esc(s.en)} → ${esc(s.expect)}">${esc(s.th)}</button>`).join('');
