@@ -111,12 +111,13 @@ async function launchChrome() {
   return { child, profile, wsUrl: version.webSocketDebuggerUrl };
 }
 
-/** A minimal CDP client: one socket, flat sessions, promises by id. */
+/** A minimal CDP client: one socket, flat sessions, promises by id, events out. */
 class CDP {
   constructor(ws) {
     this.ws = ws;
     this.id = 0;
     this.pending = new Map();
+    this.listeners = new Map();
     ws.addEventListener('message', (ev) => {
       const msg = JSON.parse(ev.data);
       if (msg.id && this.pending.has(msg.id)) {
@@ -124,6 +125,10 @@ class CDP {
         this.pending.delete(msg.id);
         if (msg.error) reject(new Error(msg.error.message));
         else resolve(msg.result);
+      } else if (msg.method) {
+        const key = msg.sessionId ? `${msg.sessionId}|${msg.method}` : msg.method;
+        const ls = this.listeners.get(key);
+        if (ls) for (const l of ls) l(msg.params || {});
       }
     });
   }
@@ -141,6 +146,55 @@ class CDP {
     if (sessionId) payload.sessionId = sessionId;
     this.ws.send(JSON.stringify(payload));
     return new Promise((resolve, reject) => this.pending.set(id, { resolve, reject }));
+  }
+  on(method, sessionId, fn) {
+    const key = sessionId ? `${sessionId}|${method}` : method;
+    if (!this.listeners.has(key)) this.listeners.set(key, []);
+    this.listeners.get(key).push(fn);
+  }
+}
+
+/**
+ * The reader-path scroll test.
+ *
+ * The page function's sweep moves the scroll position by SCRIPT. A reader
+ * cannot do that: a page that traps the reader — `overflow:hidden` on the
+ * root, a wheel handler that cancels the event, a script that keeps resetting
+ * the position — passes the sweep and fails the reader. Measured on this
+ * gate: the sweep found no trap in any of those three, and reported a trap
+ * for two pages a reader scrolls perfectly.
+ *
+ * So this asks the reader's question instead: dispatch a real wheel event
+ * and see whether the page moved. A page with nothing to scroll is not a
+ * trap; a page that cannot be dispatched to is reported, not silently
+ * skipped.
+ */
+async function measureReaderPath(cdp, sessionId, w, h) {
+  const read = async () => {
+    const res = await cdp.send('Runtime.evaluate', {
+      expression: 'JSON.stringify({ y: scrollY, sh: document.documentElement.scrollHeight, ch: document.documentElement.clientHeight })',
+      returnByValue: true,
+    }, sessionId);
+    return JSON.parse(res.result.value);
+  };
+  try {
+    await cdp.send('Runtime.evaluate', { expression: 'scrollTo(0,0)' }, sessionId);
+    await sleep(120);
+    const before = await read();
+    await cdp.send('Input.dispatchMouseEvent', {
+      type: 'mouseWheel', x: Math.round(w / 2), y: Math.round(h / 2),
+      deltaX: 0, deltaY: 600, pointerType: 'mouse',
+    }, sessionId);
+    await sleep(450); // a smooth scroll needs a moment to land
+    const after = await read();
+    await cdp.send('Runtime.evaluate', { expression: 'scrollTo(0,0)' }, sessionId);
+    const scrollable = after.sh - after.ch;
+    const moved = after.y - before.y;
+    const evidence = { readerPath: true, scrollablePx: Math.round(scrollable), wheelMovedPx: Math.round(moved) };
+    if (scrollable <= 20) return { trapped: false, skipped: false, evidence: { ...evidence, note: 'nothing to scroll' } };
+    return { trapped: moved < 50, skipped: false, evidence };
+  } catch (e) {
+    return { trapped: false, skipped: true, evidence: { readerPath: false, error: e.message } };
   }
 }
 
@@ -163,15 +217,25 @@ async function main() {
       await cdp.send('Emulation.setDeviceMetricsOverride',
         { width: w, height: h, deviceScaleFactor: 1, mobile: false }, sessionId);
       await cdp.send('Page.enable', {}, sessionId);
+      await cdp.send('Network.enable', {}, sessionId);
+      // What is the page still WAITING FOR? A page that has not finished its
+      // requests is not finished, whatever its height says. The demo's
+      // skeleton stands at 864px for ~460ms and then jumps to 1323px when the
+      // data lands; a gate that settled on the skeleton measured a page that
+      // does not exist yet, and reported it as a scroll trap.
+      const pending = new Set();
+      cdp.on('Network.requestWillBeSent', sessionId, (p) => { pending.add(p.requestId); });
+      cdp.on('Network.loadingFinished', sessionId, (p) => { pending.delete(p.requestId); });
+      cdp.on('Network.loadingFailed', sessionId, (p) => { pending.delete(p.requestId); });
       await cdp.send('Page.navigate', { url: BASE + surface.path }, sessionId);
       // A real settle: the page must be FINISHED, not merely parsed. A fixed
       // sleep measures a half-rendered page — on the live site the report's
       // figures are drawn by script from the data, and a 1.2 s wait caught the
       // page before they existed (14 screens vs 10.6 for the same bytes). So
-      // wait for the document, for every image, and for the page height to
-      // stop moving.
-      const deadline = Date.now() + 15000;
-      let lastH = -1, stable = 0;
+      // wait for the document, for every image, for every request to finish,
+      // and for the page height to stop moving.
+      const deadline = Date.now() + 20000;
+      let lastH = -1, stable = 0, settled = false;
       while (Date.now() < deadline) {
         const s = await cdp.send('Runtime.evaluate', {
           expression: `(() => {
@@ -186,13 +250,21 @@ async function main() {
           })()`, returnByValue: true,
         }, sessionId);
         const st = JSON.parse(s.result.value);
-        if (st.ready && st.imagesDone && st.h === lastH) {
-          if (++stable >= 3) break;
+        const quiet = pending.size === 0;
+        if (st.ready && st.imagesDone && quiet && st.h === lastH) {
+          // 600ms of stillness with nothing in flight: the page is not waiting
+          // for anything and is no longer moving.
+          if (++stable >= 4) { settled = true; break; }
         } else {
           stable = 0;
         }
         lastH = st.h;
         await sleep(150);
+      }
+      if (!settled) {
+        console.error(`check-visual: ${surface.id} @${w} never settled (${pending.size} request(s) still in flight after 20s). Measuring it would measure an unfinished page, so this run fails rather than reports.`);
+        failures++;
+        continue;
       }
       const expr = `(${PAGE_FN.toString()})(${JSON.stringify({ map: false })})`;
       const res = await cdp.send('Runtime.evaluate',
@@ -203,7 +275,36 @@ async function main() {
         failures++;
         continue;
       }
+      // The measurement must be of the page that was settled. If the page
+      // changed while it was being measured, the measurement is of a moving
+      // target and is not evidence of anything.
+      const after = await cdp.send('Runtime.evaluate',
+        { expression: 'document.documentElement.scrollHeight', returnByValue: true }, sessionId);
+      if (after.result && after.result.value !== lastH) {
+        console.error(`check-visual: ${surface.id} @${w} changed while it was being measured (${lastH}px -> ${after.result.value}px). The measurement is of a moving target, so this run fails.`);
+        failures++;
+        continue;
+      }
       const label = `${surface.id}@${w}`;
+      // The READER-PATH scroll test. The page function's sweep moves the
+      // scroll position by SCRIPT, which a reader cannot do: a page that
+      // traps the reader — `overflow:hidden` on the root, a wheel handler
+      // that cancels, a script that keeps resetting the position — passes the
+      // sweep and fails the reader. Measured on this gate: the sweep reported
+      // "no trap" for all three, and reported a trap for two pages the reader
+      // scrolls perfectly (a page with 20px to scroll, and a page with smooth
+      // scrolling). So the gate dispatches a REAL wheel event and asks the
+      // reader's question: does the page move?
+      const readerPath = await measureReaderPath(cdp, sessionId, w, h);
+      if (readerPath.trapped) {
+        const rec = { surface: surface.id, width: w, pattern: 'SP-14', severity: 'S0', selector: 'html', evidence: readerPath.evidence, fix: 'the reader cannot scroll this page: remove the scroll lock, the wheel handler or the scroll reset' };
+        findings.push(rec);
+        failures++;
+        console.log(`FAIL S0 SP-14 ${label} html ${JSON.stringify(readerPath.evidence)}`);
+      } else if (readerPath.skipped) {
+        reported.push({ surface: surface.id, width: w, pattern: 'SP-14-reader-path', evidence: readerPath.evidence });
+        console.log(`REPORT SP-14 reader-path ${label} ${JSON.stringify(readerPath.evidence)}`);
+      }
       for (const f of r.findings) {
         const rec = { surface: surface.id, width: w, ...f };
         if (f.severity === 'S0') {

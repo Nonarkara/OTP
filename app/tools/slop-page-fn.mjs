@@ -86,10 +86,28 @@ const PAGE_FN = function (opts) {
   const substantial = t => { const w = t.split(/\s+/).filter(Boolean).length; const cjk = /[\u0E00-\u0E7F\u4E00-\u9FFF]/.test(t); return cjk ? t.length >= 350 : w >= 180; };
   for (let i = 0; i < secs.length; i++) for (let j = i + 1; j < secs.length; j++) { if (!secs[i] || !secs[j]) continue; if (secEls[i].contains(secEls[j]) || secEls[j].contains(secEls[i])) continue; const a = grams(secs[i]), b = grams(secs[j]); let inter = 0; for (const g of a) if (b.has(g)) inter++; const cont = inter / Math.max(1, Math.min(a.size, b.size)); if (cont > 0.8) { const sev = cont > 0.9 && substantial(secs[i]) && substantial(secs[j]) ? 'S0' : 'S1'; F.push({ pattern: 'SP-03', severity: sev, selector: 'sections[' + i + ',' + j + ']', evidence: { containment: +cont.toFixed(2), substantial: substantial(secs[i]) && substantial(secs[j]) }, fix: 'dedupe; every section answers a unique question' }); } }
   // SP-14 scroll sweep
-  const prev = doc.style.scrollBehavior; doc.style.scrollBehavior = 'auto'; const max = doc.scrollHeight - vh; let last = -1, stall = 0, ok = true;
-  for (let i = 0; i < 20; i++) { scrollTo(0, Math.round(i * max / 19)); const y = scrollY; if (y < last - 2) ok = false; if (Math.abs(y - last) < 2 && y < max - 2) stall++; last = y; }
-  scrollTo(0, 0); doc.style.scrollBehavior = prev;
-  if (!ok || stall > 2 || last < max - 2) F.push({ pattern: 'SP-14', severity: 'S0', selector: 'html', evidence: { monotonic: ok, stall, reachedBottom: last >= max - 2 }, fix: 'no scroll-jacking; cooperative map gestures; snap proximity' });
+  //
+  // The stall test must be read against the sweep's OWN step. The sweep walks
+  // the page in 19 steps, so a step is max/19 pixels wide; the rule calls a
+  // step a stall when it moved less than 2px. On a page with only a few
+  // pixels to scroll, every step is under 2px by construction — the page
+  // scrolled perfectly, reached the bottom, and was reported as a scroll trap.
+  // Measured on the OTP demo: 20px of scroll, steps of 1.05px, 16 "stalls",
+  // an S0 that named a page that had finished scrolling. The stall is only
+  // evidence of a trap when a real step was expected.
+  // The sweep asks whether the scroll position MOVES. An animated scroll is
+  // not a trap, so the sweep is forced to be instant: an author rule with
+  // `!important` beats a plain inline style, so the override carries the same
+  // priority, and the page's own value is restored afterwards.
+  const sbVal = doc.style.getPropertyValue('scroll-behavior');
+  const sbPri = doc.style.getPropertyPriority('scroll-behavior');
+  doc.style.setProperty('scroll-behavior', 'auto', 'important');
+  const max = doc.scrollHeight - vh; let last = -1, stall = 0, ok = true;
+  const stepUsable = max / 19 >= 2;
+  for (let i = 0; i < 20; i++) { scrollTo(0, Math.round(i * max / 19)); const y = scrollY; if (y < last - 2) ok = false; if (stepUsable && Math.abs(y - last) < 2 && y < max - 2) stall++; last = y; }
+  scrollTo(0, 0);
+  if (sbVal) doc.style.setProperty('scroll-behavior', sbVal, sbPri); else doc.style.removeProperty('scroll-behavior');
+  if (!ok || stall > 2 || last < max - 2) F.push({ pattern: 'SP-14', severity: 'S0', selector: 'html', evidence: { monotonic: ok, stall, reachedBottom: last >= max - 2, scrollablePx: Math.round(max), stepPx: +(max / 19).toFixed(2) }, fix: 'no scroll-jacking; cooperative map gestures; snap proximity' });
   // meta / motion / page height
   if (!document.querySelector('meta[name="viewport"]')) F.push({ pattern: 'AX-06', severity: 'S1', selector: 'head', evidence: { viewportMeta: false }, fix: 'add viewport meta' });
   if (/user-scalable=no|maximum-scale=1/.test(document.querySelector('meta[name="viewport"]')?.content || '')) F.push({ pattern: 'AX-06', severity: 'S1', selector: 'meta[viewport]', evidence: { content: document.querySelector('meta[name="viewport"]').content }, fix: 'allow zoom' });
