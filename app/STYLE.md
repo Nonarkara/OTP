@@ -7,11 +7,13 @@ Dials (variance / motion / density): briefing and report 4 / 1 / 5; demo 4 / 1 /
 
 | Surface | 1st (entry, heaviest) | 2nd (on the exit) | 3rd |
 |---|---|---|---|
-| Briefing `/` | Cost ranges against the 500,000 THB ceiling (field chart) | Recommendation headline + two actions | Countdown, then sections |
+| Briefing `/` | Recommendation headline + two actions (short field band, dates in one kicker line) | Cost ranges against the 500,000 THB ceiling, on paper | Sections |
 | Report `/report.html` | Masthead field with title and the one-line answer | Executive summary lede | Figures, in reading order |
 | Demo `/demo.html` | Outcome word (ผ่าน / ไม่ผ่าน / ส่งเจ้าหน้าที่ตรวจ) | Reason code and trace | Review queue, audit log |
 
-Tab order follows that order. The briefing's `h1` sits after the chart in the DOM and, from tablet up, visually. On phone the answer block is moved above the chart (`order: -1`) so the answer is on the first screen; the chart holds no focusable element, so the focus order (answer buttons, then the rest) is the same in both layouts.
+Tab order follows that order, and DOM order equals visual order at every width (no `order` tricks).
+
+Revised 3 Dec after the owner called the first version slop: the chart used to sit inside a dark field that filled the whole first screen on phone (~1,850 px), with a floating countdown number, a detached A/B/C legend and a 0–2,100,000 axis that crushed every bar near the 500,000 decision into the left quarter. Now the field holds only the answer (~330 px desktop); the chart is on paper with a 0–1,000,000 scale (ceiling at the centre), a cut mark on bars past 1,000,000 whose exact figure stays in an aligned value column, and the column name on each row. English heading glosses are visually hidden (kept for screen readers).
 
 ## Grid
 
@@ -35,7 +37,7 @@ Chord: Dark Tyrian Blue · Yellow Orange — Sanzo Wada, A Dictionary of Color C
 Roles:  --paper #f6f4ef ground · --ink #161616 text · --muted #565656 secondary text · --rule / --rule-2 hairlines
         --amber #c27a00 pointer on paper (marks only) · --amber-ink #7a4a00 pointer text on paper
         --amber-lit #f2a227 pointer on the field
-        --field #17263d companion: one bounded field per surface (briefing chart field, report masthead). Never a button, link, focus ring or status.
+        --field #17263d companion: one bounded field per surface (briefing answer band, report masthead). Never a button, link, focus ring or status.
         --pass #1d6b3a · --fail #a12622 status, demo only, always paired with a word. MANUAL_REVIEW uses ink plus its word.
 Budget: paper+ink ~85%, field ~10%, amber <3%, status only where a result exists.
 Amber's jobs: (1) the 500,000 THB ceiling and margins under 2% of it; (2) the recommended option. Nothing else is amber.

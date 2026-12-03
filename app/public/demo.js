@@ -11,9 +11,18 @@ let reasons = {};
 let expect = null; // the chip's expected code, cleared when the form is edited
 let extra = {}; // scenario-only flags (e.g. simulate_dopa_down) that the form does not show
 
+const TIER = { DISCOUNT_50_SENIOR: 'ส่วนลด 50% ผู้สูงอายุ', DISCOUNT_50_VETERAN: 'ส่วนลด 50% ทหารผ่านศึก', NONE: 'ไม่ได้รับสิทธิ์', PENDING: 'รอเจ้าหน้าที่ตรวจ' };
+const MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+// The API takes the Gregorian date Paotang sends; show the same day in the Thai calendar the officer reads.
+function regBE() {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(form.elements.registered_at.value);
+  $('reg-be').textContent = m ? `= ${+m[3]} ${MONTH[+m[2] - 1]} ${+m[1] + 543}` : '';
+}
+
 function fill(req) {
   for (const k of ['cid', 'first_name', 'last_name', 'dob', 'registered_at', 'requested_type']) form.elements[k].value = req[k] ?? '';
   extra = req.simulate_dopa_down ? { simulate_dopa_down: true } : {};
+  regBE();
 }
 
 function show(r) {
@@ -21,7 +30,7 @@ function show(r) {
   $('outcome').innerHTML = `<div class="big ${r.outcome}">${label}</div>
     <div class="code">${esc(r.reason_code)}${r.idempotent_replay ? ' · ผลเดิม (request_id ซ้ำ)' : ''}</div>
     ${expect && expect !== r.reason_code ? `<p><b>ตัวอย่างนี้คาดว่าได้ ${esc(expect)}</b> ${r.reason_code === 'FAIL_DUPLICATE_ACTIVE' ? 'แต่คนเดียวกันได้สิทธิ์ไปแล้วในรอบก่อน (1 คน 1 สิทธิ์)' : 'แต่สถานะทดลองตอนนี้ต่างจากตัวอย่าง (เช่น เปิดจำลอง DOPA ขัดข้องไว้)'} กด “ล้างข้อมูลทดลอง” เพื่อเริ่มใหม่</p>` : ''}
-    <p>${esc(r.reason_th)}</p><p class="en">${esc(r.reason_en)} · tier ${esc(r.entitlement_tier)}${r.case_id ? ` · case ${esc(r.case_id)}` : ''}</p>`;
+    <p>${esc(r.reason_th)}</p>${r.entitlement_tier !== 'NONE' || r.case_id ? `<p class="muted">${r.entitlement_tier !== 'NONE' ? `สิทธิ์: ${esc(TIER[r.entitlement_tier] || r.entitlement_tier)}` : ''}${r.case_id ? ` เคส ${esc(r.case_id)}` : ''}</p>` : ''}`;
   $('trace').innerHTML = r.trace.map((t) => `<li>${esc(t.step)} <span class="t">${t.at_ms.toFixed(2)} ms</span></li>`).join('');
 }
 
@@ -51,12 +60,13 @@ async function refresh() {
 form.onsubmit = async (ev) => {
   ev.preventDefault();
   const body = Object.fromEntries(new FormData(form));
-  try { show(await api('/api/verify', { ...body, ...extra, request_id: crypto.randomUUID() })); }
+  try { show(await api('/api/verify', { ...body, ...extra, request_id: crypto.randomUUID() })); if (matchMedia('(max-width: 860px)').matches) $('h-result').scrollIntoView({ block: 'start' }); }
   catch (e) { $('outcome').innerHTML = `<p class="empty">ผิดพลาด: ${esc(e.message)}</p>`; }
   extra = {};
   refresh();
 };
-form.addEventListener('input', () => { extra = {}; expect = null; });
+form.addEventListener('input', () => { extra = {}; expect = null; regBE(); });
+regBE();
 
 $('reviews').onclick = async (ev) => {
   const b = ev.target.closest('button[data-case]');
@@ -85,7 +95,6 @@ document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
     fill(scenarios[c.dataset.i].request);
     expect = scenarios[c.dataset.i].expect;
     form.requestSubmit();
-    if (matchMedia('(max-width: 760px)').matches) $('h-result').scrollIntoView({ block: 'start' });
   };
   refresh();
 })();

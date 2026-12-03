@@ -51,62 +51,46 @@ h3 { font-size: 16px; font-weight: 600; margin: 0 0 var(--s2); }
 .field .btn.ghost { background: transparent; color: var(--paper); }
 .actions { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s4); }
 
-/* ---------- Briefing lead: the field holds the chart (entry); the answer sits on its exit ---------- */
+/* ---------- Briefing lead: a short field with the answer and its two actions; the evidence follows on paper ---------- */
 .field { background: var(--field); color: var(--paper); }
 .field .en, .field .muted, .field .src { color: var(--field-muted); }
 .lead { padding: var(--s5) 0 var(--s6); }
-.lead-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s5); margin-bottom: var(--s3); }
-.lead-top h2 { margin: 0; font-size: 16px; font-weight: 500; }
-.countdown { font-size: 13px; color: var(--field-muted); }
-.countdown b { font: 500 24px/1 var(--lat); color: var(--paper); margin-right: var(--s1); font-variant-numeric: tabular-nums; }
-.answer { margin-top: var(--s5); row-gap: var(--s3); }
-.answer h1 { font-size: 40px; line-height: 1.25; max-width: 22ch; }
-/* tablet: the answer takes the full row so it ends in two lines and its actions stay on the first screen */
-@media (min-width: 861px) and (max-width: 1200px) { .answer .c7, .answer .c5 { grid-column: 1 / -1; } .answer h1 { max-width: none; } .lead .rc-group { padding: 2px 0; } }
-.answer p { font-size: 16px; }
-.answer p.en { font-size: 13px; line-height: 1.6; }
-.dates { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin: var(--s3) 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--field-muted); }
-.dates b { font: 500 16px var(--lat); color: var(--paper); margin-right: var(--s1); }
+.lead .kicker { font-size: 13px; color: var(--field-muted); margin: 0 0 var(--s2); max-width: none; }
+.lead .kicker b { color: var(--paper); font-weight: 500; }
+.lead h1 { font-size: 40px; line-height: 1.25; }
+h1, h2 { text-wrap: balance; }
+.sum { font-size: 16px; font-weight: 500; max-width: 65ch; margin: var(--s5) 0 0; }
 
-/* ---------- Range chart (briefing field, report figure) ---------- */
-.rc { margin: 0; --k: 20px; }
-.rc-key { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: 13px; margin-bottom: var(--s2); }
-.rc-key b { font: 600 13px var(--lat); margin-right: var(--s1); }
-.rc-axis, .rc-row { display: grid; grid-template-columns: var(--k) minmax(0, 1fr); column-gap: var(--s3); align-items: center; }
-/* the value label sits just after its own bar (proximity), in the same grid cell as the track */
-.rc-row .rc-track, .rc-row .v { grid-column: 2; grid-row: 1; }
-.rc-row .v { justify-self: start; margin-left: calc(var(--end) + 4px); padding: 0 var(--s1); position: relative; z-index: 1; background: var(--paper); }
-.rc-row .v.before { justify-self: end; margin-left: 0; margin-right: calc(100% - var(--start) + 4px); }
-.field .rc-row .v { background: var(--field); }
+/* ---------- Range chart (briefing and report) ----------
+   label | track | value. Values sit in their own column so they align and never collide with a bar. */
+.rc { margin: 0; }
+.rc-axis, .rc-row { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 16rem; column-gap: var(--s4); align-items: center; }
 .rc-axis { font: 400 13px var(--lat); color: var(--muted); height: 24px; }
-.rc-axis .ticks { position: relative; height: 100%; border-bottom: 1px solid currentColor; }
+.rc-axis .ticks { grid-column: 2; position: relative; height: 100%; border-bottom: 1px solid currentColor; }
 .rc-axis .ticks span { position: absolute; bottom: 4px; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rc-axis .ticks span:first-child { transform: none; }
 .rc-axis .ticks span:last-child { transform: translateX(-100%); }
 .rc-axis .ticks .ceil { color: var(--amber-ink); font-weight: 600; }
 .rc-group { padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); }
-.rc-name { font-size: 16px; font-weight: 500; margin: 0 0 2px; }
-.rc-name .en { font-size: 13px; font-weight: 400; margin-left: var(--s2); }
+.rc-name { font-size: 16px; font-weight: 500; margin: 0 0 var(--s1); max-width: none; }
 .rc-name .rec { font-size: 13px; font-weight: 600; color: var(--amber-ink); margin-left: var(--s2); }
+.rc-name .meta { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: var(--s2); }
 .rc-group.is-rec { border-left: 3px solid var(--amber); padding-left: var(--s3); margin-left: calc(-1 * var(--s3) - 3px); }
-.rc-row { min-height: 20px; }
-.rc-row .k { font: 600 13px var(--lat); color: var(--muted); }
+.rc-row { min-height: 24px; }
+.rc-row .k { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc-row .k b { font: 600 13px var(--lat); color: var(--ink); margin-right: var(--s2); }
 .rc-track { position: relative; height: 10px; }
 .rc-track i { position: absolute; top: 0; bottom: 0; }
 .rc-track i.in { background: var(--ink); }
 .rc-track i.out { border: 1px solid var(--ink); border-left: 0; }
-.rc-track::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: var(--ceil); width: 2px; margin-left: -1px; background: var(--amber); }
+.rc-track i.out.cut { border-right: 0; }
+.rc-track i.out.cut::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 7px solid var(--ink); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.rc-track::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: 50%; width: 2px; margin-left: -1px; background: var(--amber); }
 .rc-row .v { font: 400 13px/1.3 var(--lat); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rc-row .v em { font-style: normal; font-family: var(--th); margin-left: var(--s2); color: var(--muted); }
 .rc-row .v em.thin { color: var(--amber-ink); font-weight: 600; }
-/* On the field */
-.field .rc-axis, .field .rc-row .k, .field .rc-row .v em { color: var(--field-muted); }
-.field .rc-axis .ticks .ceil, .field .rc-name .rec, .field .rc-row .v em.thin { color: var(--amber-lit); }
-.field .rc-group { border-bottom-color: rgba(185, 194, 208, 0.25); }
-.field .rc-group.is-rec { border-left-color: var(--amber-lit); }
-.field .rc-track i.in { background: var(--paper); }
-.field .rc-track i.out { border-color: var(--paper); }
-.field .rc-track::after { background: var(--amber-lit); }
+.rc-key { font-size: 13px; color: var(--muted); margin: var(--s3) 0 0; max-width: none; }
+.rc-key b { font: 600 13px var(--lat); color: var(--ink); }
 
 /* ---------- Briefing sections ---------- */
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s1) var(--s4); margin: var(--s3) 0 0; }
@@ -166,26 +150,33 @@ ol.cases .actions { margin-top: var(--s2); }
 .actions.tight { margin: 0; }
 select.sm { height: 32px; width: auto; font-size: 13px; padding: 0 var(--s2); }
 
+/* Demo on desktop: the two growing lists scroll inside their own panels, so the console stays one screen */
+@media (min-width: 861px) { .log-wrap { max-height: 18rem; overflow-y: auto; } }
+.console input[name=cid] { max-width: 20ch; } .console input[type=date], .console input[name=dob] { max-width: 16ch; }
+.draft p, .draft li { max-width: 65ch; } .src { max-width: 90ch; }
+details summary { cursor: pointer; font-weight: 500; min-height: 32px; }
+.reg-be { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+
 /* ---------- Phone and narrow tablet ---------- */
 @media (max-width: 860px) {
   .wrap { padding: 0 var(--s4); }
   .c7, .c5, .c6 { grid-column: 1 / -1; }
-  .answer h1 { font-size: 24px; }
-  /* Phone: the chart is ~900px tall, so the answer and its actions lead (the chart has no focusable
-     elements, so tab order still equals visual order); the supporting text follows the chart. */
-  .lead .wrap { display: flex; flex-direction: column; }
-  .lead .answer { display: contents; }
-  .lead .answer .c7 { order: -1; margin-bottom: var(--s5); }
-  .lead .answer .c5 { margin-top: var(--s5); }
+  .lead h1 { font-size: 24px; }
   .sec { padding-top: var(--s6); }
   .aside.sticky { position: static; }
   .aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: var(--s3); }
   .console { grid-template-columns: minmax(0, 1fr); }
   .bar .sub { display: none; }
-  /* chart: the value label moves above its bar */
-  .rc-row { grid-template-columns: var(--k) minmax(0, 1fr); grid-template-areas: "k v" "k t"; row-gap: 2px; padding: 2px 0; }
-  .rc-row .k { grid-area: k; } .rc-row .v, .rc-row .v.before { grid-area: v; white-space: normal; margin: 0; justify-self: start; } .rc-row .rc-track { grid-area: t; }
-  .rc-axis .ticks .hide-s { display: none; }
+  /* chart: label and value share the first line, the bar takes the full width below */
+  .rc-axis { grid-template-columns: minmax(0, 1fr); }
+  .rc-axis > span:first-child { display: none; }
+  .rc-axis .ticks { grid-column: 1; }
+  .rc-row { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "k v" "k t"; column-gap: var(--s3); row-gap: 4px; padding: 4px 0; }
+  .rc-track::after { top: -3px; bottom: -3px; }
+  .rc-row .k { grid-area: k; } .rc-row .k .nm { display: none; } .rc-row .v { grid-area: v; justify-self: end; } .rc-row .rc-track { grid-area: t; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 [id] { scroll-margin-top: 64px; }
+
+/* Thai-first: heading glosses in English stay in the markup for screen readers but are not shown */
+h2 .en, h3 .en { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

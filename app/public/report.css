@@ -4,10 +4,12 @@
 /* ---------- Masthead (the one companion field on this surface) ---------- */
 .masthead { padding: var(--s6) 0; }
 .masthead .kicker { font-size: 13px; color: var(--field-muted); margin: 0 0 var(--s3); max-width: none; }
-.masthead h1 { font-size: 40px; line-height: 1.25; max-width: 24ch; }
+.masthead h1 { font-size: 40px; line-height: 1.25; }
+.masthead .grid { align-items: end; row-gap: var(--s4); }
 .masthead .dek { color: var(--field-muted); margin: var(--s3) 0 0; }
-.masthead .answer-line { margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid rgba(185, 194, 208, 0.35); max-width: 70ch; }
-.masthead .answer-line b { color: var(--amber-lit); font-weight: 600; margin-right: var(--s2); }
+.masthead .answer-line { margin: 0; padding-left: var(--s3); border-left: 3px solid var(--amber-lit); }
+.masthead .answer-line b { display: block; }
+.masthead .answer-line b { color: var(--amber-lit); font-weight: 600; }
 
 /* ---------- Sections ---------- */
 .doc { padding-bottom: var(--s7); }
@@ -24,10 +26,16 @@
 ol.points { margin: 0 0 var(--s3); padding-left: var(--s5); }
 ol.points li { margin-bottom: var(--s2); max-width: 65ch; }
 
-.keyfacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s5); margin: 0; }
-.keyfacts div { border-top: 1px solid var(--rule); padding-top: var(--s2); }
+.rs.s1 > .rs-body, .rs.s1 > .rs-side, .rs.s9 > .rs-body, .rs > .span-all { grid-column: 1 / -1; }
+.rs.s1 .lede { max-width: 65ch; }
+.rs.s1 ol.points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s6); }
+.rs.s1 ol.points li { margin: 0; }
+.rs.s9 ul.plain { columns: 2; column-gap: var(--s6); }
+.rs.s9 ul.plain li { break-inside: avoid; }
+.keyfacts { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--s2) var(--s6); margin: 0 0 var(--s2); }
+.keyfacts div { margin: 0; }
 .keyfacts dt { font-size: 13px; color: var(--muted); }
-.keyfacts dd { margin: 0; font: 500 24px/1.2 var(--lat); }
+.keyfacts dd { margin: 0; font: 500 16px/1.4 var(--lat); }
 .rs-side .facts { font-size: 13px; }
 
 /* ---------- Figures ---------- */
@@ -53,7 +61,10 @@ svg.diagram rect.hollow { fill: none; stroke: var(--ink); stroke-width: 1.25; }
 ol.flow { list-style: none; margin: 0; padding: 0; counter-reset: f; border-left: 2px solid var(--ink); }
 ol.flow li { counter-increment: f; position: relative; padding: 0 0 var(--s3) var(--s4); font-size: 13px; }
 ol.flow li::before { content: counter(f); position: absolute; left: -11px; top: 0; width: 20px; height: 20px; background: var(--paper); border: 2px solid var(--ink); border-radius: 50%; font: 600 13px/16px var(--lat); text-align: center; }
-ol.flow li > span { display: block; font-size: 16px; font-weight: 500; margin-bottom: 2px; }
+ol.flow li > span { display: inline; font-size: 16px; font-weight: 500; margin-right: var(--s3); }
+.fig .hint { display: none; font-size: 13px; color: var(--muted); margin: var(--s1) 0 0; }
+.rs.even .rs-body, .rs.even .rs-side { grid-column: span 6; }
+@media (min-width: 861px) { .rs.even ul.plain { columns: 2; column-gap: var(--s5); } .rs.even ul.plain li { break-inside: avoid; } }
 ol.flow b { display: inline-block; font-weight: 500; margin: 0 var(--s3) 2px 0; color: var(--muted); }
 ol.flow b.pass { color: var(--pass); }
 ol.flow li:last-child { padding-bottom: 0; }
@@ -65,16 +76,18 @@ ol.refs a { word-break: break-all; color: var(--muted); }
 table.team td:nth-child(2), .nw { white-space: nowrap; }
 
 @media (max-width: 860px) {
+  .rs.s1 ol.points, .keyfacts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rs.s9 ul.plain { columns: 1; }
   .masthead h1 { font-size: 24px; }
   .rs-body, .rs-side { grid-column: 1 / -1; }
   .rs { padding-top: var(--s6); }
   .keyfacts dd { font-size: 16px; }
-  svg.diagram { min-width: 0; } /* whole drawing at ~0.8 scale beats a clipped one behind a scroll */
+  svg.diagram { min-width: 0; } /* whole drawing at ~0.8 scale; the section prose states the same flow */
 }
 
 /* ---------- Print: A4, two columns ---------- */
 @page { size: A4; margin: 14mm 13mm 16mm; }
 @media print {
+  .fig .hint { display: none !important; }
   :root { --paper: #fff; }
   html, body { background: #fff; }
   body.report { font-size: 10pt; line-height: 1.55; }
@@ -96,13 +109,22 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
   svg.diagram, tr, .keyfacts, ol.flow li, .rc-group { break-inside: avoid; }
   .rs-side.fig:has(svg) { break-inside: avoid; } /* the small side figures fit a column; keep caption with drawing */
   .rs > h2 + * { break-before: avoid; }
+  .rs-wide > .fig.wide:has(#chart) { break-inside: avoid; }
+  .rs > h2 { break-after: avoid-page; }
+  /* A4 is narrower than the phone breakpoint: keep the chart on its one-line label | bar | value rows */
+  .rc-axis, .rc-row { grid-template-columns: 8.5rem minmax(0, 1fr) 13rem; grid-template-areas: none; row-gap: 0; padding: 0; }
+  .rc-axis > span:first-child { display: block; } .rc-axis .ticks { grid-column: 2; }
+  .rc-row .k, .rc-row .v, .rc-row .rc-track { grid-area: auto; } .rc-row .k .nm { display: inline; } .rc-row .v { justify-self: start; }
+  .rc-row { min-height: 0; } .rc-track::after { top: -4px; bottom: -4px; } .rc-group { padding: 1mm 0; }
+  .rs.s9 ul.plain { columns: auto; }
+  .rs.s1 ol.points, .keyfacts { display: block; } .keyfacts div { display: inline-block; margin-right: 6mm; }
   .fig.wide > .src { break-before: avoid; } /* figure 1's source stays under its last row */
   dl.facts { break-inside: avoid; }
   .rc-group.is-rec { margin-left: 0; }
   table.t td.q { font-size: 9pt; }
   h2, h3, figcaption { break-after: avoid; break-inside: avoid; }
   p, li { orphans: 2; widows: 2; }
-  .keyfacts dd { font-size: 14pt; }
+  .keyfacts dd { font-size: 11pt; }
   .scroll-x { overflow: visible; }
   svg.diagram { min-width: 0; }
   a { text-decoration: none; }

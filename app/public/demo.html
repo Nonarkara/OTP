@@ -27,7 +27,7 @@
         </div>
         <div class="row2">
           <label>วันเกิด (พ.ศ. ปปปป-ดด-วว)<input class="num" name="dob" placeholder="2500-05-12" autocomplete="off"></label>
-          <label>วันที่ลงทะเบียน (ค.ศ.)<input class="num" name="registered_at" type="date" value="2026-12-15"></label>
+          <label>วันที่ลงทะเบียน (ค.ศ. ตามที่เป๋าตังส่งมา)<input class="num" name="registered_at" type="date" value="2026-12-15"><output class="reg-be" id="reg-be" for="registered_at"></output></label>
         </div>
         <label>สิทธิ์ที่ขอ<select name="requested_type"><option value="AUTO">อัตโนมัติ (AUTO)</option><option value="SENIOR_60">ผู้สูงอายุ 60+</option><option value="VETERAN">ทหารผ่านศึก</option></select></label>
         <div class="actions">
@@ -49,7 +49,7 @@
       <ol class="cases" id="reviews"></ol>
 
       <h2 class="gap">บันทึกตรวจสอบ <span class="en" id="chain">Audit log</span></h2>
-      <div class="scroll-x"><table class="t log" id="audit"></table></div>
+      <div class="scroll-x log-wrap"><table class="t log" id="audit"></table></div>
     </section>
   </div>
 </main>

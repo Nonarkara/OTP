@@ -3,12 +3,13 @@ import { rangeChart } from '/chart.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function countdown(dates) {
-  const open = dates.find((d) => d.iso === '2026-12-15');
+// One line: the two dates that set the deadline, and how far away the first one is.
+function kicker(dates) {
+  const [, open, travel] = dates;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const days = Math.round((new Date(open.iso + 'T00:00:00') - today) / 86400000);
-  $('count').textContent = Math.abs(days);
-  $('count-label').textContent = days >= 0 ? `วันก่อนเปิดลงทะเบียน ${open.date}` : `วันหลังเปิดลงทะเบียน ${open.date}`;
+  const left = days > 0 ? ` (อีก ${days} วัน)` : days === 0 ? ' (วันนี้)' : ` (ผ่านมา ${-days} วัน)`;
+  $('kicker').innerHTML = `${esc(open.label_th)} <b>${esc(open.date)}</b>${left} · ${esc(travel.label_th)} <b>${esc(travel.date)}</b>`;
 }
 
 function compare(o) {
@@ -40,15 +41,11 @@ async function draft() {
 
 (async () => {
   const b = await (await fetch('/data/briefing.json')).json();
-  countdown(b.dates);
+  kicker(b.dates);
   $('chart').innerHTML = rangeChart(b.costs, b.ceiling);
-  const [src, ...rest] = b.costs.src.split('. '); // first sentence under the chart; the caveats after the answer
-  $('cost-src').textContent = `ที่มา: ${src}.`;
-  $('cost-note').textContent = `${rest.join('. ')} ${b.costs.note}`;
+  $('cost-src').textContent = `ที่มา: ${b.costs.src} ${b.costs.note}`;
   $('answer').textContent = b.answer.headline_th;
   $('answer-th').textContent = b.answer.th;
-  $('answer-en').textContent = b.answer.en;
-  $('dates').innerHTML = b.dates.slice(1).map((d) => `<li><b>${esc(d.date)}</b>${esc(d.label_th)}</li>`).join('');
   $('status').textContent = `${b.asof}: ${b.status}`;
   $('ask').textContent = b.ask.th;
   $('scheme').innerHTML = b.scheme.map((f) => `<dt>${esc(f.k_th)}</dt><dd>${esc(f.v)}</dd>`).join('');
@@ -58,7 +55,8 @@ async function draft() {
     <tbody>${b.questions.map((q) => `<tr><td class="id">${esc(q.id)}</td><td class="q">${esc(q.th)}</td><td>${esc(q.why)}</td><td>${esc(q.who)}</td></tr>`).join('')}</tbody>`;
   $('questions-src').textContent = `ที่มา: ${b.questions_src}`;
   $('fixed').innerHTML = b.audit.fixed.map(([id, t]) => `<li><span class="id">${esc(id)}</span>${esc(t)}</li>`).join('');
-  $('open').innerHTML = b.audit.open.map(([id, p, t]) => `<li><span class="id">${esc(id)}</span>${esc(p)} · ${esc(t)}</li>`).join('');
+  $('fixed-n').textContent = b.audit.fixed.length;
+  $('open').innerHTML = b.audit.open.filter(([, p]) => p !== '—').map(([id, p, t, th]) => `<li><span class="id">${esc(id)}</span>${esc(p)} · ${esc(th || t)}</li>`).join('');
   $('audit-src').textContent = `ที่มา: ${b.audit.src}`;
   $('docs').innerHTML = b.docs.map(([f, th, en]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a> <span class="en">${esc(en)}</span></li>`).join('');
   $('sources').innerHTML = b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('');

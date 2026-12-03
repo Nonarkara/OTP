@@ -14,34 +14,30 @@
   <nav><a href="/" aria-current="page">สรุป</a><a href="/report.html">รายงาน</a><a href="/demo.html">ทดลองระบบ</a></nav>
 </header>
 <main>
-  <!-- Entry: the cost picture. Exit: the recommendation and the two actions. -->
+  <!-- Answer first (one short field), then the evidence on paper. -->
   <section class="field lead" aria-labelledby="answer">
     <div class="wrap">
-      <div class="lead-top">
-        <h2>ค่าใช้จ่ายแต่ละทางเลือก เทียบเพดานวิธีเฉพาะเจาะจง <span class="en">THB · estimate, not a quote</span></h2>
-        <p class="countdown"><b id="count">–</b><span id="count-label"></span></p>
-      </div>
-      <div id="chart"><p class="muted">กำลังโหลด…</p></div>
-      <p class="src" id="cost-src"></p>
-      <div class="grid answer">
-        <div class="c7">
+      <p class="kicker" id="kicker"></p>
+      <div class="grid">
+        <div class="c12">
           <h1 id="answer"></h1>
           <div class="actions">
             <a class="btn" href="/report.html">อ่านรายงานฉบับเต็ม</a>
             <a class="btn ghost" href="#reply">ร่างข้อความถึง ผอ.</a>
           </div>
         </div>
-        <div class="c5">
-          <p id="answer-th"></p>
-          <p class="en" id="answer-en"></p>
-          <ul class="dates" id="dates"></ul>
-        </div>
-        <p class="src c12" id="cost-note"></p>
       </div>
     </div>
   </section>
 
   <div class="wrap">
+    <p class="sum" id="answer-th"></p>
+    <section class="sec" aria-labelledby="h-cost">
+      <h2 id="h-cost">ค่าใช้จ่ายแต่ละทางเลือก เทียบเพดานวิธีเฉพาะเจาะจง 500,000 บาท</h2>
+      <div id="chart"><p class="muted">กำลังโหลด…</p></div>
+      <p class="src" id="cost-src"></p>
+    </section>
+
     <section class="sec" aria-labelledby="h-ask">
       <div class="grid">
         <div class="c7">
@@ -86,10 +82,10 @@
     </section>
 
     <section class="sec" aria-labelledby="h-audit">
-      <h2 id="h-audit">สถานะการตรวจทาน <span class="en">Audit: 24 defects found by a separate agent</span></h2>
+      <h2 id="h-audit">สถานะการตรวจทาน <span class="en">Audit status</span></h2>
       <div class="grid">
-        <div class="c6"><h3>แก้แล้ว <span class="en">Fixed</span></h3><ul class="plain" id="fixed"></ul></div>
-        <div class="c6"><h3>ยังเปิดอยู่ <span class="en">Open</span></h3><ul class="plain" id="open"></ul></div>
+        <div class="c7"><h3>ยังเปิดอยู่ <span class="en">Open</span></h3><ul class="plain" id="open"></ul></div>
+        <details class="c5"><summary>แก้แล้ว <span id="fixed-n"></span> ข้อ</summary><ul class="plain" id="fixed"></ul></details>
       </div>
       <p class="src" id="audit-src"></p>
     </section>
