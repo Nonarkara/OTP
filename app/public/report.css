@@ -68,7 +68,8 @@ ol.flow b.pass { color: var(--pass); }
 ol.flow li:last-child { padding-bottom: 0; }
 
 ol.cats, ol.refs { margin: 0; padding-left: var(--s5); font-size: 13px; }
-ol.cats li, ol.refs li { margin-bottom: var(--s2); }
+ol.cats li, ol.refs li { margin-bottom: var(--s2); max-width: 65ch; }
+.rs ul.plain li { max-width: 65ch; }
 ol.cats b { font-weight: 500; }
 ol.refs a { word-break: break-all; color: var(--muted); }
 table.team td:nth-child(2), .nw { white-space: nowrap; }

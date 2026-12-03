@@ -24,13 +24,30 @@ async function draft() {
   const parts = md.split(/^## .*$/m);
   const clean = (t) => t.trim().replace(/\*\*(.+?)\*\*/g, '$1').replace(/(^|\s)\*(\(.+?\))\*/g, '$1$2').replace(/`/g, '');
   const plain = clean(parts[1] || md);
-  // Paragraphs and list items, not pre-wrapped text: blank lines in the source must not become voids.
-  $('draft').innerHTML = plain.split(/\n\s*\n/).map((blk) => {
+  // Lines are classed from the raw Markdown, before clean() strips the bold: a bold "**1. …**" line is a part heading,
+  // "1. …" an ordered item, "- …" a bullet, an indented item a child of the one above. Blank lines never become voids.
+  const ITEM = /^(\s*)([-*]|(\d+)\.)\s+(.*)$/;
+  $('draft').innerHTML = (parts[1] || md).trim().split(/\n\s*\n/).map((blk) => {
     const lines = blk.split('\n');
-    const items = lines.filter((l) => /^\s*([-*]|\d+\.)\s/.test(l));
-    if (!items.length) return `<p>${esc(blk)}</p>`;
-    const head = lines.filter((l) => !items.includes(l)).map((l) => `<p>${esc(l)}</p>`).join('');
-    return `${head}<ul>${items.map((l) => `<li>${esc(l.replace(/^\s*([-*]|\d+\.)\s/, (m) => (/\d/.test(m) ? m.trim() + ' ' : '')))}</li>`).join('')}</ul>`;
+    const hasList = lines.some((l) => ITEM.test(l));
+    let html = '', items = [], type = null, start = 1;
+    const li = (t) => esc(clean(t));
+    const flush = () => {
+      if (!items.length) return;
+      html += `<${type}${type === 'ol' && start !== 1 ? ` start="${start}"` : ''}>${items.map((i) => `<li>${li(i.t)}${i.kids.length ? `<ul>${i.kids.map((k) => `<li>${li(k)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</${type}>`;
+      items = []; type = null;
+    };
+    for (const l of lines) {
+      const m = ITEM.exec(l);
+      if (!m) { flush(); html += `<p${hasList ? ' class="dh"' : ''}>${li(l)}</p>`; continue; }
+      if (m[1].length && items.length) { items.at(-1).kids.push(m[4]); continue; }
+      const t = m[3] ? 'ol' : 'ul';
+      if (type && type !== t) flush();
+      if (!type) { type = t; start = Number(m[3] || 1); }
+      items.push({ t: m[4], kids: [] });
+    }
+    flush();
+    return html;
   }).join('');
   $('notes').innerHTML = clean(parts[2] || '').split('\n').filter((l) => l.startsWith('- ')).map((l) => `<p>${esc(l.slice(2))}</p>`).join('');
   $('copy').onclick = async () => {
@@ -44,7 +61,9 @@ async function draft() {
   kicker(b.dates);
   $('chart').innerHTML = rangeChart(b.costs, b.ceiling);
   $('cost-src').textContent = `ที่มา: ${b.costs.src} ${b.costs.note}`;
-  $('answer').textContent = b.answer.headline_th;
+  // Thai has no spaces inside a phrase: each space-separated phrase is an inline-block, so a line breaks between phrases
+  // first and inside one only when it alone is wider than the column (phones).
+  $('answer').innerHTML = b.answer.headline_th.split(' ').map((w) => `<span class="ph">${esc(w).replace(/(ลงทะเบียน|ตรวจสิทธิ์|ภายหลัง)/g, '<span class="nw">$1</span>')}</span>`).join(' ');
   $('answer-th').textContent = b.answer.th;
   $('status').textContent = `${b.asof}: ${b.status}`;
   $('ask').textContent = b.ask.th;
