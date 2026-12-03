@@ -452,3 +452,8 @@ img.art-slot { display: block; height: auto; padding: 0; border: 0; background: 
    An inline band with cloned padding of half the gap makes wrapped lines touch: one ragged block, no empty yellow. */
 .hero h1 .band { display: inline; width: auto; max-width: none; padding: 10px var(--s2); }
 @media (max-width: 860px) { .hero h1 .band { padding: 6px var(--s2); } }
+/* Final check 4 Dec */
+.console > section > h2#h-queue { font-size: 20px; border-bottom: 1px solid var(--navy); padding-bottom: var(--s2); } /* column 3 head is a peer of 1 and 2 */
+@media (max-width: 480px) { .note.lede { font-size: 16px; font-weight: 500; } } /* phone: the lede must not push the outcome below the fold */
+.console > section > h2 .count { margin-left: 0; } /* the flex gap already spaces it; the margin pushed a wrapped count 8 px off the column edge */
+#h-result { scroll-margin-top: 64px; } /* clears the 48 px sticky bar */

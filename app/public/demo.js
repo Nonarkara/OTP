@@ -90,7 +90,8 @@ async function verify(body, expected = null) {
     expect = expected;
     show(await api('/api/verify', body));
     $('h-result').focus({ preventScroll: true });
-    $('h-result').scrollIntoView({ block: 'nearest' });
+    // ponytail: on phone the result stacks under the form, so 'nearest' left the outcome below the fold; bring its head to the top when it sits in the lower half
+    $('h-result').scrollIntoView({ block: $('h-result').getBoundingClientRect().top > innerHeight / 2 ? 'start' : 'nearest' });
   });
 }
 
