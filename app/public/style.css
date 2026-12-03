@@ -373,3 +373,40 @@ img.art-slot { display: block; height: auto; padding: 0; border: 0; background: 
 .chip:hover { background: rgb(249 157 27 / .18); }
 .chip[aria-pressed="true"] { background: var(--hot); color: var(--navy); border-bottom-color: var(--navy); }
 @media (max-width: 480px) { .hero-art .art-slot { font-size: 11px; } .hero-art .art-slot code { display: none; } }
+
+/* Slop pass 4 Dec (owner: "still AI slop"). Each rule names the defect it removes. */
+/* Hero: the 300 px figure made the art column taller than the copy, leaving ~150 px of dead navy under the summary. */
+.hero-art .art-slot { max-height: 220px; width: auto; }
+/* Who-checks-what: equal-height stretch left ~100 px of empty white under panels 1 and 3, and the art outweighed the text. */
+.panels { align-items: start; }
+.panel .art-slot { max-height: 190px; width: auto; align-self: center; }
+.panel + .panel::before, .panel + .panel::after { top: 140px; }
+/* Hiring: the roles list spanned three rows, so the slack opened a gap above the link. A fourth 1fr row takes it. */
+.hiring { grid-template-rows: auto auto auto 1fr; align-items: start; }
+.hiring .hiring-roles { grid-row: 1 / span 4; }
+/* Audit status: one reading column; the closed list sits under the open one instead of beside a void. */
+.audit-col { max-width: 46rem; }
+.audit-col details { margin-top: var(--s3); }
+@media (max-width: 860px) {
+  /* Phone panels: art beside the text, not a 500 px card per step. */
+  .panel { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s2) var(--s3); align-items: start; }
+  .panel h3 { grid-column: 1 / -1; }
+  .panel .art-slot { grid-column: 1; max-height: none; width: 88px; max-width: 88px; }
+  .panel > p, .panel > .checks { grid-column: 2; }
+  .panel .art-slot { align-self: start; }
+  .hiring { grid-template-rows: none; }
+  .hiring .hiring-roles { grid-row: auto; }
+  .panel + .panel::before, .panel + .panel::after { top: -34px; }
+  .panel + .panel::after { top: -32px; }
+}
+@media (max-width: 480px) {
+  /* Phone hero: figure beside the bubble, tail toward the figure; the stacked version cost ~200 px of navy. */
+  .hero-art { flex-direction: row; align-items: flex-end; }
+  .hero-art .art-slot { width: 80px; max-height: none; flex: none; }
+  .hero .bubble::before { right: -20px; bottom: 16px; border-width: 0 0 14px 20px; border-color: transparent transparent #fff transparent; }
+  /* The Lot A price broke "บาท" onto its own line at 28 px. */
+  .fact.win .price { font-size: 24px; white-space: nowrap; }
+}
+/* Demo: the outage toggle and reset are dense controls on one 32 px row, not a 44 px box floating under the submit. */
+.actions:has(.switch) { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s2); }
+.actions .btn.small { min-height: 32px; height: 32px; }

@@ -26,6 +26,8 @@ Revised 4 Dec (owner override of the 3 Dec paper-only ruling): the owner called 
 - **Speech bubbles** (white, 3px navy frame, tail to the speaker) for the narrator's one-line takeaways. Each bubble states something the section proves; none is filler.
 - **Illustration slots** (`.art-slot`): labelled, hatched placeholders. Image agents fill them from `ART-BRIEF.md`. The only real person who may be drawn is Dr Non (the narrator, the owner's own likeness); everyone else is generic and the page says so.
 
+Revised again 4 Dec (owner: "still AI slop"). Measured defects, each fixed in the "Slop pass" block of `style.css`: the hero figure made the art column taller than the copy (~150 px of empty navy, now ~40 px); the three step panels stretched to the tallest, leaving ~100 px of white under panels 1 and 3 (now `align-items: start`, art capped at 190 px); the hiring link sat under a gap made by the spanning roles list; the officer bubble floated right of section 5 above its own heading, with the left half empty (now under the heading, figure left); the audit status put one closed disclosure beside a void (now one column); on phone each step was a ~500 px card (now art 88 px beside the text), the hero stacked bubble over figure (now side by side) and the Lot A price broke "บาท" onto its own line. Briefing at 375 px: 8,279 → 7,610 px.
+
 Signature (§12): the amber 500,000 THB ceiling line that runs through every cost row, the yellow numbered badge, and the 3px navy frame on panels.
 
 ## Grid
