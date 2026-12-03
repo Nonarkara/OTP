@@ -53,10 +53,11 @@ export function parseBeDate(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
   if (!m) return null;
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  if (y < 2400 || y > 2700 || mo > 12 || d > 31) return null;
+  if (y < 2400 || y > 2700 || mo > 12 || d > 31 || (mo && d > daysInMonth(y - 543, mo))) return null;
   return { y: y - 543, m: mo, d };
 }
 
+const daysInMonth = (year, month) => new Date(Date.UTC(year, month, 0)).getUTCDate();
 const key = (y, m, d) => y * 10000 + m * 100 + d;
 const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 
@@ -75,7 +76,7 @@ export function ageStatus(dobCe, regCe) {
   // Bracket an unknown month/day by the earliest and latest possible birth date.
   const early = sixtieth(y, m || 1, d || 1);
   const lateM = m || 12;
-  const lateD = d || new Date(Date.UTC(y, lateM, 0)).getUTCDate();
+  const lateD = d || daysInMonth(y, lateM);
   const late = sixtieth(y, lateM, lateD);
   if (reg >= late) return 'YES';
   if (reg < early) return 'NO';
@@ -92,21 +93,24 @@ export class InputError extends Error {
 // A bare "YYYY-MM-DD" is taken as a Bangkok calendar date; a timestamp is converted to Bangkok.
 // Years outside 1900–2100 (e.g. Buddhist-era 2569) are rejected, never guessed.
 export function registrationDate(v) {
-  let iso;
-  if (v === undefined || v === null || v === '') iso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-  else if (/^\d{4}-\d{2}-\d{2}$/.test(String(v))) iso = String(v);
-  else {
-    // A timestamp without Z or an offset is Bangkok local time, never the server's zone.
-    const raw = String(v).replace(/^(\d{4}-\d{2}-\d{2}) (\d)/, '$1T$2');
-    const str = /T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(raw) ? `${raw}+07:00` : raw;
-    const t = new Date(str);
-    if (Number.isNaN(t.getTime())) throw new InputError('registered_at must be a Gregorian date (YYYY-MM-DD) or ISO timestamp');
-    iso = t.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-  }
-  const [y, m, d] = iso.split('-').map(Number);
-  if (y < 1900 || y > 2100) throw new InputError(`registered_at year ${y} is not Gregorian (Buddhist-era dates are rejected; subtract 543)`);
-  if (m < 1 || m > 12 || d < 1 || d > new Date(Date.UTC(y, m, 0)).getUTCDate()) throw new InputError('registered_at is not a real date');
-  return { y, m, d, iso };
+  const bangkokDate = (date) => date.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+  const fields = (iso) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    if (y < 1900 || y > 2100) throw new InputError(`registered_at year ${y} is not Gregorian (Buddhist-era dates are rejected; subtract 543)`);
+    if (m < 1 || m > 12 || d < 1 || d > daysInMonth(y, m)) throw new InputError('registered_at is not a real date');
+    return { y, m, d, iso };
+  };
+  if (v === undefined || v === null || v === '') return fields(bangkokDate(new Date()));
+  const parts = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:?\d{2})?)?$/.exec(String(v));
+  const invalid = 'registered_at must be a Gregorian date (YYYY-MM-DD) or ISO timestamp';
+  if (!parts) throw new InputError(invalid);
+  const [, date, time, zone = '+07:00'] = parts;
+  const local = fields(date);
+  if (!time) return local;
+  if (time.startsWith('24:')) throw new InputError(invalid);
+  const timestamp = new Date(`${date}T${time}${zone}`);
+  if (Number.isNaN(timestamp.getTime())) throw new InputError(invalid);
+  return fields(bangkokDate(timestamp));
 }
 
 const fingerprint = (req) => sha256(JSON.stringify(['cid', 'first_name', 'last_name', 'dob', 'requested_type', 'registered_at', 'simulate_dopa_down'].map((k) => String(req[k] ?? ''))));
@@ -173,6 +177,9 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
 
     // FR-01: required fields and an unambiguous registration date (E2).
     for (const f of ['first_name', 'last_name', 'dob']) if (!String(req[f] || '').trim()) throw new InputError(`${f} is required`);
+    if (!parseBeDate(req.dob)) throw new InputError('dob must be a valid Buddhist-era date (YYYY-MM-DD; 00 marks an unknown month or day)');
+    const requested = req.requested_type || 'AUTO';
+    if (!['AUTO', 'SENIOR_60', 'VETERAN'].includes(requested)) throw new InputError('requested_type must be AUTO, SENIOR_60 or VETERAN');
     const reg = registrationDate(req.registered_at);
     // The caller's date decides age and card expiry, so it must sit in the window the scheme can have reached:
     // not before registration opened, not after today (Bangkok) plus a small clock allowance.
@@ -183,7 +190,7 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
     const trace = [];
     const step = (s, extra = {}) => trace.push({ step: s, at_ms: Number(ms().toFixed(3)), ...extra });
     const cid = String(req.cid || '').replace(/[\s-]/g, '');
-    const ctx = { request_id, fp, trace, requested: req.requested_type || 'AUTO' };
+    const ctx = { request_id, fp, trace, requested };
 
     // FR-01: format + checksum. Never judge nationality from the first digit (E7).
     if (!cidChecksumOk(cid)) { step('CID format / checksum: fail'); return result('FAIL_INVALID_CID_FORMAT', ctx); }

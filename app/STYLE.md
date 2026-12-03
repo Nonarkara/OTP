@@ -31,31 +31,11 @@ Two families: **Prompt** (Thai, non-looped; body and headings) and **Jost** (Lat
 Sizes: 13 (sources, meta), 16 (body), 24 (section heads), 40 (headline/display). Steps 16→24 = 1.5×, 24→40 = 1.67×. The demo's outcome word is the one 56 px display size. Five sizes per surface at most. Phone (≤860 px): 13 / 16 body and h3 (600) / 20 h2 (600) / 32 h1, so each heading level sits above body text and h1 is 1.6× h2. The demo outcome word is 40 px in the three-column console (1200 px+).
 Reason for keeping 13: every figure and claim carries a visible source line, and those lines must not compete with body text.
 
-## Colour (Wada chord)
+## Colour
 
-```
-Intent: a calm civic document where one reference line, the 500,000 THB ceiling, decides the reading.
-Relationship: a deep cool field against one warm luminous pointer; dark/light and cool/warm at once.
-Chord: Dark Tyrian Blue · Yellow Orange — Sanzo Wada, A Dictionary of Color Combinations Vol. 1, plate 002
-       (source-verified in wada-colour-chords/references/field-guide.md). Values below are reconstructions, not samples.
-Roles:  --paper #f6f4ef ground · --ink #161616 text · --muted #565656 secondary text · --rule / --rule-2 hairlines
-        --amber #c27a00 pointer on paper (marks only) · --amber-ink #7a4a00 pointer text on paper
-        --amber-lit #f2a227 pointer on the field
-        --field #17263d retired 3 Dec (see revision note); kept only as a token, not painted.
-        --pass #1d6b3a · --fail #a12622 status, demo only, always paired with a word. MANUAL_REVIEW uses ink plus its word.
-Budget: paper+ink ~97%, amber <3%, status only where a result exists.
-Amber's jobs: (1) the 500,000 THB ceiling and margins under 2% of it; (2) the recommended option. Nothing else is amber. Focus rings are ink on paper and paper on the field; a pressed chip is marked in ink.
-```
+Wada plate 312 from the local Palette catalogue supplies Burnt Sienna (#ae5224) for full real-time, Artemesia Green (#709390) for nightly batch and Helvetia Blue (#005b8d) for hybrid. Carry those colours through the cost rows and comparison headings. Lot A uses ink and its stage label. Describe each pricing basis and mark the recommended option in Thai.
 
-Contrast (WCAG, measured with the relative-luminance formula):
-- ink on paper 16.5:1 · muted on paper 6.7:1 · amber-ink on paper 6.8:1 · amber mark on paper 3.1:1 (non-text, ≥3:1)
-- pass on paper 5.9:1 · fail on paper 6.8:1
-- paper on field 13.8:1 · amber-lit on field 7.2:1 · field-muted #b9c2d0 on field 8.5:1
-- field hue 216° (outside the 240–290° purple/indigo band)
-
-Grayscale and colour-blind check: no meaning is carried by colour alone. Over-ceiling segments are outlined, not filled, and say "เกิน"; the recommended row says "แนะนำ"; status words always print.
-
-Rejected: a status blue for MANUAL_REVIEW (collides with the companion field); Tailwind amber #f59e0b on paper (2.0:1, fails the 3:1 mark rule).
+Paper (#f6f4ef) and ink (#161616) carry the page. Reserve Yellow Orange (#f99d1b) for the ceiling, with dark amber (#7a4a00) along its edge for contrast. Use ink labels with the green, which measures 3.05:1 on paper. Sienna measures 4.74:1 and blue 6.63:1. Keep solid and outlined bars, exact prices and signed margins for grayscale and print. The synthetic console uses labelled pass, fail and referral states.
 
 ## Shape and motion
 

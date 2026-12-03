@@ -1,14 +1,14 @@
 /* Tokens and grid: see ../STYLE.md. 12 columns, 24px gutter, spacing 4 8 12 16 24 32 48, sizes 13 16 24 40 (+56 demo outcome). */
 :root {
   --paper: #f6f4ef; --ink: #161616; --muted: #565656; --rule: #d6d1c6; --rule-2: #ebe7de;
-  --amber: #c27a00; --amber-ink: #7a4a00; --amber-lit: #f2a227;
-  --field: #17263d; --field-muted: #b9c2d0;
+  --amber-ink: #7a4a00;
+  --real-time: #ae5224; --batch: #709390; --hybrid: #005b8d; --ceiling-light: #f99d1b;
   --pass: #1d6b3a; --fail: #a12622;
   --th: "Prompt", "Thonburi", sans-serif; --lat: "Jost", "Prompt", sans-serif;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 56px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--th); }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -56,9 +56,12 @@ h3 { font-size: 16px; font-weight: 600; margin: 0 0 var(--s2); }
 .lead h1 { font-size: 40px; line-height: 1.35; }
 .dateline { font-size: 13px; color: var(--muted); margin: var(--s3) 0 0; max-width: none; }
 .dateline b { color: var(--ink); font-weight: 500; }
-.lead .sum { margin: 0; }
+.lead-condition { font-size: 16px; margin: var(--s2) 0 0; }
+.lead-price { margin: 0 0 var(--s1); }
+.lead-price strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.lead-margin { margin: 0; font-size: 13px; color: var(--muted); }
+.lead-margin a { display: inline-flex; min-height: 32px; align-items: center; }
 h1, h2 { text-wrap: balance; }
-.sum { font-size: 16px; font-weight: 500; max-width: 65ch; margin: var(--s5) 0 0; }
 
 /* ---------- Range chart (briefing and report) ----------
    label | track | value. Values sit in their own column so they align and never collide with a bar. */
@@ -70,9 +73,12 @@ h1, h2 { text-wrap: balance; }
 .rc-axis .ticks span:first-child { transform: none; }
 .rc-axis .ticks span:last-child { transform: translateX(-100%); }
 .rc-axis .ticks .ceil { color: var(--amber-ink); font-weight: 600; }
-.rc-group { padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); }
+.option1 { --option-color: var(--real-time); }
+.option2 { --option-color: var(--batch); }
+.option3 { --option-color: var(--hybrid); color: var(--hybrid); }
+.rc-group { color: var(--ink); padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); }
 .rc-name { font-size: 16px; font-weight: 500; margin: 0 0 var(--s1); max-width: none; }
-.rc-name .rec { font-size: 13px; font-weight: 600; color: var(--amber-ink); margin-left: var(--s2); }
+.rc-name .rec { font-size: 13px; font-weight: 600; color: var(--hybrid); margin-left: var(--s2); }
 .rc-name .meta { white-space: nowrap; display: inline-block; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: var(--s2); }
 .rc-group.is-rec .rc-name { font-weight: 600; } /* marked by its label and weight, not a side bar (NG-02) */
 .rc-row { min-height: 24px; }
@@ -80,11 +86,11 @@ h1, h2 { text-wrap: balance; }
 .rc-row .k b { font: 600 13px var(--lat); color: var(--ink); margin-right: var(--s2); }
 .rc-track { position: relative; height: 10px; }
 .rc-track i { position: absolute; top: 0; bottom: 0; }
-.rc-track i.in { background: var(--ink); }
-.rc-track i.out { border: 1px solid var(--ink); border-left: 0; }
+.rc-track i.in { background: var(--option-color, var(--ink)); }
+.rc-track i.out { border: 1px solid var(--option-color, var(--ink)); border-left: 0; }
 .rc-track i.out.cut { border-right: 0; }
-.rc-track i.out.cut::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 7px solid var(--ink); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
-.rc-track::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: 50%; width: 2px; margin-left: -1px; background: var(--amber); }
+.rc-track i.out.cut::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 7px solid var(--option-color, var(--ink)); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.rc-track::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: 50%; width: 3px; margin-left: -1px; background: var(--ceiling-light); border-left: 2px solid var(--amber-ink); }
 .rc-row .v { font: 400 13px/1.3 var(--lat); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rc-row .v em { font-style: normal; font-family: var(--th); margin-left: var(--s2); color: var(--muted); }
 .rc-row .v em.thin { color: var(--amber-ink); font-weight: 600; }
@@ -100,7 +106,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 
 table.t th, table.t td { text-align: left; padding: var(--s2) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--rule-2); vertical-align: top; }
 table.t thead th { font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--rule); }
 table.t tbody th { font-weight: 500; }
-table.t thead th.rec { color: var(--ink); border-top: 3px solid var(--amber); }
+table.compare thead th[class] { border-top: 3px solid var(--option-color); }
+table.t thead th.rec { color: var(--hybrid); }
 table.t td.rec { font-weight: 500; }
 table.t .id { font: 500 13px var(--lat); color: var(--muted); white-space: nowrap; }
 table.t td.q { font-size: 16px; }
@@ -130,8 +137,8 @@ input.num { font-family: var(--lat); letter-spacing: 0.04em; }
 /* paired fields: label text, input and note each share one row track, so the two inputs always sit level */
 .row2 > label { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--s1); align-items: end; }
 .row2 > label > input, .row2 > label > select { align-self: start; }
-.chips-head { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; margin: var(--s4) 0 var(--s2); }
-.chips-head h3 { margin: 0; }
+#manual-fields > .row2 + .row2 { margin-top: var(--s3); }
+#demo-status:empty { display: none; }
 .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); align-content: start; }
 .chip { min-height: 32px; padding: var(--s1) 0; border: 0; border-bottom: 1px solid var(--rule-2); background: none; font: 400 13px/1.5 var(--th); color: var(--ink); cursor: pointer; text-align: left; } /* ruled rows, not 16 boxes */
 .chip:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -167,6 +174,7 @@ select.sm { height: 32px; width: auto; font-size: 13px; padding: 0 var(--s2); }
   .console > section { display: flex; flex-direction: column; min-height: 0; }
   .console .chips, .console ol.cases, .console .log-wrap, .console ol.trace { flex: 1 1 0; min-height: 4rem; max-height: none; overflow-y: auto; align-content: flex-start; }
   .outcome .big { font-size: 40px; }
+  .console .chips { flex: 0 1 auto; }
   .console > section:first-child { grid-row: auto; } .console > section:nth-child(3) { grid-column: 3; }
   .console > section:nth-child(3) > h2:first-child { margin-top: 0; }
   .console { padding-bottom: var(--s4); }
@@ -230,5 +238,4 @@ h1 { line-height: 1.4; }
 
 /* an empty queue gives its height to the log instead of reserving a void */
 @media (min-width: 1200px) { .console ol.cases:empty { flex: 0 0 auto; min-height: 0; } }
-.ph { display: inline-block; }
 .nw { white-space: nowrap; }

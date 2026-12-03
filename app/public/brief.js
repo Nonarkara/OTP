@@ -6,14 +6,16 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // One line: the two dates that set the deadline, and how far away the first one is.
 function kicker(dates) {
   const [, open, travel] = dates;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const days = Math.round((new Date(open.iso + 'T00:00:00') - today) / 86400000);
+  const bangkokToday = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(new Date());
+  const days = (Date.parse(open.iso) - Date.parse(bangkokToday)) / 86400000;
   const left = days > 0 ? ` (อีก ${days} วัน)` : days === 0 ? ' (วันนี้)' : ` (ผ่านมา ${-days} วัน)`;
   $('kicker').innerHTML = `${esc(open.label_th)} <b>${esc(open.date)}</b>${left} · ${esc(travel.label_th)} <b>${esc(travel.date)}</b>`;
 }
 
 function compare(o) {
-  $('compare').innerHTML = `<thead><tr><th scope="col"></th><th scope="col">Option 1 Real-time</th><th scope="col">Option 2 Batch</th><th scope="col" class="rec">Option 3 Hybrid · แนะนำ</th></tr></thead>
+  $('compare').innerHTML = `<thead><tr><th scope="col"></th><th scope="col" class="option1">Option 1 Real-time</th><th scope="col" class="option2">Option 2 Batch</th><th scope="col" class="option3 rec">Option 3 Hybrid · แนะนำ</th></tr></thead>
     <tbody>${o.criteria.map((r) => `<tr><th scope="row">${esc(r.k)}</th><td>${esc(r.o1)}</td><td>${esc(r.o2)}</td><td class="rec">${esc(r.o3)}</td></tr>`).join('')}</tbody>`;
   $('compare-src').textContent = `ที่มา: ${o.src}`;
 }
@@ -61,9 +63,11 @@ async function draft() {
   kicker(b.dates);
   $('chart').innerHTML = rangeChart(b.costs, b.ceiling);
   $('cost-src').textContent = `ที่มา: ${b.costs.src} ${b.costs.note}`;
-  // Thai has no spaces inside a phrase: each space-separated phrase is an inline-block, so a line breaks between phrases
-  // first and inside one only when it alone is wider than the column (phones).
-  $('answer').innerHTML = b.answer.headline_th.split(' ').map((w) => `<span class="ph">${esc(w).replace(/(ลงทะเบียน|ตรวจสิทธิ์|ภายหลัง)/g, '<span class="nw">$1</span>')}</span>`).join(' ');
+  const lot = b.costs.rows.find((row) => row.id === 'lot_a');
+  const [low, high] = lot.C;
+  const number = new Intl.NumberFormat('en-US');
+  $('lead-cost').innerHTML = `<p class="lead-price"><b>ระยะแรก Lot A · เรตตลาด</b><br><strong>${number.format(low)}–${number.format(high)} บาท</strong></p>
+    <p class="lead-margin">ช่วงบนเหลือ ${number.format(b.ceiling - high)} บาทจากเพดาน ${number.format(b.ceiling)} บาท ก่อนรวมค่าใช้จ่ายเพิ่มเติม<br><a href="#h-cost">ดูค่าใช้จ่ายที่ยังไม่รวม</a></p>`;
   $('answer-th').textContent = b.answer.th;
   $('status').textContent = `${b.asof}: ${b.status}`;
   $('ask').textContent = b.ask.th;

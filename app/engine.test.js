@@ -186,3 +186,20 @@ test('a name typo on a partial-DOB record leaves the age question open: no one-c
   assert.equal(c.registry_finding, 'REVIEW_PARTIAL_DOB_BOUNDARY');
   assert.equal(c.approve_as, null);
 });
+
+test('invalid calendar dates are rejected before Bangkok conversion', () => {
+  for (const date of ['2026-02-30', '2026-02-30T23:00:00Z', '2026-12-15T24:00:00', '12/15/2026']) {
+    assert.throws(() => registrationDate(date), /registered_at/);
+  }
+  assert.equal(registrationDate('2026-12-14T16:59:59Z').iso, '2026-12-14');
+  assert.equal(registrationDate('2026-12-14T17:00:00Z').iso, '2026-12-15');
+  assert.equal(parseBeDate('2509-02-29'), null);
+  assert.deepEqual(parseBeDate('2507-02-29'), { y: 1964, m: 2, d: 29 });
+});
+
+test('manually entered demo cases validate DOB and the requested entitlement type', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  const { request } = scenarios.find(({ id }) => id === 'senior');
+  assert.throws(() => engine.verify({ ...request, dob: '2500-02-30' }), /dob must/);
+  assert.throws(() => engine.verify({ ...request, requested_type: 'UNKNOWN' }), /requested_type must/);
+});

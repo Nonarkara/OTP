@@ -23,7 +23,7 @@ export function rangeChart(costs, ceiling) {
   };
   return `<figure class="rc">
     <div class="rc-axis" aria-hidden="true"><span></span><div class="ticks"><span>0</span><span class="ceil" style="left:50%">เพดาน ${fmtN(ceiling)}</span><span style="left:100%">${fmtN(max)}</span></div></div>
-    ${costs.rows.map((r) => `<div class="rc-group${r.recommended ? ' is-rec' : ''}">
+    ${costs.rows.map((r) => `<div class="rc-group ${escH(r.id)}${r.recommended ? ' is-rec' : ''}">
       <p class="rc-name">${escH(r.th)}${r.recommended ? '<span class="rec">แนะนำ</span>' : ''}<span class="meta">${escH(r.days)} คน-วัน · ${escH(r.weeks)} สัปดาห์</span></p>
       ${row('A', ...r.A)}${row('B', ...r.B)}${row('C', ...r.C)}</div>`).join('')}
     <figcaption class="rc-key">แท่งทึบคือส่วนที่อยู่ในเพดาน แท่งโปร่งคือส่วนที่เกิน หัวลูกศรคือเกิน ${fmtN(max)} บาท (ตัวเลขจริงอยู่ขวามือ) · ${costs.columns.map((c) => `<b>${c.id}</b> ${escH(c.th)}`).join(' · ')}</figcaption>
