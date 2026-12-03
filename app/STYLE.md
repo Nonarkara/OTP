@@ -37,6 +37,8 @@ Wada plate 312 from the local Palette catalogue supplies Burnt Sienna (#ae5224) 
 
 Paper (#f6f4ef) and ink (#161616) carry the page. Reserve Yellow Orange (#f99d1b) for the ceiling, with dark amber (#7a4a00) along its edge for contrast. Use ink labels with the green, which measures 3.05:1 on paper. Sienna measures 4.74:1 and blue 6.63:1. Keep solid and outlined bars, exact prices and signed margins for grayscale and print. The synthetic console uses labelled pass, fail and referral states.
 
+Use the SD manga portrait once, next to the paraphrase of the Director-General’s question. The next visual read is recommendation, price and action. Draw the eligibility process using selectable Thai text.
+
 ## Shape and motion
 
 Radius 0. No shadows, gradients, glass or blur. 1 px hairlines. Motion: none, apart from the browser's own focus ring; `prefers-reduced-motion` is honoured by having nothing to reduce.

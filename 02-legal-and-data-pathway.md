@@ -2,6 +2,7 @@
 
 > **Document status:** Draft prepared by Builder Agent — **Flagged for independent Reviewer Agent & OTP Legal/DPO review before final reliance** (engineering/policy structuring, not formal legal representation; builder != reviewer).  
 > **Date:** 3 December 2026 (3 ธันวาคม 2569)
+> **Facts owned here:** the PDPA section citations, the DOPA pathway, and the zero-copy / key-custody recommendation. The TOR's key-custody clause is `04` §5.3; the retention assumption sits in `01` NFR-05.
 
 ---
 
@@ -44,7 +45,7 @@
 
 ### 2.4 Data Protection Impact Assessment (DPIA) & DPO Involvement (`มาตรา 37 (1)`, `มาตรา 41`, `มาตรา 42`)
 - **Exact Statutory Position (No Invented Section Numbers):** Unlike GDPR Article 35, the Thai PDPA B.E. 2562 text does **not** use the literal term "DPIA" as a standalone numbered section. However, **Section 37(1)** requires the Data Controller to maintain appropriate security measures in accordance with minimum PDPC standards, and the **PDPC Notification on Security Measures B.E. 2565** (`https://www.ratchakitcha.soc.go.th/DATA/PDF/2565/E/140/T_0028.PDF`) mandates **risk-based** organizational, technical, and physical safeguards proportionate to the risk to rights and freedoms.
-- **Why OTP Should Complete a Pre-Launch DPIA:** Because this system processes 13-digit national IDs across **~200,000 veterans** and potentially **hundreds of thousands to millions of 60+ citizens** to grant/deny state fare subsidies, a concise written **DPIA + Risk Register** signed off by OTP's **Data Protection Officer (DPO)** (mandatory for prescribed public agencies and large-scale processing under **Section 41(1)–(2)** and **Section 42**) is the cleanest way to prove Section 37(1) compliance prior to launch.
+- **Why OTP Should Complete a Pre-Launch DPIA:** Because this system processes 13-digit national IDs across **~200,000 veterans** and potentially **hundreds of thousands to millions of 60+ citizens** to grant/deny state fare subsidies, a concise written **DPIA + Risk Register** signed off by OTP's **Data Protection Officer (DPO)** is the cleanest way to prove Section 37(1) compliance prior to launch. The three sections do three different jobs and must not be blurred: **Section 37(1)** is the substantive duty to maintain security measures; **Section 41(1)–(2)** is the duty to **appoint** a DPO (mandatory for prescribed public agencies and for large-scale processing); **Section 42** prescribes the DPO's **duties** once appointed. The DPIA therefore evidences the Section 37(1) duty, discharges the Section 41 appointment requirement, and is signed by the officer whose Section 42 duties it records.
 
 ### 2.5 Mandatory Data Processing Agreement (DPA) With Vendor (`มาตรา 40 วรรคสาม`)
 Under **Section 40 para 3**, OTP **must** execute a written Data Processing Agreement (`ข้อตกลงการประมวลผลข้อมูลส่วนบุคคล`) with any outsourced vendor before granting access to test/production environments. Mandatory clauses:
@@ -101,13 +102,14 @@ Per BORA/DOPA's official March 2026 *Linkage Center* procedure (`https://www.bor
 
 ## 5. Core Architectural Recommendation: Keyed-Hash / Zero-Copy Verification
 
-> **Recommendation:** Design the system so **the outsourced vendor never holds a copy of either the DOPA citizen registry or the 200,000-record WVO dataset**, and **OTP itself never stores raw 13-digit CIDs or sensitive disability fields**.
+> **Recommendation:** Design the system so **the outsourced vendor never holds a copy of either the DOPA citizen registry or the 200,000-record WVO dataset**, and **OTP itself never stores raw 13-digit CIDs or sensitive disability fields at rest**.
 
 How this works in practice:
 1. **OTP-Owned Enclave & KMS Secret (`pepper`):** OTP provisions an isolated environment on **GDCC (`https://www.gdcc.go.th/`)** or OTP's infrastructure and generates a 256-bit secret key (`K_hmac`) inside OTP's KMS/HSM that vendor engineers cannot export.
 2. **If WVO Exposes an API:** OTP's service queries WVO in real time over mTLS (`POST /verify-veteran`), receives `{ eligible: true/false, valid_until: "2027-12-31" }`, and stores only `HMAC-SHA256(K_hmac, cid)` + status.
 3. **If WVO Cannot Expose an API in Time (Most Likely for ~200,000 Records by Dec 2569):**
-   - Provide WVO with a tiny, auditable 50-line offline hashing utility (run by WVO staff on WVO's own machine using a shared KMS-wrapped secret, or ingested directly by OTP's Super User into OTP's database).
+   - Provide WVO with a tiny, auditable 50-line offline hashing utility. **The utility is executed inside OTP's enclave or on OTP's on-premise appliance with `K_hmac` sealed in the KMS/HSM**, and OTP's Super User ingests the WVO extract through that sealed path. The utility is never run on WVO's own machine against an exported or shared secret, WVO staff never hold the key, and the vendor runs no key-bearing copy of it — the vendor delivers the auditable source, not the key.
+   - **The one condition under which a raw 13-digit CID may exist transiently:** inside OTP's enclave, in volatile memory, between the moment an encrypted upstream payload is received and the moment its HMAC is computed. Nowhere else — never written to disk, never copied into the vendor's system, never present in the lookup table, never visible in a log.
    - The table inside OTP's database contains **only**:
      - `cid_hmac` (`CHAR(64)` — keyed `HMAC-SHA256`, **never** unsalted `SHA-256`, because Thailand's 13-digit CID space has < $10^{12}$ valid checksum numbers and an unsalted `SHA-256` of all Thai CIDs can be brute-forced on a single GPU in minutes!)
      - `holder_category` (`VETERAN_OFF_DUTY` / `FAMILY_CLASS_1`)

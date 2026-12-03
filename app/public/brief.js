@@ -15,7 +15,7 @@ function kicker(dates) {
 }
 
 function compare(o) {
-  $('compare').innerHTML = `<thead><tr><th scope="col"></th><th scope="col" class="option1">Option 1 Real-time</th><th scope="col" class="option2">Option 2 Batch</th><th scope="col" class="option3 rec">Option 3 Hybrid · แนะนำ</th></tr></thead>
+  $('compare').innerHTML = `<thead><tr><th scope="col"></th><th scope="col" class="option1">1 · ตรวจทันที</th><th scope="col" class="option2">2 · ตรวจเป็นรอบ</th><th scope="col" class="option3 rec">3 · ผสมสองแบบ · แนะนำ</th></tr></thead>
     <tbody>${o.criteria.map((r) => `<tr><th scope="row">${esc(r.k)}</th><td>${esc(r.o1)}</td><td>${esc(r.o2)}</td><td class="rec">${esc(r.o3)}</td></tr>`).join('')}</tbody>`;
   $('compare-src').textContent = `ที่มา: ${o.src}`;
 }
@@ -65,8 +65,11 @@ async function draft() {
   $('cost-src').textContent = `ที่มา: ${b.costs.src} ${b.costs.note}`;
   const lot = b.costs.rows.find((row) => row.id === 'lot_a');
   const [low, high] = lot.C;
+  const start = 100 * low / b.ceiling;
+  const end = 100 * high / b.ceiling;
   const number = new Intl.NumberFormat('en-US');
   $('lead-cost').innerHTML = `<p class="lead-price"><b>ระยะแรก Lot A · เรตตลาด</b><br><strong>${number.format(low)}–${number.format(high)} บาท</strong></p>
+    <div class="budget-range" aria-hidden="true"><i style="inset-inline:clamp(0%,${start}%,100%) clamp(0%,${100 - end}%,100%)"></i></div>
     <p class="lead-margin">ช่วงบนเหลือ ${number.format(b.ceiling - high)} บาทจากเพดาน ${number.format(b.ceiling)} บาท ก่อนรวมค่าใช้จ่ายเพิ่มเติม<br><a href="#cost-src">ดูค่าใช้จ่ายที่ยังไม่รวม</a></p>`;
   $('answer-th').textContent = b.answer.th;
   $('status').textContent = `${b.asof}: ${b.status}`;
@@ -79,7 +82,16 @@ async function draft() {
   $('questions-src').textContent = `ที่มา: ${b.questions_src}`;
   $('fixed').innerHTML = b.audit.fixed.map(([id, t]) => `<li><span class="id">${esc(id)}</span>${esc(t)}</li>`).join('');
   $('fixed-n').textContent = b.audit.fixed.length;
-  $('open').innerHTML = b.audit.open.filter(([, p]) => p !== '—').map(([id, p, t, th]) => `<li><span class="id">${esc(id)}</span>${esc(p)} · ${esc(th || t)}</li>`).join('');
+  // Open and withdrawn are separate states: a withdrawn finding stays visible instead of vanishing from the ledger.
+  const stillOpen = b.audit.open.filter(([, p]) => p !== '—');
+  const withdrawn = b.audit.open.filter(([, p]) => p === '—');
+  $('audit-state').innerHTML =
+    (stillOpen.length
+      ? `<h3>ยังเปิดอยู่ ${stillOpen.length} ข้อ</h3><ul class="plain">${stillOpen.map(([id, p, t, th]) => `<li><span class="id">${esc(id)}</span>${esc(p)} · ${esc(th || t)}</li>`).join('')}</ul>`
+      : `<h3>ยังเปิดอยู่ 0 ข้อ</h3><p class="note">ไม่มีข้อตรวจทานเอกสารค้าง — ทุกข้อในบัญชีถูกแก้แล้วหรือถูกถอนแล้ว ส่วนที่ยังค้างของระบบทดลองและการวัดหน้าจออยู่ในบันทึกการตรวจทานที่อ้างอิงด้านล่าง</p>`) +
+    (withdrawn.length
+      ? `<h3>ถอนแล้ว ${withdrawn.length} ข้อ</h3><ul class="plain">${withdrawn.map(([id, , t, th]) => `<li><span class="id">${esc(id)}</span>${esc(th || t)}</li>`).join('')}</ul>`
+      : '');
   $('audit-src').textContent = `ที่มา: ${b.audit.src}`;
   $('docs').innerHTML = b.docs.map(([f, th, en]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a> <span class="en">${esc(en)}</span></li>`).join('');
   $('sources').innerHTML = b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('');

@@ -3,6 +3,7 @@
 > **IMPORTANT DISCLAIMER:** **This document is an indicative engineering cost ESTIMATE, NOT a commercial quote or official government appraisal (*ไม่ใช่ใบเสนอราคา และไม่ใช่ราคากลางตามกฎหมายที่ผ่านคณะกรรมการกำหนดราคากลางของ สนข.*).** Final pricing depends on the Director-General's answers to `00-open-questions.md`.  
 > **Document status:** Draft prepared by Builder Agent — **Flagged for independent Reviewer Agent sign-off before final release** (builder != reviewer).  
 > **Date:** 3 December 2026 (3 ธันวาคม 2569)
+> **Facts owned here:** every THB figure and every person-day, all derived from `tools/cost_model.py`. The canonical calendar is `04` §3.1; the scope priced is `04`.
 
 ---
 
@@ -72,7 +73,7 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 | **Build Subtotal** | **`24 – 30 days`** | **`30 – 42 days`** | **`46 – 66 days`** | **`66 – 94 days`** |
 | **Warranty / SLA Subtotal** | **`6 – 10 days`** *(3 mos)* | **`20 – 30 days`** *(12 mos)* | **`30 – 40 days`** *(12 mos)* | **`42 – 60 days`** *(12 mos)* |
 | **Total Effort** | **`30 – 40 days`** | **`50 – 72 days`** | **`76 – 106 days`** | **`108 – 154 days`** |
-| **Calendar Build Duration** | **2 – 3 weeks** | **3 – 4 weeks** | **5 – 6 weeks** *(MVP in Wk 2–3)* | **7 – 10 weeks** |
+| **Calendar Build Duration** *(canonical calendar: `04` §3.1)* | **2 – 3 weeks** | **3 – 4 weeks** | **5 – 6 weeks** *(Lot A/MVP ready end of Wk 3)* | **7 – 10 weeks** |
 
 ---
 

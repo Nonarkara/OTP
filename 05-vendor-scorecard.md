@@ -2,6 +2,7 @@
 
 > **Document status:** Draft prepared by Builder Agent — **Flagged for independent Reviewer Agent sign-off before final release** (builder != reviewer).  
 > **Date:** 3 December 2026 (3 ธันวาคม 2569)
+> **Facts owned here:** evaluation gates, the 100-point rubric and the team shape. The requirements it gates are `01`; the scope it prices is `04`.
 
 ---
 

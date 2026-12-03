@@ -18,9 +18,12 @@
   <section class="lead" aria-labelledby="answer">
     <div class="wrap grid">
       <div class="c7">
-        <h1 id="answer">รับลงทะเบียนก่อน ตรวจสิทธิ์ก่อนคืนเงิน</h1>
-        <p class="lead-condition">ใช้ได้เมื่อส่วนลดจ่ายเป็นเงินคืนเท่านั้น</p>
-        <p class="dateline" id="kicker"></p>
+        <h1 id="answer">เริ่มตรวจสิทธิ์เป็นรอบ</h1>
+        <p class="lead-condition">รับลงทะเบียนก่อนและตรวจให้เสร็จก่อนคืนเงิน หากส่วนลดจ่ายเป็นเงินคืน</p>
+        <figure class="dg-brief">
+          <figcaption><b>โจทย์จาก ผอ. สนข.</b> ขอทีมช่วยทำระบบตรวจสิทธิ์ผู้สูงอายุและทหารผ่านศึกสำหรับตั๋วร่วม 17–45</figcaption>
+          <img src="/media/dg-manga.webp" width="440" height="403" alt="ภาพวาดมังงะของผู้อำนวยการ สนข. จากภาพอ้างอิง">
+        </figure>
       </div>
       <div class="c5">
         <div id="lead-cost"></div>
@@ -33,12 +36,45 @@
   </section>
 
   <div class="wrap">
+    <p class="dateline" id="kicker"></p>
     <section class="sec" aria-labelledby="h-path">
-      <h2 id="h-path" class="option3">จาก Lot A สู่ระบบ Hybrid</h2>
-      <p id="answer-th"></p>
+      <div class="grid">
+        <div class="c7">
+          <h2 id="h-path">ใครตรวจอะไร ใครคืนเงิน</h2>
+          <figure class="eligibility">
+            <div class="eligibility-step">
+              <b>ผู้โดยสารลงทะเบียนผ่านเป๋าตัง</b>
+              <span>กรุงไทยส่งคำขอตามช่องทางที่ตกลงกับ สนข.</span>
+            </div>
+            <span class="eligibility-arrow" aria-hidden="true">↓</span>
+            <div class="eligibility-checks">
+              <div><b>อายุครบ <strong>60 ปี</strong></b><span>กรมการปกครองยืนยันตัวตน สัญชาติและวันเกิด</span></div>
+              <div><b>ทหารผ่านศึก</b><span>ตรวจสถานะบัตรกับข้อมูลประมาณ <strong>200,000</strong> รายจากองค์การสงเคราะห์ทหารผ่านศึก (อผศ.)</span></div>
+            </div>
+            <span class="eligibility-arrow" aria-hidden="true">↓</span>
+            <div class="eligibility-step">
+              <b>สนข. ตรวจสิทธิ์และส่งผลให้กรุงไทย</b>
+              <span>เจ้าหน้าที่รับเคสที่ข้อมูลไม่ชัดเจน กรุงไทยจัดการคืนเงินเมื่อได้ผลยืนยัน</span>
+            </div>
+            <figcaption class="src">ภาพขั้นตอนที่เสนอ ช่องทางส่งคำขอและข้อมูลที่ใช้ตรวจยังรอหน่วยงานยืนยัน</figcaption>
+          </figure>
+          <p class="actions"><a class="btn ghost" href="/demo.html">ลองตรวจสิทธิ์จากข้อมูลสมมติ</a></p>
+        </div>
+        <div class="c5 hiring">
+          <h2>จ้างทีมแบบไหน</h2>
+          <p><b>ทีมเล็กที่เคยเชื่อมข้อมูลภาครัฐ</b> ให้เขียนระบบรับรายการ ตรวจตามกติกา และส่งผลกลับในระบบที่ สนข. ควบคุม</p>
+          <dl class="hiring-roles">
+            <div><dt>คนวางระบบและนักพัฒนา</dt><dd>ทำทางรับส่งข้อมูลและเขียนกติกาทีละกรณี</dd></div>
+            <div><dt>คนทดสอบและผู้ตรวจความปลอดภัย</dt><dd>ลองกรณีข้อมูลผิดพลาด ตรวจว่าข้อมูลประชาชนอยู่ในขอบเขตที่อนุญาต</dd></div>
+            <div><dt>คนประสานงานและที่ปรึกษาข้อมูลส่วนบุคคล</dt><dd>ตกลงหน้าที่กับ สนข. กรุงไทย และหน่วยงานเจ้าของข้อมูล</dd></div>
+          </dl>
+          <a href="/docs/05-vendor-scorecard.md">ดูเกณฑ์คัดทีมและหลักฐานที่ให้ผู้เสนอราคาส่ง</a>
+        </div>
+      </div>
+      <details class="path-detail"><summary>เมื่อไรจึงเปลี่ยนจากตรวจเป็นรอบเป็นตรวจทันที</summary><p id="answer-th"></p></details>
     </section>
     <section class="sec" aria-labelledby="h-cost">
-      <h2 id="h-cost">ค่าใช้จ่ายแต่ละทางเลือก เทียบเพดานวิธีเฉพาะเจาะจง 500,000 บาท</h2>
+      <h2 id="h-cost">ราคาแต่ละทางเลือกเทียบกับ 500,000 บาท</h2>
       <div id="chart"><p class="muted">กำลังโหลด…</p></div>
       <p class="src" id="cost-src"></p>
     </section>
@@ -53,9 +89,7 @@
         </div>
         <aside class="c5 aside" aria-label="สถานะเอกสาร">
           <p><b>สถานะ</b> <span id="status"></span></p>
-          <p><b>ระบบทดลอง</b> เครื่องตรวจสิทธิ์ตามแนวทาง Option 3 ใช้ข้อมูลสังเคราะห์เท่านั้น</p>
-          <p><a class="btn sm ghost" href="/demo.html">หน้าทดลองระบบ</a></p>
-          <p><b>ตัวเลข</b> ทุกช่วงราคาในหน้านี้คำนวณซ้ำด้วย <span class="code">tools/cost_model.py --check</span> ไม่ได้พิมพ์เอง</p>
+          <p><b>ตัวเลข</b> ประมาณการจากขอบเขตงานและระยะเวลาพัฒนา ดูสมมติฐานใน <a href="/docs/06-cost-estimate.md">เอกสารประมาณราคา</a></p>
         </aside>
       </div>
     </section>
@@ -91,7 +125,7 @@
     <section class="sec" aria-labelledby="h-audit">
       <h2 id="h-audit">สถานะการตรวจทาน</h2>
       <div class="grid">
-        <div class="c7"><h3>ยังเปิดอยู่</h3><ul class="plain" id="open"></ul></div>
+        <div class="c7"><div id="audit-state"></div></div>
         <details class="c5"><summary>แก้แล้ว <span id="fixed-n"></span> ข้อ</summary><ul class="plain" id="fixed"></ul></details>
       </div>
       <p class="src" id="audit-src"></p>

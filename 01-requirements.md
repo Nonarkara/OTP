@@ -4,6 +4,7 @@
 
 > **Document status:** Draft prepared by Builder Agent — **Flagged for independent Reviewer Agent sign-off before final release** (builder != reviewer).  
 > **Date:** 3 December 2026 (3 ธันวาคม 2569)
+> **Facts owned here:** the 15 reason codes, the FR/NFR requirements, edge cases E1–E7 and assumptions A1–A4. The executable truth for the codes is `app/engine.js`; the acceptance cases that exercise them are `04` Annex ก.
 
 ---
 
@@ -20,6 +21,7 @@
 - **[ASSUMPTION A1 — System Boundary]:** Krungthai Bank's Paotang app remains the citizen-facing registration UI and EMV/G-Wallet clearing system; OTP's outsourced software acts as an **Eligibility Verification Service** (exposing an authenticated REST API and/or encrypted SFTP batch interface to Krungthai, plus an internal OTP Manual-Review Admin Console).
 - **[ASSUMPTION A2 — Eligible Population & Load]:** Veterans dataset contains **~200,000 records** (per DG brief). Total potential 60+ Thai rail riders in Bangkok/vicinity is assumed at **300,000 – 1,500,000 cumulative registrations**, with launch-week peaks of **50,000 – 150,000 checks/day** (peak **30 – 100 requests/second** if synchronous).
 - **[ASSUMPTION A3 — Entitlement Non-Stacking]:** Only Thai nationals (`สัญชาติไทย`) are eligible; 60+ and off-duty veterans (Classes 1–4) receive one non-stacking 50% privilege (`1 คน 1 สิทธิ`). Coverage of Class 1 veteran family cards is implemented as a **configurable rule flag** (`ALLOW_VETERAN_FAMILY_CLASS1 = true/false`, default `false` until OTP confirms).
+- **[ASSUMPTION A4 — Age Cut-off Date & Partial-DOB Default]:** Until the DG answers, the age-60 basis is the **registration day** (`registered_at`, `Asia/Bangkok`) — the day the citizen registers, not the travel day and not the Buddhist-Era birth year. A registry DOB of `00/00/<BE year>` counts as age 60 in the registration year, and any residual boundary case is routed to `REVIEW_PARTIAL_DOB_BOUNDARY`. Source question: `00-open-questions.md` Priority 5, question 8, bullet **ข** (เกณฑ์อายุ 60 ปีบริบูรณ์). If the DG instead chooses the travel day or the BE birth year, FR-03 and the engine's date logic change with it and acceptance cases TC-23 – TC-30 must be re-run. The dual-entitlement rule — one 50% right, no stacking — is A3, not part of this assumption.
 
 ---
 
@@ -34,7 +36,7 @@
 - **EN:** Verify against DOPA that the 13-digit CID exists, matches current legal first/last name, has active living status (not deceased/`ถึงแก่กรรม`), and holds Thai nationality (`สัญชาติไทย`) per DOPA's explicit nationality code rather than first-digit heuristics alone.
 
 ### FR-03: Age >= 60 Computation / การคำนวณอายุครบ 60 ปีบริบูรณ์
-- **TH:** ระบบต้องคำนวณอายุจากวันเดือนปีเกิดตามฐานข้อมูล DOPA เทียบกับ **วันที่ลงทะเบียน** (`registered_at` ตามเวลาประเทศไทย UTC+7) โดยต้องแปลงปี พ.ศ. เป็น ค.ศ. (`ค.ศ. = พ.ศ. - 543`) อย่างแม่นยำ และรองรับกรณีวันเกิดวันที่ 29 กุมภาพันธ์ รวมถึงกรณีทะเบียนราษฎรผู้สูงอายุระบุวันหรือเดือนเกิดเป็น `00` ตามนโยบายที่ สนข. กำหนด (ค่าเริ่มต้นที่แนะนำ: หากระบุ `00/00/พ.ศ.` ให้นับตามปีเกิดที่ครบ 60 ปีในปีที่ลงทะเบียน หรือส่งเข้าคิวตรวจสอบหากอยู่บนรอยต่อปี)
+- **TH:** ระบบต้องคำนวณอายุจากวันเดือนปีเกิดตามฐานข้อมูล DOPA เทียบกับ **วันที่ลงทะเบียน** (`registered_at` ตามเวลาประเทศไทย UTC+7) โดยต้องแปลงปี พ.ศ. เป็น ค.ศ. (`ค.ศ. = พ.ศ. - 543`) อย่างแม่นยำ และรองรับกรณีวันเกิดวันที่ 29 กุมภาพันธ์ รวมถึงกรณีทะเบียนราษฎรผู้สูงอายุระบุวันหรือเดือนเกิดเป็น `00` ตามนโยบายที่ สนข. กำหนด (ค่าเริ่มต้นที่แนะนำ: หากระบุ `00/00/พ.ศ.` ให้นับตามปีเกิดที่ครบ 60 ปีในปีที่ลงทะเบียน หรือส่งเข้าคิวตรวจสอบหากอยู่บนรอยต่อปี) *(สมมติฐาน A4 — ยังรอคำตอบจาก ผอ. ตาม `00` ข้อ 8 ข)*
 - **EN:** Compute exact age `>= 60` on `registered_at` (`Asia/Bangkok`) using authoritative DOPA DOB (never unverified user-typed DOB if DOPA differs). Deterministically convert Buddhist Era (`BE - 543 = CE`), handle Feb 29 birthdays (eligible on Feb 28 in non-leap years or Mar 1 per configured legal rule), and apply configurable rules for legacy partial DOPA DOBs (`00` day or `00` month).
 
 ### FR-04: Veteran Eligibility Verification (~200,000 Records) / การตรวจสอบสถานะทหารผ่านศึก
@@ -85,7 +87,7 @@
 | **E4** | **Expired physical national ID card vs. active civil registry status** (*บัตรประชาชนหมดอายุ แต่สถานะทะเบียนราษฎรปกติ / ผู้มีอายุ 70 ปีขึ้นไปบัตรตลอดชีพ*) | Eligibility depends on **Thai nationality, age/veteran status, and living civil-registry status**, NOT physical card expiry—especially as Thai citizens aged 70+ hold lifetime ID cards. Only if Paotang/DOPA requires Laser ID (`หลังบัตร`) check for anti-spoofing does card validity matter; otherwise active DOPA registry status governs. |
 | **E5** | **Veterans who are also aged 60+** (*ทหารผ่านศึกที่มีอายุ 60 ปีขึ้นไป*) | Evaluate fastest/lowest-cost rule first (if DOPA check already confirms Thai national >= 60, applicant immediately qualifies for the 50% fare discount without waiting on a slow WVO batch/manual check!). Log `PASS_DUAL_ELIGIBLE` if both checks run, and issue **one** non-stacking 50% privilege. |
 | **E6** | **Family members of veterans** (*ผู้ถือบัตรประจำตัวครอบครัวทหารผ่านศึก ชั้นที่ 1*) | Public OTP releases explicitly mention *ทหารผ่านศึกนอกประจำการ* (`https://www.otp.go.th/post/view/13799`), while WVO also issues Class 1 family cards (`https://thaiveterans.mod.go.th/`). System must separate `card_holder_type = VETERAN` vs `FAMILY_MEMBER` and enforce a configurable policy flag (`ALLOW_VETERAN_FAMILY_CLASS1`) without code changes. |
-| **E7** | **13-digit numbers of foreigners, stateless persons, and naturalized Thais** (*เลข 13 หลักขึ้นต้นด้วย 0, 6, 7, 8*) | Persons without Thai nationality (`0`, `6`, `7`, or non-Thai `8`) must receive `FAIL_NON_THAI_NATIONAL`. **Critical rule:** Persons granted Thai nationality after birth or delayed registration can also hold `8xxxxxxxxxxxx` or `5xxxxxxxxxxxx` CIDs! Never block by first digit alone—always evaluate DOPA's authoritative `nationality` field (`099` / `ไทย`). |
+| **E7** | **13-digit numbers of foreigners, stateless persons, and naturalized Thais** (*เลข 13 หลักขึ้นต้นด้วย 0, 6, 7, 8*) | Persons without Thai nationality (`0`, `6`, `7`, or non-Thai `8`) must receive `FAIL_NON_THAI_NATIONAL`. **Critical rule:** the first digit is a **hint, not a decision** — persons granted Thai nationality after birth or with delayed registration can also hold `8xxxxxxxxxxxx` or `5xxxxxxxxxxxx` CIDs, so never block by prefix alone: the decision is DOPA's authoritative `nationality` field (`099` / `ไทย`), never the prefix. |
 
 ---
 

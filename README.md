@@ -23,11 +23,30 @@
 
 ---
 
+## Fact Ownership — one source of truth per fact class
+
+Each fact class used to be restated across several documents with no owner, so the package gate could only catch cost drift. The table below names the document that owns each fact and the documents that may restate it. Where two disagree, the owner wins and the restatement is corrected. Every document also carries a one-line "facts owned here" note in its header.
+
+| Fact class | Owner (authoritative) | Restated in |
+|---|---|---|
+| Open questions Q1–Q9 and their verified public sources | `00-open-questions.md` | `07`, site, `app/data/briefing.json` |
+| The 15 reason codes, FR/NFR requirements, edge cases E1–E7, assumptions A1–A4 | `01-requirements.md` | `04` Annex ก, `05`, `app/engine.js` |
+| PDPA citations, the DOPA pathway, the zero-copy / key-custody recommendation | `02-legal-and-data-pathway.md` | `04` §5, `07`, site |
+| Option comparison, architecture, failure modes | `03-solution-options.md` | `00` matrix, site |
+| Milestones, the canonical calendar, SLA / RPO / RTO, the 40-case acceptance annex | `04-rfp-scope-th.md` | `03`, `05`, `06`, site |
+| Evaluation gates, the 100-point rubric, the team shape | `05-vendor-scorecard.md` | `04` (gates), site |
+| Every THB figure and every person-day | `06-cost-estimate.md` | `00` matrix, `07`, site, `app/data/briefing.json` |
+| The draft reply to the DG | `07-draft-reply-to-dg-th.md` | site |
+| Executable truth for the 15 reason codes | `app/engine.js` | `01`, `04` Annex ก, `app/engine.test.js` |
+| Every cost figure quoted anywhere in the package | `tools/cost_model.py` | `06`, `00`, `07`, site |
+
+---
+
 ## Briefing site and demo engine (`app/`)
 
 Node 26, no dependencies. Live at **https://otp.nonarkara.org** (a Cloudflare tunnel to this Mac; draft package, not sent to สนข.).
 
-Public deployment: launchd agent `org.nonarkara.otp` runs `server.js` with `PORT=4518 PUBLIC_HOST=otp.nonarkara.org`, and `com.cloudflare.tunnel.otp` runs the locally managed tunnel `otp` (`~/.cloudflared/otp.yml`). The demo keeps one shared in-memory world for every visitor: a reset by one visitor resets it for all, and it rebuilds after 5,000 audit entries.
+Public deployment: launchd agent `org.nonarkara.otp` runs `server.js` with `PORT=4518 PUBLIC_HOST=otp.nonarkara.org`, and `com.cloudflare.tunnel.otp` runs the locally managed tunnel `otp` (`~/.cloudflared/otp.yml`). Public visitors choose synthetic scenarios. Each tab has its own temporary case queue, audit trail and reset. Editable fixtures run on loopback. See [the release procedure](tools/RELEASE.md).
 
 ```bash
 cd app && npm start        # http://localhost:4517  (briefing at /, report at /report.html, demo at /demo.html)

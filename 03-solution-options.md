@@ -2,6 +2,7 @@
 
 > **Document status:** Draft prepared by Builder Agent — **Flagged for independent Reviewer Agent sign-off before final release** (builder != reviewer).  
 > **Date:** 3 December 2026 (3 ธันวาคม 2569)
+> **Facts owned here:** the option comparison, the architecture and the failure modes. The canonical calendar is `04` §3.1; person-days and THB are `06` §3–§4.
 
 ---
 
@@ -106,12 +107,12 @@ flowchart LR
 | **Resilience to Launch-Day Surge (15 Dec 2569)** | Vulnerable to upstream bottlenecks | **Highest** (decoupled queue) | **High** (local WVO lookup + DOPA circuit-breaker) |
 | **PDPA Privacy & Breach Exposure** | Low at rest; high live transit | Low if HMAC-only; risky if raw CSV kept | **Lowest** (HMAC-only WVO index; >=60 short-circuit) |
 | **Estimated Build Effort (Excl. 12m SLA)** | **66 – 94 days** *(+42–60d SLA)* | **30 – 42 days** *(+20–30d SLA)* | **46 – 66 days** *(+30–40d SLA; Lot A MVP: 24–30d)* |
-| **Time-to-Launch Feasibility** | **6 – 10+ weeks** *(misses Dec 2569)* | **2 – 3 weeks** *(fastest MVP)* | **2 – 3 weeks (Phase 1)** -> **5 – 7 weeks (Full)** |
+| **Time-to-Launch Feasibility** *(canonical calendar: `04` §3.1)* | **7 – 10 weeks** *(misses Dec 2569)* | **3 – 4 weeks** *(fastest MVP)* | **2 – 3 weeks (Phase 1)** -> **5 – 6 weeks (Full)** |
 | **Ongoing Running Cost** | High (2x live circuits + 24x7 SLA) | **Lowest** (scheduled worker) | **Low–Moderate** (lightweight API + `<50 MB` DB) |
 
 ---
 
 ## Recommended Staged Execution for OTP (Given the 15 Dec 2569 / 1 Jan 2570 Window)
 
-1. **Immediate (Week 1–2): Deploy Option 2 / Phase 1 Core of Option 3** inside GDCC or OTP servers—ingest WVO's ~200,000 eligible records as **keyed `HMAC-SHA256` rows** (`< 50 MB`, zero disability data), reconcile before the first **T+3 G-Wallet refund cycle** in January 2570, and ask Krungthai whether Paotang can pass its existing KYC-verified `age >= 60` + `Thai nationality` flag while OTP's direct DOPA Linkage permission is finalized.
-2. **Target State (Week 3–6): Complete Option 3 Hybrid**—turn on real-time `/v1/verify` mTLS API + OTP Manual-Review Console + automated WVO delta sync and PDPA retention purge jobs.
+1. **Phase 1 (Week 1–3): Deploy Option 2 / Phase 1 Core of Option 3** inside GDCC or OTP servers—ingest WVO's ~200,000 eligible records as **keyed `HMAC-SHA256` rows** (`< 50 MB`, zero disability data), reconcile before the first **T+3 G-Wallet refund cycle** in January 2570, and ask Krungthai whether Paotang can pass its existing KYC-verified `age >= 60` + `Thai nationality` flag while OTP's direct DOPA Linkage permission is finalized.
+2. **Target State (Week 4–6): Complete Option 3 Hybrid**—turn on real-time `/v1/verify` mTLS API + OTP Manual-Review Console + automated WVO delta sync and PDPA retention purge jobs.
