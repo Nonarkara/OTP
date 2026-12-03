@@ -49,7 +49,7 @@ ol.points li { margin-bottom: var(--s2); max-width: 65ch; }
 .fig figcaption b { font-family: var(--lat); font-weight: 600; margin-right: var(--s2); }
 .fig.wide { padding: var(--s3) 0 var(--s4); }
 .fig.wide > figcaption { max-width: none; }
-svg.diagram { display: block; width: 100%; min-width: 380px; /* fits the 393 px figure column at 1024 */ height: auto; font-family: var(--th); }
+svg.diagram { display: block; width: 100%; min-width: 400px; max-width: 480px; /* labels 13 px at 440 wide; the cap keeps them ~14 px (under h2) when a figure spans the row */ height: auto; font-family: var(--th); }
 svg.diagram text { font-size: 13px; fill: var(--ink); }
 svg.diagram text.s { fill: var(--muted); }
 svg.diagram text.mid { text-anchor: middle; }
@@ -195,5 +195,7 @@ table.team td, table.team th { overflow-wrap: anywhere; }
   .has-twin > .scroll-x { display: none; }
   .has-twin > .phone-fig { display: block; }
   svg.diagram.phone-fig { min-width: 0; }
+  .has-twin .fig-key { display: none; } /* the path list spells the key out */
 }
+@media (min-width: 861px) and (max-width: 1140px) { .rs-side.fig.has-twin { grid-column: 1 / -1; } } /* the 5-col side is under 440 px here, so 13 px labels would shrink */
 ol.flow.path li::before { content: ""; width: 10px; height: 10px; left: -6px; top: 8px; } /* a dot, not a counter: the numbers in the text are the diagram's step numbers, which the source line explains */
