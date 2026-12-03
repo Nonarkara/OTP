@@ -32,6 +32,8 @@ Independent review the same day (REVISE, 12 findings) → "Review pass" blocks i
 
 Re-check the same day (8 of 12 fixed, REVISE): the cost chart now lists Lot A, then options 1-2-3 like the tabs and table; the demo's task sentence is its 20 px lede and the audit log is a sub-head under the queue, with 1 px rules like the briefing; the scenario rows sit back on the column edge; the report masthead's right column runs bubble-at-top, actions-on-the-last-line; the wrapped yellow band uses cloned padding equal to half the line gap (measured: rects touch at 1024 and 390), so it reads as one ragged block with no empty yellow.
 
+Report figures on phone, 4 Dec: Figure 1 scrolled sideways at 390 and Figure 2's labels shrank to ~9 px. At ≤480 each now swaps for a twin built from the same words: Figure 1 becomes a numbered path (dot markers on a rule, so the diagram's own step numbers stay the only numbers), Figure 2 a 340-wide timeline whose labels measure 13.7 px inside the 358 px column. The wide SVG stays the only version on screen above 480 and in print (`.has-twin > .phone-fig { display: none }`). The desktop floor drops from 400 to 380 px so the 393 px figure column at 1024 no longer scrolls by 7 px.
+
 Signature (§12): the amber 500,000 THB ceiling line that runs through every cost row, the yellow numbered badge, and the 3px navy frame on panels.
 
 ## Grid

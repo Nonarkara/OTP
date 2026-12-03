@@ -49,7 +49,7 @@ ol.points li { margin-bottom: var(--s2); max-width: 65ch; }
 .fig figcaption b { font-family: var(--lat); font-weight: 600; margin-right: var(--s2); }
 .fig.wide { padding: var(--s3) 0 var(--s4); }
 .fig.wide > figcaption { max-width: none; }
-svg.diagram { display: block; width: 100%; min-width: 400px; height: auto; font-family: var(--th); }
+svg.diagram { display: block; width: 100%; min-width: 380px; /* fits the 393 px figure column at 1024 */ height: auto; font-family: var(--th); }
 svg.diagram text { font-size: 13px; fill: var(--ink); }
 svg.diagram text.s { fill: var(--muted); }
 svg.diagram text.mid { text-anchor: middle; }
@@ -155,11 +155,11 @@ table.team td, table.team th { overflow-wrap: anywhere; }
 
 @media print {
   h3 { line-height: 1.5; } /* Thai tone marks need the extra leading at 10pt */
-  .rs-side.fig:has(ol.flow), table.team { break-inside: avoid; }
+  .rs-side.fig:has(ol.flow:not(.path)), table.team { break-inside: avoid; }
 }
 @media print {
   /* Figure 4 spans the page, so neither column is left empty beside it */
-  .rs-side.fig:has(ol.flow) { column-span: all; margin-top: 3mm; break-inside: auto; } /* may break only after step 4: caption never leaves fewer than four steps */
+  .rs-side.fig:has(ol.flow:not(.path)) { column-span: all; margin-top: 3mm; break-inside: auto; } /* may break only after step 4: caption never leaves fewer than four steps */
   ol.flow li:nth-child(-n+3), ol.flow li:nth-child(n+5) { break-after: avoid; }
   ol.flow { border-left: 0; padding-left: 12px; } /* full width: each step is one line, and the list may break between steps */
   ol.flow li { border-left: 2px solid var(--ink); }
@@ -187,3 +187,13 @@ table.team td, table.team th { overflow-wrap: anywhere; }
 .rs > h2 { border-bottom-width: 1px; font-weight: 700; } /* review R2: section heads are the 3rd level, as on the briefing */
 /* Re-check: the right column was ~490 px of empty navy below the buttons. Bubble at the top, actions on the left column's last line. */
 @media (min-width: 861px) { .masthead .c5 { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; } }
+
+/* Figures 1 and 2 on phone (owner, 4 Dec): the 440-wide drawings either scrolled sideways (Fig 1) or shrank labels to ~9 px (Fig 2).
+   Below 481 px each shows its phone twin instead: Fig 1 as a numbered path, Fig 2 drawn 340 wide so labels stay 13 px. */
+.has-twin > .phone-fig { display: none; } /* scoped to outrank svg.diagram { display: block } */
+@media (max-width: 480px) {
+  .has-twin > .scroll-x { display: none; }
+  .has-twin > .phone-fig { display: block; }
+  svg.diagram.phone-fig { min-width: 0; }
+}
+ol.flow.path li::before { content: ""; width: 10px; height: 10px; left: -6px; top: 8px; } /* a dot, not a counter: the numbers in the text are the diagram's step numbers, which the source line explains */
