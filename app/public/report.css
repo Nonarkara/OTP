@@ -179,3 +179,9 @@ table.team td, table.team th { overflow-wrap: anywhere; }
 /* Audit 4 Dec: figure 2 scales to the phone column (no sideways scroll); the short facts list stays in one column in print */
 @media (max-width: 860px) { .rs[aria-labelledby="s4"] svg.diagram { min-width: 0; } .rs[aria-labelledby="s4"] .fig .scroll-x + .src::before { content: none; } }
 @media print { dl.facts { break-inside: avoid; } }
+/* Review pass 4 Dec: the masthead's right column was 186 px of empty navy above a 72 px figure. Start it at the top, figure 120 px. */
+.masthead .grid { align-items: start; }
+.masthead .say { grid-template-columns: 120px minmax(0, 1fr); }
+/* Phone: the masthead filled the first screen; the bubble restates the summary that follows, so it goes. */
+@media (max-width: 480px) { .masthead .say { display: none; } }
+.rs > h2 { border-bottom-width: 1px; font-weight: 700; } /* review R2: section heads are the 3rd level, as on the briefing */

@@ -410,3 +410,32 @@ img.art-slot { display: block; height: auto; padding: 0; border: 0; background: 
 /* Demo: the outage toggle and reset are dense controls on one 32 px row, not a 44 px box floating under the submit. */
 .actions:has(.switch) { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s2); }
 .actions .btn.small { min-height: 32px; height: 32px; }
+/* Review pass 4 Dec (independent reviewer, REVISE). */
+/* R1 the price is the 2nd thing on the page: 36 px over 20 px dates (1.8x), one line. */
+.fact.win .price { font-size: 36px; white-space: nowrap; }
+.fact b { font-size: 20px; }
+/* R3 strip: facts start on one top line; below 1100 px the actions take their own row so the price never wraps. */
+.hero-strip { align-items: start; }
+@media (max-width: 1100px) { .hero-strip { grid-template-columns: max-content max-content minmax(0, 1fr); } .hero-strip .actions { grid-column: 1 / -1; } }
+/* R2 section heads are the 3rd level: 24/700 on a 1 px rule, 32 px badge. The 3 px frame stays on panels and the hero. */
+.sec h2 { font-size: 24px; font-weight: 700; border-bottom-width: 1px; }
+.no { width: 32px; height: 32px; font-size: 16px; }
+/* R6 step numbers inside panels are plain numerals, so the section badge is the only yellow "1". */
+.panel .badge { width: auto; height: auto; background: none; border: 0; font-size: 18px; }
+/* R4 §2 steps: a coloured top rule, not a framed card around one line. */
+.model-flow li { background: none; border: 0; border-top: 3px solid var(--option-color, var(--navy)); padding: var(--s2) 0 0; }
+/* R12 the yellow band is one block, not two slabs when it wraps. */
+.hero h1 .band { display: inline-block; max-width: 100%; }
+/* R7 demo: the picked scenario is marked by an ink rule and weight, not a solid fill that outshouts the outcome. */
+.chip { padding: var(--s1) var(--s2); }
+.chip[aria-pressed="true"] { background: none; box-shadow: inset 3px 0 var(--navy); font-weight: 600; }
+.switch { padding-left: 0; }
+@media (max-width: 860px) { .sec h2 { font-size: 20px; } .no { width: 28px; height: 28px; font-size: 15px; } }
+@media (max-width: 480px) {
+  .fact.win .price { font-size: 26px; }
+  .fact b { font-size: 18px; }
+  /* R1 phone: the hero bubble restated the yellow band; dropping the hero figure here lifts the price ~170 px toward the fold. The narrator still speaks in §3. */
+  .hero-art { display: none; }
+}
+.panel .badge { display: inline; line-height: inherit; } /* plain numeral: no 1.0 line box for Thai marks to spill from (SP-12) */
+.switch { padding-left: 12px; margin-left: -12px; } /* box sits on the column edge; the 44 px hit area extends into the gutter (AX-02) */
