@@ -62,4 +62,7 @@ async function draft() {
   $('sources').innerHTML = b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('');
   await draft();
   document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
-})();
+})().catch(() => {
+  // the page's numbers all come from briefing.json; without it, say so instead of loading forever
+  $('chart').innerHTML = '<p class="empty">โหลดข้อมูลไม่สำเร็จ <a class="btn sm ghost" href="">ลองใหม่</a></p>';
+});

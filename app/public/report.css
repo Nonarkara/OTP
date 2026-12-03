@@ -65,7 +65,7 @@ ol.flow li > span { display: inline; font-size: 16px; font-weight: 500; margin-r
 .fig .hint { display: none; font-size: 13px; color: var(--muted); margin: var(--s1) 0 0; }
 .rs.even .rs-body, .rs.even .rs-side { grid-column: span 6; }
 @media (min-width: 861px) { .rs.even ul.plain { columns: 2; column-gap: var(--s5); } .rs.even ul.plain li { break-inside: avoid; } }
-ol.flow b { display: inline-block; font-weight: 500; margin: 0 var(--s3) 2px 0; color: var(--muted); }
+ol.flow b { display: inline-block; font-weight: 500; margin: 0 var(--s3) var(--s1) 0; color: var(--muted); }
 ol.flow b.pass { color: var(--pass); }
 ol.flow li:last-child { padding-bottom: 0; }
 
@@ -81,7 +81,10 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
   .rs-body, .rs-side { grid-column: 1 / -1; }
   .rs { padding-top: var(--s6); }
   .keyfacts dd { font-size: 16px; }
-  svg.diagram { min-width: 0; } /* whole drawing at ~0.8 scale; the section prose states the same flow */
+  .rs h2 .no { font-size: 16px; }
+  .masthead { padding: var(--s4) 0; }
+  .masthead .dek { font-size: 13px; }
+  .masthead .actions a.ghost { display: none; } /* the bar's "สรุป" link already goes back; one action keeps the answer on the first screen */
 }
 
 /* ---------- Print: A4, two columns ---------- */
@@ -134,4 +137,15 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
 @media print {
   h3 { line-height: 1.5; } /* Thai tone marks need the extra leading at 10pt */
   .rs-side.fig:has(ol.flow), table.team { break-inside: avoid; }
+}
+@media print {
+  /* Figure 4 spans the page as two columns of steps, so neither column is left empty beside it */
+  .rs-side.fig:has(ol.flow) { column-span: all; margin-top: 3mm; }
+  ol.flow { columns: 2; column-gap: 8mm; border-left: 0; }
+  ol.flow li { border-left: 2px solid var(--ink); }
+  dl.facts + .src { break-before: avoid; }
+}
+@media print {
+  .src { break-inside: avoid; }   /* a source note never leaves one line behind in another column */
+  .rs.s9 { break-inside: avoid; } /* five short limits read as one block */
 }

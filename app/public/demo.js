@@ -44,8 +44,8 @@ async function refresh() {
       <p class="case-head"><span class="code">${esc(c.case_id)}</span><span class="code">${esc(c.cid_masked)}</span><b class="st-${esc(c.status)}">${esc(c.status)}</b>${c.final_reason ? `<span class="code">${esc(c.final_reason)}</span>` : ''}</p>
       <p class="code">${esc(c.reason_code)}${c.registry_finding ? ` <span class="muted">· ทะเบียน: ${esc(c.registry_finding)}</span>` : ''}</p>
       ${c.status === 'OPEN' ? `<div class="actions tight">
-        ${c.approve_as ? `<button class="btn sm" data-case="${esc(c.case_id)}" data-d="APPROVE" data-code="${esc(c.approve_as)}">อนุมัติเป็น ${c.approve_as === 'PASS_VETERAN' ? 'ทหารผ่านศึก' : '60+'}</button>` : ''}
-        <select aria-label="เหตุผลที่ไม่อนุมัติ" data-for="${esc(c.case_id)}" class="sm">${fails.map((f) => `<option${f === c.registry_finding ? ' selected' : ''}>${f}</option>`).join('')}</select>
+        ${c.approve_as ? `<button class="btn sm ghost" data-case="${esc(c.case_id)}" data-d="APPROVE" data-code="${esc(c.approve_as)}">อนุมัติเป็น ${c.approve_as === 'PASS_VETERAN' ? 'ทหารผ่านศึก' : '60+'}</button>` : ''}
+        <select aria-label="เหตุผลที่ไม่อนุมัติ" data-for="${esc(c.case_id)}" class="sm"><option value=""${c.registry_finding ? '' : ' selected'}>เลือกเหตุผลที่ไม่อนุมัติ</option>${fails.map((f) => `<option${f === c.registry_finding ? ' selected' : ''}>${f}</option>`).join('')}</select>
         <button class="btn sm ghost" data-case="${esc(c.case_id)}" data-d="REJECT">ไม่อนุมัติ</button></div>` : ''}</li>`).join('')
     : '<li class="muted">ยังไม่มีเคส</li>';
   $('chain').textContent = aud.chain.ok
@@ -72,6 +72,7 @@ $('reviews').onclick = async (ev) => {
   const b = ev.target.closest('button[data-case]');
   if (!b) return;
   const code = b.dataset.d === 'APPROVE' ? b.dataset.code : document.querySelector(`select[data-for="${b.dataset.case}"]`).value;
+  if (!code) { document.querySelector(`select[data-for="${b.dataset.case}"]`).focus(); return; }
   try { await api(`/api/review/${b.dataset.case}`, { decision: b.dataset.d, reason_code: code }); }
   catch (e) { $('outcome').innerHTML = `<p class="empty">ตรวจเคสไม่สำเร็จ: ${esc(e.message)}</p>`; }
   refresh();

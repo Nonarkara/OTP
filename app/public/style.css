@@ -11,19 +11,19 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--th); }
 a { color: inherit; text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--amber-ink); outline-offset: 2px; }
-.field :focus-visible { outline-color: var(--amber-lit); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.field :focus-visible { outline-color: var(--paper); }
 h1, h2, h3 { font-weight: 500; line-height: 1.3; margin: 0; }
 p { margin: 0 0 var(--s3); max-width: 65ch; }
 .en { font-family: var(--lat); color: var(--muted); }
 .num, .code { font-family: var(--lat); font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
-.src { font-size: 13px; line-height: 1.5; color: var(--muted); margin: var(--s2) 0 0; max-width: 90ch; }
+.src { font-size: 13px; line-height: 1.5; color: var(--muted); margin: var(--s2) 0 0; max-width: 65ch; }
 
 /* Chrome: one line, 48px (5.3% of 900) */
 .bar { position: sticky; top: 0; z-index: 2; display: flex; gap: var(--s4); align-items: center; height: 48px; padding: 0 var(--s4); background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 13px; }
 .bar b, .bar h1.bar-t { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar nav { margin-left: auto; display: flex; }
+.bar nav { margin-left: auto; display: flex; gap: var(--s1); }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); text-decoration: none; white-space: nowrap; }
 .bar nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
 
@@ -74,7 +74,7 @@ h1, h2 { text-wrap: balance; }
 .rc-group { padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); }
 .rc-name { font-size: 16px; font-weight: 500; margin: 0 0 var(--s1); max-width: none; }
 .rc-name .rec { font-size: 13px; font-weight: 600; color: var(--amber-ink); margin-left: var(--s2); }
-.rc-name .meta { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: var(--s2); }
+.rc-name .meta { white-space: nowrap; display: inline-block; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: var(--s2); }
 .rc-group.is-rec { border-left: 3px solid var(--amber); padding-left: var(--s3); margin-left: calc(-1 * var(--s3) - 3px); }
 .rc-row { min-height: 24px; }
 .rc-row .k { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -89,7 +89,7 @@ h1, h2 { text-wrap: balance; }
 .rc-row .v { font: 400 13px/1.3 var(--lat); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rc-row .v em { font-style: normal; font-family: var(--th); margin-left: var(--s2); color: var(--muted); }
 .rc-row .v em.thin { color: var(--amber-ink); font-weight: 600; }
-.rc-key { font-size: 13px; color: var(--muted); margin: var(--s3) 0 0; max-width: none; }
+.rc-key { font-size: 13px; color: var(--muted); margin: var(--s3) 0 0; max-width: 65ch; }
 .rc-key b { font: 600 13px var(--lat); color: var(--ink); }
 
 /* ---------- Briefing sections ---------- */
@@ -120,15 +120,20 @@ ul.plain .id { display: inline-block; min-width: 40px; font: 500 13px var(--lat)
 .console h2 { margin-bottom: var(--s3); }
 .console h3 { margin-top: var(--s5); }
 .console h2.gap { margin-top: var(--s6); }
-.note { font-size: 13px; color: var(--muted); max-width: 90ch; margin: var(--s4) 0 0; }
+.note { font-size: 13px; color: var(--muted); max-width: 65ch; margin: var(--s4) 0 0; }
 form.reg { display: grid; gap: var(--s3); }
 label { display: grid; gap: var(--s1); font-size: 13px; color: var(--muted); }
-input, select { font: 400 16px var(--th); color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 0; height: 44px; padding: 0 var(--s3); width: 100%; }
+input, select { font: 400 16px var(--th); color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 0; height: 44px; padding: 0 var(--s3); width: 100%; min-width: 0; }
 input.num { font-family: var(--lat); letter-spacing: 0.04em; }
-.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: var(--s3); row-gap: 0; }
+/* paired fields: label text, input and note each share one row track, so the two inputs always sit level */
+.row2 > label { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--s1); align-items: end; }
+.row2 > label > input, .row2 > label > select { align-self: start; }
+.chips-head { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; margin: var(--s4) 0 var(--s2); }
+.chips-head h3 { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .chip { min-height: 32px; padding: var(--s1) var(--s3); border: 1px solid var(--rule); background: #fff; font: 400 13px var(--th); color: var(--ink); cursor: pointer; text-align: left; }
-.chip[aria-pressed="true"] { border-color: var(--ink); border-bottom: 3px solid var(--amber); }
+.chip[aria-pressed="true"] { border-color: var(--ink); border-bottom: 3px solid var(--ink); }
 .switch { display: flex; gap: var(--s2); align-items: center; color: var(--ink); font-size: 13px; }
 .switch input { width: 20px; height: 20px; }
 .outcome { padding-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
@@ -138,7 +143,7 @@ input.num { font-family: var(--lat); letter-spacing: 0.04em; }
 .outcome p { margin: var(--s1) 0 0; }
 .empty { color: var(--muted); }
 ol.trace { margin: var(--s3) 0 0; padding: 0 0 0 var(--s5); font-size: 13px; }
-ol.trace li { padding: 2px 0; }
+ol.trace li { padding: var(--s1) 0; }
 ol.trace .t { color: var(--muted); font-family: var(--lat); font-variant-numeric: tabular-nums; }
 table.log .code { white-space: nowrap; }
 ol.cases { list-style: none; margin: 0; padding: 0; font-size: 13px; }
@@ -151,11 +156,19 @@ ol.cases .actions { margin-top: var(--s2); }
 select.sm { height: 32px; width: auto; font-size: 13px; padding: 0 var(--s2); }
 
 /* Demo on desktop: the two growing lists scroll inside their own panels, so the console stays one screen */
-@media (min-width: 861px) { .log-wrap { max-height: 18rem; overflow-y: auto; } }
-.console input[name=cid] { max-width: 20ch; } .console input[type=date], .console input[name=dob] { max-width: 16ch; }
+/* Desktop console. 861–1199: form | result, with queue and log under the result. 1200+: form | result | queue and log, one screen at 1280x800. */
+@media (min-width: 861px) { .console > section:first-child { grid-row: span 2; } .console > section:nth-child(3) { grid-column: 2; } }
+@media (min-width: 1200px) {
+  .console { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); }
+  .console > section:first-child { grid-row: auto; } .console > section:nth-child(3) { grid-column: 3; }
+  .console > section:nth-child(3) > h2:first-child { margin-top: 0; }
+  .console { padding-bottom: var(--s4); }
+}
+@media (min-width: 861px) { .log-wrap { max-height: 12rem; overflow-y: auto; } ol.cases { max-height: 16rem; overflow-y: auto; } .chips { max-height: 10rem; overflow-y: auto; } .console { padding-bottom: var(--s5); } }
+.console input[type=date], .console input[name=dob] { max-width: 100%; }
 .draft p, .draft li { max-width: 65ch; } .src { max-width: 90ch; }
 details summary { cursor: pointer; font-weight: 500; min-height: 32px; }
-.reg-be { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.reg-be { display: block; font-size: 13px; color: var(--muted); margin-top: var(--s1); }
 
 /* ---------- Phone and narrow tablet ---------- */
 @media (max-width: 860px) {
@@ -167,11 +180,11 @@ details summary { cursor: pointer; font-weight: 500; min-height: 32px; }
   .aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: var(--s3); }
   .console { grid-template-columns: minmax(0, 1fr); }
   .bar .sub { display: none; }
-  /* chart: label and value share the first line, the bar takes the full width below */
+  /* chart: letter and value share the first line, the bar takes the full width below, on the axis's own x-range */
   .rc-axis { grid-template-columns: minmax(0, 1fr); }
   .rc-axis > span:first-child { display: none; }
   .rc-axis .ticks { grid-column: 1; }
-  .rc-row { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "k v" "k t"; column-gap: var(--s3); row-gap: 4px; padding: 4px 0; }
+  .rc-row { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "k v" "t t"; column-gap: var(--s3); row-gap: 4px; padding: 4px 0; }
   .rc-track::after { top: -3px; bottom: -3px; }
   .rc-row .k { grid-area: k; } .rc-row .k .nm { display: none; } .rc-row .v { grid-area: v; justify-self: end; } .rc-row .rc-track { grid-area: t; }
 }
@@ -185,5 +198,16 @@ p, li { text-wrap: pretty; }
 h2 .en, h3 .en { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* list links are tap targets: 32px dense rows (MSH dense-control rule) */
-ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: 6px 0; }
-@media (max-width: 860px) { h2, .rs h2 .no { font-size: 20px; } }
+ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--s1) 0; }
+/* phone hierarchy on the 13/16/24 scale: h1 24, h2 16/600 (1.5x step), h3 13/600 */
+@media (max-width: 860px) {
+  h2 { font-size: 16px; font-weight: 600; } h3 { font-size: 13px; }
+  .bar b, .bar h1.bar-t { white-space: normal; line-height: 1.3; }
+  .lead { padding: var(--s4) 0 var(--s5); }
+}
+@media (max-width: 360px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
+/* below 480 the diagrams keep their drawn size (13px labels) and scroll sideways; the note under each says so */
+@media (max-width: 480px) {
+  svg.diagram { min-width: 440px; }
+  .fig .scroll-x + .src::before { content: "เลื่อนภาพไปทางขวาเพื่อดูทั้งหมด · "; color: var(--ink); }
+}

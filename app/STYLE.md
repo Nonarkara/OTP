@@ -40,7 +40,7 @@ Roles:  --paper #f6f4ef ground · --ink #161616 text · --muted #565656 secondar
         --field #17263d companion: one bounded field per surface (briefing answer band, report masthead). Never a button, link, focus ring or status.
         --pass #1d6b3a · --fail #a12622 status, demo only, always paired with a word. MANUAL_REVIEW uses ink plus its word.
 Budget: paper+ink ~85%, field ~10%, amber <3%, status only where a result exists.
-Amber's jobs: (1) the 500,000 THB ceiling and margins under 2% of it; (2) the recommended option. Nothing else is amber.
+Amber's jobs: (1) the 500,000 THB ceiling and margins under 2% of it; (2) the recommended option. Nothing else is amber. Focus rings are ink on paper and paper on the field; a pressed chip is marked in ink.
 ```
 
 Contrast (WCAG, measured with the relative-luminance formula):
