@@ -17,19 +17,17 @@
   <!-- Entry: the answer (h1, left 7). Exit: its reasons and the two actions (right 5). The heavy rule closes the lead. -->
   <section class="lead" aria-labelledby="answer">
     <div class="wrap grid">
-      <div class="c7">
-        <h1 id="answer">เริ่มตรวจสิทธิ์เป็นรอบ</h1>
+      <div class="c7 decision">
+        <div class="decision-copy"><h1 id="answer">เริ่มตรวจสิทธิ์เป็นรอบ</h1>
         <p class="lead-condition">รับลงทะเบียนก่อนและตรวจให้เสร็จก่อนคืนเงิน หากส่วนลดจ่ายเป็นเงินคืน</p>
-        <figure class="dg-brief">
-          <figcaption><b>โจทย์จาก ผอ. สนข.</b> ขอทีมช่วยทำระบบตรวจสิทธิ์ผู้สูงอายุและทหารผ่านศึกสำหรับตั๋วร่วม 17–45</figcaption>
-          <img src="/media/dg-manga.webp" width="440" height="403" alt="ภาพวาดมังงะของผู้อำนวยการ สนข. จากภาพอ้างอิง">
-        </figure>
+        <p class="decision-question">โจทย์จาก ผอ. สนข. · หาทีมทำระบบตรวจสิทธิ์ 60 ปีขึ้นไปและทหารผ่านศึก</p></div>
+        <img class="dg-portrait" src="/media/dg-manga.webp" width="440" height="403" alt="ภาพวาดมังงะของผู้อำนวยการ สนข.">
       </div>
-      <div class="c5">
+      <div class="c5 decision-budget">
         <div id="lead-cost"></div>
         <div class="actions">
-          <a class="btn" href="/report.html">อ่านรายงานฉบับเต็ม</a>
-          <a class="btn ghost" href="#reply">ร่างข้อความถึง ผอ.</a>
+          <a class="btn" href="#h-opt">เทียบวิธีสร้างระบบ</a>
+          <a class="btn ghost" href="/demo.html">ทดลองตรวจสิทธิ์</a>
         </div>
       </div>
     </div>
@@ -37,14 +35,14 @@
 
   <div class="wrap">
     <p class="dateline" id="kicker"></p>
-    <section class="sec" aria-labelledby="h-path">
+    <section class="sec how-it-works" aria-labelledby="h-path">
       <div class="grid">
         <div class="c7">
           <h2 id="h-path">ใครตรวจอะไร ใครคืนเงิน</h2>
           <figure class="eligibility">
             <div class="eligibility-step">
-              <b>ผู้โดยสารลงทะเบียนผ่านเป๋าตัง</b>
-              <span>กรุงไทยส่งคำขอตามช่องทางที่ตกลงกับ สนข.</span>
+              <b>ลงทะเบียนในเป๋าตัง</b>
+              <span>กรุงไทยส่งคำขอให้ สนข. ตามช่องทางที่ตกลงกัน</span>
             </div>
             <span class="eligibility-arrow" aria-hidden="true">↓</span>
             <div class="eligibility-checks">
@@ -53,12 +51,11 @@
             </div>
             <span class="eligibility-arrow" aria-hidden="true">↓</span>
             <div class="eligibility-step">
-              <b>สนข. ตรวจสิทธิ์และส่งผลให้กรุงไทย</b>
-              <span>เจ้าหน้าที่รับเคสที่ข้อมูลไม่ชัดเจน กรุงไทยจัดการคืนเงินเมื่อได้ผลยืนยัน</span>
+              <b>สนข. ส่งผลให้กรุงไทย</b>
+              <span>เจ้าหน้าที่ตรวจเคสก้ำกึ่ง กรุงไทยจัดการคืนเงิน</span>
             </div>
             <figcaption class="src">ภาพขั้นตอนที่เสนอ ช่องทางส่งคำขอและข้อมูลที่ใช้ตรวจยังรอหน่วยงานยืนยัน</figcaption>
           </figure>
-          <p class="actions"><a class="btn ghost" href="/demo.html">ลองตรวจสิทธิ์จากข้อมูลสมมติ</a></p>
         </div>
         <div class="c5 hiring">
           <h2>จ้างทีมแบบไหน</h2>
@@ -72,6 +69,21 @@
         </div>
       </div>
       <details class="path-detail"><summary>เมื่อไรจึงเปลี่ยนจากตรวจเป็นรอบเป็นตรวจทันที</summary><p id="answer-th"></p></details>
+    </section>
+    <section class="sec" aria-labelledby="h-opt">
+      <h2 id="h-opt">ระบบตรวจสิทธิ์สร้างได้สามแบบ</h2>
+      <form id="system-model" class="system-model">
+        <fieldset class="model-choice">
+          <legend>เลือกวิธีเพื่อดูขั้นตอน</legend>
+          <label class="option2"><input type="radio" name="method" value="option2" checked> ตรวจเป็นรอบ</label>
+          <label class="option3"><input type="radio" name="method" value="option3"> ตรวจผสม</label>
+          <label class="option1"><input type="radio" name="method" value="option1"> ตรวจทันที</label>
+        </fieldset>
+        <div class="model-result" id="model-result" aria-live="polite"></div>
+      </form>
+      <div class="scroll-x" role="region" aria-label="ตารางเทียบทั้งสามวิธี" tabindex="0"><table class="t compare" id="compare"></table></div>
+      <p class="src phone-only">เลื่อนตารางไปทางขวาเพื่อดูทุกทางเลือก</p>
+      <p class="src" id="compare-src"></p>
     </section>
     <section class="sec" aria-labelledby="h-cost">
       <h2 id="h-cost">ราคาแต่ละทางเลือกเทียบกับ 500,000 บาท</h2>
@@ -94,32 +106,10 @@
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="h-opt">
-      <h2 id="h-opt">เทียบ 3 ทางเลือก</h2>
-      <div class="scroll-x"><table class="t compare" id="compare"></table></div>
-      <p class="src phone-only">เลื่อนตารางไปทางขวาเพื่อดูทุกทางเลือก</p>
-      <p class="src" id="compare-src"></p>
-    </section>
-
     <section class="sec" aria-labelledby="h-q">
       <h2 id="h-q">คำถามที่ต้องได้คำตอบก่อนตั้งราคา</h2>
       <div class="scroll-x"><table class="t" id="questions"></table></div>
       <p class="src" id="questions-src"></p>
-    </section>
-
-    <section class="sec" id="reply" aria-labelledby="h-reply">
-      <div class="grid">
-        <div class="c7">
-          <h2 id="h-reply">ร่างข้อความถึง ผอ. สนข.</h2>
-          <details class="fold" id="draft-fold" open><summary>ข้อความเต็ม</summary><div class="draft" id="draft">กำลังโหลด…</div></details>
-        </div>
-        <aside class="c5 aside sticky" aria-labelledby="h-notes">
-          <div class="draft-head"><button class="btn sm" id="copy" type="button">คัดลอกข้อความ</button><span class="muted" id="copy-state" aria-live="polite"></span></div>
-          <h3 id="h-notes">หมายเหตุสำหรับ ดร.นน</h3>
-          <div id="notes"></div>
-          <p><a class="btn sm ghost" href="/docs/07-draft-reply-to-dg-th.md">ต้นฉบับ 07</a></p>
-        </aside>
-      </div>
     </section>
 
     <section class="sec" aria-labelledby="h-audit">
