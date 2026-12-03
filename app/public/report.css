@@ -122,7 +122,7 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
   .rs.s9 ul.plain { columns: auto; }
   .rs.s1 ol.points, .keyfacts { display: block; } .keyfacts div { display: inline-block; margin-right: 6mm; }
   .fig.wide > .src { break-before: avoid; } /* figure 1's source stays under its last row */
-  dl.facts { break-inside: avoid; }
+  dl.facts dt { break-after: avoid; } dl.facts dd { break-inside: avoid; } /* rows may balance across both columns */
   .rc-group.is-rec { margin-left: 0; }
   table.t td.q { font-size: 9pt; }
   h2, h3, figcaption { break-after: avoid; break-inside: avoid; }
@@ -140,11 +140,19 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
 }
 @media print {
   /* Figure 4 spans the page, so neither column is left empty beside it */
-  .rs-side.fig:has(ol.flow) { column-span: all; margin-top: 3mm; break-inside: auto; }
+  .rs-side.fig:has(ol.flow) { column-span: all; margin-top: 3mm; break-inside: avoid; } /* seven one-line steps: small enough to keep whole */
   ol.flow { border-left: 0; padding-left: 12px; } /* full width: each step is one line, and the list may break between steps */
   ol.flow li { border-left: 2px solid var(--ink); }
   dl.facts + .src { break-before: avoid; }
 }
 @media print {
   .src { break-inside: avoid; }   /* a source note never leaves one line behind in another column */
+}
+/* smallest phones: the title steps down so the answer and the print action stay on the first screen */
+@media (max-width: 360px) { .masthead h1 { font-size: 24px; } }
+@media print {
+  /* Figure 2 is the last thing in its section: alone it left a blank column, so it spans the page as drawing | caption and note */
+  .rs[aria-labelledby="s4"] > .rs-side.fig { column-span: all; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; align-items: start; margin-top: 3mm; }
+  .rs[aria-labelledby="s4"] > .rs-side.fig > .scroll-x { grid-column: 1; grid-row: 1 / span 2; }
+  .rs[aria-labelledby="s4"] > .rs-side.fig > figcaption, .rs[aria-labelledby="s4"] > .rs-side.fig > .src { grid-column: 2; }
 }

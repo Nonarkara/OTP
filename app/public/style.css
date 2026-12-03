@@ -207,7 +207,7 @@ ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--
 /* phone hierarchy: h1 32, h2 20/600, h3 16/600 over 16px body (scale on phone 13/16/20/32, see STYLE) */
 @media (max-width: 860px) {
   .lead h1 { font-size: 32px; } h2 { font-size: 20px; font-weight: 600; } h3 { font-size: 16px; }
-  .bar b, .bar h1.bar-t { white-space: normal; line-height: 1.3; }
+  .bar h1.bar-t { white-space: normal; line-height: 1.3; }
   .lead { padding: var(--s4) 0 var(--s5); }
 }
 @media (max-width: 360px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
@@ -217,6 +217,6 @@ ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--
   .fig .scroll-x + .src::before { content: "เลื่อนภาพไปทางขวาเพื่อดูทั้งหมด · "; color: var(--ink); }
 }
 .count { font: 400 13px var(--lat); color: var(--muted); margin-left: var(--s2); }
-.load-err { max-width: none; padding-top: var(--s3); padding-bottom: var(--s3); color: var(--fail); font-weight: 500; }
+.load-err { max-width: none; padding-top: var(--s3); padding-bottom: var(--s3); font-weight: 500; border-bottom: 1px solid var(--ink); }
 .phone-only { display: none; }
 @media (max-width: 860px) { .phone-only { display: block; } }
