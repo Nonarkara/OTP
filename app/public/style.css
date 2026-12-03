@@ -288,7 +288,7 @@ h1 { line-height: 1.4; }
 .model-choice legend { padding: 0 0 var(--s1); font-size: 13px; }
 .model-choice label { display: inline-flex; gap: var(--s2); align-items: center; min-height: 36px; padding: 0 var(--s2); border-bottom: 2px solid var(--option-color); color: var(--ink); cursor: pointer; }
 .model-choice label:has(:checked) { background: color-mix(in srgb, var(--option-color) 17%, var(--paper)); font-weight: 600; }
-.model-choice input { accent-color: var(--ink); }
+.model-choice input { width: 16px; height: 16px; flex: none; margin: 0; padding: 0; accent-color: var(--ink); }
 .model-result { margin-bottom: var(--s3); }
 .model-result .option3 { color: var(--ink); }
 .model-flow, .model-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin: 0; }
@@ -301,6 +301,10 @@ h1 { line-height: 1.4; }
 .eligibility-checks b { overflow-wrap: anywhere; }
 @media (max-width: 650px) {
   .model-flow, .model-facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .briefing .bar { position: static; }
+  .briefing [id] { scroll-margin-top: var(--s2); }
 }
 @media (max-width: 390px) {
   .decision-copy { display: contents; }
