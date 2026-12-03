@@ -140,7 +140,8 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
 }
 @media print {
   /* Figure 4 spans the page, so neither column is left empty beside it */
-  .rs-side.fig:has(ol.flow) { column-span: all; margin-top: 3mm; break-inside: avoid; } /* seven one-line steps: small enough to keep whole */
+  .rs-side.fig:has(ol.flow) { column-span: all; margin-top: 3mm; break-inside: auto; } /* may break only after step 4: caption never leaves fewer than four steps */
+  ol.flow li:nth-child(-n+3), ol.flow li:nth-child(n+5) { break-after: avoid; }
   ol.flow { border-left: 0; padding-left: 12px; } /* full width: each step is one line, and the list may break between steps */
   ol.flow li { border-left: 2px solid var(--ink); }
   dl.facts + .src { break-before: avoid; }
@@ -152,7 +153,7 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
 @media (max-width: 360px) { .masthead h1 { font-size: 24px; } }
 @media print {
   /* Figure 2 is the last thing in its section: alone it left a blank column, so it spans the page as drawing | caption and note */
-  .rs[aria-labelledby="s4"] > .rs-side.fig { column-span: all; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; align-items: start; margin-top: 3mm; }
+  .rs[aria-labelledby="s4"] > .rs-side.fig { column-span: all; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 8mm; align-items: start; margin-top: 3mm; }
   .rs[aria-labelledby="s4"] > .rs-side.fig > .scroll-x { grid-column: 1; grid-row: 1 / span 2; }
   .rs[aria-labelledby="s4"] > .rs-side.fig > figcaption, .rs[aria-labelledby="s4"] > .rs-side.fig > .src { grid-column: 2; }
 }

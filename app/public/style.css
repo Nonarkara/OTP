@@ -220,3 +220,4 @@ ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--
 .load-err { max-width: none; padding-top: var(--s3); padding-bottom: var(--s3); font-weight: 500; border-bottom: 1px solid var(--ink); }
 .phone-only { display: none; }
 @media (max-width: 860px) { .phone-only { display: block; } }
+@media (max-width: 360px) { .bar { gap: var(--s2); padding: 0 var(--s3); } }
