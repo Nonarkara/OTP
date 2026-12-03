@@ -15,15 +15,16 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = resolve(HERE, '..');
 const b = JSON.parse(readFileSync(new URL('data/briefing.json', import.meta.url), 'utf8'));
 
-// The record is a sibling of the package, named by the citation the site shows.
-const RECORD = process.env.OTP_AUDIT_RECORD || resolve(PKG, '..', basename(b.audit.src));
+// The record now lives inside the package, and the site cites it at a URL a reader
+// can open — so the citation, the check and the file cannot drift apart.
+const RECORD = process.env.OTP_AUDIT_RECORD || resolve(PKG, basename(b.audit.src));
 
 /** The record's §2 ledger table: | ID | Status | Finding | */
 function recordLedger(md) {
   const section = md.slice(md.indexOf('\n## 2.'), md.indexOf('\n## 3.'));
   const rows = [];
   for (const line of section.split('\n')) {
-    const m = /^\|\s*([A-Z]\d+[a-z]?)\s*\|\s*(fixed|open|withdrawn)\s*\|\s*(.+?)\s*\|\s*$/.exec(line);
+    const m = /^\|\s*([A-Z]\d+[a-z]?(?:-\d+)?)\s*\|\s*(fixed|open|withdrawn)\s*\|\s*(.+?)\s*\|\s*$/.exec(line);
     if (m) rows.push({ id: m[1], status: m[2], title: m[3] });
   }
   return rows;

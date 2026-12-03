@@ -66,7 +66,7 @@
 | `FAIL` | `FAIL_VETERAN_INACTIVE_OR_EXPIRED` | พบประวัติทหารผ่านศึกแต่บัตรหมดอายุหรือถูกระงับ / WVO card expired/revoked | `NONE` |
 | `FAIL` | `FAIL_VETERAN_CLASS_EXCLUDED` | ประเภทบัตรไม่อยู่ในเกณฑ์ได้รับสิทธิ์ (เช่น บัตรครอบครัว หากไม่รวม) / Excluded card type | `NONE` |
 | `FAIL` | `FAIL_DUPLICATE_ACTIVE` | ลงทะเบียนรับสิทธิ์ไว้แล้ว (1 คน 1 สิทธิ์) / Active entitlement already exists | `NONE` |
-| `MANUAL_REVIEW` | `REVIEW_IDENTITY_NAME_MISMATCH` | เลข 13 หลักถูกต้องแต่ชื่อ-สกุลไม่ตรง (เช่น เปลี่ยนชื่อ/ตัวสะกดต่าง) / CID valid, name mismatch | `PENDING` |
+| `MANUAL_REVIEW` | `REVIEW_IDENTITY_NAME_MISMATCH` | เลข 13 หลักถูกต้องแต่ชื่อ-สกุลหรือวันเดือนปีเกิดไม่ตรงทะเบียน (เช่น เปลี่ยนชื่อ/ตัวสะกดต่าง) / CID valid; name or DOB differs from DOPA | `PENDING` |
 | `MANUAL_REVIEW` | `REVIEW_PARTIAL_DOB_BOUNDARY` | วัน/เดือนเกิดในทะเบียนเป็น `00` และอยู่ในปีรอยต่อครบ 60 ปี / Partial DOB on age-60 boundary | `PENDING` |
 | `MANUAL_REVIEW` | `REVIEW_LEGACY_VETERAN_NO_CID` | อ้างอิงเลขบัตรทหารผ่านศึกรุ่นเก่าที่ยังไม่มีเลข 13 หลักในฐาน อผศ. / Legacy WVO card without CID | `PENDING` |
 | `MANUAL_REVIEW` | `REVIEW_UPSTREAM_UNAVAILABLE` | ระบบต้นทาง (DOPA / อผศ.) ขัดข้องชั่วคราว รอประมวลผลซ้ำอัตโนมัติหรือตรวจมือ / Upstream timeout queued | `PENDING` |

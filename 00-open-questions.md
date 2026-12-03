@@ -28,7 +28,7 @@ Before asking OTP, the following facts are publicly verifiable as of 3 December 
 ### Priority 1 — Interface with Krungthai / Paotang & Exact Scope of What KTB Refuses *(Changes cost by 2x–4x)*
 1. **หน้าจอลงทะเบียนและจุดเชื่อมต่อกับกรุงไทย (Channel & Integration Boundary):**  
    ผู้ขอรับสิทธิ์กลุ่มอายุ 60+ และทหารผ่านศึก **กดลงทะเบียนบนแอป “เป๋าตัง” ของกรุงไทยเหมือนประชาชนทั่วไป** แล้วให้กรุงไทยส่งรายการมาเช็คกับระบบของ สนข. (ผ่าน API หรือ Batch file) **หรือ** สนข. ต้องสร้างหน้าเว็บลงทะเบียนแยกต่างหากเองทั้งหมดครับ?  
-   *Why it matters:* Building a backend verification API/batch engine takes ~25–55 person-days. Building a public-facing registration web portal with e-KYC/ThaiID login, PDPA consent/notice UI, and accessibility for seniors doubles the build and security-testing effort.
+   *Why it matters:* Building a backend verification API/batch engine takes 24–30 person-days at build stage for Lot A and 30–42 for Option 2 (`06` §3 build subtotals). A public-facing registration web portal with e-KYC/ThaiID login, PDPA consent/notice UI, and accessibility for seniors adds **25–45 person-days** on top (`06` §5 item 1) — about 1.1×–1.7× on Option 3's build, not a doubling.
 2. **ขอบเขตส่วนผู้สูงอายุ 60+ ที่กรุงไทยไม่ทำให้ (Why 60+ Needs DOPA Check):**  
    เนื่องจากผู้ใช้แอปเป๋าตังยืนยันตัวตน (KYC) และมีข้อมูลวันเดือนปีเกิดกับกรุงไทยอยู่แล้ว กรุงไทยติดข้อจำกัดเรื่องสัญญา/ค่าใช้จ่ายในการคำนวณอายุ 60+ และส่งผลให้ สนข. หรือกรุงไทยต้องการให้ สนข. เป็นผู้ตรวจสอบสถานะสัญชาติไทย/การมีชีวิตกับ DOPA เองทุกเคสครับ?  
    *Why it matters:* If Paotang already asserts KYC identity + Thai nationality + DOB, 60+ verification may require zero new DOPA calls (leaving only ~200,000 veterans). If OTP must independently verify every 60+ registrant against DOPA, system load jumps from ~200k records to potentially 1M+ seniors.
@@ -65,17 +65,17 @@ Before asking OTP, the following facts are publicly verifiable as of 3 December 
 
 ### Priority 6 — Pricing basis *(Changes every published rate; for OTP procurement, not the DG)*
 9. **ชุดตัวคูณราคากลางที่ใช้ในปีงบประมาณ 2569 (PDMO factor set):**
-   สนข. ใช้ตัวคูณตามหนังสือ `กค 0410/ว 44` (22 ส.ค. 2567) หรือตารางฉบับใหม่ใน `กค 0410/ว 73` (7 พ.ย. 2568) ครับ — โดยเฉพาะ `1.490` แทน `1.496` (หน่วยงานรัฐ/สถาบันการศึกษา ผู้ช่วย) และ `2.475` แทน `2.255` (บริษัท ผู้ช่วย) หรือไม่
-   *Why it matters:* every rate and band in `06` §2–§4 moves with this answer (audit F3). Bands today use the ว 44 §4 set.
+   `กค 0410/ว 73` (7 พ.ย. 2568) ระบุว่ามีผลใช้บังคับตั้งแต่ 1 ต.ค. 2568 ครับ — ตารางฉบับใหม่ใช้ตัวคูณชุดเดิมกับบุคลากรหลัก แต่เปลี่ยนตัวคูณของ **บุคลากรผู้ช่วย** เป็น `2.475` (บริษัท มูลนิธิและสมาคม) และ `1.490` (กรณีมีสถาบันการศึกษาของรัฐ) เอกสารนี้จึงคำนวณภายใต้ ว 73 ซึ่งเป็นชุดที่บังคับใช้อยู่ และแสดงช่วงราคาภายใต้ ว 44 ไว้ใน `06` §4.2 เพื่อเปรียบเทียบ
+   *Why it matters:* every rate and band in `06` §2–§4 moves with this answer (audit F3). Under ว 44, Option 2 (B) fitted the ceiling by 4,835 THB; under ว 73 it exceeds it by 24,986 THB, so the answer decides whether Option 2 can be bought by specific selection at all.
 
 ---
 
 ## Summary Decision Matrix: How Answers Shift Price & Option Choice
 
-*(All cost bands below match `06-cost-estimate.md`, anchored to PDMO FY2569 ICT/Legal circular `กค 0410/ว 44` plus labeled commercial turnkey assumptions; excludes hosting/MPLS circuits.)*
+*(All cost bands below match `06-cost-estimate.md`, anchored to PDMO FY2569 ICT/Legal circular `กค 0410/ว 73` — the set in force since 1 Oct 2568 — plus labeled commercial turnkey assumptions; excludes hosting/MPLS circuits.)*
 
 | If OTP Answers... | Recommended Technical Option | Indicative Effort & Cost Band (Build + SLA, Incl. VAT where applicable) |
 |---|---|---|
-| **Batch OK (24h turnaround) + KTB handles UI + WVO gives encrypted file + GDCC/OTP server ready** | **Lot A MVP** (`30–40d`) or **Option 2 Nightly Batch** (`50–72d` w/ 12m SLA) | **Lot A MVP:** `109,792 – 173,472 THB` (PDMO public university) or `171,104 – 279,224 THB` (PDMO private + VAT) or `231,000 – 461,000 THB` (assumed commercial) — **fits `<= 500,000 THB` specific selection**.<br>**Option 2 (w/ 12m SLA):** `177,662 – 307,566 THB` (PDMO public university — fits) or `278,420 – 495,165 THB` (PDMO private + VAT — inside the ceiling by only 4,835 THB; route via a public university or plan for e-bidding), or `376,000 – 817,000 THB` (commercial — exceeds). |
-| **Real-time age/ID check + Keyed-HMAC WVO index + KTB calls OTP API** | **Option 3 (Hybrid — Recommended Target State)** (`46–66d` build + `30–40d` 12m SLA) | **`269,178 – 452,651 THB`** (Public Univ., VAT-exempt — fits `<= 500k`), **`421,999 – 728,770 THB`** (PDMO private + VAT — exceeds at the high end), or **`570,000 – 1,202,000 THB`** (assumed commercial turnkey). |
-| **Full Real-time API to both DOPA & WVO + Manual-Review Admin Portal + 24x7 SLA** | **Option 1 (Full Real-Time API)** (`66–94d` build + `42–60d` 24x7 SLA) | **`382,215 – 657,018 THB`** (Public Univ.), **`599,685 – 1,057,858 THB`** (PDMO private + VAT), or **`810,000 – 1,745,000 THB`** (assumed commercial turnkey; requires e-bidding / consulting route). |
+| **Batch OK (24h turnaround) + KTB handles UI + WVO gives encrypted file + GDCC/OTP server ready** | **Lot A MVP** (`30–40d`) or **Option 2 Nightly Batch** (`50–72d` w/ 12m SLA) | **Lot A MVP:** `109,575 – 173,069 THB` (PDMO public university) or `179,681 – 294,968 THB` (PDMO private + VAT) or `243,000 – 487,000 THB` (assumed commercial) — **fits `<= 500,000 THB` specific selection**.<br>**Option 2 (w/ 12m SLA):** `177,253 – 306,803 THB` (PDMO public university — fits) or `294,542 – 524,986 THB` (PDMO private + VAT — over the ceiling by 24,986 THB under กค 0410/ว 73; route via a public university or plan for e-bidding), or `398,000 – 866,000 THB` (commercial — exceeds). |
+| **Real-time age/ID check + Keyed-HMAC WVO index + KTB calls OTP API** | **Option 3 (Hybrid — Recommended Target State)** (`46–66d` build + `30–40d` 12m SLA) | **`268,552 – 451,515 THB`** (Public Univ., VAT-exempt — fits `<= 500k`), **`446,661 – 773,157 THB`** (PDMO private + VAT — exceeds at the high end), or **`603,000 – 1,276,000 THB`** (assumed commercial turnkey). |
+| **Full Real-time API to both DOPA & WVO + Manual-Review Admin Portal + 24x7 SLA** | **Option 1 (Full Real-Time API)** (`66–94d` build + `42–60d` 24x7 SLA) | **`381,309 – 655,342 THB`** (Public Univ.), **`635,388 – 1,123,361 THB`** (PDMO private + VAT), or **`858,000 – 1,854,000 THB`** (assumed commercial turnkey; requires e-bidding / consulting route). |

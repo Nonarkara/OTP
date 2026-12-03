@@ -90,16 +90,16 @@
         "days": "30–40",
         "weeks": "2–3",
         "A": [
-          109792,
-          173472
+          109575,
+          173069
         ],
         "B": [
-          171104,
-          279224
+          179681,
+          294968
         ],
         "C": [
-          231000,
-          461000
+          243000,
+          487000
         ]
       },
       {
@@ -109,16 +109,16 @@
         "days": "50–72",
         "weeks": "3–4",
         "A": [
-          177662,
-          307566
+          177253,
+          306803
         ],
         "B": [
-          278420,
-          495165
+          294542,
+          524986
         ],
         "C": [
-          376000,
-          817000
+          398000,
+          866000
         ]
       },
       {
@@ -128,16 +128,16 @@
         "days": "76–106",
         "weeks": "5–6",
         "A": [
-          269178,
-          452651
+          268552,
+          451515
         ],
         "B": [
-          421999,
-          728770
+          446661,
+          773157
         ],
         "C": [
-          570000,
-          1202000
+          603000,
+          1276000
         ],
         "recommended": true
       },
@@ -148,20 +148,20 @@
         "days": "108–154",
         "weeks": "7–10",
         "A": [
-          382215,
-          657018
+          381309,
+          655342
         ],
         "B": [
-          599685,
-          1057858
+          635388,
+          1123361
         ],
         "C": [
-          810000,
-          1745000
+          858000,
+          1854000
         ]
       }
     ],
-    "note": "Option 2 (B) อยู่ในเพดานเพียง 4,835 บาท ก่อนแก้ข้อบกพร่อง F4 (ระดับ PM) ตัวเลขนี้คือ 500,566 ซึ่งเกินเพดาน เอกสาร 06 ระบุทุกช่วงที่เปลี่ยน"
+    "note": "ตัวเลขทั้งหมดคำนวณภายใต้หนังสือ กค 0410/ว 73 (7 พ.ย. 2568) ซึ่งมีผลใช้บังคับตั้งแต่ 1 ต.ค. 2568 Option 2 (B) อยู่ที่ 294,542 – 524,986 บาท เกินเพดาน 24,986 บาท ภายใต้ กค 0410/ว 44 ตัวเลขเดิมคือ 278,420 – 495,165 บาท ซึ่งอยู่ในเพดานเหลือ 4,835 บาท เอกสาร 06 §4.2 แสดงช่วงราคาภายใต้ ว 44 ไว้เพื่อเปรียบเทียบ (คำถามข้อ 9)"
   },
   "options": {
     "src": "เอกสาร 03 ตารางเปรียบเทียบ และเอกสาร 04 §3.1 ปฏิทินงาน",
@@ -268,7 +268,7 @@
   ],
   "questions_src": "เอกสาร 00 คำถามเรียงตามผลกระทบ",
   "audit": {
-    "src": "Projects/OTP-PLAN-2026-12-03.md",
+    "src": "/docs/08-audit-record.md",
     "fixed": [
       [
         "F1",
@@ -377,6 +377,54 @@
       [
         "F27",
         "The restore drill must now evidence ≤ 1 h of data loss"
+      ],
+      [
+        "R2-1",
+        "04 contradicted itself on whether the vendor ever holds DOPA-derived data"
+      ],
+      [
+        "R2-2",
+        "06 misstated กค 0410/ว 73: the assistant factors are restated, so Option 2 breaches the ceiling"
+      ],
+      [
+        "R2-3",
+        "report.html published a false claim about the documents still disagreeing"
+      ],
+      [
+        "R2-4",
+        "report.pdf was stale — the staleness gate fired while the review was running"
+      ],
+      [
+        "R2-5",
+        "engine.js raised REVIEW_IDENTITY_NAME_MISMATCH for a date-of-birth mismatch too"
+      ],
+      [
+        "R2-6",
+        "00 quoted person-day ranges that no option produces"
+      ],
+      [
+        "R2-7",
+        "04 Annex ก did not disclose that FR-05 revoke/re-bind is not in the prototype"
+      ],
+      [
+        "R2-8",
+        "02 said the DPIA discharges the §41 appointment requirement"
+      ],
+      [
+        "R2-9",
+        "02 cited §37(2) and §37(3) for propositions they do not carry"
+      ],
+      [
+        "R2-10",
+        "The name-match question (F25) was parked where the DG would never look"
+      ],
+      [
+        "R2-11",
+        "README still claimed the fonts load from Google Fonts"
+      ],
+      [
+        "R2-12",
+        "The record sat outside the package, unversioned and unreachable by a reader"
       ]
     ],
     "open": [

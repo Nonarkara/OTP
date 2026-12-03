@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "check-visual": "node tools/check-visual.mjs --url http://127.0.0.1:4599"
   }
 }

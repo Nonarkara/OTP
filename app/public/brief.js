@@ -80,6 +80,8 @@ function showModel(form) {
   $('audit-src').textContent = `ที่มา: ${b.audit.src}`;
   $('docs').innerHTML = b.docs.map(([f, th, en]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a>${f.startsWith('07-') ? ' · ร่าง ยังไม่ได้ส่ง' : ''} <span class="en">${esc(en)}</span></li>`).join('');
   $('sources').innerHTML = b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('');
+  $('docs-n').textContent = b.docs.length;
+  $('sources-n').textContent = b.sources.length;
   document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 })().catch(() => {
   // the page's numbers all come from briefing.json and 07; if either fails, say so at the top and in every slot still waiting

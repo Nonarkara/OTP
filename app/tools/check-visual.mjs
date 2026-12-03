@@ -1,0 +1,228 @@
+#!/usr/bin/env node
+// check-visual.mjs — the measured-visual gate for the three public surfaces.
+//
+// Why it exists: the package's own audit record promised a `check-visual`
+// script, and an independent reviewer found that no gate existed, so the
+// visual pass could never be re-run after a change. A promise in a document
+// is not a guard.
+//
+// How it runs: the system Chrome over the DevTools protocol, with plain Node
+// and the built-in WebSocket. No package dependency is added — the package
+// claims zero dependencies and stays that way.
+//
+// What it enforces (the contract, also written in 08-audit-record.md §5):
+//   * every surface, every width below, loaded fresh, with a real settle
+//   * FAIL on any S0
+//   * FAIL on an S1 of a pattern this package declares it must not have:
+//     TH-02 (Thai line-height), SP-12 (spill), SP-03 (duplicated sections),
+//     MSH-02 (too many boxes on the first screen), SP-01 (horizontal
+//     overflow), AX-06 (zoom locked), LG-01 (boxed logo), FM-01 (unzoomed
+//     field), CH-01 (chrome cost)
+//   * REPORT without failing: SP-02 (page height). The ratio is published for
+//     every surface and width. The landing surface has a budget (the
+//     briefing at 390 px must be <= 10 screens); the report is the screen
+//     twin of a printed A4 document and its height is the document's height,
+//     so it is published rather than gated. That is a scope decision of the
+//     owner, written down here and in the record — not a silent exemption.
+//
+// usage: node tools/check-visual.mjs [--url http://127.0.0.1:4599] [--json out.json]
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { PAGE_FN } from './slop-page-fn.mjs';
+
+const argv = process.argv.slice(2);
+const arg = (name, dflt) => {
+  const i = argv.indexOf('--' + name);
+  return i >= 0 && argv[i + 1] ? argv[i + 1] : dflt;
+};
+
+const BASE = arg('url', '').replace(/\/$/, '');
+const OUT = arg('json', '');
+const CHROME = arg('chrome', process.env.CHROME_PATH || '');
+
+const SURFACES = [
+  { id: 'briefing', path: '/' },
+  { id: 'report', path: '/report.html' },
+  { id: 'demo', path: '/demo.html' },
+];
+const WIDTHS = [
+  { w: 390, h: 844 },
+  { w: 1024, h: 768 },
+  { w: 1440, h: 900 },
+];
+
+// S1 patterns this package gates on.
+const GATED_S1 = new Set([
+  'TH-02', 'SP-12', 'SP-03', 'MSH-02', 'SP-01', 'AX-02', 'AX-06', 'LG-01', 'FM-01', 'CH-01',
+]);
+// SP-02 budgets, in screens, per surface (null = published, not gated).
+const SP02_BUDGET = { briefing: 10, report: null, demo: 3 };
+
+function findChrome() {
+  if (CHROME && existsSync(CHROME)) return CHROME;
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ];
+  for (const c of candidates) if (existsSync(c)) return c;
+  return null;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function launchChrome() {
+  const bin = findChrome();
+  if (!bin) {
+    console.error('check-visual: no Chrome found. Set CHROME_PATH or install Google Chrome.');
+    process.exit(3);
+  }
+  const profile = mkdtempSync(join(tmpdir(), 'otp-visual-'));
+  const child = spawn(bin, [
+    '--headless=new',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${profile}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--disable-gpu',
+    '--hide-scrollbars',
+    'about:blank',
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const portFile = join(profile, 'DevToolsActivePort');
+  let port = null;
+  for (let i = 0; i < 100 && port === null; i++) {
+    await sleep(100);
+    try {
+      const txt = (await import('node:fs')).readFileSync(portFile, 'utf8');
+      const line = txt.split('\n')[0].trim();
+      if (line) port = Number(line);
+    } catch { /* not written yet */ }
+  }
+  if (!port) {
+    child.kill();
+    console.error('check-visual: Chrome did not report a DevTools port.');
+    process.exit(3);
+  }
+  const version = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
+  return { child, profile, wsUrl: version.webSocketDebuggerUrl };
+}
+
+/** A minimal CDP client: one socket, flat sessions, promises by id. */
+class CDP {
+  constructor(ws) {
+    this.ws = ws;
+    this.id = 0;
+    this.pending = new Map();
+    ws.addEventListener('message', (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.id && this.pending.has(msg.id)) {
+        const { resolve, reject } = this.pending.get(msg.id);
+        this.pending.delete(msg.id);
+        if (msg.error) reject(new Error(msg.error.message));
+        else resolve(msg.result);
+      }
+    });
+  }
+  static async connect(url) {
+    const ws = new WebSocket(url);
+    await new Promise((resolve, reject) => {
+      ws.addEventListener('open', resolve, { once: true });
+      ws.addEventListener('error', () => reject(new Error('CDP socket failed')), { once: true });
+    });
+    return new CDP(ws);
+  }
+  send(method, params = {}, sessionId) {
+    const id = ++this.id;
+    const payload = { id, method, params };
+    if (sessionId) payload.sessionId = sessionId;
+    this.ws.send(JSON.stringify(payload));
+    return new Promise((resolve, reject) => this.pending.set(id, { resolve, reject }));
+  }
+}
+
+async function main() {
+  if (!BASE) {
+    console.error('usage: node tools/check-visual.mjs --url http://127.0.0.1:4599');
+    process.exit(64);
+  }
+  const { child, profile, wsUrl } = await launchChrome();
+  const cdp = await CDP.connect(wsUrl);
+  const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
+  const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
+
+  const findings = [];
+  const reported = [];
+  let failures = 0;
+
+  for (const surface of SURFACES) {
+    for (const { w, h } of WIDTHS) {
+      await cdp.send('Emulation.setDeviceMetricsOverride',
+        { width: w, height: h, deviceScaleFactor: 1, mobile: false }, sessionId);
+      await cdp.send('Page.enable', {}, sessionId);
+      await cdp.send('Page.navigate', { url: BASE + surface.path }, sessionId);
+      // A real settle: the page must have painted, not merely been parsed.
+      await sleep(1200);
+      const expr = `(${PAGE_FN.toString()})(${JSON.stringify({ map: false })})`;
+      const res = await cdp.send('Runtime.evaluate',
+        { expression: expr, returnByValue: true, awaitPromise: true }, sessionId);
+      const r = res.result && res.result.value;
+      if (!r) {
+        console.error(`check-visual: ${surface.id} @${w} returned nothing — the page did not render`);
+        failures++;
+        continue;
+      }
+      const label = `${surface.id}@${w}`;
+      for (const f of r.findings) {
+        const rec = { surface: surface.id, width: w, ...f };
+        if (f.severity === 'S0') {
+          findings.push(rec);
+          failures++;
+          console.log(`FAIL S0 ${f.pattern} ${label} ${f.selector} ${JSON.stringify(f.evidence)}`);
+        } else if (GATED_S1.has(f.pattern)) {
+          findings.push(rec);
+          failures++;
+          console.log(`FAIL S1 ${f.pattern} ${label} ${f.selector} ${JSON.stringify(f.evidence)}`);
+        } else if (f.pattern === 'SP-02') {
+          const budget = SP02_BUDGET[surface.id];
+          const screens = f.evidence.viewportHeights;
+          if (budget !== null && screens > budget) {
+            findings.push(rec);
+            failures++;
+            console.log(`FAIL S1 SP-02 ${label} ${screens} screens > budget ${budget}`);
+          } else {
+            reported.push({ surface: surface.id, width: w, pattern: 'SP-02', evidence: f.evidence, budget });
+            console.log(`REPORT SP-02 ${label} ${screens} screens${budget === null ? ' (published, not gated)' : ''}`);
+          }
+        } else {
+          reported.push({ surface: surface.id, width: w, pattern: f.pattern, evidence: f.evidence });
+          console.log(`REPORT S1 ${f.pattern} ${label} ${JSON.stringify(f.evidence)}`);
+        }
+      }
+      const census = (r.advisory || []).find((a) => a.pattern === 'CENSUS' && a.viewport === w);
+      if (census) console.log(`  census ${label} ${JSON.stringify(census.evidence)}`);
+    }
+  }
+
+  cdp.ws.close();
+  const exited = new Promise((r) => child.once('exit', r));
+  child.kill();
+  await exited;
+  // Chrome can still be flushing its profile as it dies; retry the removal.
+  for (let i = 0; i < 10; i++) {
+    try { rmSync(profile, { recursive: true, force: true, maxRetries: 3, retryDelay: 100 }); break; }
+    catch { await sleep(200); }
+  }
+
+  if (OUT) writeFileSync(OUT, JSON.stringify({ base: BASE, findings, reported }, null, 2));
+  console.log(`\ncheck-visual: ${failures} failure(s), ${reported.length} reported, over ${SURFACES.length} surfaces x ${WIDTHS.length} widths`);
+  process.exit(failures ? 1 : 0);
+}
+
+main().catch((e) => {
+  console.error('check-visual failed:', e.message);
+  process.exit(3);
+});

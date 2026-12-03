@@ -227,8 +227,8 @@ input.num { font-family: var(--lat); letter-spacing: 0.04em; }
 .chip { min-height: 32px; padding: var(--s1) 0; border: 0; border-bottom: 1px solid var(--rule-2); background: none; font: 400 13px/1.5 var(--th); color: var(--ink); cursor: pointer; text-align: left; } /* ruled rows, not 16 boxes */
 .chip:hover { text-decoration: underline; text-underline-offset: 3px; }
 .chip[aria-pressed="true"] { font-weight: 600; border-bottom-color: var(--ink); }
-.switch { display: flex; gap: var(--s2); align-items: center; color: var(--ink); font-size: 13px; }
-.switch input { width: 20px; height: 20px; }
+.switch { display: flex; gap: var(--s2); align-items: center; min-height: 44px; padding-left: 14px; color: var(--ink); font-size: 13px; }
+.switch input { width: 20px; height: 20px; flex: none; margin: 0; }
 .outcome { padding-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
 .outcome .big { font: 500 56px/1 var(--th); }
 .outcome .big.PASS { color: var(--pass); } .outcome .big.FAIL { color: var(--fail); } .outcome .big.MANUAL_REVIEW { color: var(--ink); }
@@ -327,9 +327,9 @@ h1 { line-height: 1.4; }
 .system-model { margin-bottom: var(--s3); }
 .model-choice { margin: 0 0 var(--s2); padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
 .model-choice legend { padding: 0 0 var(--s1); font-size: 13px; }
-.model-choice label { display: inline-flex; gap: var(--s2); align-items: center; min-height: 36px; padding: 0 var(--s2); border-bottom: 2px solid var(--option-color); color: var(--ink); cursor: pointer; }
+.model-choice label { display: inline-flex; gap: var(--s2); align-items: center; min-height: 44px; padding: 0 var(--s2) 0 14px; border-bottom: 2px solid var(--option-color); color: var(--ink); cursor: pointer; }
 .model-choice label:has(:checked) { background: color-mix(in srgb, var(--option-color) 17%, var(--paper)); font-weight: 600; }
-.model-choice input { width: 16px; height: 16px; flex: none; margin: 0; padding: 0; accent-color: var(--ink); }
+.model-choice input { width: 20px; height: 20px; flex: none; margin: 0; padding: 0; accent-color: var(--ink); }
 .model-result { margin-bottom: var(--s3); }
 .model-result > div { color: var(--ink); }
 .model-flow, .model-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin: 0; }
