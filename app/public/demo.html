@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ทดลองระบบตรวจสิทธิ์ — ตั๋วร่วม 17–45 (ข้อมูลสังเคราะห์)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Prompt:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Prompt:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
 
   <div class="console">
     <section aria-labelledby="h-form">
-      <h2 id="h-form">สถานการณ์ทดสอบ <span class="count" id="n-chips"></span></h2>
+      <h2 id="h-form"><span class="no">1</span>สถานการณ์ทดสอบ <span class="count" id="n-chips"></span></h2>
       <div class="chips" id="chips"></div>
       <form class="reg" id="form">
         <div id="manual-fields" hidden>
@@ -45,13 +45,13 @@
     </section>
 
     <section aria-labelledby="h-result">
-      <h2 id="h-result" tabindex="-1">ผลการตรวจ</h2>
-      <div class="outcome" id="outcome" aria-live="polite"><p class="empty">เลือกสถานการณ์เพื่อดูผลตรวจ รหัสเหตุผล และขั้นตอนที่ระบบเรียกใช้</p></div>
+      <h2 id="h-result" tabindex="-1"><span class="no">2</span>ผลการตรวจ</h2>
+      <div class="outcome" id="outcome" aria-live="polite"><div class="say empty"><span class="art-slot" style="aspect-ratio:1 / 1" data-art="officer-demo" role="img" aria-label="พื้นที่ภาพประกอบ: เจ้าหน้าที่รอผลตรวจ"><span>ภาพเจ้าหน้าที่<br><code>/art/officer-demo.webp</code></span></span><p class="bubble">เลือกสถานการณ์ทางซ้ายเพื่อดูผลตรวจ รหัสเหตุผล และขั้นตอนที่ระบบเรียกใช้ คนในตัวอย่างเป็นบุคคลสมมติ</p></div></div>
       <ol class="trace" id="trace"></ol>
     </section>
 
     <section aria-labelledby="h-queue">
-      <h2 class="gap" id="h-queue">คิวเจ้าหน้าที่ตรวจ <span class="count" id="n-cases"></span></h2>
+      <h2 class="gap" id="h-queue"><span class="no">3</span>คิวเจ้าหน้าที่ตรวจ <span class="count" id="n-cases"></span></h2>
       <ol class="cases" id="reviews"></ol>
 
       <h2 class="gap">บันทึกตรวจสอบ <span class="count" id="n-log"></span></h2>

@@ -1,14 +1,14 @@
 # STYLE.md — OTP 17–45 briefing, report and demo
 
-Reading this as: a decision briefing and printed report for Dr Non and the OTP Director-General, read at a desk or on paper, plus an operator demo console, in the **Institutional** register (demo: Index).
+Reading this as: a decision briefing and printed report for Dr Non and the OTP Director-General, read at a desk or on paper, plus an operator demo console, in the **Institutional** register drawn as a **comic broadsheet** (demo: Index).
 Dials (variance / motion / density): briefing and report 4 / 1 / 5; demo 4 / 1 / 6.
 
 ## Hierarchy (glance path)
 
 | Surface | 1st (entry, heaviest) | 2nd (on the exit) | 3rd |
 |---|---|---|---|
-| Briefing `/` | First-phase action and refund condition on the left 7. Lot A market range, headroom and actions on the right 5 | Evidence for the Hybrid recommendation | Full cost comparison and sources |
-| Report `/report.html` | Masthead on paper: title and dateline left 7, the proposal and actions right 5 | Executive summary lede | Figures, in reading order |
+| Briefing `/` | Navy hero panel: white headline, the condition on the yellow band, narrator bubble | The strip under it: dates, the Lot A price (wins) with its range bar, two actions | Numbered sections 1–7: three-panel path, method switcher, cost chart |
+| Report `/report.html` | Navy masthead panel: title left 7, narrator bubble with the proposal and the print action right 5 | Executive summary lede | Figures, in reading order |
 | Demo `/demo.html` | Synthetic scenario | Outcome, reason code and trace | Review queue and audit log |
 
 Tab order follows that order, and DOM order equals visual order at every width (no `order` tricks).
@@ -17,7 +17,16 @@ Revised 3 Dec after the owner called the first version slop: the chart used to s
 
 Revised again 3 Dec (field guide non.3): the navy field band, the small line above each title and the amber bar down the side of the answer matched the guide's banned specimens NG-01 (eyebrow) and NG-02 (colour down one side) on a navy card, and the owner called the screen slop. The field colour is retired. Leads are paper and ink; the date facts sit in a dateline under the title; the answer has no side bar; the recommended chart group is marked by its label and weight; the 16 demo scenarios are ruled rows, not boxes; sr-only English heading glosses are gone.
 
-Signature (§12): the amber 500,000 THB ceiling line that runs through every cost row, and the 3px ink rule that closes each lead. Nothing else is decorated.
+Revised 4 Dec (owner override of the 3 Dec paper-only ruling): the owner called the paper-and-ink version slop for having no hierarchy and nothing to tell it from any AI page, asked for the Wada palette back and pointed at their own AISC 2026 Kyoto comic slides as the model. The named choices, each kept against the field guide on purpose:
+
+- **Navy field (#1b2440) as a framed panel, not a band.** One per page (briefing hero, report masthead). It sits inside `.wrap` with a 3px frame, so nothing bleeds to the viewport edge. Reason: the entry has to win at a squint, and the slides use the same field.
+- **Yellow band and tag label (Wada Yellow Orange #f99d1b).** The band carries the condition of the headline, and the tag names the document. This is the deliberate NG-01 exception: the tag says who the draft is for and that the people drawn are fictional, which is content, not a decorative eyebrow.
+- **Numbered yellow badges with 3px navy borders** on every section head (`.no` 44 px, `.badge` 32 px in panels). Reason: the reader can say "section 3" in a meeting.
+- **Comic panels joined by chevrons** for the three-step path. Reason: who checks what is a sequence, and the chevron reads as one.
+- **Speech bubbles** (white, 3px navy frame, tail to the speaker) for the narrator's one-line takeaways. Each bubble states something the section proves; none is filler.
+- **Illustration slots** (`.art-slot`): labelled, hatched placeholders. Image agents fill them from `ART-BRIEF.md`. The only real person who may be drawn is Dr Non (the narrator, the owner's own likeness); everyone else is generic and the page says so.
+
+Signature (§12): the amber 500,000 THB ceiling line that runs through every cost row, the yellow numbered badge, and the 3px navy frame on panels.
 
 ## Grid
 
@@ -37,11 +46,11 @@ Wada plate 312 from the local Palette catalogue supplies Burnt Sienna (#ae5224) 
 
 Paper (#f6f4ef) and ink (#161616) carry the page. Reserve Yellow Orange (#f99d1b) for the ceiling, with dark amber (#7a4a00) along its edge for contrast. Use ink labels with the green, which measures 3.05:1 on paper. Sienna measures 4.74:1 and blue 6.63:1. Keep solid and outlined bars, exact prices and signed margins for grayscale and print. The synthetic console uses labelled pass, fail and referral states.
 
-Use the SD manga portrait once, next to the paraphrase of the Director-General’s question. The next visual read is recommendation, price and action. Draw the eligibility process using selectable Thai text.
+Navy (#1b2440) is the field and frame colour; white text on it measures 15.3:1. Yellow Orange carries navy text (7.19:1), never white. The Director-General is not drawn: the earlier portrait was removed because the page may not depict a real official without consent. Draw the eligibility process using selectable Thai text, with the art beside it, never instead of it.
 
 ## Shape and motion
 
-Radius 0. No shadows, gradients, glass or blur. 1 px hairlines. Motion: none, apart from the browser's own focus ring; `prefers-reduced-motion` is honoured by having nothing to reduce.
+Radius 0. No shadows, gradients, glass or blur. Frames 3 px navy; hairlines 1 px inside tables and lists. The hatched fill appears only on an empty illustration slot. In print the navy panels become white with a border, and the art slots in the masthead are dropped. Motion: none, apart from the browser's own focus ring; `prefers-reduced-motion` is honoured by having nothing to reduce.
 
 ## Controls
 

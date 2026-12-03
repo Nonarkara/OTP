@@ -1,7 +1,7 @@
 /* Tokens and grid: see ../STYLE.md. 12 columns, 24px gutter, spacing 4 8 12 16 24 32 48, sizes 13 16 24 40 (+56 demo outcome). */
 :root {
   --paper: #f6f4ef; --ink: #161616; --muted: #565656; --rule: #d6d1c6; --rule-2: #ebe7de;
-  --amber-ink: #7a4a00;
+  --amber-ink: #7a4a00; --navy: #1b2440; --hot: #f99d1b; /* navy field and Wada Yellow Orange highlight (STYLE.md) */
   --real-time: #ae5224; --batch: #709390; --hybrid: #005b8d; --ceiling-light: #f99d1b;
   --pass: #1d6b3a; --fail: #a12622;
   --th: "Prompt", "Thonburi", sans-serif; --lat: "Jost", "Prompt", sans-serif;
@@ -52,58 +52,97 @@ h3 { font-size: 16px; font-weight: 600; margin: 0 0 var(--s2); }
 .btn.sm { min-height: 32px; padding: 0 var(--s3); font-size: 13px; }
 .actions { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s4); }
 
-/* ---------- Briefing lead, on paper: answer left 7, its reasons and actions right 5, closed by the 3px ink rule ---------- */
-.lead { padding: var(--s6) 0 var(--s5); border-bottom: 3px solid var(--ink); }
-.lead .grid { row-gap: var(--s4); align-items: end; }
-.lead h1 { font-size: 40px; line-height: 1.35; }
-.dateline { font-size: 13px; color: var(--muted); margin: var(--s3) 0 0; max-width: none; }
-.dateline b { color: var(--ink); font-weight: 500; }
-.lead-condition { font-size: 16px; margin: var(--s2) 0 0; }
-.lead-price { margin: 0 0 var(--s1); }
-.lead-price strong { font-size: 24px; font-variant-numeric: tabular-nums; }
-.budget-range { position: relative; max-width: 24rem; height: 8px; margin: var(--s2) 0; background: var(--rule-2); border-inline-end: 2px solid var(--amber-ink); }
-.budget-range i { position: absolute; inset-block: 1px; background: var(--ink); }
-.lead-margin { margin: 0; font-size: 13px; color: var(--muted); }
-.lead-margin a { display: inline-flex; min-height: 32px; align-items: center; }
+/* ---------- Comic broadsheet (STYLE.md: navy field, Wada Yellow Orange highlight, numbered panels, speech bubbles) ----------
+   Everything sits inside .wrap: no band runs to the viewport edge. Square corners, 3px navy frames, no shadows. */
+.hero { margin-top: var(--s5); display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); grid-template-areas: "copy art" "strip strip"; background: var(--navy); color: #fff; border: 3px solid var(--navy); }
+.hero-copy { grid-area: copy; padding: var(--s6) var(--s6) var(--s5); }
+.tag { display: inline-block; margin: 0 0 var(--s4); padding: var(--s1) var(--s2); background: var(--hot); color: var(--navy); font-size: 13px; font-weight: 600; max-width: none; }
+.hero h1 { font: 800 48px/1.3 var(--th); color: #fff; }
+.hero h1 .h1-main { display: block; }
+.hero h1 .band { display: inline; margin-top: var(--s2); padding: 0 var(--s2); background: var(--hot); color: var(--navy); font-size: 28px; font-weight: 700; line-height: 1.7; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ph { display: inline-block; } .keep { white-space: nowrap; } /* Thai: break between phrases; inside one only if it alone is wider than the column */
+.hero .sum { margin: var(--s4) 0 0; color: #dde3f1; max-width: 62ch; }
+.hero-art { grid-area: art; margin: 0; padding: var(--s5) var(--s5) var(--s5) 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s4); }
+.hero-strip { grid-area: strip; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) max-content; gap: var(--s4) var(--s6); align-items: end; padding: var(--s4) var(--s6) var(--s5); background: var(--paper); color: var(--ink); border-top: 3px solid var(--navy); }
+.fact { margin: 0; }
+.fact p { margin: 0; }
+.fact .k { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.fact b { display: block; font: 700 24px/1.4 var(--th); color: var(--navy); }
+.fact.win .price { font: 700 32px/1.3 var(--lat); color: var(--navy); font-variant-numeric: tabular-nums; }
+.fact.win a { color: var(--ink); }
+.budget-range { position: relative; max-width: 22rem; height: 10px; margin: var(--s2) 0; background: var(--rule-2); border: 2px solid var(--navy); }
+.budget-range i { position: absolute; inset-block: 0; background: var(--hybrid); }
+.budget-range::after { content: ""; position: absolute; right: -2px; top: -6px; bottom: -6px; width: 4px; background: var(--hot); border-inline: 1px solid var(--amber-ink); }
+.hero-strip .actions { margin: 0; }
+.btn.hot { background: var(--hot); color: var(--navy); border: 3px solid var(--navy); font-weight: 700; }
+.btn.hot:hover { background: #ffb347; }
 h1, h2 { text-wrap: balance; }
 
+/* Speech bubbles: white, 3px navy frame, a tail toward the speaker */
+.bubble { position: relative; margin: 0; padding: var(--s3) var(--s4); background: #fff; color: var(--navy); border: 3px solid var(--navy); font-weight: 600; line-height: 1.55; max-width: 36ch; }
+.bubble::before, .bubble::after { content: ""; position: absolute; border-style: solid; }
+.hero .bubble { border-color: #fff; }
+.hero .bubble::before { right: 32%; bottom: -20px; border-width: 20px 14px 0 0; border-color: #fff transparent transparent transparent; }
+.say { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--s4); align-items: center; max-width: 48rem; margin: 0 0 var(--s4); }
+.say .bubble::before { left: -20px; top: 50%; margin-top: -10px; border-width: 10px 20px 10px 0; border-color: transparent var(--navy) transparent transparent; }
+.say .bubble::after { left: -13px; top: 50%; margin-top: -7px; border-width: 7px 14px 7px 0; border-color: transparent #fff transparent transparent; }
+.say-right { grid-template-columns: minmax(0, 1fr) 110px; margin-left: auto; }
+.say-right .bubble { justify-self: end; }
+.say-right .bubble::before { left: auto; right: -20px; border-width: 10px 0 10px 20px; border-color: transparent transparent transparent var(--navy); }
+.say-right .bubble::after { left: auto; right: -13px; border-width: 7px 0 7px 14px; border-color: transparent transparent transparent #fff; }
 
-/* Paper lead, followed by the eligibility sequence and staffing. */
-.lead { padding-block: var(--s4); border-color: var(--hybrid); }
-.lead .grid { align-items: start; }
-.decision { display: grid; grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 12vw, 10rem); align-items: end; gap: var(--s2); padding-block: var(--s2); border-bottom: 1px solid var(--hybrid); }
-.decision h1 { color: var(--hybrid); font-weight: 600; line-height: 1.4; }
-.decision-question { margin: var(--s3) 0 0; color: var(--muted); font-size: 13px; }
-.dg-portrait { display: block; width: 100%; height: auto; }
-.decision-budget { padding: var(--s3) var(--s4); background: #f7e7bd; }
-.decision-budget .lead-price strong { display: inline-block; font-size: clamp(23px, 3vw, 38px); font-family: var(--lat); line-height: 1.35; }
-.decision-budget .lead-margin { color: #4e3920; }
-.decision-budget .actions { margin-top: var(--s2); }
-.budget-range { background: #e5d4a8; }
-.budget-range i { background: var(--hybrid); }
-#kicker { margin-top: var(--s2); }
-.how-it-works { padding-top: var(--s4); }
-.how-it-works h2 { margin-bottom: var(--s2); }
-.eligibility { margin: 0; display: grid; gap: var(--s1); }
-.eligibility-step { display: grid; grid-template-columns: minmax(8rem, 2fr) minmax(0, 3fr); gap: var(--s2); padding: var(--s2) var(--s3); align-items: baseline; background: #e1edf2; }
-.eligibility span, .hiring dd { color: var(--muted); font-size: 14px; }
-.eligibility .eligibility-arrow { text-align: center; color: var(--hybrid); line-height: 1; }
-.eligibility-checks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); }
-.eligibility-checks > div { padding: var(--s2) var(--s3); border-top: 2px solid var(--hybrid); background: #edf0ea; }
-.eligibility-checks b, .eligibility-checks span { display: block; }
-.eligibility-checks strong { font-family: var(--lat); font-size: 1.25em; color: #0d5260; }
-.how-it-works .actions { margin: var(--s2) 0 0; }
-.hiring > p { margin-bottom: var(--s2); }
-.hiring-roles { margin: 0 0 var(--s1); }
-.hiring-roles div { padding: var(--s1) 0; border-top: 1px solid var(--rule); }
-.hiring dt { font-weight: 600; }
-.hiring dd { margin: 0; }
-.hiring > a { display: inline-flex; align-items: center; min-height: 32px; }
-.path-detail { margin-top: var(--s2); max-width: 65ch; }
-@media (max-width: 480px) {
-  .lead .decision h1 { font-size: clamp(24px, 7vw, 32px); }
-  .eligibility-step { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
-  .eligibility-checks > div { padding-inline: var(--s2); }
+/* Illustration slots: image agents drop /art/<name>.webp here (see ART-BRIEF.md); until then a labelled placeholder */
+.art-slot { display: grid; place-items: center; width: 100%; padding: var(--s3); border: 2px dashed currentColor; background: repeating-linear-gradient(135deg, rgb(27 36 64 / .07) 0 8px, transparent 8px 16px), #fff; color: var(--navy); font-size: 13px; line-height: 1.5; text-align: center; }
+.art-slot code { font: 400 12px var(--lat); color: var(--muted); overflow-wrap: anywhere; }
+
+/* Section heads: numbered badge + heavy navy title on a 3px rule */
+.sec > h2 { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s5); padding-bottom: var(--s3); border-bottom: 3px solid var(--navy); font-size: 28px; font-weight: 800; color: var(--navy); }
+.no, .badge { display: inline-grid; place-items: center; flex: none; background: var(--hot); color: var(--navy); border: 3px solid var(--navy); font: 700 20px/1 var(--lat); }
+.no { width: 44px; height: 44px; }
+.badge { width: 32px; height: 32px; font-size: 16px; }
+
+/* Who checks what: three comic panels joined by chevrons */
+.strip { margin: 0; }
+.panels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7); }
+.panel { position: relative; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s3) var(--s3) var(--s4); background: #fff; border: 3px solid var(--navy); }
+.panel + .panel::before, .panel + .panel::after { content: ""; position: absolute; top: 42%; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.panel + .panel::before { left: -38px; width: 28px; height: 38px; margin-top: -19px; background: var(--navy); }
+.panel + .panel::after { left: -35px; width: 20px; height: 28px; margin-top: -14px; background: var(--hot); }
+.panel h3 { display: flex; align-items: center; gap: var(--s2); margin: 0; font-size: 18px; font-weight: 700; color: var(--navy); }
+.panel p { margin: 0; }
+.checks { display: grid; gap: var(--s2); margin: 0; }
+.checks div { padding-left: var(--s3); border-left: 4px solid var(--navy); }
+.checks dt { font-weight: 700; color: var(--navy); }
+.checks dd { margin: 0; font-size: 14px; color: var(--muted); }
+.hiring { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s6); margin-top: var(--s6); padding-top: var(--s4); border-top: 3px solid var(--navy); }
+.hiring h3 { font-size: 20px; font-weight: 800; color: var(--navy); }
+.hiring h3, .hiring > p, .hiring .more { grid-column: 1; }
+.hiring .hiring-roles { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+.hiring-roles div { padding: var(--s2) 0; border-top: 1px solid var(--rule); }
+.hiring-roles div:first-child { border-top: 0; padding-top: 0; }
+.hiring dt { font-weight: 700; color: var(--navy); }
+.hiring dd { margin: 0; color: var(--muted); }
+a.more { display: inline-flex; align-items: center; min-height: 32px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "strip"; }
+  .hero-copy { padding: var(--s5) var(--s4) var(--s3); }
+  .hero h1 { font-size: 32px; } .hero h1 .band { font-size: 20px; }
+  .hero-art { flex-direction: row; align-items: flex-end; padding: 0 var(--s4) var(--s4); }
+  .hero-art .art-slot { width: 112px; flex: none; }
+  .hero .bubble::before { right: -20px; bottom: 16px; border-width: 0 0 14px 20px; border-color: transparent transparent #fff transparent; }
+  .hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s4); gap: var(--s3) var(--s5); }
+  .hero-strip .win, .hero-strip .actions { grid-column: 1 / -1; }
+  .fact.win .price { font-size: 28px; }
+  .sec > h2 { font-size: 22px; } .no { width: 36px; height: 36px; font-size: 18px; }
+  .panels { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .panel + .panel::before { left: 50%; top: -34px; width: 38px; height: 26px; margin: 0 0 0 -19px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .panel + .panel::after { left: 50%; top: -32px; width: 26px; height: 18px; margin: 0 0 0 -13px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .panel .art-slot { max-width: 240px; }
+  .hiring { grid-template-columns: minmax(0, 1fr); }
+  .hiring .hiring-roles { grid-column: 1; grid-row: auto; margin-top: var(--s3); }
+  .say { grid-template-columns: 72px minmax(0, 1fr); }
+  .say-right { grid-template-columns: minmax(0, 1fr) 72px; }
 }
 
 /* ---------- Range chart (briefing and report) ----------
@@ -290,15 +329,14 @@ h1 { line-height: 1.4; }
 .model-choice label:has(:checked) { background: color-mix(in srgb, var(--option-color) 17%, var(--paper)); font-weight: 600; }
 .model-choice input { width: 16px; height: 16px; flex: none; margin: 0; padding: 0; accent-color: var(--ink); }
 .model-result { margin-bottom: var(--s3); }
-.model-result .option3 { color: var(--ink); }
+.model-result > div { color: var(--ink); }
 .model-flow, .model-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin: 0; }
 .model-flow { padding: 0; list-style: none; counter-reset: model-step; }
-.model-flow li { padding: var(--s2) var(--s3); background: color-mix(in srgb, var(--option-color) 18%, var(--paper)); counter-increment: model-step; overflow-wrap: anywhere; }
+.model-flow li { padding: var(--s2) var(--s3); background: #fff; border: 3px solid var(--navy); border-top: 10px solid var(--option-color, var(--navy)); counter-increment: model-step; overflow-wrap: anywhere; }
 .model-flow li::before { content: counter(model-step) ". "; font-weight: 600; }
 .model-facts { padding-block: var(--s2); font-size: 14px; overflow-wrap: anywhere; }
 .model-facts dt { font-weight: 600; }
 .model-facts dd { margin: 0; color: var(--muted); }
-.eligibility-checks b { overflow-wrap: anywhere; }
 @media (max-width: 650px) {
   .model-flow, .model-facts { grid-template-columns: minmax(0, 1fr); }
 }
@@ -306,14 +344,14 @@ h1 { line-height: 1.4; }
   .briefing .bar { position: static; }
   .briefing [id] { scroll-margin-top: var(--s2); }
 }
-@media (max-width: 390px) {
-  .decision-copy { display: contents; }
-  .decision h1, .decision .lead-condition { grid-column: 1 / -1; }
-  .decision-question { margin-top: var(--s1); }
-  .decision { grid-template-columns: minmax(0, 1fr) 6.5rem; }
-  .decision-budget .actions { gap: var(--s1); }
-  .decision-budget .btn { padding-inline: var(--s2); }
-}
-@media (max-width: 360px) {
-  .eligibility-checks { grid-template-columns: minmax(0, 1fr); }
-}
+.say .art-slot { font-size: 11px; padding: var(--s1); } .say .art-slot code { display: none; } /* small slots: the file name lives in ART-BRIEF.md */
+.hero .bubble::after { display: none; } /* hero tail is ::before only; a bare ::after drew a stray 3px square */
+@media (max-width: 860px) { .hero-strip { align-items: start; } }
+/* Demo: section heads take the same badge and rule as the briefing; the empty result is a narrator panel */
+.console > section > h2 { display: flex; align-items: center; gap: var(--s2); padding-bottom: var(--s2); border-bottom: 3px solid var(--navy); font-weight: 800; color: var(--navy); }
+.console .no { width: 32px; height: 32px; font-size: 16px; }
+.outcome .say { margin: 0; grid-template-columns: 96px minmax(0, 1fr); }
+.outcome .say .bubble { color: var(--muted); font-weight: 500; }
+.console > section > h2 { font-size: 20px; flex-wrap: wrap; } .console > section > h2 .count { font-size: 13px; font-weight: 400; color: var(--muted); }
+form.reg { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--rule); }
+img.art-slot { display: block; height: auto; padding: 0; border: 0; background: none; object-fit: contain; } /* a filled slot: same box, no placeholder dressing */

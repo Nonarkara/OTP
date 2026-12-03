@@ -3,15 +3,12 @@ import { rangeChart } from '/chart.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// One line: the two dates that set the deadline, and how far away the first one is.
-function kicker(dates) {
-  const [, open, travel] = dates;
-  const bangkokToday = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(new Date());
-  const days = (Date.parse(open.iso) - Date.parse(bangkokToday)) / 86400000;
-  const left = days > 0 ? ` (อีก ${days} วัน)` : days === 0 ? ' (วันนี้)' : ` (ผ่านมา ${-days} วัน)`;
-  $('kicker').innerHTML = `${esc(open.label_th)} <b>${esc(open.date)}</b>${left} · ${esc(travel.label_th)} <b>${esc(travel.date)}</b>`;
+// The dates are static in the lead; only the countdown to registration depends on today (Bangkok).
+function countdown(dates) {
+  const open = dates.find((d) => d.iso === '2026-12-15') || dates[1];
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const days = Math.round((Date.parse(open.iso) - Date.parse(today)) / 86400000);
+  $('left').textContent = days > 0 ? ` (อีก ${days} วัน)` : days === 0 ? ' (วันนี้)' : ` (ผ่านมา ${-days} วัน)`;
 }
 
 function compare(o) {
@@ -54,18 +51,9 @@ function showModel(form) {
 
 (async () => {
   const b = await (await fetch('/data/briefing.json')).json();
-  kicker(b.dates);
+  countdown(b.dates);
   $('chart').innerHTML = rangeChart(b.costs, b.ceiling);
   $('cost-src').textContent = `ที่มา: ${b.costs.src} ${b.costs.note}`;
-  const lot = b.costs.rows.find((row) => row.id === 'lot_a');
-  const [low, high] = lot.C;
-  const start = 100 * low / b.ceiling;
-  const end = 100 * high / b.ceiling;
-  const number = new Intl.NumberFormat('en-US');
-  $('lead-cost').innerHTML = `<p class="lead-price"><b>ระยะแรก Lot A · เรตตลาด</b><br><strong>${number.format(low)}–${number.format(high)} บาท</strong></p>
-    <div class="budget-range" aria-hidden="true"><i style="inset-inline:clamp(0%,${start}%,100%) clamp(0%,${100 - end}%,100%)"></i></div>
-    <p class="lead-margin">ช่วงบนเหลือ ${number.format(b.ceiling - high)} บาทจากเพดาน ${number.format(b.ceiling)} บาท ก่อนรวมค่าใช้จ่ายเพิ่มเติม<br><a href="#cost-src">ดูค่าใช้จ่ายที่ยังไม่รวม</a></p>`;
-  $('answer-th').textContent = b.answer.th;
   $('status').textContent = `${b.asof}: ${b.status}`;
   $('ask').textContent = b.ask.th;
   $('scheme').innerHTML = b.scheme.map((f) => `<dt>${esc(f.k_th)}</dt><dd>${esc(f.v)}</dd>`).join('');
@@ -90,7 +78,7 @@ function showModel(form) {
       ? `<h3>ถอนแล้ว ${withdrawn.length} ข้อ</h3><ul class="plain">${withdrawn.map(([id, , t, th]) => `<li><span class="id">${esc(id)}</span>${esc(th || t)}</li>`).join('')}</ul>`
       : '');
   $('audit-src').textContent = `ที่มา: ${b.audit.src}`;
-  $('docs').innerHTML = b.docs.filter(([file]) => !file.startsWith('07-')).map(([f, th, en]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a> <span class="en">${esc(en)}</span></li>`).join('');
+  $('docs').innerHTML = b.docs.map(([f, th, en]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a>${f.startsWith('07-') ? ' · ร่าง ยังไม่ได้ส่ง' : ''} <span class="en">${esc(en)}</span></li>`).join('');
   $('sources').innerHTML = b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('');
   document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 })().catch(() => {

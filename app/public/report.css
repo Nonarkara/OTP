@@ -2,18 +2,25 @@
    Same tokens, sizes and families as style.css (see ../STYLE.md); paper only; a 3px ink rule closes the masthead. */
 
 /* ---------- Masthead, on paper: title left 7, proposal and actions right 5 ---------- */
-.masthead { padding: var(--s6) 0 var(--s5); border-bottom: 3px solid var(--ink); }
-.masthead h1 { font-size: 40px; line-height: 1.4; }
+.masthead { padding: var(--s5) 0 0; }
+.masthead .grid { background: var(--navy); color: #fff; border: 3px solid var(--navy); padding: var(--s6); margin: 0; }
+.masthead h1 { font-size: 40px; line-height: 1.4; font-weight: 800; color: #fff; }
+.masthead .dateline, .masthead .dek { color: #dde3f1; }
+.masthead .dateline b { color: #fff; }
+.masthead .say { grid-template-columns: 96px minmax(0, 1fr); margin: 0 0 var(--s4); }
+.masthead .bubble { border-color: #fff; }
+.masthead .say .bubble::before { border-right-color: #fff; }
+.masthead .btn.ghost { color: #fff; border-color: #fff; }
 .masthead .grid { align-items: end; row-gap: var(--s4); }
-.masthead .dek { color: var(--muted); margin: var(--s2) 0 0; }
+.masthead .grid > * { min-width: 0; }
+.masthead .dek { margin: var(--s2) 0 0; }
 .masthead .answer-line { margin: 0; font-weight: 500; }
 .masthead .answer-line b { font-weight: 600; margin-right: var(--s2); }
 
 /* ---------- Sections ---------- */
 .doc { padding-bottom: var(--s7); }
 .rs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s3); padding-top: var(--s7); align-items: start; }
-.rs > h2 { grid-column: 1 / -1; margin: 0; padding-bottom: var(--s2); border-bottom: 1px solid var(--ink); }
-.rs h2 .no { font: 500 24px var(--lat); color: var(--muted); margin-right: var(--s3); font-variant-numeric: tabular-nums; }
+.rs > h2 { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s3); margin: 0; padding-bottom: var(--s3); border-bottom: 3px solid var(--navy); font-weight: 800; color: var(--navy); }
 .rs-body { grid-column: span 7; }
 .rs-side { grid-column: span 5; margin: 0; }
 .rs-wide > .fig.wide, .rs-wide > .scroll-x, .rs-wide > .src, .rs-wide > .refs { grid-column: 1 / -1; }
@@ -80,7 +87,7 @@ table.team td, table.team th { overflow-wrap: anywhere; }
   .rs-body, .rs-side { grid-column: 1 / -1; }
   .rs { padding-top: var(--s6); }
   .keyfacts dd { font-size: 16px; }
-  .masthead h1 { font-size: 32px; } .rs h2 .no { font-size: 20px; }
+  .masthead h1 { font-size: 32px; } .masthead .grid { padding: var(--s5) var(--s4); } .masthead .say { grid-template-columns: 72px minmax(0, 1fr); }
   svg.diagram { min-width: 440px; } /* drawn size: 13px labels; the note under each figure says it scrolls */
   .masthead { padding: var(--s4) 0; }
   .masthead .dek { font-size: 13px; }
@@ -96,13 +103,14 @@ table.team td, table.team th { overflow-wrap: anywhere; }
   .no-print, .bar { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .masthead { padding: 0 0 5mm; }
+  .masthead .grid { background: #fff; color: var(--ink); padding: 4mm; } .masthead h1, .masthead .dateline, .masthead .dek, .masthead .dateline b { color: var(--ink); } .masthead .say .art-slot { display: none; } .masthead .say { display: block; } .masthead .bubble { border-color: var(--navy); max-width: none; } .masthead .bubble::before, .masthead .bubble::after { display: none; }
   .masthead h1 { font-size: 20pt; max-width: 30ch; }
   .dateline, .src, .rs-side, ol.flow li, ol.cats, ol.refs, table.t, ul.plain, .keyfacts dt, .rc-key, .rc-axis, .rc-row .v, .rc-name .en { font-size: 8pt; }
   .masthead .dek, .masthead .answer-line, .fig figcaption, .rc-name, ol.flow li > span { font-size: 10pt; }
   p, ol.points li, .fig figcaption { max-width: none; }
   .rs { display: block; columns: 2; column-gap: 8mm; padding-top: 6mm; }
   .rs > h2 { column-span: all; font-size: 14pt; margin-bottom: 3mm; }
-  .rs h2 .no { font-size: 14pt; }
+  .rs h2 .no { width: 8mm; height: 8mm; font-size: 12pt; border-width: 2px; }
   .rs-body, .rs-side { display: block; }
   .rs-side { margin-top: 3mm; }
   .rs-wide > .fig.wide, .rs-wide > .scroll-x, .rs-wide > .refs { column-span: all; }

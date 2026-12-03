@@ -7,7 +7,7 @@
     "src": "AGENT_PROMPT.md §1"
   },
   "answer": {
-    "th": "เริ่มตรวจเป็นรอบ หากลงทะเบียนได้ก่อนและจ่ายส่วนลดเป็นเงินคืน ให้ตรวจเสร็จก่อนคืนเงินรอบแรก ถ้ารายใดยังตรวจไม่เสร็จให้พักการคืนเงินรายนั้นตามที่ สนข. และกรุงไทยตกลงกัน เมื่อช่องทางข้อมูลพร้อม จึงตรวจอายุและตัวตนได้ทันที ส่วนข้อมูลทหารผ่านศึกใช้รายการที่ สนข. ดูแลในระบบของตน",
+    "th": "ระบบอัตโนมัติน่าจะใช้งานไม่ทัน 15 ธ.ค. ระยะแรก (Lot A) จึงรับลงทะเบียนไว้ก่อน แล้วตรวจเป็นรอบให้เสร็จก่อนคืนเงินรอบแรก ใช้ได้เฉพาะเมื่อส่วนลดจ่ายเป็นเงินคืน รายที่ยังตรวจไม่เสร็จให้พักการคืนเงินไว้ ไม่จ่ายแล้วตามเรียกคืน เป้าหมายคือระบบผสม (Option 3): ตรวจอายุและตัวตนกับ DOPA ทันที ทหารผ่านศึกเทียบกับรายการที่ สนข. ถือกุญแจเอง ผู้รับจ้างไม่ถือสำเนาข้อมูลประชาชน",
     "en": "Automated checks are unlikely to be live on 15 Dec (procurement, a 2–3 week Lot A build, and possibly weeks for DOPA access). Bridge: accept registrations now, verify before the first refund cycle (only if the discount is paid as a later refund; unverified refunds are held, not clawed back). Target: Option 3 hybrid, real-time DOPA for 60+, veterans via an OTP-keyed HMAC index, no vendor copy of citizen data.",
     "src": "03 staged execution; 06 §3; 00 Q3–Q4; 07",
     "headline_th": "แนะนำระบบ Hybrid (Option 3) ช่วงแรกรับลงทะเบียนไว้ก่อน แล้วตรวจสิทธิ์ภายหลัง"
