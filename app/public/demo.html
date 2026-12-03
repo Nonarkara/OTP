@@ -34,11 +34,11 @@
           <label>วันเกิด (พ.ศ. ปปปป-ดด-วว)<input class="num" name="dob" placeholder="2500-05-12" autocomplete="off"></label>
           <label>วันที่ลงทะเบียน (ค.ศ. ตามที่เป๋าตังส่งมา)<input class="num" name="registered_at" type="date" value="2026-12-15"><output class="reg-be" id="reg-be" for="registered_at"></output></label>
         </div>
-        <div class="actions"><button class="btn" type="submit">ตรวจสิทธิ์</button></div>
+        <div class="actions"><button class="btn hot" type="submit">ตรวจสิทธิ์</button></div>
         </div>
         <div class="actions">
           <label class="switch"><input type="checkbox" id="dopa-down" disabled> จำลอง DOPA ขัดข้อง</label>
-          <button class="btn ghost" id="reset" type="button" disabled>ล้างข้อมูลทดลอง</button>
+          <button class="btn ghost small" id="reset" type="button" disabled>ล้างข้อมูลทดลอง</button>
         </div>
       </form>
       <p id="demo-status" role="status"></p>
@@ -46,7 +46,7 @@
 
     <section aria-labelledby="h-result">
       <h2 id="h-result" tabindex="-1"><span class="no">2</span>ผลการตรวจ</h2>
-      <div class="outcome" id="outcome" aria-live="polite"><div class="say empty"><span class="art-slot" style="aspect-ratio:1 / 1" data-art="officer-demo" role="img" aria-label="พื้นที่ภาพประกอบ: เจ้าหน้าที่รอผลตรวจ"><span>ภาพเจ้าหน้าที่<br><code>/art/officer-demo.webp</code></span></span><p class="bubble">เลือกสถานการณ์ทางซ้ายเพื่อดูผลตรวจ รหัสเหตุผล และขั้นตอนที่ระบบเรียกใช้ คนในตัวอย่างเป็นบุคคลสมมติ</p></div></div>
+      <div class="outcome" id="outcome" aria-live="polite"><div class="say empty"><span class="art-slot" style="aspect-ratio:1 / 1" data-art="officer-demo" role="img" aria-label="พื้นที่ภาพประกอบ: เจ้าหน้าที่รอผลตรวจ"><span>ภาพเจ้าหน้าที่<br><code>/art/officer-demo.webp</code></span></span><p class="bubble">เลือกสถานการณ์ในหัวข้อ 1 เพื่อดูผลตรวจ รหัสเหตุผล และขั้นตอนที่ระบบเรียกใช้ คนในตัวอย่างเป็นบุคคลสมมติ</p></div></div>
       <ol class="trace" id="trace"></ol>
     </section>
 

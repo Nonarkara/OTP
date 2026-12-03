@@ -96,7 +96,7 @@ h1, h2 { text-wrap: balance; }
 .art-slot code { font: 400 12px var(--lat); color: var(--muted); overflow-wrap: anywhere; }
 
 /* Section heads: numbered badge + heavy navy title on a 3px rule */
-.sec > h2 { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s5); padding-bottom: var(--s3); border-bottom: 3px solid var(--navy); font-size: 28px; font-weight: 800; color: var(--navy); }
+.sec h2 { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s5); padding-bottom: var(--s3); border-bottom: 3px solid var(--navy); font-size: 28px; font-weight: 800; color: var(--navy); }
 .no, .badge { display: inline-grid; place-items: center; flex: none; background: var(--hot); color: var(--navy); border: 3px solid var(--navy); font: 700 20px/1 var(--lat); }
 .no { width: 44px; height: 44px; }
 .badge { width: 32px; height: 32px; font-size: 16px; }
@@ -134,7 +134,7 @@ a.more { display: inline-flex; align-items: center; min-height: 32px; }
   .hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s4); gap: var(--s3) var(--s5); }
   .hero-strip .win, .hero-strip .actions { grid-column: 1 / -1; }
   .fact.win .price { font-size: 28px; }
-  .sec > h2 { font-size: 22px; } .no { width: 36px; height: 36px; font-size: 18px; }
+  .sec h2 { font-size: 22px; } .no { width: 36px; height: 36px; font-size: 18px; }
   .panels { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
   .panel + .panel::before { left: 50%; top: -34px; width: 38px; height: 26px; margin: 0 0 0 -19px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
   .panel + .panel::after { left: 50%; top: -32px; width: 26px; height: 18px; margin: 0 0 0 -13px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
@@ -355,3 +355,19 @@ h1 { line-height: 1.4; }
 .console > section > h2 { font-size: 20px; flex-wrap: wrap; } .console > section > h2 .count { font-size: 13px; font-weight: 400; color: var(--muted); }
 form.reg { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--rule); }
 img.art-slot { display: block; height: auto; padding: 0; border: 0; background: none; object-fit: contain; } /* a filled slot: same box, no placeholder dressing */
+/* Audit 4 Dec fixes */
+.fact b { white-space: nowrap; }
+.hero-art .art-slot { max-width: 240px; align-self: flex-end; } /* the slot no longer sets the hero height */
+@media (max-width: 480px) {
+  .hero-art { flex-direction: column; align-items: stretch; }
+  .hero .bubble { max-width: none; }
+  .hero .bubble::before { right: 40px; bottom: -20px; border-width: 20px 14px 0 0; border-color: #fff transparent transparent transparent; }
+  .hero-art .art-slot { width: 96px; }
+}
+@media (max-width: 360px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dd { margin-bottom: var(--s2); } }
+.btn.small { min-height: 32px; padding: 0 var(--s2); font-size: 13px; }
+.chip { display: flex; align-items: center; gap: var(--s2); }
+.chip::after { content: "›"; margin-left: auto; font: 700 16px var(--lat); color: var(--navy); }
+.chip:hover { background: rgb(249 157 27 / .18); }
+.chip[aria-pressed="true"] { background: var(--hot); color: var(--navy); border-bottom-color: var(--navy); }
+@media (max-width: 480px) { .hero-art .art-slot { font-size: 11px; } .hero-art .art-slot code { display: none; } }

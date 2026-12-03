@@ -163,3 +163,6 @@ table.team td, table.team th { overflow-wrap: anywhere; }
   .rs[aria-labelledby="s4"] > .rs-side.fig > .scroll-x { grid-column: 1; grid-row: 1 / span 2; }
   .rs[aria-labelledby="s4"] > .rs-side.fig > figcaption, .rs[aria-labelledby="s4"] > .rs-side.fig > .src { grid-column: 2; }
 }
+/* Audit 4 Dec: figure 2 scales to the phone column (no sideways scroll); the short facts list stays in one column in print */
+@media (max-width: 860px) { .rs[aria-labelledby="s4"] svg.diagram { min-width: 0; } .rs[aria-labelledby="s4"] .fig .scroll-x + .src::before { content: none; } }
+@media print { dl.facts { break-inside: avoid; } }
