@@ -54,4 +54,11 @@ test('public demo isolates review, audit, outage and reset between visitors', as
   assert.equal((await api('/api/state')).status, 410);
   assert.equal((await api('/api/verify', { session, body: { cid: 'fixture' } })).status, 400);
   assert.equal((await api('/api/verify', { session, body: { scenario: 'senior', cid: 'fixture' } })).status, 400);
+  for (const { id, expect } of publicScenarios.data.scenarios) {
+    assert.equal((await api('/api/reset', { session, body: {} })).status, 200);
+    const result = await api('/api/verify', { session, body: { scenario: id } });
+    assert.equal(result.status, 200, id);
+    assert.equal(result.data.reason_code, expect, id);
+  }
+
 });

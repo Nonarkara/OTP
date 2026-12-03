@@ -67,7 +67,7 @@ async function draft() {
   const [low, high] = lot.C;
   const number = new Intl.NumberFormat('en-US');
   $('lead-cost').innerHTML = `<p class="lead-price"><b>ระยะแรก Lot A · เรตตลาด</b><br><strong>${number.format(low)}–${number.format(high)} บาท</strong></p>
-    <p class="lead-margin">ช่วงบนเหลือ ${number.format(b.ceiling - high)} บาทจากเพดาน ${number.format(b.ceiling)} บาท ก่อนรวมค่าใช้จ่ายเพิ่มเติม<br><a href="#h-cost">ดูค่าใช้จ่ายที่ยังไม่รวม</a></p>`;
+    <p class="lead-margin">ช่วงบนเหลือ ${number.format(b.ceiling - high)} บาทจากเพดาน ${number.format(b.ceiling)} บาท ก่อนรวมค่าใช้จ่ายเพิ่มเติม<br><a href="#cost-src">ดูค่าใช้จ่ายที่ยังไม่รวม</a></p>`;
   $('answer-th').textContent = b.answer.th;
   $('status').textContent = `${b.asof}: ${b.status}`;
   $('ask').textContent = b.ask.th;

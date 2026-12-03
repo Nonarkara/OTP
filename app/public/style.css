@@ -8,7 +8,7 @@
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 56px; }
+html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--th); }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -20,9 +20,9 @@ p { margin: 0 0 var(--s3); max-width: 65ch; }
 .src { font-size: 13px; line-height: 1.5; color: var(--muted); margin: var(--s2) 0 0; max-width: 65ch; }
 
 /* Chrome: one line, 48px (5.3% of 900) */
-.bar { position: sticky; top: 0; z-index: 2; display: flex; gap: var(--s4); align-items: center; height: 48px; padding: 0 max(var(--wrap-pad), calc((100% - 1200px) / 2)); /* on the .wrap content edge */ background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 13px; }
-.bar b, .bar h1.bar-t { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar nav { margin-left: auto; display: flex; gap: var(--s2); }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; gap: var(--s4); align-items: center; min-height: 48px; padding: 0 max(var(--wrap-pad), calc((100% - 1200px) / 2)); /* on the .wrap content edge */ background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 13px; }
+.bar b, .bar h1.bar-t { font-size: 13px; font-weight: 500; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar nav { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); }
 .bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2); text-decoration: none; white-space: nowrap; }
 .bar nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: 6px; }
 
@@ -79,7 +79,7 @@ h1, h2 { text-wrap: balance; }
 .rc-group { color: var(--ink); padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); }
 .rc-name { font-size: 16px; font-weight: 500; margin: 0 0 var(--s1); max-width: none; }
 .rc-name .rec { font-size: 13px; font-weight: 600; color: var(--hybrid); margin-left: var(--s2); }
-.rc-name .meta { white-space: nowrap; display: inline-block; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: var(--s2); }
+.rc-name .meta { display: inline-block; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: var(--s2); }
 .rc-group.is-rec .rc-name { font-weight: 600; } /* marked by its label and weight, not a side bar (NG-02) */
 .rc-row { min-height: 24px; }
 .rc-row .k { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -91,7 +91,7 @@ h1, h2 { text-wrap: balance; }
 .rc-track i.out.cut { border-right: 0; }
 .rc-track i.out.cut::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 7px solid var(--option-color, var(--ink)); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
 .rc-track::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: 50%; width: 3px; margin-left: -1px; background: var(--ceiling-light); border-left: 2px solid var(--amber-ink); }
-.rc-row .v { font: 400 13px/1.3 var(--lat); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rc-row .v { font: 400 13px/1.3 var(--lat); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .rc-row .v em { font-style: normal; font-family: var(--th); margin-left: var(--s2); color: var(--muted); }
 .rc-row .v em.thin { color: var(--amber-ink); font-weight: 600; }
 .rc-key { font-size: 13px; color: var(--muted); margin: var(--s3) 0 0; max-width: 65ch; }
@@ -217,7 +217,6 @@ ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--
 /* phone hierarchy: h1 32, h2 20/600, h3 16/600 over 16px body (scale on phone 13/16/20/32, see STYLE) */
 @media (max-width: 860px) {
   .lead h1 { font-size: 32px; } h2 { font-size: 20px; font-weight: 600; } h3 { font-size: 16px; }
-  .bar h1.bar-t { white-space: normal; line-height: 1.3; }
   .lead { padding: var(--s4) 0 var(--s5); }
 }
 @media (max-width: 360px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
@@ -238,4 +237,4 @@ h1 { line-height: 1.4; }
 
 /* an empty queue gives its height to the log instead of reserving a void */
 @media (min-width: 1200px) { .console ol.cases:empty { flex: 0 0 auto; min-height: 0; } }
-.nw { white-space: nowrap; }
+.nw { overflow-wrap: anywhere; }

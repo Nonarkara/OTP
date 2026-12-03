@@ -7,9 +7,9 @@ Dials (variance / motion / density): briefing and report 4 / 1 / 5; demo 4 / 1 /
 
 | Surface | 1st (entry, heaviest) | 2nd (on the exit) | 3rd |
 |---|---|---|---|
-| Briefing `/` | Recommendation headline (left 7) with its dateline; reasons and two actions on the right 5, closed by a 3px ink rule | Cost ranges against the 500,000 THB ceiling, on paper | Sections |
+| Briefing `/` | First-phase action and refund condition on the left 7. Lot A market range, headroom and actions on the right 5 | Evidence for the Hybrid recommendation | Full cost comparison and sources |
 | Report `/report.html` | Masthead on paper: title and dateline left 7, the proposal and actions right 5 | Executive summary lede | Figures, in reading order |
-| Demo `/demo.html` | Outcome word (ผ่าน / ไม่ผ่าน / ส่งเจ้าหน้าที่ตรวจ) | Reason code and trace | Review queue, audit log |
+| Demo `/demo.html` | Synthetic scenario | Outcome, reason code and trace | Review queue and audit log |
 
 Tab order follows that order, and DOM order equals visual order at every width (no `order` tricks).
 

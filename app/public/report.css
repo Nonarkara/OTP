@@ -30,7 +30,7 @@ ol.points li { margin-bottom: var(--s2); max-width: 65ch; }
 .rs.s1 ol.points li { margin: 0; }
 .rs.s9 ul.plain { columns: 2; column-gap: var(--s6); }
 .rs.s9 ul.plain li { break-inside: avoid; }
-.keyfacts { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--s2) var(--s6); margin: 0 0 var(--s2); }
+.keyfacts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2) var(--s6); margin: 0 0 var(--s2); }
 .keyfacts div { margin: 0; }
 .keyfacts dt { font-size: 13px; color: var(--muted); }
 .keyfacts dd { margin: 0; font: 500 16px/1.5 var(--lat); }
@@ -63,7 +63,7 @@ ol.flow li > span { display: inline; font-size: 16px; font-weight: 500; margin-r
 .fig .hint { display: none; font-size: 13px; color: var(--muted); margin: var(--s1) 0 0; }
 .rs.even .rs-body, .rs.even .rs-side { grid-column: span 6; }
 @media (min-width: 861px) { .rs.even ul.plain { columns: 2; column-gap: var(--s5); } .rs.even ul.plain li { break-inside: avoid; } }
-ol.flow b { display: inline-block; font-weight: 500; margin: 0 var(--s3) var(--s1) 0; color: var(--muted); }
+ol.flow b { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-weight: 500; margin: 0 var(--s3) var(--s1) 0; color: var(--muted); }
 ol.flow b.pass { color: var(--pass); }
 ol.flow li:last-child { padding-bottom: 0; }
 
@@ -72,7 +72,7 @@ ol.cats li, ol.refs li { margin-bottom: var(--s2); max-width: 65ch; }
 .rs ul.plain li { max-width: 65ch; }
 ol.cats b { font-weight: 500; }
 ol.refs a { word-break: break-all; color: var(--muted); }
-table.team td:nth-child(2), .nw { white-space: nowrap; }
+table.team td:nth-child(2) { overflow-wrap: anywhere; }
 
 @media (max-width: 860px) {
   .rs.s1 ol.points { grid-template-columns: minmax(0, 1fr); } .keyfacts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rs.s9 ul.plain { columns: 1; }
@@ -83,7 +83,6 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
   svg.diagram { min-width: 440px; } /* drawn size: 13px labels; the note under each figure says it scrolls */
   .masthead { padding: var(--s4) 0; }
   .masthead .dek { font-size: 13px; }
-  .masthead .actions a.ghost { display: none; } /* the bar's "สรุป" link already goes back; one action keeps the answer on the first screen */
 }
 
 /* ---------- Print: A4, two columns ---------- */
