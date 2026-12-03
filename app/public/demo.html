@@ -18,7 +18,7 @@
 
   <div class="console">
     <section aria-labelledby="h-form">
-      <h2 id="h-form">คำขอลงทะเบียน <span class="en">What Paotang would send</span></h2>
+      <h2 id="h-form">คำขอลงทะเบียน</h2>
       <form class="reg" id="form">
         <div class="row2">
           <label>เลขประจำตัวประชาชน 13 หลัก<input class="num" name="cid" inputmode="numeric" autocomplete="off" maxlength="17" required></label>
@@ -37,21 +37,21 @@
           <label class="switch"><input type="checkbox" id="dopa-down"> จำลอง DOPA ขัดข้อง</label>
         </div>
       </form>
-      <div class="chips-head"><h3>สถานการณ์ทดสอบ <span class="count" id="n-chips"></span> <span class="en">One per reason code</span></h3><button class="btn ghost" id="reset" type="button">ล้างข้อมูลทดลอง</button></div>
+      <div class="chips-head"><h3>สถานการณ์ทดสอบ <span class="count" id="n-chips"></span></h3><button class="btn ghost" id="reset" type="button">ล้างข้อมูลทดลอง</button></div>
       <div class="chips" id="chips"></div>
     </section>
 
     <section aria-labelledby="h-result">
-      <h2 id="h-result">ผลการตรวจ <span class="en">Decision returned to Paotang</span></h2>
+      <h2 id="h-result">ผลการตรวจ</h2>
       <div class="outcome" id="outcome" aria-live="polite"><p class="empty">เลือกสถานการณ์ทางซ้าย หรือกรอกคำขอแล้วกด ตรวจสิทธิ์</p></div>
       <ol class="trace" id="trace"></ol>
     </section>
 
     <section aria-labelledby="h-queue">
-      <h2 class="gap" id="h-queue">คิวเจ้าหน้าที่ตรวจ <span class="count" id="n-cases"></span> <span class="en">Manual review, CID masked</span></h2>
+      <h2 class="gap" id="h-queue">คิวเจ้าหน้าที่ตรวจ <span class="count" id="n-cases"></span></h2>
       <ol class="cases" id="reviews"></ol>
 
-      <h2 class="gap">บันทึกตรวจสอบ <span class="count" id="n-log"></span> <span class="en" id="chain">Audit log</span></h2>
+      <h2 class="gap">บันทึกตรวจสอบ <span class="count" id="n-log"></span></h2>
       <div class="scroll-x log-wrap"><table class="t log" id="audit"></table></div>
     </section>
   </div>

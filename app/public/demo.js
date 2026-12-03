@@ -50,10 +50,8 @@ async function refresh() {
         <select aria-label="เหตุผลที่ไม่อนุมัติ" data-for="${esc(c.case_id)}" class="sm"><option value=""${c.registry_finding ? '' : ' selected'}>เลือกเหตุผลที่ไม่อนุมัติ</option>${fails.map((f) => `<option${f === c.registry_finding ? ' selected' : ''}>${f}</option>`).join('')}</select>
         <button class="btn sm ghost" data-case="${esc(c.case_id)}" data-d="REJECT">ไม่อนุมัติ</button></div>` : ''}</li>`).join('')
     : '<li class="muted">ยังไม่มีเคส</li>';
-  $('chain').textContent = aud.chain.ok
-    ? `Audit log · hash chain valid · ${aud.chain.length} entries · stores cid_hmac only`
-    : `Audit log · CHAIN BROKEN at entry ${aud.chain.brokenAt}`;
-  $('n-log').textContent = aud.chain.length ? `ล่าสุด ${aud.tail.length} จาก ${aud.chain.length} รายการ` : '';
+  const chain = aud.chain.ok ? 'สาย hash ถูกต้อง' : `สาย hash ขาดที่รายการ ${aud.chain.brokenAt}`;
+  $('n-log').textContent = aud.chain.length ? `ล่าสุด ${aud.tail.length} จาก ${aud.chain.length} รายการ · ${chain}` : '';
   // three stacked columns so the log fits its panel; reason codes may break after an underscore
   const wb = (s) => esc(s).replace(/_/g, '_<wbr>');
   $('audit').innerHTML = `<thead><tr><th>#<br>เวลา</th><th>เหตุการณ์<br>ผล</th><th>cid_hmac<br>hash</th></tr></thead><tbody>${aud.tail.map((e) => `<tr>

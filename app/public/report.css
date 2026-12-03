@@ -1,15 +1,13 @@
 /* Report. Screen: 12-col grid, text 7 + figures/notes 5, figure 1 across 12. Print: A4, two-column flow.
-   Same tokens, sizes and families as style.css (see ../STYLE.md); the field is the masthead only. */
+   Same tokens, sizes and families as style.css (see ../STYLE.md); paper only; a 3px ink rule closes the masthead. */
 
-/* ---------- Masthead (the one companion field on this surface) ---------- */
-.masthead { padding: var(--s6) 0; }
-.masthead .kicker { font-size: 13px; color: var(--field-muted); margin: 0 0 var(--s3); max-width: none; }
-.masthead h1 { font-size: 40px; line-height: 1.25; }
+/* ---------- Masthead, on paper: title left 7, proposal and actions right 5 ---------- */
+.masthead { padding: var(--s6) 0 var(--s5); border-bottom: 3px solid var(--ink); }
+.masthead h1 { font-size: 40px; line-height: 1.4; }
 .masthead .grid { align-items: end; row-gap: var(--s4); }
-.masthead .dek { color: var(--field-muted); margin: var(--s3) 0 0; }
-.masthead .answer-line { margin: 0; padding-left: var(--s3); border-left: 3px solid var(--amber-lit); }
-.masthead .answer-line b { display: block; }
-.masthead .answer-line b { color: var(--amber-lit); font-weight: 600; }
+.masthead .dek { color: var(--muted); margin: var(--s2) 0 0; }
+.masthead .answer-line { margin: 0; font-weight: 500; }
+.masthead .answer-line b { font-weight: 600; margin-right: var(--s2); }
 
 /* ---------- Sections ---------- */
 .doc { padding-bottom: var(--s7); }
@@ -35,7 +33,7 @@ ol.points li { margin-bottom: var(--s2); max-width: 65ch; }
 .keyfacts { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--s2) var(--s6); margin: 0 0 var(--s2); }
 .keyfacts div { margin: 0; }
 .keyfacts dt { font-size: 13px; color: var(--muted); }
-.keyfacts dd { margin: 0; font: 500 16px/1.4 var(--lat); }
+.keyfacts dd { margin: 0; font: 500 16px/1.5 var(--lat); }
 .rs-side .facts { font-size: 13px; }
 
 /* ---------- Figures ---------- */
@@ -76,7 +74,7 @@ ol.refs a { word-break: break-all; color: var(--muted); }
 table.team td:nth-child(2), .nw { white-space: nowrap; }
 
 @media (max-width: 860px) {
-  .rs.s1 ol.points, .keyfacts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rs.s9 ul.plain { columns: 1; }
+  .rs.s1 ol.points { grid-template-columns: minmax(0, 1fr); } .keyfacts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rs.s9 ul.plain { columns: 1; }
   .rs-body, .rs-side { grid-column: 1 / -1; }
   .rs { padding-top: var(--s6); }
   .keyfacts dd { font-size: 16px; }
@@ -95,11 +93,10 @@ table.team td:nth-child(2), .nw { white-space: nowrap; }
   html, body { background: #fff; }
   body.report { font-size: 10pt; line-height: 1.55; }
   .no-print, .bar { display: none !important; }
-  .field { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .wrap { max-width: none; padding: 0; }
-  .masthead { padding: 8mm 7mm 7mm; }
+  .masthead { padding: 0 0 5mm; }
   .masthead h1 { font-size: 20pt; max-width: 30ch; }
-  .masthead .kicker, .src, .rs-side, ol.flow li, ol.cats, ol.refs, table.t, ul.plain, .keyfacts dt, .rc-key, .rc-axis, .rc-row .v, .rc-name .en { font-size: 8pt; }
+  .dateline, .src, .rs-side, ol.flow li, ol.cats, ol.refs, table.t, ul.plain, .keyfacts dt, .rc-key, .rc-axis, .rc-row .v, .rc-name .en { font-size: 8pt; }
   .masthead .dek, .masthead .answer-line, .fig figcaption, .rc-name, ol.flow li > span { font-size: 10pt; }
   p, ol.points li, .fig figcaption { max-width: none; }
   .rs { display: block; columns: 2; column-gap: 8mm; padding-top: 6mm; }

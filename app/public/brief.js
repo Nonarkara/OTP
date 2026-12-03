@@ -61,6 +61,7 @@ async function draft() {
   $('docs').innerHTML = b.docs.map(([f, th, en]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a> <span class="en">${esc(en)}</span></li>`).join('');
   $('sources').innerHTML = b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join('');
   await draft();
+  if (matchMedia('(max-width: 860px)').matches) $('draft-fold').open = false; // phone: the long draft folds, the copy action stays
   document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 })().catch(() => {
   // the page's numbers all come from briefing.json and 07; if either fails, say so at the top and in every slot still waiting

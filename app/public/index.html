@@ -14,24 +14,24 @@
   <nav><a href="/" aria-current="page">สรุป</a><a href="/report.html">รายงาน</a><a href="/demo.html">ทดลองระบบ</a></nav>
 </header>
 <main>
-  <!-- Answer first (one short field), then the evidence on paper. -->
-  <section class="field lead" aria-labelledby="answer">
-    <div class="wrap">
-      <p class="kicker" id="kicker"></p>
-      <div class="grid">
-        <div class="c12">
-          <h1 id="answer"></h1>
-          <div class="actions">
-            <a class="btn" href="/report.html">อ่านรายงานฉบับเต็ม</a>
-            <a class="btn ghost" href="#reply">ร่างข้อความถึง ผอ.</a>
-          </div>
+  <!-- Entry: the answer (h1, left 7). Exit: its reasons and the two actions (right 5). The heavy rule closes the lead. -->
+  <section class="lead" aria-labelledby="answer">
+    <div class="wrap grid">
+      <div class="c7">
+        <h1 id="answer"></h1>
+        <p class="dateline" id="kicker"></p>
+      </div>
+      <div class="c5">
+        <p class="sum" id="answer-th"></p>
+        <div class="actions">
+          <a class="btn" href="/report.html">อ่านรายงานฉบับเต็ม</a>
+          <a class="btn ghost" href="#reply">ร่างข้อความถึง ผอ.</a>
         </div>
       </div>
     </div>
   </section>
 
   <div class="wrap">
-    <p class="sum" id="answer-th"></p>
     <section class="sec" aria-labelledby="h-cost">
       <h2 id="h-cost">ค่าใช้จ่ายแต่ละทางเลือก เทียบเพดานวิธีเฉพาะเจาะจง 500,000 บาท</h2>
       <div id="chart"><p class="muted">กำลังโหลด…</p></div>
@@ -41,7 +41,7 @@
     <section class="sec" aria-labelledby="h-ask">
       <div class="grid">
         <div class="c7">
-          <h2 id="h-ask">คำขอ <span class="en">The request</span></h2>
+          <h2 id="h-ask">คำขอ</h2>
           <p id="ask"></p>
           <dl class="facts" id="scheme"></dl>
           <p class="src" id="scheme-src"></p>
@@ -56,14 +56,14 @@
     </section>
 
     <section class="sec" aria-labelledby="h-opt">
-      <h2 id="h-opt">เทียบ 3 ทางเลือก <span class="en">Three architecture options</span></h2>
+      <h2 id="h-opt">เทียบ 3 ทางเลือก</h2>
       <div class="scroll-x"><table class="t compare" id="compare"></table></div>
       <p class="src phone-only">เลื่อนตารางไปทางขวาเพื่อดูทุกทางเลือก</p>
       <p class="src" id="compare-src"></p>
     </section>
 
     <section class="sec" aria-labelledby="h-q">
-      <h2 id="h-q">คำถามที่ต้องได้คำตอบก่อนตั้งราคา <span class="en">Highest impact first</span></h2>
+      <h2 id="h-q">คำถามที่ต้องได้คำตอบก่อนตั้งราคา</h2>
       <div class="scroll-x"><table class="t" id="questions"></table></div>
       <p class="src" id="questions-src"></p>
     </section>
@@ -71,12 +71,12 @@
     <section class="sec" id="reply" aria-labelledby="h-reply">
       <div class="grid">
         <div class="c7">
-          <h2 id="h-reply">ร่างข้อความถึง ผอ. สนข. <span class="en">Draft, not sent</span></h2>
-          <div class="draft" id="draft">กำลังโหลด…</div>
+          <h2 id="h-reply">ร่างข้อความถึง ผอ. สนข.</h2>
+          <details class="fold" id="draft-fold" open><summary>ข้อความเต็ม</summary><div class="draft" id="draft">กำลังโหลด…</div></details>
         </div>
         <aside class="c5 aside sticky" aria-labelledby="h-notes">
           <div class="draft-head"><button class="btn sm" id="copy" type="button">คัดลอกข้อความ</button><span class="muted" id="copy-state" aria-live="polite"></span></div>
-          <h3 id="h-notes">หมายเหตุสำหรับ ดร.นน <span class="en">Not part of the message</span></h3>
+          <h3 id="h-notes">หมายเหตุสำหรับ ดร.นน</h3>
           <div id="notes"></div>
           <p><a class="btn sm ghost" href="/docs/07-draft-reply-to-dg-th.md">ต้นฉบับ 07</a></p>
         </aside>
@@ -84,16 +84,16 @@
     </section>
 
     <section class="sec" aria-labelledby="h-audit">
-      <h2 id="h-audit">สถานะการตรวจทาน <span class="en">Audit status</span></h2>
+      <h2 id="h-audit">สถานะการตรวจทาน</h2>
       <div class="grid">
-        <div class="c7"><h3>ยังเปิดอยู่ <span class="en">Open</span></h3><ul class="plain" id="open"></ul></div>
+        <div class="c7"><h3>ยังเปิดอยู่</h3><ul class="plain" id="open"></ul></div>
         <details class="c5"><summary>แก้แล้ว <span id="fixed-n"></span> ข้อ</summary><ul class="plain" id="fixed"></ul></details>
       </div>
       <p class="src" id="audit-src"></p>
     </section>
 
     <section class="sec last" aria-labelledby="h-docs">
-      <h2 id="h-docs">เอกสารและแหล่งอ้างอิง <span class="en">Package documents and sources</span></h2>
+      <h2 id="h-docs">เอกสารและแหล่งอ้างอิง</h2>
       <div class="grid">
         <ul class="plain c6" id="docs"></ul>
         <ul class="plain c6" id="sources"></ul>

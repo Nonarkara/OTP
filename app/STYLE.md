@@ -7,13 +7,17 @@ Dials (variance / motion / density): briefing and report 4 / 1 / 5; demo 4 / 1 /
 
 | Surface | 1st (entry, heaviest) | 2nd (on the exit) | 3rd |
 |---|---|---|---|
-| Briefing `/` | Recommendation headline + two actions (short field band, dates in one kicker line) | Cost ranges against the 500,000 THB ceiling, on paper | Sections |
-| Report `/report.html` | Masthead field with title and the one-line answer | Executive summary lede | Figures, in reading order |
+| Briefing `/` | Recommendation headline (left 7) with its dateline; reasons and two actions on the right 5, closed by a 3px ink rule | Cost ranges against the 500,000 THB ceiling, on paper | Sections |
+| Report `/report.html` | Masthead on paper: title and dateline left 7, the proposal and actions right 5 | Executive summary lede | Figures, in reading order |
 | Demo `/demo.html` | Outcome word (ผ่าน / ไม่ผ่าน / ส่งเจ้าหน้าที่ตรวจ) | Reason code and trace | Review queue, audit log |
 
 Tab order follows that order, and DOM order equals visual order at every width (no `order` tricks).
 
 Revised 3 Dec after the owner called the first version slop: the chart used to sit inside a dark field that filled the whole first screen on phone (~1,850 px), with a floating countdown number, a detached A/B/C legend and a 0–2,100,000 axis that crushed every bar near the 500,000 decision into the left quarter. Now the field holds only the answer (~330 px desktop); the chart is on paper with a 0–1,000,000 scale (ceiling at the centre), a cut mark on bars past 1,000,000 whose exact figure stays in an aligned value column, and the column name on each row. English heading glosses are visually hidden (kept for screen readers).
+
+Revised again 3 Dec (field guide non.3): the navy field band, the small line above each title and the amber bar down the side of the answer matched the guide's banned specimens NG-01 (eyebrow) and NG-02 (colour down one side) on a navy card, and the owner called the screen slop. The field colour is retired. Leads are paper and ink; the date facts sit in a dateline under the title; the answer has no side bar; the recommended chart group is marked by its label and weight; the 16 demo scenarios are ruled rows, not boxes; sr-only English heading glosses are gone.
+
+Signature (§12): the amber 500,000 THB ceiling line that runs through every cost row, and the 3px ink rule that closes each lead. Nothing else is decorated.
 
 ## Grid
 
@@ -37,9 +41,9 @@ Chord: Dark Tyrian Blue · Yellow Orange — Sanzo Wada, A Dictionary of Color C
 Roles:  --paper #f6f4ef ground · --ink #161616 text · --muted #565656 secondary text · --rule / --rule-2 hairlines
         --amber #c27a00 pointer on paper (marks only) · --amber-ink #7a4a00 pointer text on paper
         --amber-lit #f2a227 pointer on the field
-        --field #17263d companion: one bounded field per surface (briefing answer band, report masthead). Never a button, link, focus ring or status.
+        --field #17263d retired 3 Dec (see revision note); kept only as a token, not painted.
         --pass #1d6b3a · --fail #a12622 status, demo only, always paired with a word. MANUAL_REVIEW uses ink plus its word.
-Budget: paper+ink ~85%, field ~10%, amber <3%, status only where a result exists.
+Budget: paper+ink ~97%, amber <3%, status only where a result exists.
 Amber's jobs: (1) the 500,000 THB ceiling and margins under 2% of it; (2) the recommended option. Nothing else is amber. Focus rings are ink on paper and paper on the field; a pressed chip is marked in ink.
 ```
 

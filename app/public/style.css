@@ -12,8 +12,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--th); }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.field :focus-visible { outline-color: var(--paper); }
-h1, h2, h3 { font-weight: 500; line-height: 1.3; margin: 0; }
+h1, h2, h3 { font-weight: 500; line-height: 1.35; margin: 0; }
 p { margin: 0 0 var(--s3); max-width: 65ch; }
 .en { font-family: var(--lat); color: var(--muted); }
 .num, .code { font-family: var(--lat); font-variant-numeric: tabular-nums; }
@@ -46,18 +45,17 @@ h3 { font-size: 16px; font-weight: 600; margin: 0 0 var(--s2); }
 
 .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 500 16px var(--th); text-decoration: none; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--ink); }
+.btn, .chip, input, select, .rc-row .v { line-height: 1.5; } /* Thai tone marks need 1.5 (TH-02) */
 .btn.sm { min-height: 32px; padding: 0 var(--s3); font-size: 13px; }
-.field .btn { background: var(--paper); color: var(--field); border-color: var(--paper); }
-.field .btn.ghost { background: transparent; color: var(--paper); }
 .actions { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s4); }
 
-/* ---------- Briefing lead: a short field with the answer and its two actions; the evidence follows on paper ---------- */
-.field { background: var(--field); color: var(--paper); }
-.field .en, .field .muted, .field .src { color: var(--field-muted); }
-.lead { padding: var(--s5) 0 var(--s6); }
-.lead .kicker { font-size: 13px; color: var(--field-muted); margin: 0 0 var(--s2); max-width: none; }
-.lead .kicker b { color: var(--paper); font-weight: 500; }
-.lead h1 { font-size: 40px; line-height: 1.25; }
+/* ---------- Briefing lead, on paper: answer left 7, its reasons and actions right 5, closed by the 3px ink rule ---------- */
+.lead { padding: var(--s6) 0 var(--s5); border-bottom: 3px solid var(--ink); }
+.lead .grid { row-gap: var(--s4); align-items: end; }
+.lead h1 { font-size: 40px; line-height: 1.35; }
+.dateline { font-size: 13px; color: var(--muted); margin: var(--s3) 0 0; max-width: none; }
+.dateline b { color: var(--ink); font-weight: 500; }
+.lead .sum { margin: 0; }
 h1, h2 { text-wrap: balance; }
 .sum { font-size: 16px; font-weight: 500; max-width: 65ch; margin: var(--s5) 0 0; }
 
@@ -75,7 +73,7 @@ h1, h2 { text-wrap: balance; }
 .rc-name { font-size: 16px; font-weight: 500; margin: 0 0 var(--s1); max-width: none; }
 .rc-name .rec { font-size: 13px; font-weight: 600; color: var(--amber-ink); margin-left: var(--s2); }
 .rc-name .meta { white-space: nowrap; display: inline-block; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: var(--s2); }
-.rc-group.is-rec { border-left: 3px solid var(--amber); padding-left: var(--s3); margin-left: calc(-1 * var(--s3) - 3px); }
+.rc-group.is-rec .rc-name { font-weight: 600; } /* marked by its label and weight, not a side bar (NG-02) */
 .rc-row { min-height: 24px; }
 .rc-row .k { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rc-row .k b { font: 600 13px var(--lat); color: var(--ink); margin-right: var(--s2); }
@@ -131,9 +129,10 @@ input.num { font-family: var(--lat); letter-spacing: 0.04em; }
 .row2 > label > input, .row2 > label > select { align-self: start; }
 .chips-head { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; margin: var(--s4) 0 var(--s2); }
 .chips-head h3 { margin: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.chip { min-height: 32px; padding: var(--s1) var(--s3); border: 1px solid var(--rule); background: #fff; font: 400 13px var(--th); color: var(--ink); cursor: pointer; text-align: left; }
-.chip[aria-pressed="true"] { border-color: var(--ink); border-bottom: 3px solid var(--ink); }
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); align-content: start; }
+.chip { min-height: 32px; padding: var(--s1) 0; border: 0; border-bottom: 1px solid var(--rule-2); background: none; font: 400 13px/1.5 var(--th); color: var(--ink); cursor: pointer; text-align: left; } /* ruled rows, not 16 boxes */
+.chip:hover { text-decoration: underline; text-underline-offset: 3px; }
+.chip[aria-pressed="true"] { font-weight: 600; border-bottom-color: var(--ink); }
 .switch { display: flex; gap: var(--s2); align-items: center; color: var(--ink); font-size: 13px; }
 .switch input { width: 20px; height: 20px; }
 .outcome { padding-bottom: var(--s4); border-bottom: 1px solid var(--rule); }
@@ -221,3 +220,7 @@ ul.plain a, ol.refs a { display: inline-block; min-height: 32px; padding: var(--
 .phone-only { display: none; }
 @media (max-width: 860px) { .phone-only { display: block; } }
 @media (max-width: 360px) { .bar { gap: var(--s2); padding: 0 var(--s3); } }
+/* Thai line-height floor (field guide TH-02): body text and controls 1.5, headings 1.4. Placed last so font shorthands above cannot reset it. */
+h1 { line-height: 1.4; }
+.rc-row .v, .rc-axis, .rc-name, .dateline, dd, .bar b, .bar h1.bar-t, option, select, input, .btn, .chip, .src, .count, ol.trace, table.t, ol.flow b, .reg-be { line-height: 1.5; }
+.lead h1, .masthead h1 { padding-bottom: var(--s1); } /* room for Thai below-vowels at 40px */
