@@ -439,3 +439,16 @@ img.art-slot { display: block; height: auto; padding: 0; border: 0; background: 
 }
 .panel .badge { display: inline; line-height: inherit; } /* plain numeral: no 1.0 line box for Thai marks to spill from (SP-12) */
 .switch { padding-left: 12px; margin-left: -12px; } /* box sits on the column edge; the 44 px hit area extends into the gutter (AX-02) */
+/* Re-check 4 Dec */
+.hero h1 .band { width: fit-content; } /* one block, no empty yellow past the longest line */
+@media (max-width: 480px) { .fact b { font-size: 17px; } } /* phone price 26 / dates 17 = 1.53x */
+/* Demo: the task sentence is the page's entry (the header h1 is 13 px chrome) */
+.note.lede { font-size: 20px; font-weight: 600; line-height: 1.6; color: var(--navy); max-width: 48ch; }
+/* Demo heads match the briefing's 3rd level: 1 px rule, 700. The audit log is a sub-head under the queue, not a peer. */
+.console > section > h2 { border-bottom-width: 1px; font-weight: 700; }
+.console > section > h2.gap { font-size: 16px; border-bottom: 0; padding-bottom: 0; }
+.chips { margin-left: calc(-1 * var(--s2)); } /* chip text back on the column edge; the 8 px inset hangs into the gutter */
+/* Band, measured: content box 1.536em tall, line pitch set by the h1 strut (62.4 px desktop, 41.6 px phone).
+   An inline band with cloned padding of half the gap makes wrapped lines touch: one ragged block, no empty yellow. */
+.hero h1 .band { display: inline; width: auto; max-width: none; padding: 10px var(--s2); }
+@media (max-width: 860px) { .hero h1 .band { padding: 6px var(--s2); } }

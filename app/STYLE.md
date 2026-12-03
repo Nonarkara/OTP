@@ -30,6 +30,8 @@ Revised again 4 Dec (owner: "still AI slop"). Measured defects, each fixed in th
 
 Independent review the same day (REVISE, 12 findings) → "Review pass" blocks in `style.css`/`report.css`: the price is the 2nd level (36 px on 20 px dates, one line; 26/18 on phone) and sits above the 844 px fold at 390 because the phone hero drops its figure and bubble (they restated the band; the narrator still speaks in §3); section heads step down to 24/700 on a 1 px rule with a 32 px badge, so the 3 px frame belongs to the hero and panels only; step numbers in panels are plain numerals; §2 steps lose their card frame; the method tabs follow the table's 1-2-3 order; the yellow band is one block; the picked demo scenario is an ink rule, not a solid fill; the report masthead starts at the top with a 120 px figure, and drops its bubble on phone. Not done: §3 source block and §6 column keep their reading measure (the space beside them is page margin, not a box); report Figure 1/2 on phone still need their own layout.
 
+Re-check the same day (8 of 12 fixed, REVISE): the cost chart now lists Lot A, then options 1-2-3 like the tabs and table; the demo's task sentence is its 20 px lede and the audit log is a sub-head under the queue, with 1 px rules like the briefing; the scenario rows sit back on the column edge; the report masthead's right column runs bubble-at-top, actions-on-the-last-line; the wrapped yellow band uses cloned padding equal to half the line gap (measured: rects touch at 1024 and 390), so it reads as one ragged block with no empty yellow.
+
 Signature (§12): the amber 500,000 THB ceiling line that runs through every cost row, the yellow numbered badge, and the 3px navy frame on panels.
 
 ## Grid

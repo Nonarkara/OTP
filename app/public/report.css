@@ -185,3 +185,5 @@ table.team td, table.team th { overflow-wrap: anywhere; }
 /* Phone: the masthead filled the first screen; the bubble restates the summary that follows, so it goes. */
 @media (max-width: 480px) { .masthead .say { display: none; } }
 .rs > h2 { border-bottom-width: 1px; font-weight: 700; } /* review R2: section heads are the 3rd level, as on the briefing */
+/* Re-check: the right column was ~490 px of empty navy below the buttons. Bubble at the top, actions on the left column's last line. */
+@media (min-width: 861px) { .masthead .c5 { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; } }
