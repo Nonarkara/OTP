@@ -44,7 +44,7 @@ function people(rand) {
   ];
 }
 
-export function buildWorld({ hmacKey = process.env.OTP_HMAC_KEY || randomBytes(32), bulkVeterans = 200_000, config } = {}) {
+export function buildFixtures({ hmacKey = process.env.OTP_HMAC_KEY || randomBytes(32), bulkVeterans = 200_000, config } = {}) {
   const hmac = (s) => createHmac('sha256', hmacKey).update(s).digest('hex');
   const rand = rng(1745);
   const dopa = new Map();
@@ -70,9 +70,17 @@ export function buildWorld({ hmacKey = process.env.OTP_HMAC_KEY || randomBytes(3
   }
 
   // The demo world lets a request simulate a DOPA outage; a real deployment leaves allowSimulation off.
-  const engine = createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config: { allowSimulation: true, ...config } });
-  for (const s of scenarios) if (s.preRegistered) engine.verify({ ...s.request, request_id: `seed-${s.id}` });
+  function newEngine() {
+    const engine = createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config: { allowSimulation: true, ...config } });
+    for (const s of scenarios) if (s.preRegistered) engine.verify({ ...s.request, request_id: `seed-${s.id}` });
+    return engine;
+  }
 
   const publicScenarios = scenarios.map(({ id, th, en, expect, request }) => ({ id, th, en, expect, request }));
-  return { engine, scenarios: publicScenarios };
+  return { newEngine, scenarios: publicScenarios };
+}
+
+export function buildWorld(options) {
+  const { newEngine, scenarios } = buildFixtures(options);
+  return { engine: newEngine(), scenarios };
 }

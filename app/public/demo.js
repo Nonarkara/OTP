@@ -1,7 +1,15 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let session;
+let busy = false;
 const api = async (path, body) => {
-  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const headers = session ? { 'x-otp-session': session } : {};
+  const options = { headers };
+  if (body !== undefined) {
+    headers['content-type'] = 'application/json';
+    Object.assign(options, { method: 'POST', body: JSON.stringify(body) });
+  }
+  const r = await fetch(path, options);
   const j = await r.json();
   if (!r.ok) throw new Error(j.error || r.status);
   return j;
@@ -60,48 +68,75 @@ async function refresh() {
     <td class="code">${e.cid_hmac ? esc(e.cid_hmac.slice(0, 10)) + '…' : '—'}<br>${esc(e.hash.slice(0, 8))}</td></tr>`).join('')}</tbody>`;
 }
 
+async function act(operation) {
+  if (busy) return;
+  busy = true;
+  $('dopa-down').disabled = $('reset').disabled = true;
+  $('demo-status').textContent = '';
+  try {
+    await operation();
+    await refresh();
+  } catch (e) {
+    $('demo-status').textContent = e.message;
+    try { await refresh(); } catch { /* The original error is already shown. */ }
+  } finally {
+    busy = false;
+    $('dopa-down').disabled = $('reset').disabled = false;
+  }
+}
+
+async function verify(body, expected = null) {
+  await act(async () => {
+    expect = expected;
+    show(await api('/api/verify', body));
+    $('h-result').focus({ preventScroll: true });
+    $('h-result').scrollIntoView({ block: 'nearest' });
+  });
+}
+
 form.onsubmit = async (ev) => {
   ev.preventDefault();
+  if ($('manual-fields').hidden || busy) return;
   const body = Object.fromEntries(new FormData(form));
-  try { show(await api('/api/verify', { ...body, ...extra, request_id: crypto.randomUUID() })); if (matchMedia('(max-width: 860px)').matches) $('h-result').scrollIntoView({ block: 'start' }); }
-  catch (e) { $('outcome').innerHTML = `<p class="empty">ผิดพลาด: ${esc(e.message)}</p>`; }
+  await verify({ ...body, ...extra, request_id: crypto.randomUUID() });
   extra = {};
-  refresh();
 };
-form.addEventListener('input', () => { extra = {}; expect = null; regBE(); });
+form.addEventListener('input', () => { extra = {}; regBE(); });
 regBE();
 
-$('reviews').onclick = async (ev) => {
+$('reviews').onclick = (ev) => {
   const b = ev.target.closest('button[data-case]');
-  if (!b) return;
-  const code = b.dataset.d === 'APPROVE' ? b.dataset.code : document.querySelector(`select[data-for="${b.dataset.case}"]`).value;
-  if (!code) { document.querySelector(`select[data-for="${b.dataset.case}"]`).focus(); return; }
-  try { await api(`/api/review/${b.dataset.case}`, { decision: b.dataset.d, reason_code: code }); }
-  catch (e) { $('outcome').innerHTML = `<p class="empty">ตรวจเคสไม่สำเร็จ: ${esc(e.message)}</p>`; }
-  refresh();
+  if (!b || busy) return;
+  const select = document.querySelector(`select[data-for="${b.dataset.case}"]`);
+  const code = b.dataset.d === 'APPROVE' ? b.dataset.code : select.value;
+  if (!code) { select.focus(); return; }
+  act(() => api(`/api/review/${b.dataset.case}`, { decision: b.dataset.d, reason_code: code }));
 };
-$('dopa-down').onchange = async (ev) => { await api('/api/upstream', { dopaDown: ev.target.checked }); refresh(); };
-$('reset').onclick = async () => {
+$('dopa-down').onchange = (ev) => act(() => api('/api/upstream', { dopaDown: ev.target.checked }));
+$('reset').onclick = () => act(async () => {
   await api('/api/reset', {});
-  $('outcome').innerHTML = '<p class="empty">ล้างแล้ว เริ่มใหม่ได้</p>'; $('trace').innerHTML = '';
-  refresh();
-};
+  $('outcome').innerHTML = '<p class="empty">ล้างแล้ว เริ่มใหม่ได้</p>';
+  $('trace').textContent = '';
+  document.querySelectorAll('.chip').forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
+});
 
 document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
-(async () => {
-  // ponytail: one local demo, so a fresh load starts from a clean registry and every chip shows its named outcome
-  await api('/api/reset', {});
-  const { scenarios, reasons: rs } = await api('/api/scenarios');
+async function init() {
+  const { scenarios, reasons: rs, scenarioOnly } = await api('/api/scenarios');
+  ({ session } = await api('/api/session', {}));
   reasons = rs;
+  await refresh();
+  $('manual-fields').hidden = scenarioOnly;
+  $('dopa-down').disabled = $('reset').disabled = false;
   $('n-chips').textContent = `${scenarios.length} กรณี`;
-  $('chips').innerHTML = scenarios.map((s, i) => `<button type="button" class="chip" data-i="${i}" title="${esc(s.en)} → ${esc(s.expect)}">${esc(s.th)}</button>`).join('');
+  $('chips').innerHTML = scenarios.map((s, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false" title="${esc(s.en)} → ${esc(s.expect)}">${esc(s.th)}</button>`).join('');
   $('chips').onclick = (ev) => {
     const c = ev.target.closest('.chip');
-    if (!c) return;
+    if (!c || busy) return;
     document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === c));
-    fill(scenarios[c.dataset.i].request);
-    expect = scenarios[c.dataset.i].expect;
-    form.requestSubmit();
+    const scenario = scenarios[c.dataset.i];
+    if (!scenarioOnly) fill(scenario.request);
+    verify({ scenario: scenario.id }, scenario.expect);
   };
-  refresh();
-})();
+}
+init().catch((e) => { $('demo-status').textContent = e.message; });

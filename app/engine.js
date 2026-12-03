@@ -109,7 +109,7 @@ export function registrationDate(v) {
   return { y, m, d, iso };
 }
 
-const fingerprint = (req) => sha256(JSON.stringify(['cid', 'first_name', 'last_name', 'dob', 'requested_type', 'registered_at'].map((k) => String(req[k] ?? ''))));
+const fingerprint = (req) => sha256(JSON.stringify(['cid', 'first_name', 'last_name', 'dob', 'requested_type', 'registered_at', 'simulate_dopa_down'].map((k) => String(req[k] ?? ''))));
 
 // ---------- engine ----------
 

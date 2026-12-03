@@ -18,8 +18,10 @@
 
   <div class="console">
     <section aria-labelledby="h-form">
-      <h2 id="h-form">คำขอลงทะเบียน</h2>
+      <h2 id="h-form">สถานการณ์ทดสอบ <span class="count" id="n-chips"></span></h2>
+      <div class="chips" id="chips"></div>
       <form class="reg" id="form">
+        <div id="manual-fields" hidden>
         <div class="row2">
           <label>เลขประจำตัวประชาชน 13 หลัก<input class="num" name="cid" inputmode="numeric" autocomplete="off" maxlength="17" required></label>
           <label>สิทธิ์ที่ขอ<select name="requested_type"><option value="AUTO">อัตโนมัติ (AUTO)</option><option value="SENIOR_60">ผู้สูงอายุ 60+</option><option value="VETERAN">ทหารผ่านศึก</option></select></label>
@@ -32,18 +34,19 @@
           <label>วันเกิด (พ.ศ. ปปปป-ดด-วว)<input class="num" name="dob" placeholder="2500-05-12" autocomplete="off"></label>
           <label>วันที่ลงทะเบียน (ค.ศ. ตามที่เป๋าตังส่งมา)<input class="num" name="registered_at" type="date" value="2026-12-15"><output class="reg-be" id="reg-be" for="registered_at"></output></label>
         </div>
+        <div class="actions"><button class="btn" type="submit">ตรวจสิทธิ์</button></div>
+        </div>
         <div class="actions">
-          <button class="btn" type="submit">ตรวจสิทธิ์</button>
-          <label class="switch"><input type="checkbox" id="dopa-down"> จำลอง DOPA ขัดข้อง</label>
+          <label class="switch"><input type="checkbox" id="dopa-down" disabled> จำลอง DOPA ขัดข้อง</label>
+          <button class="btn ghost" id="reset" type="button" disabled>ล้างข้อมูลทดลอง</button>
         </div>
       </form>
-      <div class="chips-head"><h3>สถานการณ์ทดสอบ <span class="count" id="n-chips"></span></h3><button class="btn ghost" id="reset" type="button">ล้างข้อมูลทดลอง</button></div>
-      <div class="chips" id="chips"></div>
+      <p id="demo-status" role="status"></p>
     </section>
 
     <section aria-labelledby="h-result">
-      <h2 id="h-result">ผลการตรวจ</h2>
-      <div class="outcome" id="outcome" aria-live="polite"><p class="empty">เลือกสถานการณ์ทางซ้าย หรือกรอกคำขอแล้วกด ตรวจสิทธิ์ ผลตรวจ รหัสเหตุผล และขั้นตอนที่ระบบเรียกใช้จะแสดงที่นี่</p></div>
+      <h2 id="h-result" tabindex="-1">ผลการตรวจ</h2>
+      <div class="outcome" id="outcome" aria-live="polite"><p class="empty">เลือกสถานการณ์เพื่อดูผลตรวจ รหัสเหตุผล และขั้นตอนที่ระบบเรียกใช้</p></div>
       <ol class="trace" id="trace"></ol>
     </section>
 

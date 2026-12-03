@@ -1,9 +1,10 @@
 // Local demo server: eligibility API + static briefing/demo pages. Zero dependencies.
 import http from 'node:http';
-import { readFile, readdir } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildWorld } from './synthetic.js';
+import { buildFixtures } from './synthetic.js';
 import { REASONS } from './engine.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -11,65 +12,115 @@ const PKG = join(HERE, '..');
 const PORT = Number(process.env.PORT || 4517);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml' };
 
-let world = buildWorld();
-// PUBLIC_HOST (e.g. otp.nonarkara.org) admits the tunnel's hostname; nothing else gets through.
-const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, ...String(process.env.PUBLIC_HOST || '').split(',').filter(Boolean)]);
-// ponytail: one shared world for every visitor; a world is rebuilt (255 ms) at most every 5 s,
-// and once its audit log passes 5,000 entries. Per-visitor worlds if the demo gets real traffic.
-let lastReset = 0;
-const rebuild = () => { if (Date.now() - lastReset > 5000) { world = buildWorld(); lastReset = Date.now(); } };
+const publicHosts = String(process.env.PUBLIC_HOST || '').split(',').map((host) => host.trim()).filter(Boolean);
+const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, ...publicHosts]);
+// The public origin serves only fixtures, including when reached on loopback through the tunnel.
+const scenarioOnly = publicHosts.length > 0;
+const { scenarios, newEngine } = buildFixtures();
+const scenariosById = new Map(scenarios.map((scenario) => [scenario.id, scenario.request]));
+const sessions = new Map();
+const sessionLifetime = 30 * 60 * 1000;
+const maxSessions = 128;
+const maxEvents = 128;
 
 const send = (res, code, body, type = TYPES['.json']) => {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
 };
 
-function readJson(req) {
-  return new Promise((resolve, reject) => {
-    let raw = '';
-    req.on('data', (c) => { raw += c; if (raw.length > 10_000) { reject(new Error('body too large')); req.destroy(); } });
-    req.on('end', () => {
-      let v;
-      try { v = raw ? JSON.parse(raw) : {}; } catch { return reject(new Error('invalid JSON')); }
-      if (!v || typeof v !== 'object' || Array.isArray(v)) return reject(new Error('body must be a JSON object'));
-      resolve(v);
-    });
-  });
+async function readJson(req) {
+  const chunks = [];
+  let bytes = 0;
+  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+    bytes += chunk.length;
+    if (bytes > 10_000) return { status: 413, error: 'body too large' };
+    chunks.push(chunk);
+  }
+  let value;
+  try { value = bytes ? JSON.parse(Buffer.concat(chunks)) : {}; }
+  catch { return { status: 400, error: 'invalid JSON' }; }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return { status: 400, error: 'body must be a JSON object' };
+  return { value };
 }
 
 async function api(req, res, path) {
-  const { engine, scenarios } = world;
-  if (req.method === 'GET' && path === '/api/scenarios') return send(res, 200, { scenarios, reasons: REASONS });
-  if (req.method === 'GET' && path === '/api/state') return send(res, 200, { ...engine.stats(), dopaDown: engine.isUpstreamDown(), chain: engine.verifyChain() });
-  if (req.method === 'GET' && path === '/api/review') return send(res, 200, engine.reviews());
-  if (req.method === 'GET' && path === '/api/audit') return send(res, 200, { chain: engine.verifyChain(), tail: engine.audit.slice(-15).reverse() });
-  if (req.method !== 'POST') return send(res, 404, { error: 'not found' });
-  // CSRF guard: a page on another origin can't send application/json without a preflight we never answer,
-  // and a browser that does send Origin must match this host.
-  if (!String(req.headers['content-type'] || '').startsWith('application/json')) return send(res, 415, { error: 'content-type must be application/json' });
-  const origin = req.headers.origin;
-  if (origin && origin.replace(/^https?:\/\//, '') !== req.headers.host) return send(res, 403, { error: 'cross-origin request refused' });
+  const { method } = req;
+  if (method === 'GET' && path === '/api/scenarios') {
+    const available = scenarioOnly ? scenarios.map(({ id, th, en, expect }) => ({ id, th, en, expect })) : scenarios;
+    return send(res, 200, { scenarios: available, reasons: REASONS, scenarioOnly });
+  }
+  const read = method === 'GET' && ['/api/state', '/api/review', '/api/audit'].includes(path);
+  const review = /^\/api\/review\/([a-f0-9]{8})$/.exec(path);
+  const write = method === 'POST' && (review || ['/api/session', '/api/verify', '/api/upstream', '/api/reset'].includes(path));
+  if (!read && !write) return send(res, 404, { error: 'not found' });
 
-  const body = await readJson(req);
-  if (world.engine.audit.length > 5000) rebuild();
-  if (path === '/api/verify') return send(res, 200, world.engine.verify(body));
-  if (path === '/api/upstream') { world.engine.setUpstreamDown(body.dopaDown); return send(res, 200, { dopaDown: world.engine.isUpstreamDown() }); }
-  if (path === '/api/reset') { rebuild(); return send(res, 200, { ok: true }); }
-  const m = /^\/api\/review\/([\w-]+)$/.exec(path);
-  if (m) {
-    const c = world.engine.decide(m[1], body);
-    return c ? send(res, 200, c) : send(res, 404, { error: 'no open case with that id' });
+  let body;
+  if (write) {
+    const mediaType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+    if (mediaType !== 'application/json') return send(res, 415, { error: 'content-type must be application/json' });
+    const origin = req.headers.origin;
+    if (origin && ![`http://${req.headers.host}`, `https://${req.headers.host}`].includes(origin)) {
+      return send(res, 403, { error: 'cross-origin request refused' });
+    }
+    const parsed = await readJson(req);
+    if (parsed.error) return send(res, parsed.status, { error: parsed.error });
+    body = parsed.value;
+  }
+
+  const now = Date.now();
+  if (path === '/api/session') {
+    for (const [id, entry] of sessions) if (entry.expires <= now) sessions.delete(id);
+    if (sessions.size >= maxSessions) return send(res, 503, { error: 'ขณะนี้มีผู้ทดลองเต็ม กรุณาลองใหม่ภายหลัง' });
+    const session = randomUUID();
+    sessions.set(session, { engine: newEngine(), expires: now + sessionLifetime });
+    return send(res, 201, { session });
+  }
+  const entry = sessions.get(req.headers['x-otp-session']);
+  if (!entry || entry.expires <= now) return send(res, 410, { error: 'รอบทดลองหมดอายุ กรุณาโหลดหน้าใหม่' });
+  const { engine } = entry;
+  // Only send the fields used by the console. Internal HMACs and arbitrary reviewer input stay server-side.
+  const caseView = ({ case_id, cid_masked, status, final_reason, reason_code, registry_finding, approve_as }) =>
+    ({ case_id, cid_masked, status, final_reason, reason_code, registry_finding, approve_as });
+  if (path === '/api/state') return send(res, 200, { ...engine.stats(), dopaDown: engine.isUpstreamDown() });
+  if (path === '/api/review') return send(res, 200, engine.reviews().map(caseView));
+  if (path === '/api/audit') {
+    const tail = engine.audit.slice(-15).reverse().map(({ seq, ts, event, outcome, decision, reason_code, dopa, cid_hmac, hash }) =>
+      ({ seq, ts, event, outcome, decision, reason_code, dopa, cid_hmac: cid_hmac?.slice(0, 10), hash: hash.slice(0, 8) }));
+    return send(res, 200, { chain: engine.verifyChain(), tail });
+  }
+  if (path === '/api/reset') {
+    entry.engine = newEngine();
+    entry.expires = now + sessionLifetime;
+    return send(res, 200, { ok: true });
+  }
+  if (engine.audit.length >= maxEvents) return send(res, 409, { error: 'บันทึกเต็ม กรุณาล้างข้อมูลทดลองรอบนี้' });
+  if (path === '/api/verify') {
+    if (scenarioOnly || body.scenario !== undefined) {
+      const fixture = scenariosById.get(body.scenario);
+      if (!fixture || Object.keys(body).length !== 1) return send(res, 400, { error: 'เลือกสถานการณ์สังเคราะห์จากรายการ' });
+      return send(res, 200, engine.verify(fixture));
+    }
+    return send(res, 200, engine.verify(body));
+  }
+  if (path === '/api/upstream') {
+    if (typeof body.dopaDown !== 'boolean') return send(res, 400, { error: 'dopaDown must be boolean' });
+    engine.setUpstreamDown(body.dopaDown);
+    return send(res, 200, { dopaDown: engine.isUpstreamDown() });
+  }
+  if (review) {
+    const c = engine.decide(review[1], { decision: body.decision, reason_code: body.reason_code });
+    return c ? send(res, 200, caseView(c)) : send(res, 404, { error: 'no open case with that id' });
   }
   return send(res, 404, { error: 'not found' });
 }
 
 async function staticFile(res, path) {
+  if (path === '/report.pdf') return send(res, 200, await readFile(join(PKG, 'report.pdf')), 'application/pdf');
   // Package docs, read-only: only 00–07 and README from the package root.
   const doc = /^\/docs\/((?:\d\d-[\w-]+|README)\.md)$/.exec(path);
   if (doc) {
-    const names = await readdir(PKG);
-    if (!names.includes(doc[1])) return send(res, 404, 'not found', TYPES['.md']);
-    return send(res, 200, await readFile(join(PKG, doc[1])), TYPES['.md']);
+    try { return send(res, 200, await readFile(join(PKG, doc[1])), TYPES['.md']); }
+    catch (e) { if (e.code !== 'ENOENT') throw e; return send(res, 404, 'not found', TYPES['.md']); }
   }
   const rel = path === '/' ? '/index.html' : path;
   if (!/^\/[\w.-]+(\/[\w.-]+)?$/.test(rel) || rel.includes('..')) return send(res, 404, 'not found', 'text/plain');
@@ -81,17 +132,18 @@ async function staticFile(res, path) {
   }
 }
 
-http.createServer(async (req, res) => {
-  // DNS-rebinding guard: this demo answers only to localhost names.
+http.createServer({ requestTimeout: 15_000, headersTimeout: 10_000, connectionsCheckingInterval: 1000 }, async (req, res) => {
+  // Accept only loopback and configured public hosts.
   if (!ALLOWED_HOSTS.has(String(req.headers.host || ''))) return send(res, 421, { error: 'unknown host' });
-  const path = new URL(req.url, 'http://x').pathname;
   try {
+    const path = new URL(req.url, 'http://x').pathname;
     if (path.startsWith('/api/')) return await api(req, res, path);
-    return await staticFile(res, path);
+    if (req.method === 'GET' || req.method === 'HEAD') return await staticFile(res, path);
+    return send(res, 405, { error: 'method not allowed' });
   } catch (e) {
     // Only input errors carry their message to the caller; anything else is logged, not echoed.
     if (e.status) return send(res, e.status, { error: e.message });
-    if (/body too large|invalid JSON|JSON object/.test(e.message)) return send(res, 400, { error: e.message });
+    if (req.destroyed && !res.writable) return;
     console.error(e);
     return send(res, 500, { error: 'internal error' });
   }
