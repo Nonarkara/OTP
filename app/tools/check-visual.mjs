@@ -164,8 +164,36 @@ async function main() {
         { width: w, height: h, deviceScaleFactor: 1, mobile: false }, sessionId);
       await cdp.send('Page.enable', {}, sessionId);
       await cdp.send('Page.navigate', { url: BASE + surface.path }, sessionId);
-      // A real settle: the page must have painted, not merely been parsed.
-      await sleep(1200);
+      // A real settle: the page must be FINISHED, not merely parsed. A fixed
+      // sleep measures a half-rendered page — on the live site the report's
+      // figures are drawn by script from the data, and a 1.2 s wait caught the
+      // page before they existed (14 screens vs 10.6 for the same bytes). So
+      // wait for the document, for every image, and for the page height to
+      // stop moving.
+      const deadline = Date.now() + 15000;
+      let lastH = -1, stable = 0;
+      while (Date.now() < deadline) {
+        const s = await cdp.send('Runtime.evaluate', {
+          expression: `(() => {
+            const d = document.documentElement;
+            const imgs = [...document.images];
+            const imagesDone = imgs.every(i => i.complete);
+            return JSON.stringify({
+              ready: document.readyState === 'complete',
+              imagesDone,
+              h: d.scrollHeight,
+            });
+          })()`, returnByValue: true,
+        }, sessionId);
+        const st = JSON.parse(s.result.value);
+        if (st.ready && st.imagesDone && st.h === lastH) {
+          if (++stable >= 3) break;
+        } else {
+          stable = 0;
+        }
+        lastH = st.h;
+        await sleep(150);
+      }
       const expr = `(${PAGE_FN.toString()})(${JSON.stringify({ map: false })})`;
       const res = await cdp.send('Runtime.evaluate',
         { expression: expr, returnByValue: true, awaitPromise: true }, sessionId);
