@@ -12,7 +12,12 @@ const PORT = Number(process.env.PORT || 4517);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml' };
 
 let world = buildWorld();
-const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`]);
+// PUBLIC_HOST (e.g. otp.nonarkara.org) admits the tunnel's hostname; nothing else gets through.
+const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, ...String(process.env.PUBLIC_HOST || '').split(',').filter(Boolean)]);
+// ponytail: one shared world for every visitor; a world is rebuilt (255 ms) at most every 5 s,
+// and once its audit log passes 5,000 entries. Per-visitor worlds if the demo gets real traffic.
+let lastReset = 0;
+const rebuild = () => { if (Date.now() - lastReset > 5000) { world = buildWorld(); lastReset = Date.now(); } };
 
 const send = (res, code, body, type = TYPES['.json']) => {
   res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
@@ -46,9 +51,10 @@ async function api(req, res, path) {
   if (origin && origin.replace(/^https?:\/\//, '') !== req.headers.host) return send(res, 403, { error: 'cross-origin request refused' });
 
   const body = await readJson(req);
-  if (path === '/api/verify') return send(res, 200, engine.verify(body));
-  if (path === '/api/upstream') { engine.setUpstreamDown(body.dopaDown); return send(res, 200, { dopaDown: engine.isUpstreamDown() }); }
-  if (path === '/api/reset') { world = buildWorld(); return send(res, 200, { ok: true }); }
+  if (world.engine.audit.length > 5000) rebuild();
+  if (path === '/api/verify') return send(res, 200, world.engine.verify(body));
+  if (path === '/api/upstream') { world.engine.setUpstreamDown(body.dopaDown); return send(res, 200, { dopaDown: world.engine.isUpstreamDown() }); }
+  if (path === '/api/reset') { rebuild(); return send(res, 200, { ok: true }); }
   const m = /^\/api\/review\/([\w-]+)$/.exec(path);
   if (m) {
     const c = world.engine.decide(m[1], body);

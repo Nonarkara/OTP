@@ -25,7 +25,9 @@
 
 ## Briefing site and demo engine (`app/`)
 
-Local only. Node 26, no dependencies.
+Node 26, no dependencies. Live at **https://otp.nonarkara.org** (a Cloudflare tunnel to this Mac; draft package, not sent to สนข.).
+
+Public deployment: launchd agent `org.nonarkara.otp` runs `server.js` with `PORT=4518 PUBLIC_HOST=otp.nonarkara.org`, and `com.cloudflare.tunnel.otp` runs the locally managed tunnel `otp` (`~/.cloudflared/otp.yml`). The demo keeps one shared in-memory world for every visitor: a reset by one visitor resets it for all, and it rebuilds after 5,000 audit entries.
 
 ```bash
 cd app && npm start        # http://localhost:4517  (briefing at /, report at /report.html, demo at /demo.html)
