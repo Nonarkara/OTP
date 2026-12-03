@@ -29,6 +29,8 @@ const send = (res, code, body, type = TYPES['.json']) => {
     'cache-control': 'no-store',
     'x-content-type-options': 'nosniff',
     'referrer-policy': 'no-referrer',
+    'strict-transport-security': 'max-age=31536000',
+    'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
     'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
   });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -69,14 +71,20 @@ async function api(req, res, path) {
       return send(res, 403, { error: 'cross-origin request refused' });
     }
     const parsed = await readJson(req);
-    if (parsed.error) return send(res, parsed.status, { error: parsed.error });
+    if (parsed.error) {
+      if (parsed.status === 413) res.shouldKeepAlive = false; // close instead of draining an oversized body
+      return send(res, parsed.status, { error: parsed.error });
+    }
     body = parsed.value;
   }
 
   const now = Date.now();
   if (path === '/api/session') {
     for (const [id, entry] of sessions) if (entry.expires <= now) sessions.delete(id);
-    if (sessions.size >= maxSessions) return send(res, 503, { error: 'ขณะนี้มีผู้ทดลองเต็ม กรุณาลองใหม่ภายหลัง' });
+    if (sessions.size >= maxSessions) { // full: drop the least recently used visitor (expires is refreshed on each use)
+      let oldest; for (const [id, e] of sessions) if (!oldest || e.expires < sessions.get(oldest).expires) oldest = id;
+      sessions.delete(oldest);
+    }
     const session = randomUUID();
     sessions.set(session, { engine: newEngine(), expires: now + sessionLifetime });
     return send(res, 201, { session });

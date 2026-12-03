@@ -123,9 +123,14 @@ $('reset').onclick = () => act(async () => {
 document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
 async function init() {
   const { scenarios, reasons: rs, scenarioOnly } = await api('/api/scenarios');
-  ({ session } = await api('/api/session', {}));
   reasons = rs;
-  await refresh();
+  // Reuse this tab's session across reloads; ask for a new one only when it is missing or expired.
+  session = sessionStorage.getItem('otp-session');
+  try { await refresh(); } catch {
+    ({ session } = await api('/api/session', {}));
+    sessionStorage.setItem('otp-session', session);
+    await refresh();
+  }
   $('manual-fields').hidden = scenarioOnly;
   $('dopa-down').disabled = $('reset').disabled = false;
   $('n-chips').textContent = `${scenarios.length} กรณี`;
