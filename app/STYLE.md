@@ -36,6 +36,10 @@ Report figures on phone, 4 Dec: Figure 1 scrolled sideways at 390 and Figure 2's
 
 Signature (§12): the amber 500,000 THB ceiling line that runs through every cost row, the yellow numbered badge, and the 3px navy frame on panels.
 
+## Reading hierarchy, 4 December
+
+The briefing uses the existing framed navy field for the recommendation, the refund condition and one primary action. The price and dates sit together on paper. The Director-General’s approved portrait credits the request and shares the lead. The process keeps three comic panels with a wider middle panel for the two checks. Extended comparison, costs, hiring and audit detail use native disclosures. The evidence route uses a numbered reading column and lets users trace three simulated handoffs. Motion marks a selection and runs only once per change, with a reduced-motion override.
+
 ## Grid
 
 12-column grid, 24 px gutter, max 1200 px content width. Spacing scale (4 px base): 4 8 12 16 24 32 48. No other spacing values.

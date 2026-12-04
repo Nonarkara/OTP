@@ -45,6 +45,8 @@ Each fact class used to be restated across several documents with no owner, so t
 
 ## Briefing site and demo engine (`app/`)
 
+The [systems and evidence reading](app/public/systems.html) traces OTP’s public information systems, common-ticket clearing and eligibility proposal. Its Namtang table counts refer to the GTFS feed version 20261203. The evidence route links to the agency sources and public feed. Case transitions on that page use examples that run entirely in the browser.
+
 Node 26, no dependencies. Live at **https://otp.nonarkara.org** (a Cloudflare tunnel to this Mac; draft package, not sent to สนข.).
 
 Public deployment: launchd agent `org.nonarkara.otp` runs `server.js` with `PORT=4518 PUBLIC_HOST=otp.nonarkara.org`, and `com.cloudflare.tunnel.otp` runs the locally managed tunnel `otp` (`~/.cloudflared/otp.yml`). Public visitors choose synthetic scenarios. Each tab has its own temporary case queue, audit trail and reset. Editable fixtures run on loopback. See [the release procedure](tools/RELEASE.md).

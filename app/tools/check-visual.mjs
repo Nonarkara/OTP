@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-visual.mjs — the measured-visual gate for the three public surfaces.
+// check-visual.mjs — the measured visual gate for the public surfaces.
 //
 // Why it exists: the package's own audit record promised a `check-visual`
 // script, and an independent reviewer found that no gate existed, so the
@@ -20,11 +20,11 @@
 //     field), CH-01 (chrome cost)
 //   * REPORT without failing: SP-02 (page height), with the number printed for
 //     every surface and width. Every surface has a budget: the briefing at
-//     390 px must be <= 10 screens, the demo <= 3, and the report <= 13 —
+//     390 px must be <= 10 screens, the demo <= 3, and the evidence page <= 7, and the report <= 13 —
 //     the report's budget is the owner's decision of 4 December 2026, made
 //     together with moving the report's two reference blocks behind one click
 //     on screen. A budget that only exists for some surfaces is a hole, so
-//     all three are written down here and in the record.
+//     the budgets are recorded here.
 //
 // usage: node tools/check-visual.mjs [--url http://127.0.0.1:4599] [--json out.json]
 import { spawn } from 'node:child_process';
@@ -45,6 +45,7 @@ const CHROME = arg('chrome', process.env.CHROME_PATH || '');
 
 const SURFACES = [
   { id: 'briefing', path: '/' },
+  { id: 'systems', path: '/systems.html' },
   { id: 'report', path: '/report.html' },
   { id: 'demo', path: '/demo.html' },
 ];
@@ -65,7 +66,7 @@ const GATED_S1 = new Set([
 // the source list — move behind one click on screen. Measured 12.2 screens
 // collapsed, 14.2 with both blocks opened; the cap is 13 on the collapsed
 // reading, and the print still carries everything (08-audit-record.md §5).
-const SP02_BUDGET = { briefing: 10, report: 13, demo: 3 };
+const SP02_BUDGET = { briefing: 10, systems: 7, report: 13, demo: 3 };
 
 function findChrome() {
   if (CHROME && existsSync(CHROME)) return CHROME;
@@ -293,6 +294,30 @@ async function main() {
         continue;
       }
       const label = `${surface.id}@${w}`;
+
+      // The summary should expose the decision and both ways into detail before a reader scrolls.
+      if (surface.id === 'briefing') {
+        const decision = await cdp.send('Runtime.evaluate', {
+          expression: `(() => {
+            scrollTo(0, 0);
+            const selectors = ['#answer', '.hero-copy a[href="#h-opt"]', '.reading-path a[href="/systems.html"]'];
+            return selectors.flatMap((selector) => {
+              const bounds = document.querySelector(selector)?.getBoundingClientRect();
+              if (bounds && bounds.width > 0 && bounds.height > 0 &&
+                  bounds.top >= 0 && bounds.bottom <= innerHeight &&
+                  bounds.left >= 0 && bounds.right <= innerWidth) return [];
+              return [{ selector, bottom: bounds ? Math.round(bounds.bottom) : null, viewport: innerHeight }];
+            });
+          })()`,
+          returnByValue: true,
+        }, sessionId);
+        for (const evidence of decision.result.value) {
+          findings.push({ surface: surface.id, width: w, pattern: 'B1', severity: 'S0', ...evidence });
+          console.error('FAIL S0 B1', label, JSON.stringify(evidence));
+          failures++;
+        }
+      }
+
       // The READER-PATH scroll test. The page function's sweep moves the
       // scroll position by SCRIPT, which a reader cannot do: a page that
       // traps the reader — `overflow:hidden` on the root, a wheel handler
