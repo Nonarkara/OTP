@@ -183,10 +183,12 @@ table.team td, table.team th { overflow-wrap: anywhere; }
 .masthead .grid { align-items: start; }
 .masthead .say { grid-template-columns: 120px minmax(0, 1fr); }
 /* Phone: the masthead filled the first screen; the bubble restates the summary that follows, so it goes. */
-@media (max-width: 480px) { .masthead .say { display: none; } }
+@media (max-width: 480px) { .masthead .say { display: none; } .masthead .grid { row-gap: var(--s3); } }
 .rs > h2 { border-bottom-width: 1px; font-weight: 700; } /* review R2: section heads are the 3rd level, as on the briefing */
-/* Re-check: the right column was ~490 px of empty navy below the buttons. Bubble at the top, actions on the left column's last line. */
-@media (min-width: 861px) { .masthead .c5 { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; } }
+/* Masthead proximity: keep the narrator bubble and PDF actions grouped together without a 120 px void between them. */
+.masthead .c5 { align-self: start; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--s4); }
+.masthead .c5 .say { margin-bottom: 0; }
+.masthead .c5 .actions { margin-top: 0; }
 
 /* Figures 1 and 2 on phone (owner, 4 Dec): the 440-wide drawings either scrolled sideways (Fig 1) or shrank labels to ~9 px (Fig 2).
    Below 481 px each shows its phone twin instead: Fig 1 as a numbered path, Fig 2 drawn 340 wide so labels stay 13 px. */
@@ -199,3 +201,5 @@ table.team td, table.team th { overflow-wrap: anywhere; }
 }
 @media (min-width: 861px) and (max-width: 1140px) { .rs-side.fig.has-twin { grid-column: 1 / -1; } } /* the 5-col side is under 440 px here, so 13 px labels would shrink */
 ol.flow.path li::before { content: ""; width: 10px; height: 10px; left: -6px; top: 8px; } /* a dot, not a counter: the numbers in the text are the diagram's step numbers, which the source line explains */
+
+.masthead .report-subject { margin: .2rem 0 .55rem; font-weight: 600; }

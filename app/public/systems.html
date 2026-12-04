@@ -7,27 +7,40 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/reading.css">
+<link rel="stylesheet" href="/publication.css">
 </head>
 <body class="systems">
-<header class="bar">
-  <b>ตั๋วร่วม 17–45</b>
-  <nav><a href="/">สรุป</a><a href="/systems.html" aria-current="page">ระบบ สนข.</a><a href="/report.html">รายงาน</a><a href="/demo.html">ทดลองระบบ</a></nav>
+<header class="publication-mast no-print">
+  <div class="publication-mast-inner">
+    <b>ตั๋วร่วม <span class="latin">17–45</span></b>
+    <nav aria-label="หน้าหลักของข้อเสนอ"><a href="/">สรุป</a><a href="/systems.html" aria-current="page">ระบบ สนข.</a><a href="/report.html">รายงาน</a><a href="/demo.html">ทดลองระบบ</a></nav>
+  </div>
 </header>
 <main class="wrap systems-main">
   <header class="systems-lead">
-    <h1>จากข้อมูลเดินทาง<br>ถึงการตรวจสิทธิ์</h1>
-    <p>ป้ายรถบอกว่าจะไปอย่างไร ข้อมูลค่าโดยสารบอกว่าใครต้องชำระเท่าไร ส่วนคำตอบว่าใครได้ส่วนลดต้องมาจากแหล่งที่มีอำนาจยืนยัน</p>
+    <p class="analysis-byline">บทวิเคราะห์โดย ดร.นน</p>
+    <h1>จากบางหว้า<br>ถึงคำถามว่าใครได้ส่วนลด</h1>
+    <p>ข้อมูลเปิดของนำทางบอกได้ว่าสถานีบางหว้าอยู่บนรถไฟฟ้าสายไหน ลองตามสามตารางในไฟล์ที่เผยแพร่ แล้วดูว่าการยืนยันสิทธิ์ต้องใช้หลักฐานอะไรเพิ่ม</p>
+    <figure class="trace-example">
+      <figcaption>ตามข้อมูลสถานีบางหว้าในไฟล์นำทาง</figcaption>
+      <ol>
+        <li><b>สถานีบางหว้า</b><small>จับคู่รหัสจุดจอด</small></li>
+        <li><b>เที่ยวที่จอดบางหว้า</b><small>ตามรหัสเที่ยวในตารางเวลา</small></li>
+        <li><b>รถไฟฟ้าสายสีลม</b><small>อ่านชื่อสายจากรหัสสาย</small></li>
+      </ol>
+      <p class="src"><a href="https://namtang-api.otp.go.th/opendata">ชุดข้อมูลเปิดนำทาง</a> รุ่น 20261203 ระบุวันสิ้นสุดช่วงข้อมูล 31 ธ.ค. 2569</p>
+    </figure>
     <nav class="reading-path" aria-label="หัวข้อในบทวิเคราะห์">
       <a href="#landscape">ระบบที่ศึกษา</a><a href="#handoff">เดินตามคำขอ</a><a href="#decision">เงื่อนไขก่อนเริ่ม</a><a href="#source-notes">หลักฐาน</a>
     </nav>
   </header>
 
   <section class="systems-section" aria-labelledby="landscape">
-    <h2 id="landscape">สามหน้าที่ของข้อมูล</h2>
+    <h2 id="landscape">ข้อมูลสามชุดตอบคนละคำถาม</h2>
     <ol class="system-ledger">
       <li>
         <span class="lane-no" aria-hidden="true">01</span>
-        <div><h3>ให้คนเดินทางและให้ สนข. วางแผน</h3>
+        <div><h3>วางแผนการเดินทางได้อย่างไร</h3>
         <p>นำทางเผยแพร่ข้อมูลป้าย สถานี ท่าเรือ จุดจอดแล้วจร และข้อมูลการเดินรถ ระบบแผนที่และสถิติของ สนข. ช่วยดูตำแหน่ง ความต้องการเดินทาง และภาพรวมของโครงข่าย</p>
         <p class="reading-conclusion"><b>ผลต่อข้อเสนอ</b> ใช้ข้อมูลเส้นทางและสถิติอธิบายการเข้าถึงบริการ หรือวางแผนกำลังคนตามปริมาณการเดินทาง งานตัดสินสิทธิ์รายคนต้องใช้หลักฐานอีกชุด</p>
         <details class="reader-detail"><summary>ดูบทบาทของระบบข้อมูลและข้อจำกัด</summary>
@@ -40,7 +53,7 @@
       </li>
       <li>
         <span class="lane-no" aria-hidden="true">02</span>
-        <div><h3>คิดค่าโดยสารและคืนเงิน</h3>
+        <div><h3>จะคิดค่าโดยสารและคืนเงินอย่างไร</h3>
         <p>แผนฐานข้อมูลตั๋วร่วมของ สนข. วางศูนย์จัดการรายได้กลางไว้ระหว่างข้อมูลการเดินทาง ผู้ให้บริการ และการชำระเงิน ประกาศของ สนข. ระบุบทบาทกรุงไทยด้านการจัดการรายได้และการคืนเงินผ่านมาตรการนี้</p>
         <p class="reading-conclusion"><b>ผลต่อข้อเสนอ</b> ตกลงกับกรุงไทยให้ชัดว่ารับผลสิทธิ์รูปแบบใด เวลาใด และจะระงับหรือส่งรายการซ้ำอย่างไรเมื่อยังยืนยันสิทธิ์ไม่ได้</p>
         <details class="reader-detail"><summary>ดูว่าแผนตั๋วร่วมรองรับอะไร และสัญญายังต้องตอบอะไร</summary>
@@ -51,7 +64,7 @@
       </li>
       <li>
         <span class="lane-no" aria-hidden="true">03</span>
-        <div><h3>ตัดสินว่าใครได้รับส่วนลด</h3>
+        <div><h3>ใครยืนยันว่าผู้โดยสารได้ส่วนลด</h3>
         <p>กรมการปกครองเป็นแหล่งทะเบียนราษฎร อผศ. เป็นแหล่งสถานะทหารผ่านศึก ข้อเสนอให้ สนข. ใช้ข้อมูลที่ได้รับอนุญาตเพื่อออกผลสิทธิ์ แล้วส่งผลที่จำเป็นให้กรุงไทย</p>
         <p class="reading-conclusion"><b>ผลต่อข้อเสนอ</b> ต้องระบุว่าใครยืนยันชื่อ วันเกิด และสถานะ ใครพิจารณารายการไม่ชัดเจน และมีหลักฐานอะไรส่งต่อได้ก่อนเลือกวิธีตรวจ</p>
         <details class="reader-detail"><summary>ดูเงื่อนไขข้อมูลทะเบียน รายชื่อเก่า และการตรวจซ้ำ</summary>

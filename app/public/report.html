@@ -7,11 +7,14 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/report.css">
+<link rel="stylesheet" href="/publication.css">
 </head>
 <body class="report">
-<header class="bar no-print">
-  <b>ตั๋วร่วม 17–45 <span class="sub muted">· รายงานข้อเสนอ (ร่าง)</span></b>
-  <nav><a href="/">สรุป</a><a href="/report.html" aria-current="page">รายงาน</a><a href="/demo.html">ทดลองระบบ</a></nav>
+<header class="publication-mast no-print">
+  <div class="publication-mast-inner">
+    <b>ตั๋วร่วม <span class="latin">17–45</span></b>
+    <nav aria-label="หน้าหลักของข้อเสนอ"><a href="/">สรุป</a><a href="/systems.html">ระบบ สนข.</a><a href="/report.html" aria-current="page">รายงาน</a><a href="/demo.html">ทดลองระบบ</a></nav>
+  </div>
 </header>
 <main>
   <!-- Entry: the title (left 7). Exit: the proposal and its actions (right 5). The heavy rule closes the masthead. -->
@@ -19,13 +22,13 @@
     <div class="wrap">
       <div class="grid">
         <div class="c7">
-          <h1>ระบบตรวจสิทธิ์<span class="nw">ผู้สูงอายุ</span> 60 ปีขึ้นไปและทหารผ่านศึก สำหรับการลงทะเบียน<span class="nw">ตั๋วร่วม 17–45</span></h1>
-          <p class="tag">ร่างข้อเสนอสำหรับ ผอ. สนข. · ภาพประกอบเป็นบุคคลสมมติ</p>
-          <p class="dateline">รายงานข้อเสนอ · ร่างสำหรับ ดร.นน · ฉบับวันที่ <span id="asof">3 ธ.ค. 2569</span> · ยังไม่ได้ส่งให้ สนข.</p>
-          <p class="dek">แนวทาง ทีมงาน และประมาณการค่าใช้จ่าย เพื่อตอบคำขอของผู้อำนวยการสำนักงานนโยบายและแผนการขนส่งและจราจร (สนข.)</p>
+          <h1>ตรวจสิทธิ์ตั๋วร่วม 17–45</h1>
+          <p class="report-subject">ผู้มีอายุ 60 ปีขึ้นไปและทหารผ่านศึก</p>
+          <p class="dateline"><b>ข้อเสนอโดย ดร.นน</b> · เพื่อการพิจารณาของ สนข. และประชาชน · ฉบับวันที่ <span id="asof">3 ธ.ค. 2569</span></p>
+          <p class="dek">แนวทางตรวจสิทธิ์ ทีมงาน งบประมาณ และข้อตกลงที่ต้องได้ก่อนเริ่ม</p>
         </div>
         <div class="c5">
-          <div class="say"><img class="art-slot" src="/art/narrator-report.webp" width="1024" height="1024" alt="ดร.นน ถือรายงาน" style="aspect-ratio:1 / 1"><p class="bubble answer-line"><b>ข้อเสนอ Hybrid</b> รับลงทะเบียนก่อน แล้วตรวจสิทธิ์ก่อนคืนเงิน หากส่วนลดจ่ายเป็นเงินคืน</p></div>
+          <div class="say"><img class="art-slot" src="/art/narrator-report.webp" width="1024" height="1024" alt="ดร.นน ถือรายงาน" style="aspect-ratio:1 / 1"><p class="bubble answer-line"><b>เริ่มตรวจเป็นรอบ</b> หากตกลงให้จ่ายส่วนลดเป็นเงินคืน พิจารณาแบบผสมเมื่อเชื่อมทะเบียนได้ทันที</p></div>
           <div class="actions no-print"><button class="btn hot" type="button" id="print">พิมพ์ / บันทึกเป็น PDF</button><a class="btn ghost" href="/report.pdf" download>ดาวน์โหลด PDF</a></div>
         </div>
       </div>
@@ -38,7 +41,7 @@
       <div class="rs-body">
         <p class="lede">ผอ. สนข. ขอทีมและค่าใช้จ่ายสำหรับพัฒนาระบบตรวจสิทธิ์ผู้สูงอายุ 60 ปีขึ้นไปกับกรมการปกครอง (DOPA) และทหารผ่านศึกประมาณ 200,000 ราย สำหรับการลงทะเบียนตั๋วร่วม 17–45 เพราะธนาคารกรุงไทยไม่ตรวจฐานข้อมูลดังกล่าวให้ รายงานนี้สรุปว่าควรเริ่มงานส่วนไหน ใช้ทีมแบบใด และต้องตกลงอะไรกับหน่วยงานก่อนเริ่ม</p>
         <ol class="points">
-          <li><b>แนวทาง:</b> ระบบ Hybrid ตรวจตัวตน สัญชาติ การมีชีวิต และอายุกับ DOPA แบบทันที และตรวจทหารผ่านศึกจากดัชนีรหัส HMAC ที่ สนข. ถือกุญแจเอง ผู้รับจ้างไม่ถือสำเนาข้อมูลประชาชนหรือทหารผ่านศึก</li>
+          <li><b>ระบบระยะถัดไป:</b> ระบบแบบผสมตรวจตัวตน สัญชาติ การมีชีวิต และอายุกับ DOPA แบบทันที และตรวจทหารผ่านศึกจากดัชนีรหัส HMAC ที่ สนข. ถือกุญแจเอง ผู้รับจ้างไม่ถือสำเนาข้อมูลประชาชนหรือทหารผ่านศึก</li>
           <li><b>กำหนดเวลา:</b> ระบบตรวจอัตโนมัติน่าจะใช้งานไม่ทันวันเปิดลงทะเบียน 15 ธ.ค. 2569 จึงเสนอให้รับลงทะเบียนไว้ก่อนแล้วตรวจก่อนรอบคืนเงินแรก ซึ่งใช้ได้เฉพาะเมื่อส่วนลดจ่ายเป็นเงินคืนภายหลัง</li>
           <li><b>ค่าใช้จ่าย:</b> ระยะแรก (Lot A) อยู่ในวงเงิน 500,000 บาททุกช่องราคา ส่วนระบบเต็ม (Option 3) อยู่ในวงเงินเฉพาะเมื่อจ้างศูนย์บริการวิชาการของมหาวิทยาลัยรัฐ (รูปที่ 3)</li>
           <li><b>สิ่งที่ต้องรู้ก่อนตั้งราคาจริง:</b> คำถาม 9 ข้อในหมวด 8 โดยเฉพาะจุดเชื่อมกับกรุงไทย และสิทธิ์เชื่อมข้อมูล DOPA ของ สนข.</li>

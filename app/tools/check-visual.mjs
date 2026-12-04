@@ -295,12 +295,13 @@ async function main() {
       }
       const label = `${surface.id}@${w}`;
 
-      // The summary should expose the decision and both ways into detail before a reader scrolls.
+      // The decision, condition, next action and first handoff share the initial view.
       if (surface.id === 'briefing') {
         const decision = await cdp.send('Runtime.evaluate', {
           expression: `(() => {
             scrollTo(0, 0);
-            const selectors = ['#answer', '.hero-copy a[href="#h-opt"]', '.reading-path a[href="/systems.html"]'];
+            const selectors = ['#answer', '.answer .condition', '.read-on', '.route .register', '.publication-mast a[href="/systems.html"]'];
+            if (innerWidth === 390) selectors.push('.route .outcomes');
             return selectors.flatMap((selector) => {
               const bounds = document.querySelector(selector)?.getBoundingClientRect();
               if (bounds && bounds.width > 0 && bounds.height > 0 &&

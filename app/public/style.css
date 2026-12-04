@@ -12,6 +12,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--th); }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.masthead :focus-visible { outline-color: #fff; }
 h1, h2, h3 { font-weight: 500; line-height: 1.35; margin: 0; }
 p { margin: 0 0 var(--s3); max-width: 65ch; }
 .en { font-family: var(--lat); color: var(--muted); }
@@ -54,18 +55,18 @@ h3 { font-size: 16px; font-weight: 600; margin: 0 0 var(--s2); }
 
 /* ---------- Comic broadsheet (STYLE.md: navy field, Wada Yellow Orange highlight, numbered panels, speech bubbles) ----------
    Everything sits inside .wrap: no band runs to the viewport edge. Square corners, 3px navy frames, no shadows. */
-.hero { margin-top: var(--s5); display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); grid-template-areas: "copy art" "strip strip"; background: var(--navy); color: #fff; border: 3px solid var(--navy); }
-.hero-copy { grid-area: copy; padding: var(--s6) var(--s6) var(--s5); }
+.hero { margin-top: var(--s5); display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); grid-template-areas: "copy art" "strip strip"; align-items: end; background: var(--navy); color: #fff; border: 3px solid var(--navy); }
+.hero-copy { grid-area: copy; padding: var(--s5) var(--s5) var(--s5) var(--s6); }
 .tag { display: inline-block; margin: 0 0 var(--s4); padding: var(--s1) var(--s2); background: var(--hot); color: var(--navy); font-size: 13px; font-weight: 600; max-width: none; }
 .hero h1 { font: 800 48px/1.3 var(--th); color: #fff; }
 .hero h1 .h1-main { display: block; }
-.hero h1 .band { display: inline; margin-top: var(--s2); padding: 0 var(--s2); background: var(--hot); color: var(--navy); font-size: 28px; font-weight: 700; line-height: 1.7; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hero h1 .band { display: inline; margin-top: var(--s2); padding: var(--s2) var(--s2); background: var(--hot); color: var(--navy); font-size: 28px; font-weight: 700; line-height: 1.7; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .ph { display: inline-block; } .keep { white-space: nowrap; } /* Thai: break between phrases; inside one only if it alone is wider than the column */
 /* the headline phrases are Thai: 1.3 clipped the tone marks below the line box (SP-12) */
 .hero h1 .h1-main .ph { line-height: 1.5; }
 .hero .sum { margin: var(--s4) 0 0; color: #dde3f1; max-width: 62ch; }
-.hero-art { grid-area: art; margin: 0; padding: var(--s5) var(--s5) var(--s5) 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s4); }
-.hero-strip { grid-area: strip; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) max-content; gap: var(--s4) var(--s6); align-items: end; padding: var(--s4) var(--s6) var(--s5); background: var(--paper); color: var(--ink); border-top: 3px solid var(--navy); }
+.hero-art { grid-area: art; margin: 0; padding: var(--s5) var(--s6) var(--s5) 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s3); }
+.hero-strip { grid-area: strip; display: grid; grid-template-columns: max-content max-content minmax(0, 1fr) max-content; gap: var(--s4) var(--s6); align-items: center; padding: var(--s4) var(--s6) var(--s5); background: var(--paper); color: var(--ink); border-top: 3px solid var(--navy); }
 .fact { margin: 0; }
 .fact p { margin: 0; }
 .fact .k { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
@@ -84,7 +85,7 @@ h1, h2 { text-wrap: balance; }
 .bubble { position: relative; margin: 0; padding: var(--s3) var(--s4); background: #fff; color: var(--navy); border: 3px solid var(--navy); font-weight: 600; line-height: 1.55; max-width: 36ch; }
 .bubble::before, .bubble::after { content: ""; position: absolute; border-style: solid; }
 .hero .bubble { border-color: #fff; }
-.hero .bubble::before { right: 32%; bottom: -20px; border-width: 20px 14px 0 0; border-color: #fff transparent transparent transparent; }
+.hero .bubble::before { right: 76px; bottom: -20px; border-width: 20px 14px 0 0; border-color: #fff transparent transparent transparent; }
 .say { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--s4); align-items: center; max-width: 48rem; margin: 0 0 var(--s4); }
 .say .bubble::before { left: -20px; top: 50%; margin-top: -10px; border-width: 10px 20px 10px 0; border-color: transparent var(--navy) transparent transparent; }
 .say .bubble::after { left: -13px; top: 50%; margin-top: -7px; border-width: 7px 14px 7px 0; border-color: transparent #fff transparent transparent; }
@@ -208,7 +209,18 @@ ul.plain li { padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); }
 ul.plain .id { display: inline-block; min-width: 40px; font: 500 13px var(--lat); color: var(--muted); }
 
 /* ---------- Demo console ---------- */
-.console { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5) var(--s6); align-items: start; padding: var(--s5) 0 var(--s7); }
+.demo-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s4); padding: var(--s3) 0 var(--s2); border-bottom: 1px solid var(--rule); }
+.demo-title { font: 700 24px/1.4 var(--th); color: var(--navy); margin: 0; }
+@media (min-width: 861px) { .demo-title { font-size: 28px; } }
+.demo-sub { font-size: 13px; margin: var(--s1) 0 0; max-width: 65ch; }
+.demo-limits { font-size: 13px; color: var(--muted); }
+.demo-limits summary { min-height: 32px; display: inline-flex; align-items: center; cursor: pointer; }
+.demo-limits .note { margin: var(--s2) 0 0; }
+.manual-box { border-bottom: 1px solid var(--rule-2); padding-bottom: var(--s2); }
+.manual-box > summary { min-height: 32px; display: flex; align-items: center; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--navy); }
+.manual-box:not([open]) > #manual-fields { display: none; }
+.manual-box > #manual-fields { margin-top: var(--s3); }
+.console { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s4) var(--s6); align-items: start; padding: var(--s4) 0 var(--s6); }
 .console h2 { margin-bottom: var(--s3); }
 .console h3 { margin-top: var(--s5); }
 .console h2.gap { margin-top: var(--s6); }
@@ -252,18 +264,19 @@ select.sm { height: 32px; width: auto; font-size: 13px; padding: 0 var(--s2); }
 /* Desktop console. 861–1199: form | result, with queue and log under the result. 1200+: form | result | queue and log, one screen at 1280x800. */
 @media (min-width: 861px) { .console > section:first-child { grid-row: span 2; } .console > section:nth-child(3) { grid-column: 2; } }
 @media (min-width: 1200px) {
-  .console { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); }
-  /* one screen: the console takes the height left under the bar and note (126px at this width); each list grows into what is left of its column and scrolls there */
-  .console { height: calc(100dvh - 126px); grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .console { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); height: auto; align-items: start; padding-bottom: var(--s5); }
   .console > section { display: flex; flex-direction: column; min-height: 0; }
-  .console .chips, .console ol.cases, .console .log-wrap, .console ol.trace { flex: 1 1 0; min-height: 4rem; max-height: none; overflow-y: auto; align-content: flex-start; }
+  .console .chips { flex: 0 1 auto; max-height: none; overflow-y: visible; align-content: flex-start; }
+  .console ol.cases { max-height: 20rem; overflow-y: auto; }
+  .console .log-wrap { max-height: 24rem; overflow-y: auto; }
+  .console ol.trace { max-height: 20rem; overflow-y: auto; }
   .outcome .big { font-size: 40px; }
-  .console .chips { flex: 0 1 auto; }
   .console > section:first-child { grid-row: auto; } .console > section:nth-child(3) { grid-column: 3; }
   .console > section:nth-child(3) > h2:first-child { margin-top: 0; }
-  .console { padding-bottom: var(--s4); }
+.console ol.cases:empty + h3.gap { margin-top: var(--s3); }
+#h-queue:has(+ ol.cases:empty) { margin-bottom: var(--s2); }
 }
-@media (min-width: 861px) { .log-wrap { max-height: 12rem; overflow-y: auto; } ol.cases { max-height: 16rem; overflow-y: auto; } .chips { max-height: 10rem; overflow-y: auto; } .console { padding-bottom: var(--s5); } }
+@media (min-width: 861px) and (max-width: 1199px) { .log-wrap { max-height: 14rem; overflow-y: auto; } ol.cases { max-height: 16rem; overflow-y: auto; } .chips { max-height: none; overflow-y: visible; } .console { padding-bottom: var(--s5); } }
 .console input[type=date], .console input[name=dob] { max-width: 100%; }
 .draft p, .draft li { max-width: 65ch; }
 details summary { cursor: pointer; font-weight: 500; min-height: 32px; }
@@ -427,8 +440,8 @@ img.art-slot { display: block; height: auto; padding: 0; border: 0; background: 
 /* R12 the yellow band is one block, not two slabs when it wraps. */
 .hero h1 .band { display: inline-block; max-width: 100%; }
 /* R7 demo: the picked scenario is marked by an ink rule and weight, not a solid fill that outshouts the outcome. */
-.chip { padding: var(--s1) var(--s2); }
-.chip[aria-pressed="true"] { background: none; box-shadow: inset 3px 0 var(--navy); font-weight: 600; }
+.chip { padding: var(--s1) var(--s2); border-left: 3px solid transparent; }
+.chip[aria-pressed="true"] { background: none; border-left-color: var(--navy); font-weight: 600; }
 .switch { padding-left: 0; }
 @media (max-width: 860px) { .sec h2 { font-size: 20px; } .no { width: 28px; height: 28px; font-size: 15px; } }
 @media (max-width: 480px) {
@@ -442,20 +455,25 @@ img.art-slot { display: block; height: auto; padding: 0; border: 0; background: 
 /* Re-check 4 Dec */
 .hero h1 .band { width: fit-content; } /* one block, no empty yellow past the longest line */
 @media (max-width: 480px) { .fact b { font-size: 17px; } } /* phone price 26 / dates 17 = 1.53x */
-/* Demo: the task sentence is the page's entry (the header h1 is 13 px chrome) */
-.note.lede { font-size: 20px; font-weight: 600; line-height: 1.6; color: var(--navy); max-width: 48ch; }
-/* Demo heads match the briefing's 3rd level: 1 px rule, 700. The audit log is a sub-head under the queue, not a peer. */
+/* Demo: the task sentence is the page's entry (the header bar is 13 px chrome) */
 .console > section > h2 { border-bottom-width: 1px; font-weight: 700; }
-.console > section > h2.gap { font-size: 16px; border-bottom: 0; padding-bottom: 0; }
-.chips { margin-left: calc(-1 * var(--s2)); } /* chip text back on the column edge; the 8 px inset hangs into the gutter */
-/* Band, measured: content box 1.536em tall, line pitch set by the h1 strut (62.4 px desktop, 41.6 px phone).
-   An inline band with cloned padding of half the gap makes wrapped lines touch: one ragged block, no empty yellow. */
-.hero h1 .band { display: inline; width: auto; max-width: none; padding: 10px var(--s2); }
-@media (max-width: 860px) { .hero h1 .band { padding: 6px var(--s2); } }
+.console > section > h3.gap { margin: var(--s5) 0 var(--s2); font-size: 16px; font-weight: 700; color: var(--navy); border-bottom: 0; padding-bottom: 0; }
+.chips { margin-left: calc(-1 * var(--s2) - 3px); column-gap: var(--s3); } /* chip text back on the column edge; border+padding hang into the gutter */
+/* Band, measured: h1 line-height is 1.4 (line 326), so 12px (var(--s3)) desktop and 8px (var(--s2)) phone make wrapped yellow lines touch with zero navy gap. */
+.hero h1 .band { display: inline; width: auto; max-width: none; padding: var(--s3) var(--s2); }
+@media (max-width: 1100px) { .hero h1 .band { padding: var(--s2); } }
 /* Final check 4 Dec */
 .console > section > h2#h-queue { font-size: 20px; border-bottom: 1px solid var(--navy); padding-bottom: var(--s2); } /* column 3 head is a peer of 1 and 2 */
-@media (max-width: 480px) { .note.lede { font-size: 16px; font-weight: 500; } } /* phone: the lede must not push the outcome below the fold */
-.console > section > h2 .count { margin-left: 0; } /* the flex gap already spaces it; the margin pushed a wrapped count 8 px off the column edge */
+@media (max-width: 480px) {
+  .hero { margin-top: var(--s2); }
+  .hero-copy { padding: var(--s3) var(--s4); }
+  .tag { margin-bottom: var(--s2); }
+  .hero .sum { margin-top: var(--s2); }
+  .hero-strip { padding: var(--s3) var(--s4); gap: var(--s2) var(--s4); }
+  .budget-range { margin: var(--s1) 0; }
+  form.reg { margin-top: var(--s3); padding-top: var(--s2); }
+}
+.console > section > h2 .count, .console > section > h3 .count { margin-left: 0; } /* the flex gap already spaces it */
 #h-result { scroll-margin-top: 64px; } /* clears the 48 px sticky bar */
 /* The opening portrait credits the source of the brief. */
 .hero-art.dg-origin { gap: var(--s2); }

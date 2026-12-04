@@ -67,3 +67,9 @@ Radius 0. No shadows, gradients, glass or blur. Frames 3 px navy; hairlines 1 px
 ## Controls
 
 Isolated primary actions 44 px high, sized to their label. Dense controls (scenario chips, review buttons, selects) 32 px, per the MSH ruling.
+
+## ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน · 4 December
+
+The approved redesign uses an asymmetric column grid. First comes the decision, then the refund condition and its link to the handoff. The original Director-General manga sits beside the decision on desktop and follows it on phone. The eligibility result and refund end in separate labelled rows. Cool blue identifies the result sent to the bank. A warm paper tint and a double rule identify the payment path. An interrupted case names the hold in text.
+
+The systems analysis leads with the Bang Wa timetable trace and dates its source. The report opens with a shorter title and keeps the full figures and print layout. The demo opens with one synthetic example and offers the full catalogue on demand. The project byline gives Dr Non credit throughout the proposal. The existing Wada green, sienna and blue still identify the models, and yellow orange marks the cost ceiling.

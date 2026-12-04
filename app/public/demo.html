@@ -6,36 +6,60 @@
 <title>ทดลองระบบตรวจสิทธิ์ — ตั๋วร่วม 17–45 (ข้อมูลสังเคราะห์)</title>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/publication.css">
 </head>
 <body>
-<header class="bar">
-  <h1 class="bar-t">ทดลองระบบตรวจสิทธิ์ <span class="sub muted">· Option 3 Hybrid · ข้อมูลสังเคราะห์</span></h1>
-  <nav><a href="/">สรุป</a><a href="/report.html">รายงาน</a><a href="/demo.html" aria-current="page">ทดลองระบบ</a></nav>
+<header class="publication-mast no-print">
+  <div class="publication-mast-inner">
+    <b>ตั๋วร่วม <span class="latin">17–45</span></b>
+    <nav aria-label="หน้าหลักของข้อเสนอ"><a href="/">สรุป</a><a href="/systems.html">ระบบ สนข.</a><a href="/report.html">รายงาน</a><a href="/demo.html" aria-current="page">ทดลองระบบ</a></nav>
+  </div>
 </header>
 <main class="wrap">
-  <p class="note lede">เลือกตัวอย่างเพื่อดูว่าทำไมระบบให้สิทธิ์ ปฏิเสธ หรือส่งให้เจ้าหน้าที่ตรวจ ทั้งทะเบียนราษฎรและรายการทหารผ่านศึก <span class="num" id="rows">–</span> แถวใช้ข้อมูลสมมติ ไม่มีการติดต่อฐานข้อมูลของหน่วยงาน</p>
-  <p class="note">ระบบทดลองนี้ยังไม่ทำ: FR-07 การตรวจสอบสิทธิ์ซ้ำตามรอบเวลา · FR-05 การยกเลิกสิทธิ์และผูกบัตรใหม่ · การลองซ้ำอัตโนมัติก่อนส่งเข้าคิวตรวจสอบของเจ้าหน้าที่ · ผู้ตรวจสอบสองคน (Maker–Checker) · การอัปโหลดและลบเอกสารแนบ</p>
+  <div class="demo-head">
+    <div>
+      <h1 class="demo-title">ลองตรวจสิทธิ์จากคำขอสมมติ</h1>
+      <p class="demo-sub muted">ทะเบียนและบัญชีทหารผ่านศึกใช้ข้อมูลสมมติ (<span class="num" id="rows">–</span> แถวในบัญชีทหารผ่านศึกทดลอง)</p>
+    </div>
+    <details class="demo-limits">
+      <summary>ขอบเขตที่ระบบทดลองยังไม่ทำ (5 รายการ)</summary>
+      <p class="note">FR-07 การตรวจสอบสิทธิ์ซ้ำตามรอบเวลา · FR-05 การยกเลิกสิทธิ์และผูกบัตรใหม่ · การลองซ้ำอัตโนมัติก่อนส่งเข้าคิวตรวจสอบของเจ้าหน้าที่ · ผู้ตรวจสอบสองคน (Maker–Checker) · การอัปโหลดและลบเอกสารแนบ</p>
+    </details>
+  </div>
 
+  <section class="demo-example" aria-labelledby="example-title">
+    <div>
+      <h2 id="example-title">ผู้โดยสารอายุ 69 ปีจะได้สิทธิ์ไหม</h2>
+      <p><b>ผลที่คาด · ผ่าน</b> ทะเบียนสมมติยืนยันตัวตนและอายุครบตามเกณฑ์</p>
+    </div>
+    <button class="btn hot" id="run-example" type="button" disabled>ลองตรวจกรณีนี้</button>
+  </section>
   <div class="console">
     <section aria-labelledby="h-form">
       <h2 id="h-form"><span class="no">1</span>สถานการณ์ทดสอบ <span class="count" id="n-chips"></span></h2>
-      <div class="chips" id="chips"></div>
+      <details class="demo-catalogue">
+        <summary>เลือกจากทุกกรณี</summary>
+        <div class="chips" id="chips"></div>
+      </details>
       <form class="reg" id="form">
-        <div id="manual-fields" hidden>
-        <div class="row2">
-          <label>เลขประจำตัวประชาชน 13 หลัก<input class="num" name="cid" inputmode="numeric" autocomplete="off" maxlength="17" required></label>
-          <label>สิทธิ์ที่ขอ<select name="requested_type"><option value="AUTO">อัตโนมัติ (AUTO)</option><option value="SENIOR_60">ผู้สูงอายุ 60+</option><option value="VETERAN">ทหารผ่านศึก</option></select></label>
-        </div>
-        <div class="row2">
-          <label>ชื่อ<input name="first_name" autocomplete="off"></label>
-          <label>นามสกุล<input name="last_name" autocomplete="off"></label>
-        </div>
-        <div class="row2">
-          <label>วันเกิด (พ.ศ. ปปปป-ดด-วว)<input class="num" name="dob" placeholder="2500-05-12" autocomplete="off"></label>
-          <label>วันที่ลงทะเบียน (ค.ศ. ตามที่เป๋าตังส่งมา)<input class="num" name="registered_at" type="date" value="2026-12-15"><output class="reg-be" id="reg-be" for="registered_at"></output></label>
-        </div>
-        <div class="actions"><button class="btn hot" type="submit">ตรวจสิทธิ์</button></div>
-        </div>
+        <details class="manual-box" id="manual-wrap" hidden>
+          <summary>กรอกข้อมูลทดสอบเอง</summary>
+          <div id="manual-fields" hidden>
+            <div class="row2">
+              <label>เลขประจำตัวประชาชน 13 หลัก<input class="num" name="cid" inputmode="numeric" autocomplete="off" maxlength="17" required></label>
+              <label>สิทธิ์ที่ขอ<select name="requested_type"><option value="AUTO">อัตโนมัติ (AUTO)</option><option value="SENIOR_60">ผู้สูงอายุ 60+</option><option value="VETERAN">ทหารผ่านศึก</option></select></label>
+            </div>
+            <div class="row2">
+              <label>ชื่อ<input name="first_name" autocomplete="off"></label>
+              <label>นามสกุล<input name="last_name" autocomplete="off"></label>
+            </div>
+            <div class="row2">
+              <label>วันเกิด (พ.ศ. ปปปป-ดด-วว)<input class="num" name="dob" placeholder="2500-05-12" autocomplete="off"></label>
+              <label>วันที่ลงทะเบียน (ค.ศ. ตามที่เป๋าตังส่งมา)<input class="num" name="registered_at" type="date" value="2026-12-15"><output class="reg-be" id="reg-be" for="registered_at"></output></label>
+            </div>
+            <div class="actions"><button class="btn hot" type="submit">ตรวจสิทธิ์</button></div>
+          </div>
+        </details>
         <div class="actions">
           <label class="switch"><input type="checkbox" id="dopa-down" disabled> จำลอง DOPA ขัดข้อง</label>
           <button class="btn ghost small" id="reset" type="button" disabled>ล้างข้อมูลทดลอง</button>
@@ -46,7 +70,7 @@
 
     <section aria-labelledby="h-result">
       <h2 id="h-result" tabindex="-1"><span class="no">2</span>ผลการตรวจ</h2>
-      <div class="outcome" id="outcome" aria-live="polite"><div class="say empty"><img class="art-slot" src="/art/officer-demo.webp" width="1024" height="1024" alt="เจ้าหน้าที่รอผลตรวจ" style="aspect-ratio:1 / 1"><p class="bubble">เลือกสถานการณ์ในหัวข้อ 1 เพื่อดูผลตรวจ รหัสเหตุผล และขั้นตอนที่ระบบเรียกใช้ คนในตัวอย่างเป็นบุคคลสมมติ</p></div></div>
+      <div class="outcome" id="outcome" aria-live="polite"><div class="say empty"><img class="art-slot" src="/art/officer-demo.webp" width="1024" height="1024" alt="เจ้าหน้าที่รอผลตรวจ" style="aspect-ratio:1 / 1"><p class="bubble">กดลองตรวจกรณีด้านบน หรือเลือกกรณีอื่นเพื่อดูผลและเหตุผล</p></div></div>
       <ol class="trace" id="trace"></ol>
     </section>
 
@@ -54,7 +78,7 @@
       <h2 class="gap" id="h-queue"><span class="no">3</span>คิวเจ้าหน้าที่ตรวจ <span class="count" id="n-cases"></span></h2>
       <ol class="cases" id="reviews"></ol>
 
-      <h2 class="gap">บันทึกตรวจสอบ <span class="count" id="n-log"></span></h2>
+      <h3 class="gap" id="h-log">บันทึกตรวจสอบ <span class="count" id="n-log"></span></h3>
       <div class="scroll-x log-wrap"><table class="t log" id="audit"></table></div>
     </section>
   </div>

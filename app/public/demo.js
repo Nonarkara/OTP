@@ -15,6 +15,8 @@ const api = async (path, body) => {
   return j;
 };
 const form = $('form');
+const catalogue = document.querySelector('.demo-catalogue');
+catalogue.open = matchMedia('(min-width: 861px)').matches;
 let reasons = {};
 let expect = null; // the chip's expected code, cleared when the form is edited
 let extra = {}; // scenario-only flags (e.g. simulate_dopa_down) that the form does not show
@@ -139,16 +141,22 @@ async function init() {
     await refresh();
   }
   $('manual-fields').hidden = scenarioOnly;
+  $('manual-wrap').hidden = scenarioOnly;
   $('dopa-down').disabled = $('reset').disabled = false;
   $('n-chips').textContent = `${scenarios.length} กรณี`;
   $('chips').innerHTML = scenarios.map((s, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false" title="${esc(s.en)} → ${esc(s.expect)}">${esc(s.th)}</button>`).join('');
-  $('chips').onclick = (ev) => {
-    const c = ev.target.closest('.chip');
-    if (!c || busy) return;
-    document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === c));
-    const scenario = scenarios[c.dataset.i];
+  function runScenario(chip) {
+    if (!chip || busy) return;
+    document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === chip));
+    const scenario = scenarios[chip.dataset.i];
     if (!scenarioOnly) fill(scenario.request);
     verify({ scenario: scenario.id }, scenario.expect);
-  };
+  }
+  $('chips').onclick = (ev) => runScenario(ev.target.closest('.chip'));
+  const starter = scenarios.findIndex((scenario) => scenario.id === 'senior');
+  if (starter >= 0) {
+    $('run-example').disabled = false;
+    $('run-example').onclick = () => runScenario($('chips').children[starter]);
+  }
 }
 init().catch((e) => { $('demo-status').textContent = e.message; });
