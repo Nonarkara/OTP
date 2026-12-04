@@ -1,0 +1,28 @@
+{
+  "note": "These findings existed when the design law was adopted in this repository. They are a WORK QUEUE, not a clearance and not a naming. A naming has an owner, a reason, an anchor and an expiry; this file has none of those. Every entry stays here until it is fixed, or until STYLE.md names the choice on purpose (owner, reason, anchor, expiry). The gate does not fail on these, and it does fail on anything new. The key is the rule and the file, not the line: a line moves when the file is edited, and a queue that empties itself when the code shifts is not a queue.",
+  "created": "2026-12-04",
+  "tool": "non-slop",
+  "entries": [
+    {
+      "key": "accent-border-card@app/public/style.css",
+      "rule": "accent-border-card",
+      "file": "app/public/style.css",
+      "severity": "P2",
+      "scope": "file"
+    },
+    {
+      "key": "cream-terracotta",
+      "rule": "cream-terracotta",
+      "file": "app/public/style.css",
+      "severity": "P1",
+      "scope": "project"
+    },
+    {
+      "key": "type-scale@app/public/style.css",
+      "rule": "type-scale",
+      "file": "app/public/style.css",
+      "severity": "P2",
+      "scope": "file"
+    }
+  ]
+}
