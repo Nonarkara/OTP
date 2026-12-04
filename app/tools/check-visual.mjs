@@ -302,7 +302,7 @@ async function main() {
           expression: `(() => {
             scrollTo(0, 0);
             const selectors = ['#answer', '.answer .condition', '.read-on', '.route .register', '.publication-mast a[href="/systems.html"]'];
-            if (innerWidth === 390) selectors.push('.route .outcomes');
+            if (innerWidth === 390) selectors.push('.case-workbench #cases', '.case-workbench .outcomes');
             return selectors.flatMap((selector) => {
               const bounds = document.querySelector(selector)?.getBoundingClientRect();
               if (bounds && bounds.width > 0 && bounds.height > 0 &&

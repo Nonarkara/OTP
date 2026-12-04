@@ -18,7 +18,25 @@ const form = $('form');
 const catalogue = document.querySelector('.demo-catalogue');
 catalogue.open = matchMedia('(min-width: 861px)').matches;
 let reasons = {};
-let expect = null; // the chip's expected code, cleared when the form is edited
+let lastRun = null;
+const runKey = 'otp-last-run';
+
+function selectLastRun(run) {
+  lastRun = run;
+  for (const chip of $('chips').children) {
+    chip.setAttribute('aria-pressed', String(chip.dataset.scenario === run?.scenario));
+  }
+  try {
+    if (run) sessionStorage.setItem(runKey, JSON.stringify(run));
+    else sessionStorage.removeItem(runKey);
+  } catch { /* Results still work when storage is unavailable. */ }
+}
+
+function clearResult(message) {
+  selectLastRun(null);
+  $('outcome').textContent = message;
+  $('trace').textContent = '';
+}
 let extra = {}; // scenario-only flags (e.g. simulate_dopa_down) that the form does not show
 
 const TIER = { DISCOUNT_50_SENIOR: 'ส่วนลด 50% ผู้สูงอายุ', DISCOUNT_50_VETERAN: 'ส่วนลด 50% ทหารผ่านศึก', NONE: 'ไม่ได้รับสิทธิ์', PENDING: 'รอเจ้าหน้าที่ตรวจ' };
@@ -35,12 +53,12 @@ function fill(req) {
   regBE();
 }
 
-function show(r) {
+function show(r, expected, labelText) {
   const label = { PASS: 'ผ่าน', FAIL: 'ไม่ผ่าน', MANUAL_REVIEW: 'ส่งเจ้าหน้าที่ตรวจ' }[r.outcome];
-  $('outcome').innerHTML = `<div class="big ${r.outcome}">${label}</div>
+  $('outcome').innerHTML = `<p class="checked-case">${esc(labelText)}</p><div class="big ${r.outcome}">${label}</div>
     <div class="code">${esc(r.reason_code)}${r.idempotent_replay ? ' · ผลเดิม (request_id ซ้ำ)' : ''}</div>
-    ${expect && expect !== r.reason_code ? `<p><b>ตัวอย่างนี้คาดว่าได้ ${esc(expect)}</b> ${r.reason_code === 'FAIL_DUPLICATE_ACTIVE' ? 'แต่คนเดียวกันได้สิทธิ์ไปแล้วในรอบก่อน (1 คน 1 สิทธิ์)' : 'แต่สถานะทดลองตอนนี้ต่างจากตัวอย่าง (เช่น เปิดจำลอง DOPA ขัดข้องไว้)'} กด “ล้างข้อมูลทดลอง” เพื่อเริ่มใหม่</p>` : ''}
-    <p>${r.reason_code === 'REVIEW_UPSTREAM_UNAVAILABLE' ? 'DOPA ขัดข้องชั่วคราว ปิดการจำลองขัดข้องแล้วเลือกกรณีอื่นเพื่อตรวจใหม่' : esc(r.reason_th)}</p>${r.entitlement_tier !== 'NONE' || r.case_id ? `<p class="muted">${r.entitlement_tier !== 'NONE' ? `สิทธิ์: ${esc(TIER[r.entitlement_tier] || r.entitlement_tier)}` : ''}${r.case_id ? ` เคส ${esc(r.case_id)}` : ''}</p>` : ''}`;
+    ${expected && expected !== r.reason_code ? `<p><b>ตัวอย่างนี้คาดว่าได้ ${esc(expected)}</b> ${r.reason_code === 'FAIL_DUPLICATE_ACTIVE' ? 'แต่คนเดียวกันได้สิทธิ์ไปแล้วในรอบก่อน (1 คน 1 สิทธิ์)' : 'แต่สถานะทดลองตอนนี้ต่างจากตัวอย่าง (เช่น เปิดจำลอง DOPA ขัดข้องไว้)'} กด “ล้างข้อมูลทดลอง” เพื่อเริ่มใหม่</p>` : ''}
+    <p>${r.reason_code === 'REVIEW_UPSTREAM_UNAVAILABLE' ? 'ทะเบียนราษฎรขัดข้อง ส่งรายการให้ตรวจซ้ำหลังทะเบียนกลับมา' : esc(r.reason_th)}</p>${r.entitlement_tier !== 'NONE' || r.case_id ? `<p class="muted">${r.entitlement_tier !== 'NONE' ? `สิทธิ์: ${esc(TIER[r.entitlement_tier] || r.entitlement_tier)}` : ''}${r.case_id ? ` เคส ${esc(r.case_id)}` : ''}</p>` : ''}`;
   $('trace').innerHTML = r.trace.map((t) => `<li>${esc(t.step)} <span class="t">${t.at_ms.toFixed(2)} ms</span></li>`).join('');
 }
 
@@ -68,13 +86,12 @@ async function refresh() {
     <td class="num">${e.seq}<br>${esc(e.ts.slice(11, 19))}</td>
     <td>${esc(e.event)}<br><span class="code st-${esc(e.outcome || e.decision || '')}">${wb(e.reason_code || e.dopa || '')}</span></td>
     <td class="code">${e.cid_hmac ? esc(e.cid_hmac.slice(0, 10)) + '…' : '—'}<br>${esc(e.hash.slice(0, 8))}</td></tr>`).join('')}</tbody>`;
-  return { aud, st };
 }
 
 async function act(operation) {
   if (busy) return;
   busy = true;
-  $('dopa-down').disabled = $('reset').disabled = true;
+  $('dopa-down').disabled = $('reset').disabled = $('run-example').disabled = true;
   $('demo-status').textContent = '';
   try {
     await operation();
@@ -84,21 +101,28 @@ async function act(operation) {
     try { await refresh(); } catch { /* The original error is already shown. */ }
   } finally {
     busy = false;
-    $('dopa-down').disabled = $('reset').disabled = false;
+    $('dopa-down').disabled = $('reset').disabled = $('run-example').disabled = false;
   }
 }
 
-async function verify(body, expected = null, { initial = false } = {}) {
+function focusResult() {
+  $('h-result').focus({ preventScroll: true });
+  $('h-result').scrollIntoView({ block: 'start' });
+}
+
+async function verify(body, scenario) {
   await act(async () => {
-    expect = expected;
-    const res = await api('/api/verify', body);
-    try { sessionStorage.setItem('otp-last-outcome', JSON.stringify(res)); } catch {}
-    show(res);
-    if (!initial) {
-      $('h-result').focus({ preventScroll: true });
-      // ponytail: on phone the result stacks under the form, so 'nearest' left the outcome below the fold; bring its head to the top when it sits in the lower half
-      $('h-result').scrollIntoView({ block: $('h-result').getBoundingClientRect().top > innerHeight / 2 ? 'start' : 'nearest' });
-    }
+    const response = await api('/api/verify', body);
+    const run = {
+      session,
+      scenario: scenario?.id ?? null,
+      expected: scenario?.expect ?? null,
+      label: scenario?.th ?? 'คำขอที่กรอกเอง',
+      response,
+    };
+    selectLastRun(run);
+    show(run.response, run.expected, run.label);
+    focusResult();
   });
 }
 
@@ -122,18 +146,13 @@ $('reviews').onclick = (ev) => {
 };
 $('dopa-down').onchange = (ev) => act(async () => {
   await api('/api/upstream', { dopaDown: ev.target.checked });
-  try { sessionStorage.removeItem('otp-last-chip'); } catch {}
-  document.querySelectorAll('.chip').forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
+  clearResult(ev.target.checked
+    ? 'เปิดจำลองทะเบียนขัดข้องแล้ว เลือกคำขอเดิมหรือคำขออื่นเพื่อดูผล'
+    : 'ปิดจำลองทะเบียนขัดข้องแล้ว เลือกคำขอเพื่อตรวจใหม่');
 });
 $('reset').onclick = () => act(async () => {
   await api('/api/reset', {});
-  try {
-    sessionStorage.removeItem('otp-last-outcome');
-    sessionStorage.removeItem('otp-last-chip');
-  } catch {}
-  $('outcome').innerHTML = '<p class="empty">ล้างแล้ว กดเลือกกรณีในข้อ 1 เพื่อตรวจใหม่</p>';
-  $('trace').textContent = '';
-  document.querySelectorAll('.chip').forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
+  clearResult('เริ่มการทดลองใหม่แล้ว เลือกคำขอเพื่อตรวจ');
 });
 
 document.querySelectorAll('.en').forEach((e) => { e.lang = 'en'; });
@@ -148,56 +167,40 @@ async function init() {
     ({ session } = await api('/api/session', {}));
     sessionStorage.setItem('otp-session', session);
   }
-  let state;
-  try { state = await refresh(); } catch {
+  try { await refresh(); } catch {
     ({ session } = await api('/api/session', {}));
     sessionStorage.setItem('otp-session', session);
-    sessionStorage.removeItem('otp-last-outcome');
-    sessionStorage.removeItem('otp-last-chip');
-    state = await refresh();
+    await refresh();
   }
   $('manual-fields').hidden = scenarioOnly;
   $('manual-wrap').hidden = scenarioOnly;
   $('dopa-down').disabled = $('reset').disabled = false;
-  $('n-chips').textContent = `${scenarios.length} กรณี`;
-  $('chips').innerHTML = scenarios.map((s, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false" title="${esc(s.en)} → ${esc(s.expect)}">${esc(s.th)}</button>`).join('');
-  function runScenario(chip, opts = {}) {
-    if (!chip || busy) return;
-    if (!opts.initial && chip.getAttribute('aria-pressed') === 'true') {
-      $('h-result').focus({ preventScroll: true });
-      $('h-result').scrollIntoView({ block: $('h-result').getBoundingClientRect().top > innerHeight / 2 ? 'start' : 'nearest' });
+  $('n-chips').textContent = scenarios.length + ' กรณี';
+  $('chips').innerHTML = scenarios.map((scenario) => `<button type="button" class="chip" data-scenario="${esc(scenario.id)}" aria-pressed="false">${esc(scenario.th)}</button>`).join('');
+
+  function runScenario(id) {
+    if (busy || !id) return;
+    if (lastRun?.scenario === id) {
+      focusResult();
       return;
     }
-    document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === chip)));
-    const scenario = scenarios[chip.dataset.i];
-    try { sessionStorage.setItem('otp-last-chip', scenario.id); } catch {}
+    const scenario = scenarios.find((entry) => entry.id === id);
+    if (!scenario) return;
     if (!scenarioOnly) fill(scenario.request);
-    verify({ scenario: scenario.id }, scenario.expect, opts);
+    verify({ scenario: id }, scenario);
   }
-  $('chips').onclick = (ev) => runScenario(ev.target.closest('.chip'));
-  const starter = scenarios.findIndex((scenario) => scenario.id === 'senior');
-  if (starter >= 0) {
-    const starterChip = $('chips').children[starter];
-    if ($('run-example')) {
-      $('run-example').disabled = false;
-      $('run-example').onclick = () => runScenario(starterChip);
+  $('chips').onclick = (event) => runScenario(event.target.closest('.chip')?.dataset.scenario);
+  $('run-example').onclick = () => runScenario('senior');
+  $('run-example').disabled = !scenarios.some((scenario) => scenario.id === 'senior');
+
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(runKey));
+    if (saved?.session === session && Array.isArray(saved.response?.trace)) {
+      show(saved.response, saved.expected, saved.label);
+      selectLastRun(saved);
     }
-    // Run the starter synthetic case only on a pristine session; on same-tab reload, restore both outcome and pressed chip.
-    if (state.aud.chain.length <= 1) {
-      await runScenario(starterChip, { initial: true });
-    } else {
-      const saved = sessionStorage.getItem('otp-last-outcome');
-      const lastChipId = sessionStorage.getItem('otp-last-chip') || 'senior';
-      const chipIdx = scenarios.findIndex((s) => s.id === lastChipId);
-      if (chipIdx >= 0 && $('chips').children[chipIdx]) {
-        $('chips').children[chipIdx].setAttribute('aria-pressed', 'true');
-      }
-      if (saved) {
-        try { show(JSON.parse(saved)); } catch {}
-      } else {
-        $('outcome').innerHTML = '<p class="empty">กดเลือกกรณีในข้อ 1 เพื่อดูผลตรวจ</p>';
-      }
-    }
-  }
+  } catch { /* Ignore an old or damaged snapshot. */ }
 }
-init().catch((e) => { $('demo-status').textContent = e.message; });
+init().catch(() => {
+  $('demo-status').textContent = 'เปิดระบบทดลองไม่ได้ ลองโหลดหน้านี้อีกครั้ง';
+});

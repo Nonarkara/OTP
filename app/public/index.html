@@ -22,8 +22,8 @@
     <p class="credit"><b>ข้อเสนอโดย ดร.นน</b> <span>เพื่อการพิจารณาของ สนข. และประชาชน</span></p>
     <div class="decision">
       <div class="answer">
-        <h1 id="answer">รับลงทะเบียนก่อน<br class="wide-break"> แล้วตรวจสิทธิ์ให้ทันรอบ<span class="keep">คืนเงิน</span></h1>
-        <p class="condition">ทำได้หาก สนข. และกรุงไทยตกลงจ่ายส่วนลดเป็นเงินคืน หากลดราคาตอนแตะบัตร ต้องรู้ผลก่อนเดินทาง</p>
+        <h1 id="answer">ลงทะเบียนก่อน<br class="wide-break"> <span class="keep">ตรวจสิทธิ์</span>ก่อน<span class="keep">คืนเงิน</span></h1>
+        <p class="condition">แนวทางนี้ใช้ได้เมื่อ สนข. และกรุงไทยตกลงคืนเงินภายหลัง หากลดค่าโดยสารที่ประตู ต้องรู้สิทธิ์ก่อนเดินทาง</p>
         <a class="read-on" href="#h-path">ดูว่าใครตรวจ ใครคืนเงิน <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="commission">
@@ -35,7 +35,7 @@
 
   <section class="sec handoff" aria-labelledby="h-path">
     <h2 id="h-path"><span class="no">1</span>จากคำขอตรวจสิทธิ์ถึงเงินคืน</h2>
-    <p class="section-signal">ขั้นตอนที่เสนอสำหรับการตรวจเป็นรอบ — เลือกเหตุการณ์สมมติด้านล่างเพื่อดูว่าคำขอไปต่อหรือค้างที่ใด</p>
+    <p class="section-signal">ตัวอย่างการตรวจเป็นรอบ</p>
     <div class="route" data-handoff>
       <section class="register">
         <img src="/art/senior-register.webp" width="1184" height="880" alt="">
@@ -48,27 +48,27 @@
           <div><dt>ทหารผ่านศึก</dt><dd>เช็กสถานะกับบัญชี อผศ. ราว <span class="keep">200,000 ราย</span></dd></div>
         </dl>
       </section>
-      <div class="outcomes">
-        <section><h3 id="result-route">ผลตรวจ → กรุงไทย</h3><p id="result-note">สนข. ส่งเฉพาะผลที่จำเป็น</p></section>
-        <section class="refund"><h3 id="payment-route">เงินคืน → ผู้โดยสาร</h3><p id="payment-note">กรุงไทยจ่ายตามข้อตกลง</p></section>
+      <div class="case-workbench">
+        <fieldset id="cases" class="case-choice">
+          <legend>ลองเปลี่ยนผลของคำขอ</legend>
+          <label><input type="radio" name="case" value="ok" checked><span>ข้อมูลตรง</span></label>
+          <label><input type="radio" name="case" value="mismatch"><span>ข้อมูลไม่ตรง</span></label>
+          <label><input type="radio" name="case" value="down"><span>ทะเบียนขัดข้อง</span></label>
+        </fieldset>
+        <div class="outcomes">
+          <section><h3 id="result-route">ผลตรวจ → กรุงไทย</h3><p id="result-note">สนข. ส่งเฉพาะผลที่จำเป็น</p></section>
+          <section class="refund"><h3 id="payment-route">เงินคืน → ผู้โดยสาร</h3><p id="payment-note">กรุงไทยจ่ายตามข้อตกลง</p></section>
+        </div>
       </div>
     </div>
-
     <div class="case-layout">
       <div class="case-art">
         <img src="/art/veteran-refund.webp" width="1184" height="880" alt="">
         <img src="/art/officer-check.webp" width="1184" height="880" alt="" hidden>
       </div>
       <div>
-        <h3>ลองตามคำขอหนึ่งรายการ</h3>
-        <fieldset id="cases" class="case-choice">
-          <legend>เลือกเหตุการณ์สมมติ</legend>
-          <label><input type="radio" name="case" value="ok" checked><span>ข้อมูลตรง</span></label>
-          <label><input type="radio" name="case" value="mismatch"><span>ข้อมูลไม่ตรง</span></label>
-          <label><input type="radio" name="case" value="down"><span>ทะเบียนขัดข้อง</span></label>
-        </fieldset>
-        <p id="case-result" role="status">สนข. ยืนยันสิทธิ์และส่งผลให้กรุงไทยดำเนินการในรอบคืนเงิน</p>
-        <a href="/demo.html">ลองกรณีอื่นด้วยข้อมูลสมมติ →</a>
+        <p id="case-result" role="status">เมื่อยืนยันสิทธิ์แล้ว สนข. ส่งผลให้กรุงไทยใช้ในรอบคืนเงิน</p>
+        <a href="/demo.html">ทดลองตรวจกับข้อมูลสมมติ →</a>
       </div>
     </div>
     <p class="agreement">ช่องทางส่งข้อมูล การอนุญาตใช้ทะเบียน และผู้รับผิดชอบงบคืนเงินยังต้องยืนยัน</p>
@@ -89,6 +89,12 @@
       <a href="#h-cost">งบประมาณระยะแรก ↓</a>
     </div>
     <p class="section-signal">เริ่มตรวจเป็นรอบ แล้วพิจารณาตรวจแบบผสมเมื่อได้รับอนุญาตให้เชื่อมทะเบียนทันที</p>
+    <dl class="method-overview">
+      <div class="option2"><dt>ตรวจเป็นรอบ</dt><dd>เหมาะกับการคืนเงิน ถ้ากรุงไทยรับผลหลังปิดรอบตรวจได้</dd></div>
+      <div class="option3"><dt>ตรวจแบบผสม</dt><dd>ตอบเร็วขึ้นเมื่อเชื่อมทะเบียนราษฎรได้ และบัญชีทหารผ่านศึกอัปเดตตามรอบ</dd></div>
+      <div class="option1"><dt>ตรวจทันทีทั้งสองแหล่ง</dt><dd>ต้องอาศัยทางเชื่อมที่พร้อมตอบระหว่างที่คนยื่นคำขอ</dd></div>
+    </dl>
+    <details class="reader-detail"><summary>ลองดูขั้นตอนและวิธีแก้เมื่อข้อมูลขัดข้อง</summary>
     <form id="system-model" class="system-model">
       <fieldset class="model-choice">
         <legend>เลือกวิธีเพื่อดูขั้นตอน</legend>
@@ -97,7 +103,7 @@
         <label class="option3"><input type="radio" name="method" value="option3"> ตรวจแบบผสม · ระยะถัดไป</label>
       </fieldset>
       <div class="model-result" id="model-result" aria-live="polite"></div>
-    </form>
+    </form></details>
     <details class="reader-detail"><summary>เปรียบเทียบเวลา ภาระระบบ และเงื่อนไขทั้งสามวิธี</summary>
     <div class="scroll-x" role="region" aria-label="ตารางเทียบทั้งสามวิธี" tabindex="0"><table class="t compare" id="compare"></table></div>
     <p class="src phone-only">เลื่อนตารางไปทางขวาเพื่อดูทุกทางเลือก</p>
@@ -119,7 +125,7 @@
         <p class="k">ประมาณการตลาดสำหรับงานระยะแรก (Lot A)</p>
         <p class="price">243,000–487,000 บาท</p>
         <div class="budget-range" aria-hidden="true"><i style="left:48.6%;width:48.8%"></i></div>
-        <p class="k">ช่วงบนเหลือ 13,000 บาทจากเพดานเปรียบเทียบ 500,000 บาท <a href="#cost-src">ดูรายการที่ยังไม่รวม</a></p>
+        <p class="k">ช่วงบนเหลือ 13,000 บาทจากเพดานเปรียบเทียบ 500,000 บาท <a href="/report.html#cost-exclusions">ดูรายการที่ยังไม่รวม</a></p>
       </div>
 
       <p class="fact"><span class="k">แผนเปิดลงทะเบียน (<span class="keep">เป๋าตัง</span>)</span><b>15 ธ.ค. 2569</b><span id="left" class="k"></span></p>
@@ -148,7 +154,7 @@
 
   <section class="sec" aria-labelledby="h-q">
     <h2 id="h-q"><span class="no">5</span>สิ่งที่ต้องยืนยันก่อนตั้งราคา</h2>
-    <p class="section-signal">คำถามสำคัญ 9 ข้อที่ต้องยืนยันกับกรุงไทย DOPA และ อผศ. ก่อนกำหนดราคาและสัญญาขั้นสุดท้าย</p>
+    <p class="section-signal">กรุงไทยต้องยืนยันรอบรับผลคืนเงิน ส่วนกรมการปกครองและองค์การสงเคราะห์ทหารผ่านศึกต้องยืนยันข้อมูลที่ สนข. ขอใช้ได้</p>
     <details class="reader-detail"><summary>เปิดคำถามทั้งหมดและผู้รับผิดชอบ</summary>
     <div class="say"><img class="art-slot" src="/art/officer-questions.webp" width="1024" height="1024" alt="เจ้าหน้าที่ชี้ตารางคำถาม" style="aspect-ratio:1 / 1"><p class="bubble">ราคาจะแม่นขึ้นเมื่อได้คำตอบจากหน่วยงานในตารางนี้ คอลัมน์ขวาสุดบอกว่าใครต้องตอบ</p></div>
     <div class="scroll-x"><table class="t" id="questions"></table></div>
@@ -157,7 +163,7 @@
 
   <section class="sec" aria-labelledby="h-audit">
     <h2 id="h-audit"><span class="no">6</span>สถานะการตรวจทาน</h2>
-    <p class="section-signal">ตรวจทานความสอดคล้องของตัวเลขประมาณราคา ขอบเขตงาน และข้อกฎหมายครบทุกประเด็นในบัญชีแล้ว</p>
+    <p class="section-signal">รายการตรวจทานเอกสารและประเด็นที่ยังต้องทดสอบก่อนใช้ข้อมูลจริง</p>
     <details class="reader-detail"><summary>เปิดผลตรวจและประเด็นที่ยังค้าง</summary><div class="audit-col">
       <div id="audit-state"></div>
       <details><summary>แก้แล้ว <span id="fixed-n"></span> ข้อ</summary><ul class="plain" id="fixed"></ul></details>
