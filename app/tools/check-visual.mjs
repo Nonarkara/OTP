@@ -51,6 +51,7 @@ const SURFACES = [
 ];
 const WIDTHS = [
   { w: 390, h: 844 },
+  { w: 768, h: 1024 },
   { w: 1024, h: 768 },
   { w: 1440, h: 900 },
 ];
@@ -317,6 +318,60 @@ async function main() {
           console.error('FAIL S0 B1', label, JSON.stringify(evidence));
           failures++;
         }
+      }
+
+      // FM-02 (oversized radio/checkbox controls) & SP-15 (crushed Thai/UI boxes + masthead container drift)
+      const geometryGuard = await cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          const out = [];
+          for (const inp of document.querySelectorAll('input[type="radio"], input[type="checkbox"]')) {
+            const cs = getComputedStyle(inp);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || inp.closest('[hidden], details:not([open]) > :not(summary)')) continue;
+            const r = inp.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) continue;
+            if (r.width > 24 || r.height > 24) {
+              out.push({ pattern: 'FM-02', selector: inp.name || inp.id || inp.type, w: Math.round(r.width), h: Math.round(r.height) });
+            }
+          }
+          for (const el of document.querySelectorAll('label, h1, h2, h3, dt, button')) {
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || el.closest('[hidden], details:not([open]) > :not(summary)')) continue;
+            const r = el.getBoundingClientRect();
+            const txt = (el.innerText || '').trim();
+            if (r.width === 0 || r.height === 0 || txt.length < 4) continue;
+            const fs = parseFloat(cs.fontSize) || 16;
+            const lh = parseFloat(cs.lineHeight) || fs * 1.4;
+            const lines = Math.round(r.height / lh);
+            if (r.width < 105 && lines >= 3) {
+              out.push({ pattern: 'SP-15', kind: 'box-crushed', tag: el.tagName, w: Math.round(r.width), lines, text: txt.slice(0, 24) });
+            }
+          }
+          if (innerWidth >= 1024) {
+            const mast = document.querySelector('.publication-mast-inner');
+            const wrap = document.querySelector('main .wrap, main.wrap');
+            if (mast && wrap) {
+              const mr = mast.getBoundingClientRect();
+              const wr = wrap.getBoundingClientRect();
+              const mc = getComputedStyle(mast);
+              const wc = getComputedStyle(wrap);
+              const mLeft = mr.left + parseFloat(mc.paddingLeft || '0');
+              const wLeft = wr.left + parseFloat(wc.paddingLeft || '0');
+              const mRight = mr.right - parseFloat(mc.paddingRight || '0');
+              const wRight = wr.right - parseFloat(wc.paddingRight || '0');
+              if (Math.abs(mLeft - wLeft) > 4 || Math.abs(mRight - wRight) > 4) {
+                out.push({ pattern: 'SP-15', kind: 'container-drift', mLeft: Math.round(mLeft), wLeft: Math.round(wLeft), mRight: Math.round(mRight), wRight: Math.round(wRight) });
+              }
+            }
+          }
+          return out;
+        })()`,
+        returnByValue: true,
+      }, sessionId);
+      for (const hit of geometryGuard.result.value) {
+        const { pattern, ...evidence } = hit;
+        findings.push({ surface: surface.id, width: w, pattern, severity: 'S0', ...evidence });
+        console.error(`FAIL S0 ${pattern}`, label, JSON.stringify(evidence));
+        failures++;
       }
 
       // The READER-PATH scroll test. The page function's sweep moves the

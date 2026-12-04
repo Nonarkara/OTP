@@ -68,6 +68,7 @@ async function refresh() {
     <td class="num">${e.seq}<br>${esc(e.ts.slice(11, 19))}</td>
     <td>${esc(e.event)}<br><span class="code st-${esc(e.outcome || e.decision || '')}">${wb(e.reason_code || e.dopa || '')}</span></td>
     <td class="code">${e.cid_hmac ? esc(e.cid_hmac.slice(0, 10)) + '…' : '—'}<br>${esc(e.hash.slice(0, 8))}</td></tr>`).join('')}</tbody>`;
+  return { aud, st };
 }
 
 async function act(operation) {
@@ -87,13 +88,17 @@ async function act(operation) {
   }
 }
 
-async function verify(body, expected = null) {
+async function verify(body, expected = null, { initial = false } = {}) {
   await act(async () => {
     expect = expected;
-    show(await api('/api/verify', body));
-    $('h-result').focus({ preventScroll: true });
-    // ponytail: on phone the result stacks under the form, so 'nearest' left the outcome below the fold; bring its head to the top when it sits in the lower half
-    $('h-result').scrollIntoView({ block: $('h-result').getBoundingClientRect().top > innerHeight / 2 ? 'start' : 'nearest' });
+    const res = await api('/api/verify', body);
+    try { sessionStorage.setItem('otp-last-outcome', JSON.stringify(res)); } catch {}
+    show(res);
+    if (!initial) {
+      $('h-result').focus({ preventScroll: true });
+      // ponytail: on phone the result stacks under the form, so 'nearest' left the outcome below the fold; bring its head to the top when it sits in the lower half
+      $('h-result').scrollIntoView({ block: $('h-result').getBoundingClientRect().top > innerHeight / 2 ? 'start' : 'nearest' });
+    }
   });
 }
 
@@ -115,10 +120,18 @@ $('reviews').onclick = (ev) => {
   if (!code) { select.focus(); return; }
   act(() => api(`/api/review/${b.dataset.case}`, { decision: b.dataset.d, reason_code: code }));
 };
-$('dopa-down').onchange = (ev) => act(() => api('/api/upstream', { dopaDown: ev.target.checked }));
+$('dopa-down').onchange = (ev) => act(async () => {
+  await api('/api/upstream', { dopaDown: ev.target.checked });
+  try { sessionStorage.removeItem('otp-last-chip'); } catch {}
+  document.querySelectorAll('.chip').forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
+});
 $('reset').onclick = () => act(async () => {
   await api('/api/reset', {});
-  $('outcome').innerHTML = '<p class="empty">ล้างแล้ว เริ่มใหม่ได้</p>';
+  try {
+    sessionStorage.removeItem('otp-last-outcome');
+    sessionStorage.removeItem('otp-last-chip');
+  } catch {}
+  $('outcome').innerHTML = '<p class="empty">ล้างแล้ว กดเลือกกรณีในข้อ 1 เพื่อตรวจใหม่</p>';
   $('trace').textContent = '';
   document.querySelectorAll('.chip').forEach((chip) => chip.setAttribute('aria-pressed', 'false'));
 });
@@ -135,28 +148,56 @@ async function init() {
     ({ session } = await api('/api/session', {}));
     sessionStorage.setItem('otp-session', session);
   }
-  try { await refresh(); } catch {
+  let state;
+  try { state = await refresh(); } catch {
     ({ session } = await api('/api/session', {}));
     sessionStorage.setItem('otp-session', session);
-    await refresh();
+    sessionStorage.removeItem('otp-last-outcome');
+    sessionStorage.removeItem('otp-last-chip');
+    state = await refresh();
   }
   $('manual-fields').hidden = scenarioOnly;
   $('manual-wrap').hidden = scenarioOnly;
   $('dopa-down').disabled = $('reset').disabled = false;
   $('n-chips').textContent = `${scenarios.length} กรณี`;
   $('chips').innerHTML = scenarios.map((s, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false" title="${esc(s.en)} → ${esc(s.expect)}">${esc(s.th)}</button>`).join('');
-  function runScenario(chip) {
+  function runScenario(chip, opts = {}) {
     if (!chip || busy) return;
-    document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', x === chip));
+    if (!opts.initial && chip.getAttribute('aria-pressed') === 'true') {
+      $('h-result').focus({ preventScroll: true });
+      $('h-result').scrollIntoView({ block: $('h-result').getBoundingClientRect().top > innerHeight / 2 ? 'start' : 'nearest' });
+      return;
+    }
+    document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === chip)));
     const scenario = scenarios[chip.dataset.i];
+    try { sessionStorage.setItem('otp-last-chip', scenario.id); } catch {}
     if (!scenarioOnly) fill(scenario.request);
-    verify({ scenario: scenario.id }, scenario.expect);
+    verify({ scenario: scenario.id }, scenario.expect, opts);
   }
   $('chips').onclick = (ev) => runScenario(ev.target.closest('.chip'));
   const starter = scenarios.findIndex((scenario) => scenario.id === 'senior');
   if (starter >= 0) {
-    $('run-example').disabled = false;
-    $('run-example').onclick = () => runScenario($('chips').children[starter]);
+    const starterChip = $('chips').children[starter];
+    if ($('run-example')) {
+      $('run-example').disabled = false;
+      $('run-example').onclick = () => runScenario(starterChip);
+    }
+    // Run the starter synthetic case only on a pristine session; on same-tab reload, restore both outcome and pressed chip.
+    if (state.aud.chain.length <= 1) {
+      await runScenario(starterChip, { initial: true });
+    } else {
+      const saved = sessionStorage.getItem('otp-last-outcome');
+      const lastChipId = sessionStorage.getItem('otp-last-chip') || 'senior';
+      const chipIdx = scenarios.findIndex((s) => s.id === lastChipId);
+      if (chipIdx >= 0 && $('chips').children[chipIdx]) {
+        $('chips').children[chipIdx].setAttribute('aria-pressed', 'true');
+      }
+      if (saved) {
+        try { show(JSON.parse(saved)); } catch {}
+      } else {
+        $('outcome').innerHTML = '<p class="empty">กดเลือกกรณีในข้อ 1 เพื่อดูผลตรวจ</p>';
+      }
+    }
   }
 }
 init().catch((e) => { $('demo-status').textContent = e.message; });

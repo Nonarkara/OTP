@@ -202,4 +202,5 @@ table.team td, table.team th { overflow-wrap: anywhere; }
 @media (min-width: 861px) and (max-width: 1140px) { .rs-side.fig.has-twin { grid-column: 1 / -1; } } /* the 5-col side is under 440 px here, so 13 px labels would shrink */
 ol.flow.path li::before { content: ""; width: 10px; height: 10px; left: -6px; top: 8px; } /* a dot, not a counter: the numbers in the text are the diagram's step numbers, which the source line explains */
 
-.masthead .report-subject { margin: .2rem 0 .55rem; font-weight: 600; }
+.masthead .report-subject { margin: var(--s1) 0 var(--s2); font-size: 20px; font-weight: 600; color: var(--hot); }
+@media print { .masthead .report-subject { color: var(--navy); font-size: 11pt; } }

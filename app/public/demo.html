@@ -19,7 +19,7 @@
   <div class="demo-head">
     <div>
       <h1 class="demo-title">ลองตรวจสิทธิ์จากคำขอสมมติ</h1>
-      <p class="demo-sub muted">ทะเบียนและบัญชีทหารผ่านศึกใช้ข้อมูลสมมติ (<span class="num" id="rows">–</span> แถวในบัญชีทหารผ่านศึกทดลอง)</p>
+      <p class="demo-sub muted">ทะเบียนราษฎรและบัญชีทหารผ่านศึกใช้ข้อมูลสมมติ (<span class="num" id="rows">–</span> แถวในบัญชีทหารผ่านศึกทดลอง) — กดกรณีในข้อ 1 เพื่อตรวจผลทันที</p>
     </div>
     <details class="demo-limits">
       <summary>ขอบเขตที่ระบบทดลองยังไม่ทำ (5 รายการ)</summary>
@@ -27,18 +27,11 @@
     </details>
   </div>
 
-  <section class="demo-example" aria-labelledby="example-title">
-    <div>
-      <h2 id="example-title">ผู้โดยสารอายุ 69 ปีจะได้สิทธิ์ไหม</h2>
-      <p><b>ผลที่คาด · ผ่าน</b> ทะเบียนสมมติยืนยันตัวตนและอายุครบตามเกณฑ์</p>
-    </div>
-    <button class="btn hot" id="run-example" type="button" disabled>ลองตรวจกรณีนี้</button>
-  </section>
   <div class="console">
     <section aria-labelledby="h-form">
       <h2 id="h-form"><span class="no">1</span>สถานการณ์ทดสอบ <span class="count" id="n-chips"></span></h2>
-      <details class="demo-catalogue">
-        <summary>เลือกจากทุกกรณี</summary>
+      <details class="demo-catalogue" open>
+        <summary>เลือกจากทุกกรณี (เปิดแสดงกรณีตัวอย่าง “ผู้สูงอายุ 69 ปี” เป็นค่าเริ่มต้น)</summary>
         <div class="chips" id="chips"></div>
       </details>
       <form class="reg" id="form">
@@ -70,7 +63,7 @@
 
     <section aria-labelledby="h-result">
       <h2 id="h-result" tabindex="-1"><span class="no">2</span>ผลการตรวจ</h2>
-      <div class="outcome" id="outcome" aria-live="polite"><div class="say empty"><img class="art-slot" src="/art/officer-demo.webp" width="1024" height="1024" alt="เจ้าหน้าที่รอผลตรวจ" style="aspect-ratio:1 / 1"><p class="bubble">กดลองตรวจกรณีด้านบน หรือเลือกกรณีอื่นเพื่อดูผลและเหตุผล</p></div></div>
+      <div class="outcome" id="outcome" aria-live="polite"><p class="empty">กำลังตรวจกรณีตัวอย่างเริ่มต้น (ผู้สูงอายุ 69 ปี)…</p></div>
       <ol class="trace" id="trace"></ol>
     </section>
 

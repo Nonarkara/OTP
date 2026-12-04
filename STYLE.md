@@ -1,46 +1,40 @@
 # STYLE.md: deliberate choices. Do not strip.
 
-Owner: <name>. Last checked: <YYYY-MM-DD>.
+Owner: Dr Non Arkaraprasertkul. Last checked: 2026-12-04.
 
-Everything here was chosen on purpose. Agents and reviewers read this before any design review, never remove or "fix" what it lists, and ask the owner if a choice seems to cause a real problem (contrast, legibility, a broken layout). This file beats every generic rule, including Non-Slop's.
+Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibility briefing, systems analysis, printed proposal report, and synthetic verification demo. Full typography, colour, spacing, and broadsheet tokens live in [app/STYLE.md](app/STYLE.md).
 
 ## Type
-- Display: <face>, <why>.
-- Body: <face>. Thai: <non-looped face>. Chinese: <face>.
-- <third family, if any, and its job, e.g. "JetBrains Mono for numbers">
+- Display: Prompt (Thai, non-looped, weights 500–800) paired with Jost (Latin headings and tabular numerals).
+- Body: Prompt (16 px, line-height 1.6 Thai) and Jost (tabular-nums for Baht figures, CIDs, and HMAC hashes). No monospace family.
 
 ## Colour
-- Ground <#hex> (<name>), ink <#hex>, accent <#hex> for <its one job>.
-- <more colours, each with a job, or why there are many>
+- Ground #f6f4ef (warm paper), ink #161616, muted #565656, rules #d6d1c6 / #ebe7de.
+- Framing & emphasis: Navy #1b2440 (framed opening and section rules) + Wada Yellow Orange #f99d1b (headline emphasis, section badges `.no`, and the 500,000 THB procurement ceiling) with dark amber #7a4a00 on hairlines.
+- Option identity (Sanzo Wada Plate 312, Palette catalogue): Burnt Sienna #ae5224 (real-time Option 1), Artemesia Green #709390 (nightly batch Option 2), Helvetia Blue #005b8d (hybrid Option 3).
 
 ## Devices
-- <e.g. "Em dashes and semicolons in prose: the author's voice.">
-- <e.g. "Ornament ❦ between essay sections.">
-- <e.g. "Emoji in personal posts and playful lists; never as UI icons.">
+- Comic broadsheet framing: framed #1b2440 opening panel inside `.wrap`, `#f99d1b` numbered `.no` badges, speech bubbles for narrator takeaways, and original DG manga + situational illustrations.
+- Selectable Thai HTML text paired beside illustrations (never baked into raster art).
 
 ## Layout
-- <e.g. "Single 62ch reading column with wide blank margins on essays. The empty space is the point.">
+- 12-column grid, max 1200 px content width inside 1248 px `.wrap` (24 px padding), spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 px, 65ch max prose measure.
+- Seven-step type scale: 13 / 16 / 20 / 24 / 32 / 40 / 56 px.
 
 ## Voice
-- EN: <register>. TH: <register>. ZH: <register, Simplified>.
+- TH: Direct, plain Institutional Thai explaining what is agreed, what awaits agency confirmation, and how synthetic data differs from live registries (`ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน`).
 
 ## Protected voice
-<!-- Machine-readable: the scanner does not flag these. Historical lines, quotations,
-     unusual metaphors, and the story of this project. One per line.
-     A phrase under ## Allow is protected the same way.
-     - phrase "exact sentence or fragment": why it stays
-     - marker "distinctive fragment": why it marks this voice -->
-<!-- - phrase "the water came up the soi at four": opening of the field note -->
-<!-- - marker "Sanzo Wada": this page is about his colour book -->
+- phrase "ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน": owner byline naming Dr Non Arkaraprasertkul as author and OTP + the public as readers.
+- marker "Sanzo Wada": intentional palette attribution from the Palette Wada plate 312 series.
 
 ## Allow
-<!-- Machine-readable: the scanner reports these as ALLOWED. One per line: kind, target, reason.
-     Rule ids: `node .non-slop/bin/non-slop.mjs rules`. Access rules can't be allowed away.
-     A ## Signature section in AGENTS.md is read too, even while these lines stay commented out.
-     Style.md in any case, and a STYLE.md in a subfolder, count. -->
-<!-- - rule void: essay pages are a reading column with deliberate margins -->
-<!-- - rule cream-terracotta: warm paper and brick red are the house colours -->
-<!-- - rule emoji-icons in src/kids/**: playful register for children -->
-<!-- - font "Source Serif 4": display face, chosen -->
-<!-- - colour #fbf7ef: warm paper ground -->
-<!-- - phrase "unlock a vibrant world of colour": the poster line, kept on purpose -->
+- rule cream-terracotta: #f6f4ef warm paper and Sanzo Wada Plate 312 #ae5224 (real-time option highlight) are documented project palette tokens in app/STYLE.md (Owner: Dr Non Arkaraprasertkul, 2026-12-04).
+- font "Prompt": non-looped Thai primary UI and editorial face.
+- font "Jost": geometric Latin and tabular-numeral companion face.
+- colour #f6f4ef: warm broadsheet paper ground.
+- colour #1b2440: navy framing panel and structural rule colour.
+- colour #f99d1b: Wada Yellow Orange ceiling and highlight colour.
+- colour #ae5224: Wada Plate 312 Burnt Sienna for real-time option data series.
+- colour #709390: Wada Plate 312 Artemesia Green for batch option data series.
+- colour #005b8d: Wada Plate 312 Helvetia Blue for hybrid option data series.
