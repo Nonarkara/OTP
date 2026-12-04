@@ -24,7 +24,7 @@ Revised 4 Dec (owner override of the 3 Dec paper-only ruling): the owner called 
 - **Numbered yellow badges with 3px navy borders** on every section head (`.no` 44 px, `.badge` 32 px in panels). Reason: the reader can say "section 3" in a meeting.
 - **Comic panels joined by chevrons** for the three-step path. Reason: who checks what is a sequence, and the chevron reads as one.
 - **Speech bubbles** (white, 3px navy frame, tail to the speaker) for the narrator's one-line takeaways. Each bubble states something the section proves; none is filler.
-- **Illustration slots** (`.art-slot`): labelled, hatched placeholders. Image agents fill them from `ART-BRIEF.md`. The only real person who may be drawn is Dr Non (the narrator, the owner's own likeness); everyone else is generic and the page says so.
+- **Illustration slots** (`.art-slot`): labelled, hatched placeholders. Image agents fill them from `ART-BRIEF.md`. Dr Non appears in the narrator slots. The restored SD manga portrait in the briefing opening depicts the Director-General from the owner’s reference photos. Other characters are fictional.
 
 Revised again 4 Dec (owner: "still AI slop"). Measured defects, each fixed in the "Slop pass" block of `style.css`: the hero figure made the art column taller than the copy (~150 px of empty navy, now ~40 px); the three step panels stretched to the tallest, leaving ~100 px of white under panels 1 and 3 (now `align-items: start`, art capped at 190 px); the hiring link sat under a gap made by the spanning roles list; the officer bubble floated right of section 5 above its own heading, with the left half empty (now under the heading, figure left); the audit status put one closed disclosure beside a void (now one column); on phone each step was a ~500 px card (now art 88 px beside the text), the hero stacked bubble over figure (now side by side) and the Lot A price broke "บาท" onto its own line. Briefing at 375 px: 8,279 → 7,610 px.
 
@@ -54,7 +54,7 @@ Wada plate 312 from the local Palette catalogue supplies Burnt Sienna (#ae5224) 
 
 Paper (#f6f4ef) and ink (#161616) carry the page. Reserve Yellow Orange (#f99d1b) for the ceiling, with dark amber (#7a4a00) along its edge for contrast. Use ink labels with the green, which measures 3.05:1 on paper. Sienna measures 4.74:1 and blue 6.63:1. Keep solid and outlined bars, exact prices and signed margins for grayscale and print. The synthetic console uses labelled pass, fail and referral states.
 
-Navy (#1b2440) is the field and frame colour; white text on it measures 15.3:1. Yellow Orange carries navy text (7.19:1), never white. The Director-General is not drawn: the earlier portrait was removed because the page may not depict a real official without consent. Draw the eligibility process using selectable Thai text, with the art beside it, never instead of it.
+Navy (#1b2440) is the field and frame colour; white text on it measures 15.3:1. Yellow Orange carries navy text (7.19:1), never white. The Director-General’s portrait identifies the source of the brief and sits beside a factual caption. On phones it follows the price and actions. Draw the eligibility process using selectable Thai text, with the art beside it, never instead of it.
 
 ## Shape and motion
 

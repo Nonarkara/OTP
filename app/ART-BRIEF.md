@@ -12,7 +12,7 @@ Each slot on the site is a labelled placeholder, `<span class="art-slot" data-ar
 - Semi-realistic manga line art: clean black ink lines, flat colour with at most one shadow tone, white or transparent background, no gradients and no photo textures.
 - Palette: navy #1b2440, Yellow Orange #f99d1b, Helvetia Blue #005b8d, Artemesia Green #709390, Burnt Sienna #ae5224, skin tones and greys. No other bright colours.
 - Thai setting: Thai faces and clothing; the Pao Tang (เป๋าตัง) app shown only as a generic phone screen, with no real logos, no bank branding and no OTP seal.
-- People: everyone except the narrator is a **generic, fictional** person. Never draw the Director-General of OTP or any real official. The page already carries the caption "ภาพประกอบเป็นบุคคลสมมติ".
+- People in the eligibility walkthrough are fictional. The opening uses the owner-selected SD manga portrait of the Director-General from the supplied reference photos, beside a factual caption. The report and cost narrators depict Dr Non.
 - The narrator is **Dr Non** (the owner's own likeness). Take the narrator's appearance only from a reference photo the owner supplies, and ask for one if you have none. The owner's reference image (a man in a grey patterned Thai shirt holding a blue book) sets the **drawing style only**: do not copy that person's face. Use the same narrator design in every narrator slot.
 - No text inside the image. The speech bubbles are HTML beside the art.
 
@@ -20,7 +20,7 @@ Each slot on the site is a labelled placeholder, `<span class="art-slot" data-ar
 
 | NAME | Page | Ratio | Subject and pose | Thai alt |
 |---|---|---|---|---|
-| `narrator-hero` | `/` hero | 4 / 5 | Dr Non, half body, one hand raised toward the headline on the left, calm and confident | ดร.นน อธิบายข้อเสนอ |
+| `dg-manga` | `/` hero | 440 / 403 | Original SD manga portrait of the Director-General, holding an open blue book | ภาพประกอบมังงะของผู้อำนวยการ สนข. |
 | `senior-register` | `/` panel 1 | 4 / 3 | A Thai woman about 65 at home, registering on her phone, at ease | ผู้สูงอายุลงทะเบียนในเป๋าตัง |
 | `officer-check` | `/` panel 2 | 4 / 3 | An OTP staff member (generic) at a desk, checking a list on screen, ID card on lanyard with no readable text | เจ้าหน้าที่ สนข. ตรวจรายการ |
 | `veteran-refund` | `/` panel 3 | 4 / 3 | A Thai man about 55 in civilian clothes with a small veteran pin, smiling at a refund notice on his phone | ทหารผ่านศึกได้รับเงินคืน |

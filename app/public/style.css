@@ -457,3 +457,20 @@ img.art-slot { display: block; height: auto; padding: 0; border: 0; background: 
 @media (max-width: 480px) { .note.lede { font-size: 16px; font-weight: 500; } } /* phone: the lede must not push the outcome below the fold */
 .console > section > h2 .count { margin-left: 0; } /* the flex gap already spaces it; the margin pushed a wrapped count 8 px off the column edge */
 #h-result { scroll-margin-top: 64px; } /* clears the 48 px sticky bar */
+/* The opening portrait credits the source of the brief. */
+.hero-art.dg-origin { gap: var(--s2); }
+.dg-origin figcaption { color: #dde3f1; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.dg-origin figcaption b { display: block; color: var(--hot); }
+@media (max-width: 480px) {
+  .hero { grid-template-areas: "copy" "strip" "art"; }
+  .hero-art.dg-origin { display: flex; flex-direction: row; align-items: end; justify-content: space-between; padding: var(--s2) var(--s4) 0; }
+  .dg-origin .art-slot { width: 112px; max-width: 40%; }
+  .dg-origin figcaption { padding-bottom: var(--s2); }
+}
+/* Preserve the first action's space with the portrait at narrower widths. */
+@media (max-width: 1100px) {
+  .hero { margin-top: var(--s3); }
+  .hero-copy { padding-block: var(--s3); }
+  .hero .sum { margin-top: var(--s2); }
+  .hero-strip { padding-block: var(--s3); row-gap: var(--s2); }
+}
