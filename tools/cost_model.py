@@ -6,10 +6,12 @@ Run: python3 tools/cost_model.py          -> prints bands
 
 Inputs are copied from 06 §2 (PDMO Table 4/6 basic salaries) and 06 §3 (person-days).
 
-Mark-up factors per PDMO กค 0410/ว 73 (7 พ.ย. 2568), the set in force since
+Mark-up factors per PDMO กค 0902/ว 73 (7 พ.ย. 2568), the set in force since
 1 Oct 2568: key staff keep the ว 44 factors (company 2.475 .. 2.640, public 1.760);
-ASSISTANT staff are restated — company 2.475, public university 1.490; independent
-consultant 1.430 as before. FACTORS_W44 keeps the earlier set for comparison.
+assistant staff: company, foundation and association 2.255, state educational institution
+1.496; independent consultant 1.430 (ว 73 p.1 table, read from the page image 9 Dec 2569).
+These equal the ว 44 factors, so ว 73 moves no band. An earlier version had 2.475 / 1.490
+for assistants, which neither circular states. FACTORS_W44 is kept for the side-by-side table.
 """
 import re, sys, pathlib
 
@@ -26,12 +28,12 @@ ROLES = {
     "pm":        (55_080, 63_110, "asst"),   # F4: one tier (assistant) at both ends
     "legal":     (46_870, 58_110, "key"),
 }
-# (factor_lo, factor_hi) per provider and tier — กค 0410/ว 73, in force since 1 Oct 2568
+# (factor_lo, factor_hi) per provider and tier — กค 0902/ว 73, in force since 1 Oct 2568
 FACTORS = {
-    "univ": {"key": (1.760, 1.760), "asst": (1.490, 1.490)},
-    "firm": {"key": (2.475, 2.640), "asst": (2.475, 2.475)},
+    "univ": {"key": (1.760, 1.760), "asst": (1.496, 1.496)},
+    "firm": {"key": (2.475, 2.640), "asst": (2.255, 2.255)},
 }
-# กค 0410/ว 44 §4 (22 ส.ค. 2567) — the earlier set, published alongside for comparison only
+# กค 0910/ว 44 §4 (22 ส.ค. 2567) — the earlier set, published alongside for comparison only
 FACTORS_W44 = {
     "univ": {"key": (1.760, 1.760), "asst": (1.496, 1.496)},
     "firm": {"key": (2.475, 2.640), "asst": (2.255, 2.255)},
@@ -235,15 +237,15 @@ if __name__ == "__main__":
     if "--json" in sys.argv:
         print(json.dumps({o: {"A": band(o, "univ"), "B": band(o, "firm"), "C": commercial(o)} for o in DAYS}))
         sys.exit(0)
-    for factors, name in ((FACTORS, "ว 73 (in force 1 Oct 2568)"), (FACTORS_W44, "ว 44 (earlier set)")):
-        print(f"\n=== กค 0410/{name} ===")
+    for factors, name, prefix in ((FACTORS, "ว 73 (in force 1 Oct 2568)", "0902"), (FACTORS_W44, "ว 44 (earlier set)", "0910")):
+        print(f"\n=== กค {prefix}/{name} ===")
         for o, ps in all_bands(factors).items():
             for p, (lo, hi) in ps.items():
                 b = build_only(o, p, factors=factors)
                 print(f"{o:8} {p:5} {lo:>10,} – {hi:>10,}   margin vs 500k: {CEILING - hi:+,}   build-only {b[0]:,}–{b[1]:,}")
             c = commercial(o, factors=factors)
             print(f"{o:8} comm  {c[0]:>10,} – {c[1]:>10,}   margin vs 500k: {CEILING - c[1]:+,}")
-    print("\n=== กค 0410/ว 73 §2 day rates ===")
+    print("\n=== กค 0902/ว 73 §2 day rates ===")
     for role in ROLES:
         print(f"  {role:10} univ {rate(role,'univ',0):>6,} – {rate(role,'univ',1):>6,}   firm {rate(role,'firm',0):>6,} – {rate(role,'firm',1):>6,}")
     lo, hi, _ = ROLES["security"]

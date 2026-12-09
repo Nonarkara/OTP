@@ -29,7 +29,7 @@
 | ID | Status | Finding |
 |---|---|---|
 | F1 | fixed | Ceiling margin shown per band |
-| F2 | fixed | Circular numbers corrected to กค 0410/ว 44 / ว 73 |
+| F2 | fixed | Circular numbers corrected to กค 0910/ว 44 / ว 73 |
 | F3 | fixed | Factor table for both circulars added |
 | F4 | fixed | Factor labelled per role; PM on one tier; reviewer 1.430 alternative |
 | F5 | fixed | Owner name written as ดร.นน |
@@ -58,7 +58,7 @@
 | F25 | open | Name-match evidence and the accountable owner are not yet specified |
 | F28 | open | The permitted data channel and the key controller need confirming |
 | R2-1 | fixed | 04 contradicted itself on whether the vendor ever holds DOPA-derived data |
-| R2-2 | fixed | 06 misstated กค 0410/ว 73: the assistant factors are restated, so Option 2 breaches the ceiling |
+| R2-2 | fixed | 06 misstated กค 0902/ว 73: the assistant factors are restated, so Option 2 breaches the ceiling — *withdrawn 9 Dec 2026: the factors were misread; see the correction note* |
 | R2-3 | fixed | report.html published a false claim about the documents still disagreeing |
 | R2-4 | fixed | report.pdf was stale — the staleness gate fired while the review was running |
 | R2-5 | fixed | engine.js raised REVIEW_IDENTITY_NAME_MISMATCH for a date-of-birth mismatch too |
@@ -70,6 +70,10 @@
 | R2-11 | fixed | README still claimed the fonts load from Google Fonts |
 | R2-12 | fixed | The record sat outside the package, unversioned and unreachable by a reader |
 | F8 | withdrawn | Withdrawn: สบน. is PDMO's correct abbreviation; the audit's proposed fix was wrong |
+
+**F2 was itself wrong, and is corrected here (7 December 2026).** As first written, F2 recorded the circular numbers as corrected to `กค 0410/ว 44` and `กค 0410/ว 73`. That value was wrong, and it then propagated into the signed package and the live site — 42 occurrences across ten files. The correct numbers are **`กค 0910/ว 44`** (22 ส.ค. ๒๕๖๗) and **`กค 0902/ว 73`** (๗ พ.ย. ๒๕๖๘), established four ways: ว 44's own letterhead; ว 73's own letterhead; ว 73's `อ้างถึง` line, which cites `กค ๐๙๑๐/ว ๔๔` from a different document; and PDMO's own catalogue at `consultant.pdmo.go.th`, where both local PDFs are MD5-identical to the hosted originals. Every occurrence was replaced on 7 December 2026, **after** the sign-off of 4 December 2026 — so the sign-off line in `README.md` now carries the corrected number, and the sign-off itself was made against the text as it then stood. No cost figure moved: the bands come from the circulars' factor tables, not from the document number, and `python3 tools/cost_model.py --check` still reconciles every published band in `06`, `00`, `07` and the report.
+
+**The ว 73 assistant factors were wrong, corrected 9 December 2026.** `tools/cost_model.py` priced assistant staff under ว 73 at `2.475` (company) and `1.490` (public university). ว 73's own table (page 1, read from the page image) gives `2.255` and `1.496` in its "ฉบับใหม่" column — the same as ว 44 §4.1.2 and §4.3.2; `1.490` appears in neither circular, and `2.475` for every firm staff member is ว 73's "ฉบับเดิม" column, the rule before ว 44. The error entered with commit `bbd0979` (4 Dec 2026) and reached the live briefing ("243,000–487,000 บาท … เหลือ 13,000"). Every band, margin and verdict was recomputed from the model: Lot A market rate is `231,000 – 461,000` (39,000 under the ceiling); **Option 2 (B) moves from 24,986 over the ceiling to 4,835 inside it**; no other verdict changes. Found by an independent claim check of the uncommitted deck; `--check` passed throughout because every document copied the model, so the check proved consistency, not truth.
 
 
 ---
@@ -168,7 +172,7 @@ The same three changes — the real settle, the step-scaled stall test and the r
 4. **Sign-off block.** `README.md` carries build / review / sign-off and dates, and the release is tagged, so the DG can be handed a specific text.
 5. **Publication posture.** `/docs/*.md` publishes the whole draft package, including `07` and the notes for Dr Non, and now this record. Whether a draft advisory package about a live government procurement should be world-readable is a decision, not a default — the owner's answer so far is **keep it public and harden it** (G1, G4), which is what shipped.
 
-**The one thing the DG could still get wrong** (the reviewer's own words, and it is now corrected in the package): that Option 2 with a private firm is a ≤500,000 THB specific-selection procurement. Under `กค 0410/ว 73` — in force since 1 Oct 2568 and cited by the package itself — the company main-assistant factor is **2.475**, not 2.255, so Option 2 (B) is **294,542 – 524,986 THB: about 25,000 THB over the ceiling**. `06` now publishes the band under both circulars (§4.1 under ว 73, §4.2 under ว 44), the site's own numbers moved with it, and `00` Q9 asks OTP procurement to confirm which set applies rather than asking a question the circular has already answered.
+**The one thing the DG could still get wrong** (the reviewer's own words, and it is now corrected in the package): that Option 2 with a private firm is a ≤500,000 THB specific-selection procurement. Under `กค 0902/ว 73` — in force since 1 Oct 2568 and cited by the package itself — the company main-assistant factor is **2.475**, not 2.255, so Option 2 (B) is **294,542 – 524,986 THB: about 25,000 THB over the ceiling**. *(Withdrawn 9 Dec 2026: ว 73's own table gives 2.255; Option 2 (B) is 278,420 – 495,165 THB, 4,835 inside. See the correction note above.)* `06` now publishes the band under both circulars (§4.1 under ว 73, §4.2 under ว 44), the site's own numbers moved with it, and `00` Q9 asks OTP procurement to confirm which set applies rather than asking a question the circular has already answered.
 
 ---
 
@@ -176,8 +180,8 @@ The same three changes — the real settle, the step-scaled stall test and the r
 
 | # | Owner | Question | What it changes |
 |---|---|---|---|
-| 1 | OTP procurement | Which factor set does OTP apply to **this** procurement? `กค 0410/ว 73` (7 พ.ย. 2568) states its rates apply from 1 Oct 2568 and restates the assistant factors — company `2.475`, state university `1.490` — so it is the set in force; `06` §4.1 publishes the bands under it and §4.2 keeps the ว 44 bands for comparison. (`00` Q9) | Every published rate and band. The bands under ว 73 are what the site shows now. |
-| 2 | OTP procurement | Is a 524,986 THB engagement still "specific selection"? | Option 2's route. Under กค 0410/ว 73 it is **over** the ceiling by 24,986 THB, so Option 2 with a private firm needs e-bidding; under ว 44 it sat 4,835 THB inside. Option 2 via a public university still fits either way. |
+| 1 | OTP procurement | Which factor set does OTP apply to **this** procurement? `กค 0902/ว 73` (7 พ.ย. 2568) states its rates apply from 1 Oct 2568 and restates the ว 44 assistant factors unchanged — company `2.255`, state educational institution `1.496` — so both sets give the same bands. (`00` Q9) | Confirms the basis of every published rate and band. |
+| 2 | OTP procurement | Is a 495,165 THB engagement safely "specific selection"? | Option 2's route. It sits only 4,835 THB inside the ceiling, so any added day or higher tier needs e-bidding. Option 2 via a public university fits with room. |
 | 3 | OTP IT / DG | Does OTP already hold DOPA Linkage/GDX server-to-server access and a private network? (`00` Q4) | Whether any of this can run on 15 Dec. |
 | 4 | WVO | File or API; do all ~200,000 records carry a 13-digit CID; is Class 1 family card included? (`00` Q5, Q8) | Lot A's premise. |
 | 5 | KTB | Can Paotang pass a KYC-verified `age ≥ 60 + Thai nationality` assertion? (`00` Q1–Q2) | The largest cost lever (2×–4×). |
@@ -210,7 +214,7 @@ The same three changes — the real settle, the step-scaled stall test and the r
 
 **Explicitly not done.** No message left this machine: nothing was sent to OTP, KTB, DOPA, WVO or any vendor. The document is a **draft** — `07` is an unsent reply and the sign-off below is the owner's, not the auditor's. Twelve questions in §7 are still open, and the two open findings (**F25**, **F28**) are waiting on OTP, not on us. The report's phone length is now gated, at the owner's decision (§5, §7 row 14). The narrator's illustration is a stand-in pending a reference photo (§7 row 13). Two documents were **written but not sent**: the ten patches to the field guide's reference checker (`SLOP-GUIDE-PATCHES.md`, for the guide's author) and the publication handover for whoever owns this deployment (`OTP-PUBLICATION-HANDOVER.md`). Both are on this machine; neither has left it.
 
-**The release the sign-off names, and the release the site serves.** The sign-off in `README.md` covers the release tagged `v1.0.0-2026-12-04` (commit `56ccb50`): the documents, the bands under กค 0410/ว 73, the demo and the published site. After that sign-off the auditor found two faults in the instrument (§5) and corrected them; the live site therefore serves the release tagged **`v1.0.3-2026-12-04`** (the tag names the live release; the signed content is `56ccb50`). **No signed document, band, figure or screen changed between the two** — only the gate that measures them and this record, which is the auditor's own document.
+**The release the sign-off names, and the release the site serves.** The sign-off in `README.md` covers the release tagged `v1.0.0-2026-12-04` (commit `56ccb50`): the documents, the bands under กค 0902/ว 73, the demo and the published site. After that sign-off the auditor found two faults in the instrument (§5) and corrected them; the live site therefore serves the release tagged **`v1.0.3-2026-12-04`** (the tag names the live release; the signed content is `56ccb50`). **No signed document, band, figure or screen changed between the two** — only the gate that measures them and this record, which is the auditor's own document.
 
 ---
 
@@ -218,8 +222,8 @@ The same three changes — the real settle, the step-scaled stall test and the r
 
 | Source | Retrieved | SHA-256 | Used for |
 |---|---|---|---|
-| `consultant.pdmo.go.th/docs/medium_price_new.pdf` (27 pp.) | 3 Dec 2026 | `9c9c50f6…4eede22e9` | กค 0410/ว 44 letterhead, §4 mark-ups, ICT Table 4 (p.12), Law Table 6 (p.14), baseline note (p.20), §8.1 VAT |
-| `consultant.pdmo.go.th/docs/new_guidelines.pdf` (2 pp.) | 3 Dec 2026 | `d8a51413…b06b7f86` | กค 0410/ว 73 letterhead + new-version factor table (2.640 / 1.760 / 2.475 / 1.490 / 1.430) |
+| `consultant.pdmo.go.th/docs/medium_price_new.pdf` (27 pp.) | 3 Dec 2026 | `9c9c50f6…4eede22e9` | กค 0910/ว 44 letterhead, §4 mark-ups, ICT Table 4 (p.12), Law Table 6 (p.14), baseline note (p.20), §8.1 VAT |
+| `consultant.pdmo.go.th/docs/new_guidelines.pdf` (2 pp.) | 3 Dec 2026 | `d8a51413…b06b7f86` | กค 0902/ว 73 letterhead + new-version factor table (key 2.475–2.640 / 1.760; assistant 2.255 / 1.496; independent 1.430) |
 | `ratchakitcha.soc.go.th/documents/17082307.pdf` (44 pp.) | 3 Dec 2026 | `9fd1027c…59da2f70` | PDPA §6, 19, 23, 22, 24, 25, 26, 27, 28, 33, 37, 39, 40, 41, 42, 73, 79, 80, 83, 84 |
 | `bora.dopa.go.th/…/Linkage-Center.pdf` (4 pp.) | 3 Dec 2026 | `294cc84d…76859` | Access modes (p.3), 4-step process (pp.1–2), Super User |
 | กฎกระทรวงกำหนดวงเงินฯ พ.ศ. 2560 (ราชกิจจานุเบกษา เล่ม 134 ตอนที่ 86 หน้า 20) | 3 Dec 2026 | — | §1 ≤500k, §2(1) ≤500k, §2(2) ≤5M, §4 ≤100k |

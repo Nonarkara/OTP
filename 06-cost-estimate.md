@@ -10,14 +10,14 @@
 ## 1. Official Government Benchmark Used (แหล่งอ้างอิงอัตราค่าตอบแทนที่ใช้เป็นฐานคำนวณ — ไม่เมคตัวเลขตลาด)
 
 To avoid invented day rates, all baseline labor calculations below are anchored to the **official Thai Ministry of Finance / Public Debt Management Office (PDMO — สำนักงานบริหารหนี้สาธารณะ) Standard Pricing Guidelines for Consulting Services**, effective **from Fiscal Year B.E. 2569 (1 Oct 2025) onwards**:
-- **Primary Source 1:** PDMO Circular `ที่ กค 0410/ว 44` dated 22 August 2567, *หลักเกณฑ์ราคากลางการจ้างที่ปรึกษา (สิงหาคม 2567)* — `https://www.consultant.pdmo.go.th/docs/medium_price_new.pdf`
+- **Primary Source 1:** PDMO Circular `ที่ กค 0910/ว 44` dated 22 August 2567, *หลักเกณฑ์ราคากลางการจ้างที่ปรึกษา (สิงหาคม 2567)* — `https://www.consultant.pdmo.go.th/docs/medium_price_new.pdf`
   - **Section 2.6 (p. 2):** `1 man-month = 22 working days = 176 hours` (`1 man-day = 8 hours`).
   - **Section 4.1 & 4.3 (pp. 3–5) Mark-up Factors (`ตัวคูณอัตราค่าตอบแทน`):**
     - **Public University / State Agency (`องค์กรของรัฐและสถาบันการศึกษาของรัฐ`):** Key Professional Staff = **`1.760`**, Main Assistant = **`1.496`** (VAT-exempt under Section 8.1).
     - **Private Consulting Firm (`บริษัทนิติบุคคล`):** Key Professional Staff = **`2.475`** (0 company credentials) to **`2.640`** (all 3 credentials: ISO, 100% licensed software, >=30M THB PI insurance); Main Assistant = **`2.255`** (plus **7% VAT** under Section 8.1).
   - **Table 4 (p. 12 / PDF p. 17):** Basic Monthly Salaries for **ICT Profession (`กลุ่มวิชาชีพเทคโนโลยีสารสนเทศและการสื่อสาร`)**.
   - **Table 6 (p. 14 / PDF p. 19):** Basic Monthly Salaries for **Legal Profession (`กลุ่มวิชาชีพกฎหมาย`)**.
-- **Primary Source 2:** PDMO Clarification Circular `ที่ กค 0410/ว 73` dated 7 November 2568 — `https://www.consultant.pdmo.go.th/docs/new_guidelines.pdf`
+- **Primary Source 2:** PDMO Clarification Circular `ที่ กค 0902/ว 73` dated 7 November 2568 — `https://www.consultant.pdmo.go.th/docs/new_guidelines.pdf`
 - **Primary Source 3 (Procurement Threshold):** Ministerial Regulation under the Public Procurement and Supplies Administration Act B.E. 2560 (*กฎกระทรวงกำหนดวงเงินการจัดซื้อจัดจ้างพัสดุโดยวิธีเฉพาะเจาะจงฯ พ.ศ. 2560*), setting the **Specific Selection (`วิธีเฉพาะเจาะจง`)** ceiling at **`<= 500,000 THB`** for general hire-of-work/services and general consulting.
 
 ---
@@ -26,27 +26,27 @@ To avoid invented day rates, all baseline labor calculations below are anchored 
 
 Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \text{Mark-up Factor}}{22\text{ days}}$ (excluding 7% VAT).
 
-| Role in Suggested Team | PDMO Table & Qualification Assumed | PDMO Basic Salary (THB/mo) | Public Univ. Rate (`1.490` / `1.760`, THB/day) | Private Firm PDMO Rate (`2.475` assistant / `2.475–2.640` key, THB/day excl. VAT) |
+| Role in Suggested Team | PDMO Table & Qualification Assumed | PDMO Basic Salary (THB/mo) | Public Univ. Rate (`1.496` / `1.760`, THB/day) | Private Firm PDMO Rate (`2.255` assistant / `2.475–2.640` key, THB/day excl. VAT) |
 |---|---|---:|---:|---:|
 | **1. Tech Lead / Solution Architect** | Table 4 (ICT), Key Staff: M.Sc. 10 yrs – B.Sc. 12 yrs | `70,050 – 75,310` | `5,604 – 6,025` | `7,881 – 9,037` |
-| **2. Backend Engineer (1–2 staff)** | Table 4 (ICT), Main Assistant: B.Sc. 5 – 8 yrs | `41,310 – 55,080` | `2,798 – 3,730` | `4,647 – 6,196` |
+| **2. Backend Engineer (1–2 staff)** | Table 4 (ICT), Main Assistant: B.Sc. 5 – 8 yrs | `41,310 – 55,080` | `2,809 – 3,745` | `4,234 – 5,646` |
 | **3. Independent Security Reviewer** | Table 4 (ICT), Key Staff: M.Sc. 8 yrs – B.Sc. 11 yrs | `61,690 – 69,670` | `4,935 – 5,574` | `6,940 – 8,360` |
-| **4. QA & Load-Test Engineer** | Table 4 (ICT), Main Assistant: B.Sc. 4 – 6 yrs | `37,820 – 45,820` | `2,561 – 3,103` | `4,255 – 5,155` |
-| **5. Project Manager / BA** | Table 4 (ICT), Main Assistant: B.Sc. 8 – 10 yrs *(F4: one tier at both ends)* | `55,080 – 63,110` | `3,730 – 4,274` | `6,196 – 7,100` |
+| **4. QA & Load-Test Engineer** | Table 4 (ICT), Main Assistant: B.Sc. 4 – 6 yrs | `37,820 – 45,820` | `2,572 – 3,116` | `3,877 – 4,697` |
+| **5. Project Manager / BA** | Table 4 (ICT), Main Assistant: B.Sc. 8 – 10 yrs *(F4: one tier at both ends)* | `55,080 – 63,110` | `3,745 – 4,291` | `5,646 – 6,469` |
 | **6. PDPA / Data Protection Adviser** | Table 6 (Law), Key Staff: LL.M. 8 – 12 yrs | `46,870 – 58,110` | `3,750 – 4,649` | `5,273 – 6,973` |
 
-**Factor applied per role (F4, and กค 0410/ว 73).** Key staff (Tech Lead, Security Reviewer, PDPA Adviser): university `1.760`; firm `2.475` at the low end (0 of 3 credentials) to `2.640` at the high end (all 3) — ว 73 keeps key staff on the ว 44 factors. Main assistants (Backend, QA, PM/BA): university `1.490`; firm `2.475` at both ends — ว 73 restates the assistant factors. Daily rates are rounded to whole baht before multiplying by days (`tools/cost_model.py`).
+**Factor applied per role (F4, and กค 0902/ว 73).** Key staff (Tech Lead, Security Reviewer, PDPA Adviser): university `1.760`; firm `2.475` at the low end (0 of 3 credentials) to `2.640` at the high end (all 3) — ว 73 keeps key staff on the ว 44 factors. Main assistants (Backend, QA, PM/BA): university `1.496`; firm `2.255` at both ends — ว 73 restates the ว 44 assistant factors unchanged. Daily rates are rounded to whole baht before multiplying by days (`tools/cost_model.py`).
 
-**Why the PM is priced as a main assistant (F4).** The university column prices the PM at the assistant factor (`1.490` under ว 73, `1.496` under ว 44) at both ends; only the firm column under ว 44 switched from assistant (`2.255`) at the low end to key staff (`2.475`) at the high end, which no single PDMO formula produces. Putting the firm column on the same tier as the university column is the consistent choice. Under ว 73 the firm column is unaffected by the choice — its assistant factor is `2.475` — but the PM tier still sets the university column, and it was not chosen to fit the ceiling.
+**Why the PM is priced as a main assistant (F4).** The university column prices the PM at the assistant factor (`1.496` under both circulars) at both ends; only the firm column under ว 44 switched from assistant (`2.255`) at the low end to key staff (`2.475`) at the high end, which no single PDMO formula produces. Putting the firm column on the same tier as the university column is the consistent choice. The PM tier was not chosen to fit the ceiling.
 
-**Mark-up factors in both circulars (F3).** `กค 0410/ว 73` (7 พ.ย. 2568) states that its rates apply from **1 Oct 2568**, so it is the set in force in FY2569. Its new table leaves **key staff** on the ว 44 factors and restates the **assistant** factors — company, foundation and association `2.475`; a state educational institution `1.490`; independent consultant `1.430`, as in the earlier circular. §4.1 publishes the bands under ว 73; §4.2 publishes the same bands under ว 44 for comparison. `00` Q9 asks OTP procurement to confirm which set it applies to this procurement.
+**Mark-up factors in both circulars (F3).** `กค 0902/ว 73` (7 พ.ย. 2568) states that its rates apply from **1 Oct 2568**, so it is the set in force in FY2569. Its table (page 1, "ฉบับใหม่" column) leaves **key staff** on the ว 44 factors and gives the **assistant** factors as company, foundation and association `2.255`, state educational institution `1.496`, independent consultant `1.430` — all equal to ว 44. Its "ฉบับเดิม" column (`2.475–2.640` for every firm staff member) is the rule *before* ว 44. §4.1 and §4.2 therefore carry the same bands. **Correction, 9 Dec 2569:** earlier versions applied `2.475` / `1.490` to assistants, which neither circular states; every band, margin and verdict was recomputed, and Option 2 (B) moved from over the ceiling to inside it by 4,835 THB. `00` Q9 asks OTP procurement to confirm which set it applies to this procurement.
 
-| Provider type / staff tier | กค 0410/ว 44 §4 (22 ส.ค. 2567) | กค 0410/ว 73 new-version table (7 พ.ย. 2568) |
+| Provider type / staff tier | กค 0910/ว 44 §4 (22 ส.ค. 2567) | กค 0902/ว 73 new-version table (7 พ.ย. 2568) |
 |---|---:|---:|
 | Company, key staff — 3 / 2 / 1 / 0 credentials (ISO, 100% licensed software, PI ≥ 30M) | `2.640` / `2.585` / `2.530` / `2.475` | unchanged from ว 44 — key staff keep the earlier factors |
-| Company, main assistant | `2.255` | **`2.475`** (บริษัท มูลนิธิและสมาคม) |
+| Company, main assistant | `2.255` | `2.255` (บริษัท มูลนิธิและสมาคม) — unchanged |
 | Public body / public university, key staff | `1.760` | `1.760` — unchanged |
-| Public body / public university, main assistant | `1.496` | **`1.490`** (กรณีมีสถาบันการศึกษาของรัฐ) |
+| Public body / public university, main assistant | `1.496` | `1.496` (สถาบันการศึกษาของรัฐ) — unchanged |
 | Independent consultant (§4.2.1) | `1.430` | `1.430` — เช่นเดียวกับฉบับเดิม |
 | Individual engaged directly by a state agency (§4.2.2) | basic salary only | — |
 
@@ -83,14 +83,14 @@ Formula: $\text{Daily Billing Rate} = \frac{\text{PDMO Basic Salary} \times \tex
 
 | Scope / Architecture Option | (A) PDMO Public University Center *(VAT-Exempt)* | (B) PDMO Private Consulting Benchmark *(Incl. 7% VAT)* | (C) Assumed Commercial Turnkey Software Spread *(`[ASSUMPTION: 1.35x–1.65x B]`, Incl. 7% VAT, rounded to 1,000)* | Margin vs `500,000` at the high end (A / B / C) | Fits `<= 500,000 THB` Specific Selection (*วิธีเฉพาะเจาะจง*)? |
 |---|---:|---:|---:|---|---|
-| **Lot A Only: Fast-Track MVP** *(Batch + Keyed-HMAC + 3m Warranty, 30–40d)* | **`109,575 – 173,069`** *(Build only: 88k–132k)* | **`179,681 – 294,968`** *(Build only: 144k–223k)* | **`243,000 – 487,000`** | +326,931 / +205,032 / +13,000 | **Yes under all 3 models** |
-| **Option 2: Nightly Batch + Admin Review** *(Build 30–42d + 12m Daytime SLA 20–30d)* | **`177,253 – 306,803`** *(Build only: 110k–183k)* | **`294,542 – 524,986`** *(Build only: 181k–310k)* | **`398,000 – 866,000`** | +193,197 / −24,986 / −366,000 | **Yes under (A) only.** (B) exceeds the ceiling by 24,986 THB under `กค 0410/ว 73` — the set in force since 1 Oct 2568; under the earlier ว 44 set it fitted by 4,835 THB. Route Option 2 via (A) or plan for e-bidding. No under (C). |
-| **Option 3: Hybrid — Recommended** *(Build 46–66d + 12m SLA 30–40d)* | **`268,552 – 451,515`** *(Build only: 168k–286k)* | **`446,661 – 773,157`** *(Build only: 276k–487k)* | **`603,000 – 1,276,000`** | +48,485 / −273,157 / −776,000 | **Yes under (A) only**; (B) and (C) exceed `500k` at the high end |
-| **Option 1: Full Real-Time API** *(Build 66–94d + 12m 24x7 SLA 42–60d)* | **`381,309 – 655,342`** *(Build only: 241k–407k)* | **`635,388 – 1,123,361`** *(Build only: 398k–694k)* | **`858,000 – 1,854,000`** | −155,342 / −623,361 / −1,354,000 | **No** (requires e-bidding or specialized consulting route) |
+| **Lot A Only: Fast-Track MVP** *(Batch + Keyed-HMAC + 3m Warranty, 30–40d)* | **`109,792 – 173,472`** *(Build only: 88k–132k)* | **`171,104 – 279,224`** *(Build only: 137k–212k)* | **`231,000 – 461,000`** | +326,528 / +220,776 / +39,000 | **Yes under all 3 models** |
+| **Option 2: Nightly Batch + Admin Review** *(Build 30–42d + 12m Daytime SLA 20–30d)* | **`177,662 – 307,566`** *(Build only: 110k–183k)* | **`278,420 – 495,165`** *(Build only: 172k–295k)* | **`376,000 – 817,000`** | +192,434 / +4,835 / −317,000 | **Yes under (A).** (B) fits by only 4,835 THB (< 1%) under both ว 73 and ว 44: any change in tier or days tips it over. Route Option 2 via (A) or plan for e-bidding. No under (C). |
+| **Option 3: Hybrid — Recommended** *(Build 46–66d + 12m SLA 30–40d)* | **`269,178 – 452,651`** *(Build only: 168k–287k)* | **`421,999 – 728,770`** *(Build only: 262k–462k)* | **`570,000 – 1,202,000`** | +47,349 / −228,770 / −702,000 | **Yes under (A) only**; (B) and (C) exceed `500k` at the high end |
+| **Option 1: Full Real-Time API** *(Build 66–94d + 12m 24x7 SLA 42–60d)* | **`382,215 – 657,018`** *(Build only: 242k–408k)* | **`599,685 – 1,057,858`** *(Build only: 378k–657k)* | **`810,000 – 1,745,000`** | −157,018 / −557,858 / −1,245,000 | **No** (requires e-bidding or specialized consulting route) |
 
-### 4.2 The same bands under `กค 0410/ว 44` — if OTP procurement confirms the earlier set still applies
+### 4.2 The same bands under `กค 0910/ว 44` — if OTP procurement confirms the earlier set still applies
 
-*Published for comparison only. ว 73 has been in force since 1 Oct 2568; these are the figures the package carried before the factor set was corrected, and they are the ones a reader who finds an older copy of this document will recognise.*
+*Kept for the side-by-side record. ว 73 restates the ว 44 factors for these roles, so these bands equal §4.1.*
 
 | Scope / Architecture Option | (A) PDMO Public University Center *(VAT-Exempt)* | (B) PDMO Private Consulting Benchmark *(Incl. 7% VAT)* | (C) Assumed Commercial Turnkey Software Spread *(`[ASSUMPTION: 1.35x–1.65x B]`, Incl. 7% VAT, rounded to 1,000)* | Margin vs `500,000` at the high end (A / B / C) | Fits `<= 500,000 THB` Specific Selection (*วิธีเฉพาะเจาะจง*)? |
 |---|---:|---:|---:|---|---|
@@ -130,6 +130,6 @@ The previous version also marked Option 2 (B) as fitting the ceiling while its o
 ## 6. Practical Procurement Takeaway for Dr. Non & OTP
 
 1. **If speed is paramount (launch window 15 Dec 2569 / 1 Jan 2570):**  
-   Procure **Lot A Fast-Track MVP (`243,000 – 487,000 THB` commercial, or PDMO `109,575 – 173,069 THB` university / `179,681 – 294,968 THB` firm)** or **Option 3 Hybrid via a Public University Center (`268,552 – 451,515 THB` VAT-exempt)** — both stay **within the `<= 500,000 THB` Specific-Selection (`วิธีเฉพาะเจาะจง`) ceiling** and avoid multi-month e-bidding delays. **Caveat:** if OTP requires the external pentest in §5 item 4 inside the same contract, the high ends of Lot A commercial and Option 3 via university exceed the ceiling; keep the pentest as a separate engagement or check the total first.
+   Procure **Lot A Fast-Track MVP (`231,000 – 461,000 THB` commercial, or PDMO `109,792 – 173,472 THB` university / `171,104 – 279,224 THB` firm)** or **Option 3 Hybrid via a Public University Center (`269,178 – 452,651 THB` VAT-exempt)** — both stay **within the `<= 500,000 THB` Specific-Selection (`วิธีเฉพาะเจาะจง`) ceiling** and avoid multi-month e-bidding delays. **Caveat:** if OTP requires the external pentest in §5 item 4 inside the same contract, the high ends of Lot A commercial and Option 3 via university exceed the ceiling; keep the pentest as a separate engagement or check the total first.
 2. **If procuring a full commercial turnkey system + 12-month SLA (`Option 3 Hybrid` via Private Software House):**  
-   Budget **`446,661 – 773,157 THB`** (PDMO firm, incl. VAT) or **`603,000 – 1,276,000 THB`** (assumed commercial). If the full synchronous real-time API and 24x7 SLA of **Option 1** are wanted instead, budget **`635,388 – 1,123,361 THB`** (PDMO firm) or **`858,000 – 1,854,000 THB`** (commercial); a citizen UI (§5 item 1) is extra in both cases. The upper end exceeds `500,000 THB`, so plan for e-bidding or a specialized consulting route unless the final quote lands under the ceiling.
+   Budget **`421,999 – 728,770 THB`** (PDMO firm, incl. VAT) or **`570,000 – 1,202,000 THB`** (assumed commercial). If the full synchronous real-time API and 24x7 SLA of **Option 1** are wanted instead, budget **`599,685 – 1,057,858 THB`** (PDMO firm) or **`810,000 – 1,745,000 THB`** (commercial); a citizen UI (§5 item 1) is extra in both cases. The upper end exceeds `500,000 THB`, so plan for e-bidding or a specialized consulting route unless the final quote lands under the ceiling.
