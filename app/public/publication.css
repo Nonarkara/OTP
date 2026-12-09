@@ -114,14 +114,7 @@
 }
 .read-on span { color: var(--hot); }
 
-.commission {
-  display: block;
-  grid-template-columns: minmax(0, 1fr) 144px;
-  gap: var(--s3);
-  align-items: end;
-  justify-items: start;
-  text-align: left;
-}
+.commission { text-align: left; }
 .commission figcaption {
   max-width: 28ch;
   font-size: 13px;
@@ -241,7 +234,7 @@
 @media (max-width: 860px) {
   .decision { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding: var(--s4); }
   .decision h1 { font-size: 32px; }
-  .commission { grid-template-columns: minmax(0, 1fr) 96px; gap: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--rule); }
+  .commission { padding-top: var(--s2); border-top: 1px solid var(--rule); }
   .route { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
   .cost-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cost-ledger .win { grid-column: 1 / -1; }
@@ -257,7 +250,7 @@
   .wide-break { display: none; }
   .answer .condition { margin-top: var(--s1); font-size: 13px; line-height: 1.5; }
   .read-on { margin-top: 0; font-size: 13px; min-height: 44px; }
-  .commission { grid-template-columns: minmax(0, 1fr) 56px; padding-top: var(--s1); }
+  .commission { padding-top: var(--s1); }
   .commission figcaption { padding-bottom: 0; }
   .handoff { margin-top: var(--s2); }
   .handoff > h2 { margin-bottom: 0; }
@@ -280,7 +273,7 @@
 
 .briefing .handoff { margin-top: 0; padding-top: var(--s4); }
 @media (min-width: 861px) {
-  .commission { align-self: center; justify-self: end; width: min(100%, 26rem); }
+  .commission { align-self: end; justify-self: end; width: min(100%, 26rem); }
 }
 
 /* The request moves across the columns; the changing result sits beneath its control. */
@@ -312,7 +305,6 @@
 @media (max-width: 480px) {
   .publication-mast { position: static; }
   .report .keep { white-space: normal; overflow-wrap: anywhere; }
-  .commission { grid-template-columns: minmax(0, 1fr) 72px; }
   .publication-mast-inner { flex-wrap: wrap; row-gap: 0; }
   .publication-mast nav { margin-inline-start: 0; flex-wrap: nowrap; }
   .publication-mast .nav-long { display: none; }

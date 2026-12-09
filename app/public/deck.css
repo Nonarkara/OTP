@@ -213,12 +213,8 @@ body.single-mode .slide.is-active { display: grid; }
 .panel p { margin: 0; font-size: 14px; line-height: 1.55; }
 .panel.navy p { color: #e8ecf4; }
 
-/* DG Manga Dispatch Callout */
+/* Navy summary callout */
 .dg-callout {
-  display: block;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: var(--s3);
-  align-items: center;
   background: var(--navy);
   color: #ffffff;
   border: 2px solid var(--navy);
@@ -288,12 +284,6 @@ body.single-mode .slide.is-active { display: grid; }
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-}
-.cover-dg {
-  display: block;
-  grid-template-columns: 152px minmax(0, 1fr);
-  gap: var(--s4);
-  align-items: center;
 }
 .cover-dg-quote {
   background: #ffffff;
@@ -476,7 +466,6 @@ table.sched .tag-best {
 .price-display small { font: 600 16px/1.5 var(--th); }
 .slide-decision .stops-grid { gap: 18px; }
 .slide-decision .stop-card { border-width: 4px 0 0; background: transparent; padding-inline: 0; }
-.slide-decision .dg-callout { grid-template-columns: 80px 1fr !important; }
 
 @media screen {
   .deck-bar { height: auto; min-height: 48px; flex-wrap: wrap; padding-block: 4px; gap: 4px 12px; }
@@ -499,7 +488,6 @@ table.sched .tag-best {
   .cover-grid { padding-block: 20px; gap: 16px; }
   .cover-right { padding: 12px; }
   .cover-tag { flex-wrap: wrap; }
-  .cover-dg { grid-template-columns: 84px minmax(0,1fr); }
   .slide-foot { align-items: flex-start; flex-direction: column; gap: 4px; }
   .slide-body { grid-template-columns: minmax(0, 1fr); }
   .map-box:has(svg), .comparison-scroll { min-width: 0; overflow-x: auto; }
@@ -508,7 +496,6 @@ table.sched .tag-best {
   .slide-comparison .panel.navy { grid-template-columns: minmax(0,1fr) !important; }
   .cost-row { grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; }
   .cost-track { grid-column: 1 / -1; grid-row: 2; }
-  .slide-decision .dg-callout { grid-template-columns: 60px minmax(0,1fr) !important; }
 }
 @media print { .dg-guide-btn { display: none; } }
 
@@ -553,7 +540,6 @@ table.sched .tag-best {
   .map-box svg[style*="--minw"], .slide-journey .architecture-body .map-box svg { min-width: var(--minw); width: 100%; }
   .cover-right { overflow-x: auto; }
   .cover-svg { min-width: var(--minw); }
-  .cover-dg { grid-template-columns: 96px minmax(0, 1fr); }
 }
 @media screen and (max-width: 1000px) { .cover-grid { grid-template-columns: minmax(0, 1fr); } } /* the 4.8fr column left the quote 32-100 px wide */
 @media screen and (max-width: 760px) {
