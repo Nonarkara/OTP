@@ -58,7 +58,7 @@
 | F25 | open | Name-match evidence and the accountable owner are not yet specified |
 | F28 | open | The permitted data channel and the key controller need confirming |
 | R2-1 | fixed | 04 contradicted itself on whether the vendor ever holds DOPA-derived data |
-| R2-2 | fixed | 06 misstated กค 0902/ว 73: the assistant factors are restated, so Option 2 breaches the ceiling — *withdrawn 9 Dec 2026: the factors were misread; see the correction note* |
+| R2-2 | fixed | 06 misstated กค 0902/ว 73: the assistant factors are restated, so Option 2 breaches the ceiling — withdrawn 9 Dec 2026: the factors were misread (see the correction note) |
 | R2-3 | fixed | report.html published a false claim about the documents still disagreeing |
 | R2-4 | fixed | report.pdf was stale — the staleness gate fired while the review was running |
 | R2-5 | fixed | engine.js raised REVIEW_IDENTITY_NAME_MISMATCH for a date-of-birth mismatch too |
