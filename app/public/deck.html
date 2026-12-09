@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปข้อเสนอสำหรับ ผอ. สนข. — ระบบตรวจสิทธิ์ตั๋วร่วม 17–45 (8 สไลด์)</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/deck.css">
+</head>
+<body class="single-mode">
+<header class="deck-bar" role="toolbar" aria-label="ตัวควบคุมสไลด์">
+  <div class="deck-bar-title">
+    <span class="bullet b-60">60</span>
+    <span class="bullet b-vt">VT</span>
+    <span>ตั๋วร่วม 17–45 · สไลด์สรุปสำหรับ ผอ. สนข.</span>
+  </div>
+  <div class="deck-bar-controls">
+    <button class="deck-btn" id="prev" type="button" aria-label="สไลด์ก่อนหน้า">← ก่อนหน้า</button>
+    <span class="deck-counter" id="counter">01 / 08</span>
+    <button class="deck-btn" id="next" type="button" aria-label="สไลด์ถัดไป">ถัดไป →</button>
+    <button class="deck-btn" id="mode" type="button">ดูทุกสไลด์</button>
+    <a class="deck-btn" href="/otp-dg-deck.pdf">ดาวน์โหลด PDF</a>
+    <button class="deck-btn primary" id="print-pdf" type="button">พิมพ์ / บันทึก PDF (16:9)</button>
+  </div>
+</header>
+
+<main class="deck-stage" id="deck">
+
+<!-- ===================== SLIDE 1: COVER ===================== -->
+<section class="slide slide-cover is-active" aria-label="สไลด์ 1 หน้าปก">
+  <div class="cover-grid">
+    <div class="cover-left">
+      <div>
+        <div class="cover-tag">
+          <span class="bullet b-60">60</span>
+          <span class="bullet b-vt">VT</span>
+          <span class="bullet b-mk">MK</span>
+          <span class="bullet b-pw">PW</span>
+          <span class="bullet b-st">ST</span>
+          <span>ข้อเสนอเชิงระบบ · ตั๋วร่วม 17–45</span>
+        </div>
+        <h1 class="cover-h1">ตรวจสิทธิ์ก่อน<br>เดินทางได้หลายสาย</h1>
+        <p class="cover-sub">ข้อเสนอสำหรับ ผอ. สนข. เพื่อทดลองตรวจสิทธิ์ตั๋วร่วม</p>
+      </div>
+      <h2 class="cover-index">คำถามสำหรับ ผอ. สนข.</h2>
+      <ol class="cover-stops">
+        <li><span class="bullet b-ink">1</span><span><b>ปัญหาคืออะไร:</b> ข้อมูลสิทธิ์อยู่หลายหน่วยงาน และการเชื่อมข้อมูลต้องได้รับอนุญาต</span></li>
+        <li><span class="bullet b-60">2</span><span><b>ทางออกหลัก:</b> ตรวจสิทธิ์ครั้งเดียวแบบบัตรนักเรียน (Verify Once) ผ่านศูนย์กลาง สนข.</span></li>
+        <li><span class="bullet b-vt">3</span><span><b>ง่ายที่สุด vs ดีที่สุด &amp; ราคา:</b> Lot A 110k–173k บาท (ม.รัฐ) แล้วประเมิน Hybrid</span></li>
+        <li><span class="bullet b-mk">4</span><span><b>ไม่ต้องพึ่งธนาคาร:</b> ใครคุมสิทธิ์ผู้สูงอายุ ทหารผ่านศึก พระสงฆ์ คนพิการ และนักเรียน</span></li>
+        <li><span class="bullet b-pw">5</span><span><b>ต้องจับมือใครบ้าง:</b> เจ้าของหลักฐาน ผู้เดินรถ ผู้จ่ายส่วนลด และผู้พัฒนาระบบ</span></li>
+      </ol>
+    </div>
+
+    <div class="cover-right">
+      <div class="cover-dg">
+        <img src="/art/dg-manga.webp" width="440" height="403" alt="ภาพมังงะผู้อำนวยการ สนข.">
+        <div class="cover-dg-quote">
+          <span>โจทย์จาก ผอ. สนข.</span>
+          <p id="dg-guide" aria-live="polite">ตรวจหลักฐานตอนสมัคร แล้วใช้บัตรกับสายที่ร่วมโครงการได้ไหม?</p>
+          <button class="dg-guide-btn" type="button" id="dg-next">ดูขั้นตอนถัดไป</button>
+        </div>
+      </div>
+
+      <!-- Vignelli 5-line octilinear transit motif -->
+      <svg style="--minw:399px" class="cover-svg" viewBox="0 0 460 220" role="img" aria-label="แผนผังสายสิทธิ์ 5 กลุ่มเชื่อมเข้าศูนย์กลาง สนข. สู่รถไฟฟ้า 8 สาย">
+        <rect x="0" y="0" width="460" height="220" fill="#1b2440"/>
+        <!-- Grid faint reference -->
+        <line x1="0" y1="110" x2="460" y2="110" stroke="#2d3a5e" stroke-width="1"/>
+        <line x1="220" y1="0" x2="220" y2="220" stroke="#2d3a5e" stroke-width="1"/>
+        <!-- 5 octilinear Vignelli trunk lines converging to OTP HUB -->
+        <path d="M 36 36 L 130 36 L 180 86 L 424 86" fill="none" stroke="#005b8d" stroke-width="8" stroke-linejoin="miter"/>
+        <path d="M 36 73 L 120 73 L 146 98 L 424 98" fill="none" stroke="#f99d1b" stroke-width="8" stroke-linejoin="miter"/>
+        <path d="M 36 110 L 424 110" fill="none" stroke="#d9381e" stroke-width="8"/>
+        <path d="M 36 147 L 120 147 L 146 122 L 424 122" fill="none" stroke="#1d6b3a" stroke-width="8" stroke-linejoin="miter"/>
+        <path d="M 36 184 L 130 184 L 180 134 L 424 134" fill="none" stroke="#8a94a6" stroke-width="8" stroke-linejoin="miter"/>
+        <!-- Origin bullets -->
+        <circle cx="36" cy="36" r="13" fill="#005b8d" stroke="#ffffff" stroke-width="2"/><text x="36" y="40" text-anchor="middle" fill="#ffffff" font-family="Jost,sans-serif" font-size="15" font-weight="700">60</text>
+        <circle cx="36" cy="73" r="13" fill="#f99d1b" stroke="#ffffff" stroke-width="2"/><text x="36" y="77" text-anchor="middle" fill="#111111" font-family="Jost,sans-serif" font-size="15" font-weight="700">VT</text>
+        <circle cx="36" cy="110" r="13" fill="#d9381e" stroke="#ffffff" stroke-width="2"/><text x="36" y="114" text-anchor="middle" fill="#ffffff" font-family="Jost,sans-serif" font-size="15" font-weight="700">MK</text>
+        <circle cx="36" cy="147" r="13" fill="#1d6b3a" stroke="#ffffff" stroke-width="2"/><text x="36" y="151" text-anchor="middle" fill="#ffffff" font-family="Jost,sans-serif" font-size="15" font-weight="700">PW</text>
+        <circle cx="36" cy="184" r="13" fill="#4b5563" stroke="#ffffff" stroke-width="2"/><text x="36" y="188" text-anchor="middle" fill="#ffffff" font-family="Jost,sans-serif" font-size="15" font-weight="700">ST</text>
+        <!-- Central Interchange Pill: OTP HUB -->
+        <rect data-guide-stop="0" x="205" y="74" width="32" height="72" rx="16" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+        <text x="221" y="62" text-anchor="middle" fill="#f99d1b" font-family="Jost,sans-serif" font-size="15" font-weight="700">OTP HUB</text>
+        <text x="221" y="166" text-anchor="middle" fill="#dde3f1" font-family="Prompt,sans-serif" font-size="15">ตรวจครั้งเดียว</text>
+        <!-- Token Interchange -->
+        <rect data-guide-stop="1" x="315" y="78" width="22" height="64" rx="11" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+        <text x="326" y="64" text-anchor="middle" fill="#ffffff" font-family="Jost,sans-serif" font-size="15" font-weight="700">TOKEN</text>
+        <text x="326" y="166" text-anchor="middle" fill="#dde3f1" font-family="Prompt,sans-serif" font-size="15">ผูกบัตรที่รองรับ</text>
+        <!-- Terminal Station: 8 Lines -->
+        <rect data-guide-stop="2" x="406" y="76" width="28" height="68" rx="14" fill="#f99d1b" stroke="#111111" stroke-width="3"/>
+        <text x="420" y="114" text-anchor="middle" fill="#111111" font-family="Jost,sans-serif" font-size="15" font-weight="800">8</text>
+        <text x="420" y="64" text-anchor="middle" fill="#ffffff" font-family="Prompt,sans-serif" font-size="15" font-weight="600">รถไฟฟ้า</text>
+        <text x="420" y="166" text-anchor="middle" fill="#dde3f1" font-family="Prompt,sans-serif" font-size="15">แตะได้เลย</text>
+      </svg>
+    </div>
+  </div>
+  <footer class="slide-foot">
+    <span>ข้อเสนอโดย ดร.นน · เพื่อการพิจารณาของ ผอ. สนข. และคณะทำงานตั๋วร่วม 17–45</span>
+    <span class="meta">01 / 08 · 7 ธ.ค. 2569</span>
+  </footer>
+</section>
+
+<!-- ===================== SLIDE 2: THE PROBLEM ===================== -->
+<section class="slide slide-problem" aria-label="สไลด์ 2 ปัญหาคืออะไร">
+  <header class="slide-head">
+    <div>
+      <p class="slide-kicker"><span class="bullet b-mk">!</span><span>SERVICE DISRUPTION ·</span><span class="th">ปัญหาที่แท้จริง</span></p>
+      <h2 class="slide-title">สิทธิ์อยู่ที่รัฐ ค่าโดยสารอยู่ที่ผู้เดินรถ</h2>
+    </div>
+    <div class="slide-num">02 <span>/ 08</span></div>
+  </header>
+
+  <div class="slide-body">
+    <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์">
+      <svg style="--minw:1160px" viewBox="0 0 1160 285" role="img" aria-label="แผนผัง 3 จุดขาดตอนของระบบตรวจสิทธิ์ปัจจุบัน">
+        <!-- Background zone bands -->
+        <rect x="12" y="12" width="250" height="260" fill="#f6f4ef" stroke="#d6d1c6" stroke-width="1"/>
+        <rect x="284" y="12" width="276" height="260" fill="#f6f4ef" stroke="#d6d1c6" stroke-width="1"/>
+        <rect x="582" y="12" width="278" height="260" fill="#f6f4ef" stroke="#d6d1c6" stroke-width="1"/>
+        <rect x="882" y="12" width="266" height="260" fill="#f6f4ef" stroke="#d6d1c6" stroke-width="1"/>
+
+        <!-- Zone Headers -->
+        <text x="26" y="38" fill="#111111" font-family="Prompt,sans-serif" font-size="14" font-weight="700">1. ผู้โดยสาร 5 กลุ่มสิทธิ์</text>
+        <text x="298" y="38" fill="#d9381e" font-family="Prompt,sans-serif" font-size="14" font-weight="700">คอขวดที่ 1 · บทบาทยังต้องตกลง</text>
+        <text x="596" y="38" fill="#d9381e" font-family="Prompt,sans-serif" font-size="14" font-weight="700">คอขวดที่ 2 · ฐานข้อมูลแยก 5 ไซโล</text>
+        <text x="896" y="38" fill="#d9381e" font-family="Prompt,sans-serif" font-size="14" font-weight="700">คอขวดที่ 3 · 8 สายแยกประตู</text>
+
+        <!-- Passenger lines -->
+        <line x1="60" y1="82" x2="320" y2="82" stroke="#005b8d" stroke-width="7"/>
+        <line x1="60" y1="126" x2="320" y2="126" stroke="#f99d1b" stroke-width="7"/>
+        <line x1="60" y1="170" x2="320" y2="170" stroke="#d9381e" stroke-width="7"/>
+        <line x1="60" y1="214" x2="320" y2="214" stroke="#1d6b3a" stroke-width="7"/>
+        <line x1="60" y1="248" x2="320" y2="248" stroke="#4b5563" stroke-width="7"/>
+
+        <!-- Passenger bullets -->
+        <circle cx="44" cy="82" r="13" fill="#005b8d"/><text x="44" y="86" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="700">60</text>
+        <text x="68" y="75" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">ผู้สูงอายุ 60+ (ตามกติกาแต่ละสาย)</text>
+
+        <circle cx="44" cy="126" r="13" fill="#f99d1b"/><text x="44" y="130" text-anchor="middle" fill="#111" font-family="Jost,sans-serif" font-size="13" font-weight="700">VT</text>
+        <text x="68" y="119" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">ทหารผ่านศึก (จำนวนรอยืนยัน)</text>
+
+        <circle cx="44" cy="170" r="13" fill="#d9381e"/><text x="44" y="174" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="700">MK</text>
+        <text x="68" y="163" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">พระภิกษุ–สามเณร</text>
+
+        <circle cx="44" cy="214" r="13" fill="#1d6b3a"/><text x="44" y="218" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="700">PW</text>
+        <text x="68" y="207" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">ผู้พิการ</text>
+
+        <circle cx="44" cy="248" r="13" fill="#4b5563"/><text x="44" y="252" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="700">ST</text>
+        <text x="68" y="241" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">นักเรียน–นักศึกษา</text>
+
+        <!-- Wall 1: Krungthai -->
+        <rect x="314" y="64" width="166" height="196" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+        <text x="397" y="96" text-anchor="middle" fill="#1b2440" font-family="Prompt,sans-serif" font-size="15" font-weight="700">กรุงไทย / เป๋าตัง</text>
+        <text x="397" y="122" text-anchor="middle" fill="#1d6b3a" font-family="Prompt,sans-serif" font-size="13" font-weight="600">✓ รับลงทะเบียน + คืนเงิน</text>
+        <line x1="334" y1="142" x2="460" y2="142" stroke="#d6d1c6" stroke-width="1"/>
+        <text x="397" y="168" text-anchor="middle" fill="#d9381e" font-family="Prompt,sans-serif" font-size="13" font-weight="700">? การเชื่อม DOPA รอยืนยัน</text>
+        <text x="397" y="190" text-anchor="middle" fill="#d9381e" font-family="Prompt,sans-serif" font-size="13" font-weight="700">? การตรวจ อผศ. รอยืนยัน</text>
+        <text x="397" y="218" text-anchor="middle" fill="#565656" font-family="Prompt,sans-serif" font-size="13">สิทธิเข้าถึงต้องตรวจสอบ</text>
+        <text x="397" y="236" text-anchor="middle" fill="#565656" font-family="Prompt,sans-serif" font-size="13">ในการเข้าถึงทะเบียนราษฎร</text>
+
+        <!-- Severed connection 1 -> 2 -->
+        <line x1="480" y1="160" x2="606" y2="160" stroke="#d9381e" stroke-width="4" stroke-dasharray="8 6"/>
+        <circle cx="543" cy="160" r="16" fill="#d9381e" stroke="#ffffff" stroke-width="2"/>
+        <text x="543" y="165" text-anchor="middle" fill="#ffffff" font-family="Jost,sans-serif" font-size="16" font-weight="800">×</text>
+
+        <!-- Wall 2: 5 Siloed Registries -->
+        <rect x="606" y="64" width="246" height="34" fill="#ffffff" stroke="#005b8d" stroke-width="2"/>
+        <text x="618" y="86" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">DOPA · ทะเบียนราษฎร (ม.15/17)</text>
+
+        <rect x="606" y="106" width="246" height="34" fill="#ffffff" stroke="#f99d1b" stroke-width="2"/>
+        <text x="618" y="128" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">อผศ. · บัตรทหารผ่านศึก (รอยืนยัน API)</text>
+
+        <rect x="606" y="148" width="246" height="34" fill="#ffffff" stroke="#d9381e" stroke-width="2"/>
+        <text x="618" y="170" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">พศ. · หนังสือสุทธิพระสงฆ์</text>
+
+        <rect x="606" y="190" width="246" height="34" fill="#ffffff" stroke="#1d6b3a" stroke-width="2"/>
+        <text x="618" y="212" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">พก. · บัตรคนพิการ (รอยืนยันช่องทาง)</text>
+
+        <rect x="606" y="232" width="246" height="28" fill="#ffffff" stroke="#4b5563" stroke-width="2"/>
+        <text x="618" y="251" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">สถานศึกษา · บัตรนักเรียน/นศ.</text>
+
+        <!-- Severed connection 2 -> 3 -->
+        <line x1="836" y1="160" x2="908" y2="160" stroke="#d9381e" stroke-width="4" stroke-dasharray="8 6"/>
+        <circle cx="872" cy="160" r="16" fill="#d9381e" stroke="#ffffff" stroke-width="2"/>
+        <text x="872" y="165" text-anchor="middle" fill="#ffffff" font-family="Jost,sans-serif" font-size="16" font-weight="800">×</text>
+
+        <!-- Wall 3: 8 Rail Operators -->
+        <rect x="908" y="64" width="222" height="196" fill="#1b2440" stroke="#111111" stroke-width="2.5"/>
+        <text x="1019" y="96" text-anchor="middle" fill="#f99d1b" font-family="Prompt,sans-serif" font-size="15" font-weight="700">รถไฟฟ้า 8 สาย</text>
+        <text x="1019" y="122" text-anchor="middle" fill="#ffffff" font-family="Prompt,sans-serif" font-size="13">เขียว · น้ำเงิน · ม่วง · แดง</text>
+        <text x="1019" y="142" text-anchor="middle" fill="#ffffff" font-family="Prompt,sans-serif" font-size="13">เหลือง · ชมพู · ทอง · ARL</text>
+        <line x1="928" y1="160" x2="1110" y2="160" stroke="#3c4c78" stroke-width="1"/>
+        <text x="1019" y="186" text-anchor="middle" fill="#f99d1b" font-family="Prompt,sans-serif" font-size="13" font-weight="600">เวลาตอบสนองต้องทดสอบจริง</text>
+        <text x="1019" y="210" text-anchor="middle" fill="#dde3f1" font-family="Prompt,sans-serif" font-size="13">เช็ก DOPA สดทุกครั้งที่แตะไม่ได้</text>
+        <text x="1019" y="230" text-anchor="middle" fill="#dde3f1" font-family="Prompt,sans-serif" font-size="13">และแต่ละสายไม่มีฐานข้อมูลสิทธิ์ร่วม</text>
+      </svg>
+    </div>
+
+    <div class="cols-3">
+      <div class="panel subtle">
+        <h3><span class="bullet b-mk">1</span>ช่องว่างด้านอำนาจหน้าที่</h3>
+        <p>บทบาทผู้ชำระเงิน ผู้ตรวจสิทธิ์ และสิทธิเข้าถึงข้อมูลต้องตกลงกับทุกฝ่ายก่อนออกแบบ</p>
+      </div>
+      <div class="panel subtle">
+        <h3><span class="bullet b-vt">2</span>ข้อมูล 5 กลุ่มไม่เป็นมาตรฐานเดียว</h3>
+        <p>DOPA มี Linkage Center ส่วนช่องทาง อผศ. พก. และการตรวจหนังสือสุทธิต้องยืนยันกับเจ้าของข้อมูล</p>
+      </div>
+      <div class="panel subtle">
+        <h3><span class="bullet b-60">3</span>กับดักเวลาและงบประมาณ</h3>
+        <p>วันที่เปิดและวิธีจัดซื้อเป็นสมมติฐาน ต้องยืนยันความพร้อมและงบรวมก่อนกำหนดแผน</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>ที่มา: คำขอ ผอ. สนข. · พ.ร.บ.การทะเบียนราษฎร ม.15, 17 · PDPA พ.ศ. 2562 ม.22, 26 · เอกสาร 00–02</span>
+    <span class="meta">02 / 08 · 7 ธ.ค. 2569</span>
+  </footer>
+</section>
+
+<!-- ===================== SLIDE 3: VERIFY ONCE (STUDENT CARD + MCP HUB) ===================== -->
+<section class="slide slide-journey" aria-label="สไลด์ 3 ตรวจครั้งเดียวเหมือนบัตรนักเรียน">
+  <header class="slide-head">
+    <div>
+      <p class="slide-kicker"><span class="bullet b-60">60</span><span class="bullet b-st">ST</span><span>CORE ARCHITECTURE ·</span><span class="th">การยืนยันและใช้สิทธิ์</span></p>
+      <h2 class="slide-title">ยืนยันตอนสมัคร ใช้สิทธิ์ตอนแตะ</h2>
+    </div>
+    <div class="slide-num">03 <span>/ 08</span></div>
+  </header>
+
+  <div class="slide-body architecture-body">
+    <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์">
+      <svg style="--minw:1160px" viewBox="0 0 1160 360" role="img" aria-label="เปรียบเทียบบัตรนักเรียนกับระบบตรวจสิทธิ์ที่เสนอ">
+        <!-- Top Track: Student Card Benchmark -->
+        <rect x="14" y="8" width="1132" height="78" fill="#f6f4ef" stroke="#4b5563" stroke-width="1.5"/>
+        <text x="28" y="28" fill="#4b5563" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ต้นแบบที่คุ้นเคย · ระบบบัตรนักเรียน / นักศึกษา (Student Card)</text>
+        <line x1="56" y1="48" x2="1080" y2="48" stroke="#4b5563" stroke-width="6"/>
+        <circle cx="56" cy="48" r="9" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+        <text x="46" y="75" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">1. โชว์บัตร นศ. ครั้งเดียวที่เคาน์เตอร์</text>
+        <circle cx="448" cy="48" r="9" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+        <text x="438" y="75" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">2. ออกบัตรที่ฝังสิทธิ์ส่วนลดไว้ในตัว</text>
+        <circle cx="810" cy="48" r="9" fill="#4b5563" stroke="#111111" stroke-width="3"/>
+        <text x="800" y="75" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="600">3. ใช้เดินทาง และต่ออายุตามกติกา</text>
+
+        <!-- Main Track Label -->
+        <text x="20" y="114" fill="#1b2440" font-family="Prompt,sans-serif" font-size="15" font-weight="700">ระบบที่เสนอสำหรับตั๋วร่วม 17–45 · Verify-Once Eligibility Hub (แนวคิด Gateway / Adapter กลาง)</text>
+
+        <!-- 3 Zone Frames -->
+        <rect x="14" y="128" width="268" height="220" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+        <rect x="316" y="128" width="420" height="220" fill="#1b2440" stroke="#111111" stroke-width="2.5"/>
+        <rect x="770" y="128" width="376" height="220" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+
+        <!-- Zone 1: Pre-Check Once -->
+        <rect x="14" y="128" width="268" height="32" fill="#111111"/>
+        <text x="28" y="149" fill="#f99d1b" font-family="Jost,sans-serif" font-size="13" font-weight="700">STAGE 1 · PRE-CHECK (1 ครั้ง)</text>
+        <text x="28" y="186" fill="#111111" font-family="Prompt,sans-serif" font-size="14" font-weight="700">ผู้โดยสารยืนยันสิทธิ์ครั้งเดียว</text>
+        <text x="28" y="210" fill="#565656" font-family="Prompt,sans-serif" font-size="13">• ออนไลน์: เป๋าตัง / ThaID</text>
+        <text x="28" y="232" fill="#565656" font-family="Prompt,sans-serif" font-size="13">• ออฟไลน์: เคาน์เตอร์สถานี / สนข.</text>
+        <text x="28" y="254" fill="#565656" font-family="Prompt,sans-serif" font-size="13">  (สำหรับผู้ไม่มีแอป / บัตรรุ่นเก่า)</text>
+        <rect x="28" y="278" width="240" height="54" fill="#f6f4ef" stroke="#d6d1c6" stroke-width="1"/>
+        <text x="40" y="300" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">สิ่งที่ส่งเข้าศูนย์กลาง:</text>
+        <text x="40" y="320" fill="#565656" font-family="Prompt,sans-serif" font-size="13">คำขอ + ตัวอ้างอิงบัตรที่ตกลงใช้</text>
+
+        <!-- Trunk connector 1 -> 2 -->
+        <line x1="282" y1="238" x2="316" y2="238" stroke="#005b8d" stroke-width="8"/>
+        <polygon points="316,238 304,230 304,246" fill="#005b8d"/>
+
+        <!-- Zone 2: OTP Eligibility Hub (MCP / Adapter) -->
+        <rect x="316" y="128" width="420" height="32" fill="#005b8d"/>
+        <text x="330" y="149" fill="#ffffff" font-family="Jost,sans-serif" font-size="13" font-weight="700">STAGE 2 · OTP ELIGIBILITY HUB (PROPOSED ADAPTERS)</text>
+        <text x="332" y="182" fill="#f99d1b" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ช่องทางกลางเชื่อมเจ้าของข้อมูลโดยตรง (ไม่ผ่านธนาคาร)</text>
+
+        <!-- 4 octilinear adapter lines inside Hub -->
+        <line x1="336" y1="206" x2="554" y2="206" stroke="#005b8d" stroke-width="6"/>
+        <line x1="336" y1="234" x2="554" y2="234" stroke="#f99d1b" stroke-width="6"/>
+        <line x1="336" y1="262" x2="554" y2="262" stroke="#d9381e" stroke-width="6"/>
+        <line x1="336" y1="290" x2="554" y2="290" stroke="#1d6b3a" stroke-width="6"/>
+
+        <rect x="332" y="194" width="186" height="24" fill="#ffffff"/>
+        <text x="340" y="210" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">60 · DOPA Linkage / ThaID</text>
+
+        <rect x="332" y="222" width="186" height="24" fill="#ffffff"/>
+        <text x="340" y="238" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">VT · อผศ. (HMAC Index)</text>
+
+        <rect x="332" y="250" width="186" height="24" fill="#ffffff"/>
+        <text x="340" y="266" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">MK · พศ. (หนังสือสุทธิ)</text>
+
+        <rect x="332" y="278" width="186" height="24" fill="#ffffff"/>
+        <text x="340" y="294" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">PW · พก. (รอยืนยันช่องทาง)</text>
+
+        <!-- Vertical Decision Pill -->
+        <rect x="554" y="190" width="166" height="120" fill="#f6f4ef" stroke="#f99d1b" stroke-width="2.5"/>
+        <text x="637" y="214" text-anchor="middle" fill="#1b2440" font-family="Prompt,sans-serif" font-size="14" font-weight="700">ออก Token สิทธิ์</text>
+        <text x="637" y="236" text-anchor="middle" fill="#005b8d" font-family="Jost,sans-serif" font-size="13" font-weight="700">ELIG_50_SENIOR</text>
+        <text x="637" y="254" text-anchor="middle" fill="#7a4a00" font-family="Jost,sans-serif" font-size="13" font-weight="700">ELIG_50_VETERAN</text>
+        <text x="637" y="276" text-anchor="middle" fill="#565656" font-family="Prompt,sans-serif" font-size="13">ไร้เลข 13 หลัก</text><text x="637" y="294" text-anchor="middle" fill="#565656" font-family="Prompt,sans-serif" font-size="13">บันทึก Hash Log</text>
+
+        <text x="332" y="330" fill="#dde3f1" font-family="Prompt,sans-serif" font-size="13">ซิงก์สถานะเสียชีวิต/บัตรหมดอายุเป็นรอบเบื้องหลัง (ไม่ตรวจซ้ำที่ประตู)</text>
+
+        <!-- Trunk connector 2 -> 3 -->
+        <line x1="736" y1="238" x2="770" y2="238" stroke="#1d6b3a" stroke-width="8"/>
+        <polygon points="770,238 758,230 758,246" fill="#1d6b3a"/>
+
+        <!-- Zone 3: Bind Token & Tap Everywhere -->
+        <rect x="770" y="128" width="376" height="32" fill="#1d6b3a"/>
+        <text x="784" y="149" fill="#ffffff" font-family="Jost,sans-serif" font-size="13" font-weight="700">STAGE 3 · BIND TOKEN → TAP &amp; RIDE ทุกวัน</text>
+
+        <!-- Subway transfer path inside Zone 3 -->
+        <line x1="824" y1="196" x2="1104" y2="196" stroke="#1d6b3a" stroke-width="7"/>
+        <circle cx="824" cy="196" r="10" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+        <text x="824" y="226" text-anchor="middle" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ผูกบัตรที่รองรับ</text>
+        <circle cx="964" cy="196" r="10" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+        <text x="964" y="226" text-anchor="middle" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">สายที่ร่วมโครงการ</text>
+        <circle cx="1104" cy="196" r="12" fill="#f99d1b" stroke="#111111" stroke-width="3"/>
+        <text x="1104" y="226" text-anchor="middle" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ตามกติกา</text>
+
+        <rect x="786" y="248" width="344" height="84" fill="#f6f4ef" stroke="#d6d1c6" stroke-width="1"/>
+        <text x="800" y="272" fill="#1b2440" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ระบบตั๋วรับผลสิทธิ์เท่าที่จำเป็น</text>
+        <text x="800" y="294" fill="#565656" font-family="Prompt,sans-serif" font-size="13">• เงินคืน: ต้องตกลงช่องทางและระยะเวลากับผู้จ่าย</text>
+        <text x="800" y="314" fill="#565656" font-family="Prompt,sans-serif" font-size="13">• ส่วนลดที่ประตู: ต้องเชื่อมและทดสอบกับผู้เดินรถ</text>
+      </svg>
+    </div>
+
+    <div class="cols-3">
+      <div class="panel subtle">
+        <h3><span class="bullet b-60">1</span>ทำไมเหมือนระบบบัตรนักเรียน</h3>
+        <p>ตรวจความมีสิทธิ์เพียง <b>1 ครั้ง</b> ตอนลงทะเบียนหรือต่ออายุ ไม่ใช่ทุกครั้งที่แตะบัตรเข้าประตู โดยต้องทดสอบความเร็วและความจุจริง</p>
+      </div>
+      <div class="panel subtle">
+        <h3><span class="bullet b-hub">2</span>บทบาทของชั้นกลาง (Gateway / Adapter)</h3>
+        <p>ออกแบบปลั๊กเชื่อมมาตรฐานเดียว (Adapter) ต่อเข้ากับแต่ละเจ้าของทะเบียน — เชื่อมแต่ละแหล่งเมื่อได้รับอนุญาตและยืนยันความพร้อม</p>
+      </div>
+      <div class="panel subtle">
+        <h3><span class="bullet b-pw">3</span>คุ้มครองข้อมูลส่วนบุคคล (PDPA)</h3>
+        <p>ธนาคารและผู้เดินรถไม่ต้องเก็บเลข 13 หลักหรือข้อมูลความพิการ เห็นเฉพาะ Token สิทธิ์ที่ สนข. ยืนยันแล้ว (Data Minimization ม.22)</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>สถาปัตยกรรม Verify-Once Tokenized ABT · ข้อเสนอที่ต้องยืนยันกับผู้เดินรถและเจ้าของข้อมูล</span>
+    <span class="meta">03 / 08 · 7 ธ.ค. 2569</span>
+  </footer>
+</section>
+
+<!-- ===================== SLIDE 4: NO-BANK REGISTRY CUSTODIANS ===================== -->
+<section class="slide slide-authority" aria-label="สไลด์ 4 เจ้าของสิทธิ์โดยไม่พึ่งธนาคาร">
+  <header class="slide-head">
+    <div>
+      <p class="slide-kicker"><span class="bullet b-60">60</span><span class="bullet b-vt">VT</span><span class="bullet b-mk">MK</span><span class="bullet b-pw">PW</span><span class="bullet b-st">ST</span><span>NO-BANK AUTHORITY MAP ·</span><span class="th">ใครคือเจ้าของสิทธิ์ตัวจริง</span></p>
+      <h2 class="slide-title">ใครยืนยันสิทธิ์ให้ผู้โดยสาร</h2>
+    </div>
+    <div class="slide-num">04 <span>/ 08</span></div>
+  </header>
+
+  <div class="slide-body">
+    <div class="cols-8-4">
+      <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์">
+        <svg style="--minw:740px" viewBox="0 0 740 470" role="img" aria-label="แผนผัง 5 สายทะเบียนรัฐเชื่อมเข้าสู่ OTP Eligibility Hub">
+          <!-- 5 Horizontal Vignelli Trunk Lines converging into right-hand vertical OTP HUB -->
+          <!-- Line 1: 60+ -->
+          <path d="M 32 54 L 545 54 L 592 101 L 664 101" fill="none" stroke="#005b8d" stroke-width="8"/>
+          <!-- Line 2: VT -->
+          <path d="M 32 142 L 555 142 L 584 171 L 664 171" fill="none" stroke="#f99d1b" stroke-width="8"/>
+          <!-- Line 3: MK -->
+          <path d="M 32 230 L 664 230" fill="none" stroke="#d9381e" stroke-width="8"/>
+          <!-- Line 4: PW -->
+          <path d="M 32 318 L 555 318 L 584 289 L 664 289" fill="none" stroke="#1d6b3a" stroke-width="8"/>
+          <!-- Line 5: ST -->
+          <path d="M 32 406 L 545 406 L 592 359 L 664 359" fill="none" stroke="#4b5563" stroke-width="8"/>
+
+          <!-- 5 Station Info Cards -->
+          <!-- 60 -->
+          <circle cx="32" cy="54" r="18" fill="#005b8d" stroke="#111111" stroke-width="2.5"/><text x="32" y="59" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="700">60</text>
+          <rect x="64" y="20" width="480" height="68" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+          <text x="78" y="42" fill="#005b8d" font-family="Prompt,sans-serif" font-size="14" font-weight="700">ผู้สูงอายุ 60+ · กรมการปกครอง (DOPA)</text>
+          <text x="78" y="61" fill="#111111" font-family="Prompt,sans-serif" font-size="13">ยืนยันตัวตน สัญชาติไทย อายุ 60+ และสถานะมีชีวิต ผ่าน Linkage Center / ThaID</text>
+          <text x="78" y="78" fill="#1d6b3a" font-family="Prompt,sans-serif" font-size="13" font-weight="600">สถานะ: ต้องขออนุญาตและยืนยันข้อมูลที่เข้าถึงได้</text>
+
+          <!-- VT -->
+          <circle cx="32" cy="142" r="18" fill="#f99d1b" stroke="#111111" stroke-width="2.5"/><text x="32" y="147" text-anchor="middle" fill="#111" font-family="Jost,sans-serif" font-size="13" font-weight="700">VT</text>
+          <rect x="64" y="108" width="480" height="68" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+          <text x="78" y="130" fill="#7a4a00" font-family="Prompt,sans-serif" font-size="14" font-weight="700">ทหารผ่านศึก (จำนวนรอยืนยัน) · อผศ. (WVO, กห.)</text>
+          <text x="78" y="149" fill="#111111" font-family="Prompt,sans-serif" font-size="13">ยืนยันชั้นบัตร ผู้ถือสิทธิ์ตัวจริง (ไม่รวมบัตรครอบครัว) และวันหมดอายุบัตร</text>
+          <text x="78" y="166" fill="#7a4a00" font-family="Prompt,sans-serif" font-size="13" font-weight="600">สถานะ: API ยังไม่ยืนยัน · ไฟล์เข้ารหัสเป็นทางเลือกที่ต้องตกลง</text>
+
+          <!-- MK -->
+          <circle cx="32" cy="230" r="18" fill="#d9381e" stroke="#111111" stroke-width="2.5"/><text x="32" y="235" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="700">MK</text>
+          <rect x="64" y="196" width="480" height="68" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+          <text x="78" y="218" fill="#d9381e" font-family="Prompt,sans-serif" font-size="14" font-weight="700">พระภิกษุ–สามเณร · สำนักงานพระพุทธศาสนาแห่งชาติ (พศ. / ONAB)</text>
+          <text x="78" y="237" fill="#111111" font-family="Prompt,sans-serif" font-size="13">เสนอให้ตรวจหนังสือสุทธิร่วมกับหน่วยงานสงฆ์ที่เกี่ยวข้อง</text>
+          <text x="78" y="254" fill="#d9381e" font-family="Prompt,sans-serif" font-size="13" font-weight="600">สถานะ: ผู้รับผิดชอบและช่องทางตรวจยังต้องยืนยัน</text>
+
+          <!-- PW -->
+          <circle cx="32" cy="318" r="18" fill="#1d6b3a" stroke="#111111" stroke-width="2.5"/><text x="32" y="323" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="700">PW</text>
+          <rect x="64" y="284" width="480" height="68" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+          <text x="78" y="306" fill="#1d6b3a" font-family="Prompt,sans-serif" font-size="14" font-weight="700">ผู้พิการ · กรมส่งเสริมฯ คนพิการ (พก. / DEP, พม.)</text>
+          <text x="78" y="325" fill="#111111" font-family="Prompt,sans-serif" font-size="13">ยืนยันสถานะบัตรประจำตัวคนพิการ (เสนอให้รับข้อมูลเท่าที่จำเป็น)</text>
+          <text x="78" y="342" fill="#1d6b3a" font-family="Prompt,sans-serif" font-size="13" font-weight="600">สถานะ: ต้องยืนยันบริการ ขอบเขตข้อมูล และสิทธิเข้าถึง</text>
+
+          <!-- ST -->
+          <circle cx="32" cy="406" r="18" fill="#4b5563" stroke="#111111" stroke-width="2.5"/><text x="32" y="411" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="700">ST</text>
+          <rect x="64" y="372" width="480" height="68" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+          <text x="78" y="394" fill="#4b5563" font-family="Prompt,sans-serif" font-size="14" font-weight="700">นักเรียน–นักศึกษา · ศธ. / อว. และสถานศึกษา</text>
+          <text x="78" y="413" fill="#111111" font-family="Prompt,sans-serif" font-size="13">ยืนยันสถานภาพการศึกษา ตามรอบที่สถานศึกษาและผู้เดินรถกำหนด</text>
+          <text x="78" y="430" fill="#565656" font-family="Prompt,sans-serif" font-size="13" font-weight="600">สถานะ: ต้องตกลงวิธีตรวจและระยะเวลาทบทวนกับสถานศึกษา</text>
+
+          <!-- Right Central Vertical Interchange: OTP HUB + GDX -->
+          <rect x="614" y="76" width="112" height="314" rx="18" fill="#1b2440" stroke="#111111" stroke-width="3"/>
+          <circle cx="670" cy="101" r="7" fill="#ffffff" stroke="#005b8d" stroke-width="3"/>
+          <circle cx="670" cy="171" r="7" fill="#ffffff" stroke="#f99d1b" stroke-width="3"/>
+          <circle cx="670" cy="230" r="7" fill="#ffffff" stroke="#d9381e" stroke-width="3"/>
+          <circle cx="670" cy="289" r="7" fill="#ffffff" stroke="#1d6b3a" stroke-width="3"/>
+          <circle cx="670" cy="359" r="7" fill="#ffffff" stroke="#4b5563" stroke-width="3"/>
+          <text x="670" y="138" text-anchor="middle" fill="#f99d1b" font-family="Jost,sans-serif" font-size="14" font-weight="800">OTP HUB</text>
+          <text x="670" y="154" text-anchor="middle" fill="#ffffff" font-family="Jost,sans-serif" font-size="13" font-weight="600">+ DGA GDX</text>
+          <text x="670" y="258" text-anchor="middle" fill="#dde3f1" font-family="Prompt,sans-serif" font-size="13">ตัดสินสิทธิ์</text>
+          <text x="670" y="325" text-anchor="middle" fill="#f99d1b" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ส่งเฉพาะผล</text>
+          <text x="670" y="340" text-anchor="middle" fill="#ffffff" font-family="Prompt,sans-serif" font-size="13">ผ่าน / ไม่ผ่าน</text>
+        </svg>
+      </div>
+
+      <div style="display:grid; gap:14px;">
+        <div class="dg-callout">
+          <img src="/art/dg-manga.webp" width="440" height="403" alt="ผอ. สนข.">
+          <div>
+            <p class="dg-role">สรุปบทบาทที่ไม่ต้องพึ่งธนาคาร</p>
+            <p>ข้อเสนอให้ สนข. ประสานเจ้าของหลักฐานและส่งผลเท่าที่จำเป็นให้ผู้เดินรถหรือผู้จ่ายส่วนลด</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>ทางด่วนข้อมูลรัฐที่มีอยู่แล้ว</h3>
+          <p><b>DGA GDX (Government Data Exchange)</b> เป็นโครงสร้างแลกเปลี่ยนข้อมูลภาครัฐ การเข้าถึงแต่ละบริการต้องได้รับอนุญาตและยืนยันความพร้อม</p>
+        </div>
+
+        <div class="panel subtle">
+          <h3>เคสพิเศษที่ระบบต้องรองรับ</h3>
+          <p>• <b>กรณีข้อมูลบัตรจับคู่ไม่ได้</b> (ทหารผ่านศึก / หนังสือสุทธิกระดาษ): ส่งเข้าคิวเจ้าหน้าที่ สนข. ตรวจเมื่อสมัครและทบทวนตามเงื่อนไข<br>
+             • <b>ไม่เก็บข้อมูลอ่อนไหว:</b> เก็บเพียงรหัส HMAC-SHA256 และสถานะสิทธิ์</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>แหล่งอ้างอิง: DOPA Linkage Center · อผศ. (WVO) · สำนักงานพระพุทธศาสนาแห่งชาติ (พศ.) · พก. / DGA GDX Data Catalog</span>
+    <span class="meta">04 / 08 · 7 ธ.ค. 2569</span>
+  </footer>
+</section>
+
+<!-- ===================== SLIDE 5: GLOBAL BENCHMARK ===================== -->
+<section class="slide slide-comparison" aria-label="สไลด์ 5 เปรียบเทียบ ตัวอย่างระบบจากต่างประเทศ">
+  <header class="slide-head">
+    <div>
+      <p class="slide-kicker"><span class="bullet b-hub">GL</span><span>GLOBAL BENCHMARK ·</span><span class="th">ตัวอย่างระบบจากต่างประเทศ</span></p>
+      <h2 class="slide-title">บัตรเดิมใช้ได้ ถ้าระบบตั๋วรองรับ</h2>
+    </div>
+    <div class="slide-num">05 <span>/ 08</span></div>
+  </header>
+
+  <div class="slide-body" style="gap:16px;">
+    <div class="panel navy" style="display:grid; grid-template-columns: 220px minmax(0, 1fr); gap:20px; align-items:center; padding:14px 20px;">
+      <div style="border-right:1px solid #3c4c78; padding-right:16px;">
+        <div style="font-size:13px; color:#f99d1b; font-weight:700;">SYNTHESIS FOR THAILAND</div>
+        <div style="font-size:20px; font-weight:700; color:#ffffff; line-height:1.5;">ทางเลือกสำหรับไทย</div>
+      </div>
+      <p style="font-size:14px; line-height:1.55;">
+        <b>บทเรียนจากตัวอย่างที่ศึกษา:</b> ใช้โมเดล <b>Cal-ITP + NYC OMNY</b> (ผูกสิทธิ์ที่ตรวจแล้วเข้าบัตร EMV ที่คนไทยมีอยู่แล้ว ไม่ต้องรอพิมพ์บัตรใหม่) + เชื่อมข้อมูลรัฐผ่าน <b>ThaID / DOPA Linkage / GDX</b> โดยยืนยันกฎหมายและความพร้อมแต่ละหน่วยงาน + คง <b>ช่องทางเคาน์เตอร์เจ้าหน้าที่</b> แบบโตเกียว–โซล เพื่อรองรับผู้ไม่มีสมาร์ตโฟนและบัตรรุ่นเก่า
+      </p>
+    </div>
+    <div class="comparison-scroll" role="region" tabindex="0" aria-label="ตารางเปรียบเทียบระบบต่างประเทศ"><table class="sched">
+      <thead>
+        <tr>
+          <th style="width:18%;">เมือง / ระบบ</th>
+          <th style="width:23%;">ตรวจสิทธิ์ครั้งเดียวผ่านใคร</th>
+          <th style="width:24%;">บัตรที่ใช้แตะเดินทาง</th>
+          <th style="width:35%;">ข้อดี–ข้อจำกัด &amp; บทเรียนสำหรับไทย</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="is-best">
+          <td class="city">California<br>Cal-ITP Benefits<br><span class="tag-best">★ ตรงโจทย์ไทยที่สุด</span></td>
+          <td>ตรวจสิทธิ์ออนไลน์ตามโครงการของผู้เดินรถที่เข้าร่วม</td>
+          <td><b>ผูกกับบัตรธนาคาร EMV ที่มีอยู่แล้ว</b> (ไม่รองรับ Apple Pay, Google Wallet และ Samsung Wallet)</td>
+          <td><b>ต้นแบบที่ตรงไทยที่สุด:</b> ธนาคารไม่ต้องตรวจข้อมูลรัฐ ใช้ได้เฉพาะกับผู้เดินรถที่เข้าร่วมโครงการ</td>
+        </tr>
+        <tr class="is-best">
+          <td class="city">New York<br>MTA OMNY<br><span class="tag-best">★ ต้นแบบ EMV</span></td>
+          <td>พอร์ทัล MTA หรือศูนย์บริการ (ตรวจ 65+ / Medicare / พิการ ครั้งเดียว)</td>
+          <td><b>บัตรธนาคาร EMV / มือถือ</b> หรือบัตร OMNY ของผู้โดยสารเอง</td>
+          <td><b>Account-Based Transit (ABT):</b> สิทธิ์อยู่ที่บัญชีหลังบ้าน ไม่ได้ฝังตายตัวในบัตรกระดาษ เปลี่ยนบัตรได้</td>
+        </tr>
+        <tr>
+          <td class="city">Singapore<br>Concession card</td>
+          <td>สมัครบัตรโดยแสดงหลักฐานตามประเภทสิทธิ์</td>
+          <td>บัตร Concession เฉพาะบุคคล</td>
+          <td>บัตรสัมปทานเฉพาะบุคคลใช้ร่วมกับรถโดยสารและรถไฟที่ร่วมโครงการ</td>
+        </tr>
+        <tr>
+          <td class="city">Hong Kong<br>Octopus JoyYou</td>
+          <td><b>iAM Smart + HKID</b> (บังคับเปลี่ยนจากบัตรผู้สูงอายุไม่ระบุตัวตนเป็นบัตรระบุชื่อ)</td>
+          <td>บัตร JoyYou พิมพ์รูปถ่าย (โครงการ HK$2 หรือลด 80% ตั้งแต่ 3 เม.ย. 2569)</td>
+          <td>บัตรมีชื่อและรูปถ่าย ช่วยตรวจสอบผู้ใช้ แต่ยังต้องมีการตรวจตามกติกา</td>
+        </tr>
+        <tr>
+          <td class="city">London<br>TfL 60+ / Veterans</td>
+          <td>สมัครพร้อมหลักฐานตามประเภทบัตร</td>
+          <td>บัตร Oyster Photocard แยกต่างหาก (ไม่ผูกบัตรธนาคารทั่วไป)</td>
+          <td><b>ข้อควรระวัง:</b> การออกบัตรพลาสติกใหม่แยกต่างหากเพิ่มต้นทุนผลิต จัดส่ง และทำให้เปิดใช้ไม่ทันเส้นตาย</td>
+        </tr>
+        <tr>
+          <td class="city">Tokyo &amp; Seoul<br>Suica / T-money</td>
+          <td>ตรวจตามกติกาของผู้ให้บริการและประเภทสิทธิ์</td>
+          <td>Suica 通学定期券 / โซล 우대용 교통카드 (65+ หรือบนบัตร Shinhan)</td>
+          <td><b>จุดแข็งที่ไทยต้องเก็บไว้:</b> มีจุดบริการเคาน์เตอร์รองรับผู้สูงอายุที่ไม่ถนัดแอป และบัตรทหารผ่านศึกรุ่นเก่า</td>
+        </tr>
+      </tbody>
+    </table></div>
+
+
+  </div>
+
+  <footer class="slide-foot">
+    <span>แหล่งอ้างอิง: Cal-ITP Benefits (calitp.org) · MTA OMNY · SimplyGo · HK Transport Dept (JoyYou) · TfL Oyster · JR East / Seoul Metropolitan Government</span>
+    <span class="meta">05 / 08 · 7 ธ.ค. 2569</span>
+  </footer>
+</section>
+
+<!-- ===================== SLIDE 6: EASIEST vs BEST & PRICE POINT ===================== -->
+<section class="slide slide-price" aria-label="สไลด์ 6 วิธีที่ง่ายที่สุด ดีที่สุด และงบประมาณ">
+  <header class="slide-head">
+    <div>
+      <p class="slide-kicker"><span class="bullet b-vt">฿</span><span>COST &amp; ROADMAP ·</span><span class="th">ง่ายที่สุด · ดีที่สุด · ประมาณการตามเกณฑ์ สบน.</span></p>
+      <h2 class="slide-title">เริ่มด้วยการตรวจเป็นรอบ</h2>
+    </div>
+    <div class="slide-num">06 <span>/ 08</span></div>
+  </header>
+
+  <div class="slide-body" style="gap:16px;">
+    <div class="cols-2">
+      <div class="panel" style="border-top:6px solid #f99d1b;">
+        <h3><span class="bullet b-vt">1</span>วิธีที่ง่ายและเร็วที่สุด · Lot A (Batch + HMAC)</h3>
+        <p><strong class="price-display">110k–173k <small>บาท</small></strong><br><b>ม.รัฐ · สมมติฐาน 2–3 สัปดาห์</b><br>
+           รับลงทะเบียนไว้ก่อน แล้วตรวจสิทธิ์เป็นรอบก่อนคืนเงินรอบแรก ใช้ได้หากตกลงการคืนเงินและช่องทางรับผลแล้ว รายที่ตรวจไม่เสร็จให้พักคืนเงินไว้ (ไม่จ่ายแล้วตามเรียกคืน)</p>
+      </div>
+      <div class="panel" style="border-top:6px solid #005b8d;">
+        <h3><span class="bullet b-60">2</span>วิธีที่ดีที่สุดระยะยาว · Option 3 (Hybrid Verify-Once Hub)</h3>
+        <p><strong class="price-display">269k–453k <small>บาท</small></strong><br><b>ม.รัฐ · สมมติฐาน 5–6 สัปดาห์</b><br>
+           ตรวจผู้สูงอายุ 60+ กับ DOPA แบบทันที + ตรวจทหารผ่านศึกจากดัชนี HMAC ที่ สนข. ถือกุญแจเอง และโดยการเชื่อม พศ. และ พก. ต้องยืนยันแหล่งข้อมูลและสิทธิใช้งาน</p>
+      </div>
+    </div>
+
+    <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์" style="padding:14px 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+        <b style="font-size:14px; color:#111111;">ค่าระบบตรวจสิทธิ์ · ยังไม่รวมบัตร ค่าเชื่อมผู้เดินรถ และเงินอุดหนุน</b>
+        <span style="font-size:13px; color:#7a4a00; font-weight:700;">เส้นตั้งสีส้ม = เพดาน 500,000 บาท</span>
+      </div>
+
+      <div class="cost-bars">
+        <!-- Scale: 1,745,000 = 100%; 500,000 = 28.65% -->
+        <div class="cost-row">
+          <div class="cost-lbl">Lot A · ม.รัฐ <small>ง่ายสุด · 30–40 คน-วัน</small></div>
+          <div class="cost-track">
+            <div class="cost-ceil" aria-hidden="true"></div>
+            <div class="cost-fill" style="left:6.29%; width:3.65%; background:#1d6b3a;"></div>
+          </div>
+          <div class="cost-val">110k – 173k <small class="ok-txt">เหลือ 326,528 บาท</small></div>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-lbl">Lot A · เรตตลาด <small>ง่ายสุด · เอกชนเชิงพาณิชย์</small></div>
+          <div class="cost-track">
+            <div class="cost-ceil" aria-hidden="true"></div>
+            <div class="cost-fill" style="left:13.24%; width:13.18%; background:#111111;"></div>
+          </div>
+          <div class="cost-val">231k – 461k <small class="ok-txt">เหลือ 39,000 บาท</small></div>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-lbl">Option 3 Hybrid · ม.รัฐ ★ <small>ดีที่สุด · 76–106 คน-วัน</small></div>
+          <div class="cost-track">
+            <div class="cost-ceil" aria-hidden="true"></div>
+            <div class="cost-fill" style="left:15.43%; width:10.51%; background:#005b8d;"></div>
+          </div>
+          <div class="cost-val">269k – 453k <small class="ok-txt">เหลือ 47,349 บาท</small></div>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-lbl">Option 3 Hybrid · บ.ที่ปรึกษา <small>เกณฑ์ สบน. บ.เอกชน</small></div>
+          <div class="cost-track">
+            <div class="cost-ceil" aria-hidden="true"></div>
+            <div class="cost-fill" style="left:24.18%; width:17.58%; background:#ffffff; border:2px solid #005b8d;"></div>
+          </div>
+          <div class="cost-val">422k – 729k <small class="over-txt">เกิน 228,770 บาท</small></div>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-lbl">Option 1 Real-Time 2 ฝั่ง <small>เรตตลาด · ไม่แนะนำเริ่มก่อน</small></div>
+          <div class="cost-track">
+            <div class="cost-ceil" aria-hidden="true"></div>
+            <div class="cost-fill" style="left:46.42%; width:53.58%; background:#ffffff; border:2px solid #d9381e;"></div>
+          </div>
+          <div class="cost-val">810k – 1.75M <small class="over-txt">เกิน 1,245,000 บาท</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>ที่มา: tools/cost_model.py ตัวคูณตาม กค 0910/ว 44 ซึ่ง กค 0902/ว 73 ยืนยันซ้ำ (ปีงบ 2569 เป็นต้นไป) · ประมาณการ ไม่ใช่ใบเสนอราคา · ไม่รวมค่าเชื่อมผู้เดินรถ บัตร เงินอุดหนุน พอร์ทัล โฮสต์ และ Pentest</span>
+    <span class="meta">06 / 08 · 7 ธ.ค. 2569</span>
+  </footer>
+</section>
+
+<!-- ===================== SLIDE 7: CORPORATIONS & ECOSYSTEM ===================== -->
+<section class="slide slide-partners" aria-label="สไลด์ 7 องค์กรและบริษัทที่ต้องร่วมมือ">
+  <header class="slide-head">
+    <div>
+      <p class="slide-kicker"><span class="bullet b-pw">CO</span><span>ECOSYSTEM &amp; CORPORATIONS ·</span><span class="th">ต้องจับมือใครบ้างเพื่อให้บัตรเดียวใช้ได้ทุกสาย</span></p>
+      <h2 class="slide-title">บัตรร่วมต้องมีผู้รับบัตรและผู้จ่ายส่วนลด</h2>
+    </div>
+    <div class="slide-num">07 <span>/ 08</span></div>
+  </header>
+
+  <div class="slide-body" style="gap:16px;">
+    <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์" style="padding:10px 14px;">
+      <svg style="--minw:1160px" viewBox="0 0 1160 218" role="img" aria-label="แผนผัง 4 กลุ่มองค์กรเชื่อมรอบศูนย์กลาง สนข.">
+        <!-- 4 Vignelli octilinear corridors to Central OTP Hub -->
+        <path d="M 270 54 L 420 54 L 462 96 L 510 96" fill="none" stroke="#005b8d" stroke-width="8"/>
+        <path d="M 270 164 L 420 164 L 462 122 L 510 122" fill="none" stroke="#f99d1b" stroke-width="8"/>
+        <path d="M 890 54 L 740 54 L 698 96 L 650 96" fill="none" stroke="#d9381e" stroke-width="8"/>
+        <path d="M 890 164 L 740 164 L 698 122 L 650 122" fill="none" stroke="#1d6b3a" stroke-width="8"/>
+
+        <!-- Left Top: Rail Operators -->
+        <rect x="14" y="16" width="296" height="78" fill="#ffffff" stroke="#005b8d" stroke-width="2.5"/>
+        <text x="28" y="40" fill="#005b8d" font-family="Prompt,sans-serif" font-size="14" font-weight="700">1. ผู้เดินรถไฟฟ้า 8+ สาย</text>
+        <text x="28" y="61" fill="#111111" font-family="Prompt,sans-serif" font-size="13">รฟม. (MRTA) · BEM · BTS / BTSC</text>
+        <text x="28" y="79" fill="#565656" font-family="Prompt,sans-serif" font-size="13">SRTET (สายสีแดง) · Asia Era One</text>
+
+        <!-- Left Bottom: Payment & Card Networks -->
+        <rect x="14" y="124" width="296" height="78" fill="#ffffff" stroke="#f99d1b" stroke-width="2.5"/>
+        <text x="28" y="148" fill="#7a4a00" font-family="Prompt,sans-serif" font-size="14" font-weight="700">2. เครือข่ายบัตรและชำระเงิน</text>
+        <text x="28" y="169" fill="#111111" font-family="Prompt,sans-serif" font-size="13">กรุงไทย (ระบบบัตร cEMV กับ รฟม.)</text>
+        <text x="28" y="187" fill="#565656" font-family="Prompt,sans-serif" font-size="13">Visa · Mastercard · EMVCo · ITMX</text>
+
+        <!-- Center Hub: OTP -->
+        <rect x="506" y="42" width="148" height="134" rx="20" fill="#1b2440" stroke="#111111" stroke-width="3"/>
+        <text x="580" y="88" text-anchor="middle" fill="#f99d1b" font-family="Jost,sans-serif" font-size="16" font-weight="800">OTP HUB</text>
+        <text x="580" y="112" text-anchor="middle" fill="#ffffff" font-family="Prompt,sans-serif" font-size="13" font-weight="600">ศูนย์บริหารสิทธิ์</text>
+        <text x="580" y="132" text-anchor="middle" fill="#dde3f1" font-family="Prompt,sans-serif" font-size="13">และตั๋วร่วมกลาง</text>
+        <text x="580" y="154" text-anchor="middle" fill="#f99d1b" font-family="Jost,sans-serif" font-size="13" font-weight="700">CARD ↔ ELIGIBILITY</text>
+
+        <!-- Right Top: Registry Custodians -->
+        <rect x="850" y="16" width="296" height="78" fill="#ffffff" stroke="#d9381e" stroke-width="2.5"/>
+        <text x="864" y="40" fill="#d9381e" font-family="Prompt,sans-serif" font-size="14" font-weight="700">3. หน่วยงานเจ้าของทะเบียน</text>
+        <text x="864" y="61" fill="#111111" font-family="Prompt,sans-serif" font-size="13">DOPA (60+) · อผศ. (ทหารผ่านศึก)</text>
+        <text x="864" y="79" fill="#565656" font-family="Prompt,sans-serif" font-size="13">พศ. (พระสงฆ์) · พก. (พิการ) · DGA GDX</text>
+
+        <!-- Right Bottom: Build & Audit Partner -->
+        <rect x="850" y="124" width="296" height="78" fill="#ffffff" stroke="#1d6b3a" stroke-width="2.5"/>
+        <text x="864" y="148" fill="#1d6b3a" font-family="Prompt,sans-serif" font-size="14" font-weight="700">4. ผู้พัฒนาและผู้ตรวจรับอิสระ</text>
+        <text x="864" y="169" fill="#111111" font-family="Prompt,sans-serif" font-size="13">ศูนย์บริการวิชาการมหาวิทยาลัยรัฐ</text>
+        <text x="864" y="187" fill="#565656" font-family="Prompt,sans-serif" font-size="13">ผู้ตรวจ Security / PDPA (ไม่ถือข้อมูลจริง)</text>
+      </svg>
+    </div>
+
+    <div class="cols-4">
+      <div class="panel subtle" style="border-top-color:#005b8d;">
+        <h3>ผู้เดินรถต้องทำอะไร</h3>
+        <p>เปิดรับบัตร <b>EMV Contactless</b> ให้ครบทุกสาย (รวมสายสีเขียว/ทอง/ARL) และส่งข้อมูลเที่ยวเดินทางเข้าศูนย์จัดการรายได้กลาง</p>
+      </div>
+      <div class="panel subtle" style="border-top-color:#f99d1b;">
+        <h3>เครือข่ายบัตรต้องทำอะไร</h3>
+        <p>หารือ Visa / Mastercard / ITMX และผู้เดินรถเรื่องการจับคู่บัตรกับสิทธิ์ รวมถึงความเป็นไปได้ของ PAR</p>
+      </div>
+      <div class="panel subtle" style="border-top-color:#d9381e;">
+        <h3>หน่วยงานรัฐต้องทำอะไร</h3>
+        <p>ลงนาม <b>MOU แบ่งปันข้อมูลเท่าที่จำเป็น</b> ผ่าน DGA GDX / Linkage โดย สนข. ถือกุญแจ HMAC เองเพื่อกันข้อมูลรั่วไหล</p>
+      </div>
+      <div class="panel subtle" style="border-top-color:#1d6b3a;">
+        <h3>ทีมพัฒนาต้องมีอะไร</h3>
+        <p>ทีมเล็ก 5–6 ตำแหน่งที่เคยเชื่อมระบบรัฐ จ้างผ่าน <b>ศูนย์บริการวิชาการ ม.รัฐ</b> โดยขอราคาและตรวจงบรวมของแต่ละขอบเขตก่อนเลือกวิธีจัดซื้อ</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>ที่มา: รายงานฉบับสมบูรณ์ สนข. ตารางที่ 1.2-1 หน้า 1-6 และหน้า 4-1 · ประกาศมาตรการ 17–45 · EMVCo PAR Specification · เอกสาร 04–06</span>
+    <span class="meta">07 / 08 · 7 ธ.ค. 2569</span>
+  </footer>
+</section>
+
+<!-- ===================== SLIDE 8: 4-MOVE ACTION PLAN ===================== -->
+<section class="slide slide-decision" aria-label="สไลด์ 8 แผนดำเนินการ 4 ก้าว">
+  <header class="slide-head">
+    <div>
+      <p class="slide-kicker"><span class="bullet b-hub">GO</span><span>EXECUTIVE ACTION PLAN ·</span><span class="th">4 ก้าวแรกที่เริ่มได้ทันที</span></p>
+      <h2 class="slide-title">คำตัดสินวันนี้: เลือกขอบเขตนำร่อง</h2>
+    </div>
+    <div class="slide-num">08 <span>/ 08</span></div>
+  </header>
+
+  <div class="slide-body" style="gap:18px;">
+    <!-- Vignelli Express 4-Stop Horizontal Track -->
+    <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์" style="padding:10px 24px;">
+      <svg style="--minw:1120px" viewBox="0 0 1120 76" role="img" aria-label="เส้นทางด่วน 4 ขั้นตอน สัปดาห์ที่ 1 ถึงเดือนที่ 3">
+        <line x1="120" y1="24" x2="1000" y2="24" stroke="#1b2440" stroke-width="10"/>
+        <line x1="120" y1="24" x2="413" y2="24" stroke="#005b8d" stroke-width="6"/>
+        <line x1="413" y1="24" x2="706" y2="24" stroke="#f99d1b" stroke-width="6"/>
+        <line x1="706" y1="24" x2="1000" y2="24" stroke="#1d6b3a" stroke-width="6"/>
+
+        <circle cx="120" cy="24" r="16" fill="#005b8d" stroke="#111111" stroke-width="3"/><text x="120" y="29" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="800">1</text>
+        <text x="120" y="56" text-anchor="middle" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ตกลงวิธีรับผลและจ่ายส่วนลด</text>
+        <text x="120" y="72" text-anchor="middle" fill="#565656" font-family="Prompt,sans-serif" font-size="13">สัปดาห์ที่ 1</text>
+
+        <circle cx="413" cy="24" r="16" fill="#d9381e" stroke="#111111" stroke-width="3"/><text x="413" y="29" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="800">2</text>
+        <text x="413" y="56" text-anchor="middle" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ขอเชื่อมข้อมูลรัฐ 4 แหล่ง</text>
+        <text x="413" y="72" text-anchor="middle" fill="#565656" font-family="Prompt,sans-serif" font-size="13">สัปดาห์ที่ 1–2</text>
+
+        <circle cx="706" cy="24" r="16" fill="#f99d1b" stroke="#111111" stroke-width="3"/><text x="706" y="29" text-anchor="middle" fill="#111" font-family="Jost,sans-serif" font-size="13" font-weight="800">3</text>
+        <text x="706" y="56" text-anchor="middle" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ตีราคา Lot A</text>
+        <text x="706" y="72" text-anchor="middle" fill="#565656" font-family="Prompt,sans-serif" font-size="13">สัปดาห์ที่ 2–4</text>
+
+        <circle cx="1000" cy="24" r="16" fill="#1d6b3a" stroke="#111111" stroke-width="3"/><text x="1000" y="29" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="800">4</text>
+        <text x="1000" y="56" text-anchor="middle" fill="#111111" font-family="Prompt,sans-serif" font-size="13" font-weight="700">ขยายสู่ Verify-Once Hub</text>
+        <text x="1000" y="72" text-anchor="middle" fill="#565656" font-family="Prompt,sans-serif" font-size="13">เดือนที่ 2–3</text>
+      </svg>
+    </div>
+
+    <div class="stops-grid">
+      <article class="stop-card s1">
+        <span class="stop-time">STOP 1 · สัปดาห์ที่ 1</span>
+        <h3>ยืนยันจุดส่งต่อกับกรุงไทย</h3>
+        <p>ตกลงเป็นลายลักษณ์อักษรว่าระยะแรกจ่ายส่วนลดเป็นเงินคืนหรือไม่ ผ่านช่องทางใด และกำหนดรูปแบบไฟล์/API ส่งผลสิทธิ์ <b>ผ่าน / ไม่ผ่าน / รอตรวจ</b> และยืนยันวิธีจับคู่บัตร</p>
+        <div class="stop-owner">เจ้าภาพ: สนข. + ธนาคารกรุงไทย</div>
+      </article>
+
+      <article class="stop-card s2">
+        <span class="stop-time">STOP 2 · สัปดาห์ที่ 1–2</span>
+        <h3>ยื่นขอเชื่อม DOPA · อผศ. · GDX</h3>
+        <p>ส่งหนังสือขอเชื่อม DOPA Linkage (ม.15) ขอไฟล์รายชื่อเข้ารหัสจาก อผศ. สอบถาม พก. เรื่องช่องทางตรวจ และหารือ พศ. กับคณะสงฆ์เรื่องพระสงฆ์</p>
+        <div class="stop-owner">เจ้าภาพ: สนข. + DOPA / อผศ. / พศ. / DGA</div>
+      </article>
+
+      <article class="stop-card s3">
+        <span class="stop-time">STOP 3 · สัปดาห์ที่ 2–4</span>
+        <h3>สร้าง Lot A ผ่าน ม.รัฐ</h3>
+        <p>จ้างศูนย์บริการวิชาการ ม.รัฐ สร้างระบบตรวจเป็นรอบ + คิวเจ้าหน้าที่สำหรับบัตรรุ่นเก่า (งบ <b>110k–173k บาท</b> อัตราประมาณการ ต้องตรวจวิธีจัดซื้อ)</p>
+        <div class="stop-owner">เจ้าภาพ: สนข. + มหาวิทยาลัยรัฐ</div>
+      </article>
+
+      <article class="stop-card s4">
+        <span class="stop-time">STOP 4 · เดือนที่ 2–3</span>
+        <h3>อัปเกรดเป็น Verify-Once Hub</h3>
+        <p>ขยายสู่ <b>Option 3 Hybrid</b> (269k–453k ม.รัฐ) เริ่มนำร่องเมื่อได้รับสิทธิเชื่อมและผู้เดินรถตกลง โดยประเมินค่าเชื่อมเพิ่มเติม</p>
+        <div class="stop-owner">เจ้าภาพ: สนข. + รฟม. / BTS / BEM / ITMX</div>
+      </article>
+    </div>
+
+    <div class="dg-callout" style="grid-template-columns: 104px minmax(0, 1fr); padding:12px 20px;">
+      <img src="/art/dg-manga.webp" width="440" height="403" alt="ผอ. สนข.">
+      <div>
+        <p class="dg-role">บทสรุปในประโยคเดียว · ส่งต่อให้ทีมทำงานได้ทันที</p>
+        <p style="font-size:16px; font-weight:600; line-height:1.5;">ข้อเสนอ: เริ่มนำร่องกับเจ้าของข้อมูลและผู้เดินรถที่ตกลงร่วมกัน ยืนยันสิทธิ์ก่อนเดินทาง แล้วทบทวนสิทธิตามอายุหรือการเปลี่ยนสถานะ</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="slide-foot">
+    <span>ข้อเสนอโดย ดร.นน · ดูรายงานฉบับเต็มและระบบทดลอง 16 กรณีได้ที่ otp.nonarkara.org</span>
+    <span class="meta">08 / 08 · 7 ธ.ค. 2569</span>
+  </footer>
+</section>
+
+</main>
+
+<script src="/deck.js"></script>
+</body>
+</html>

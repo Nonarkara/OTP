@@ -25,7 +25,7 @@ git -C "$root" archive "$revision" | tar -xf - -C "$temporary"
 (
   cd "$temporary"
   find app/public app/data -type f -print | LC_ALL=C sort
-  printf '%s\n' 0[0-7]-*.md README.md report.pdf app/server.js app/engine.js app/synthetic.js
+  printf '%s\n' 0[0-7]-*.md README.md report.pdf otp-dg-deck.pdf app/server.js app/engine.js app/synthetic.js
 ) | (cd "$temporary"; while IFS= read -r file; do shasum -a 256 "$file"; done) > "$temporary/SHA256SUMS"
 printf '%s\n' "$revision" > "$temporary/REVISION"
 mv -- "$temporary" "$destination"

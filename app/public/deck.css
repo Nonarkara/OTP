@@ -1,0 +1,575 @@
+/* OTP 17–45 Executive Slide Deck — 1972 Massimo Vignelli NYC Subway Map aesthetic.
+   Fixed 16:9 slide geometry (1280 x 720 px) for screen presentation and 16:9 PDF export.
+   Type scale: 13 / 14 / 16 / 20 / 28 / 44 px. Zero shadows, zero gradients, radius 0 on cards. */
+
+:root {
+  --paper: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #565656;
+  --rule: #d6d1c6;
+  --navy: #1b2440;
+  --line-60: #005b8d;   /* Senior 60+ — Cobalt Blue */
+  --line-vt: #f99d1b;   /* Veteran — Signal Orange (ink text #111) */
+  --line-mk: #d9381e;   /* Monk — Vermilion */
+  --line-pw: #1d6b3a;   /* Disability — Emerald */
+  --line-st: #4b5563;   /* Student — Slate */
+  --amber-ink: #7a4a00;
+  --th: "Prompt", "Thonburi", sans-serif;
+  --lat: "Jost", "Prompt", sans-serif;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 44px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #1a1c20;
+  color: var(--ink);
+  font: 400 14px/1.55 var(--th);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+:focus-visible { outline: 2px solid var(--line-vt); outline-offset: 2px; }
+
+/* ---------- Screen Presentation Chrome (hidden in PDF/print) ---------- */
+.deck-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  height: 48px;
+  padding: 0 var(--s5);
+  background: #111111;
+  color: #ffffff;
+  border-bottom: 1px solid #33363d;
+  font-size: 14px;
+}
+.deck-bar-title { display: flex; align-items: center; gap: var(--s3); font-weight: 600; white-space: nowrap; }
+.deck-bar-controls { display: flex; align-items: center; gap: var(--s2); }
+.deck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 var(--s3);
+  border: 1px solid #555962;
+  background: transparent;
+  color: #ffffff;
+  font: 500 14px/1.5 var(--th);
+  text-decoration: none;
+  cursor: pointer;
+}
+.deck-btn:hover { background: #262930; }
+.deck-btn.primary { background: var(--line-vt); color: var(--ink); border-color: var(--line-vt); font-weight: 700; }
+.deck-counter { font: 600 14px/1.5 var(--lat); font-variant-numeric: tabular-nums; color: #d6d1c6; min-width: 58px; text-align: center; }
+
+.deck-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s6);
+  padding: var(--s5) var(--s4) var(--s7);
+}
+body.single-mode .deck-stage {
+  min-height: calc(100vh - var(--bar, 48px));
+  justify-content: center;
+  padding: var(--s4);
+}
+body.single-mode .slide { display: none; }
+body.single-mode .slide.is-active { display: grid; }
+
+/* ---------- Fixed 16:9 Slide Canvas (1280 x 720 px) ---------- */
+.slide {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto 1fr 44px;
+  overflow: hidden;
+  border: 1px solid #2d3038;
+  flex: none;
+}
+
+/* Vignelli Top Sign Header */
+.slide-head {
+  padding: 20px var(--s7) 14px;
+  border-top: 8px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s4);
+  align-items: end;
+  background: var(--paper);
+}
+.slide-kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 0 6px;
+  font: 600 13px/1.5 var(--lat);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.slide-kicker .th { font-family: var(--th); letter-spacing: 0; font-weight: 600; color: var(--ink); }
+.slide-title {
+  margin: 0;
+  font: 700 28px/1.35 var(--th);
+  color: var(--ink);
+}
+.slide-num {
+  font: 700 20px/1 var(--lat);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.slide-num span { color: var(--muted); font-weight: 500; font-size: 14px; }
+
+/* Main Stage & Bottom Provenance Bar (bottom 44px clear of load-bearing claims) */
+.slide-body {
+  padding: 20px var(--s7) 16px;
+  min-height: 0;
+  display: grid;
+  gap: var(--s5);
+  align-content: start;
+}
+.slide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: 0 var(--s7);
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  background: var(--paper);
+}
+.slide-foot .meta { font-family: var(--lat); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Vignelli Circular Route Bullets (the one intentional circle in the system) */
+.bullet {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font: 700 13px/1 var(--lat);
+  color: #ffffff;
+  flex: none;
+}
+.bullet.lg { width: 32px; height: 32px; font-size: 14px; }
+.b-60 { background: var(--line-60); }
+.b-vt { background: var(--line-vt); color: var(--ink); }
+.b-mk { background: var(--line-mk); }
+.b-pw { background: var(--line-pw); }
+.b-st { background: var(--line-st); }
+.b-hub { background: var(--navy); }
+.b-ink { background: var(--ink); }
+
+/* Layout helpers */
+.cols-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.cols-7-5 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5); align-items: start; }
+.cols-8-4 { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s5); align-items: start; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
+.cols-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); align-items: start; }
+
+/* Panels & Callouts (square corners, crisp ink rules, zero shadows) */
+.panel {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  padding: var(--s4);
+}
+.panel.navy {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+.panel.subtle {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  padding: 14px var(--s4);
+}
+.panel h3 {
+  margin: 0 0 6px;
+  font: 700 16px/1.45 var(--th);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.panel.navy h3 { color: var(--line-vt); }
+.panel p { margin: 0; font-size: 14px; line-height: 1.55; }
+.panel.navy p { color: #e8ecf4; }
+
+/* DG Manga Dispatch Callout */
+.dg-callout {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: center;
+  background: var(--navy);
+  color: #ffffff;
+  border: 2px solid var(--navy);
+  padding: 10px var(--s4);
+}
+.dg-callout img { width: 92px; height: auto; display: block; }
+.dg-callout .dg-role { font-size: 13px; font-weight: 700; color: var(--line-vt); margin: 0 0 4px; }
+.dg-callout p { margin: 0; font-size: 14px; line-height: 1.5; color: #ffffff; }
+
+/* Slide 1 Cover */
+.slide-cover {
+  grid-template-rows: 1fr 44px;
+  border-top: 10px solid var(--ink);
+}
+.cover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7.2fr) minmax(0, 4.8fr);
+  height: 100%;
+  padding: 36px var(--s7) 24px;
+  gap: var(--s6);
+  align-items: stretch;
+}
+.cover-left { display: flex; flex-direction: column; justify-content: space-between; }
+.cover-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 6px var(--s3);
+  background: var(--ink);
+  color: #ffffff;
+  font: 600 14px/1.5 var(--th);
+  width: fit-content;
+}
+.cover-h1 {
+  margin: 14px 0 10px;
+  font: 800 44px/1.3 var(--th);
+  color: var(--ink);
+}
+.cover-sub {
+  margin: 0;
+  font: 500 20px/1.5 var(--th);
+  color: var(--navy);
+  max-width: 34ch;
+}
+.cover-stops {
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.cover-stops li {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cover-stops b { font-weight: 700; color: var(--ink); }
+.cover-right {
+  position: relative;
+  background: var(--navy);
+  border: 3px solid var(--ink);
+  padding: var(--s5);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.cover-dg {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: center;
+}
+.cover-dg img { width: 152px; height: auto; display: block; }
+.cover-dg-quote {
+  background: #ffffff;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.cover-dg-quote span { display: block; font-size: 13px; color: var(--line-60); margin-bottom: 4px; font-weight: 700; }
+.cover-svg { width: 100%; height: auto; display: block; margin-top: var(--s3); }
+
+/* SVG diagram containers */
+.map-box {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  padding: 12px 14px;
+}
+.map-box svg { display: block; width: 100%; height: auto; }
+.svg-caption { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* Tables (Vignelli transit schedule style) */
+table.sched {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+}
+table.sched th, table.sched td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+table.sched thead th {
+  background: var(--ink);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.5;
+}
+table.sched tr.is-best td { background: #edf4f7; }
+table.sched .city { font-weight: 700; color: var(--navy); white-space: nowrap; }
+table.sched .tag-best {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--line-vt);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Price bar chart (Slide 6) */
+.cost-bars { display: grid; gap: 6px; }
+.cost-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 152px;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cost-row:last-child { border-bottom: 0; }
+.cost-lbl { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.cost-lbl small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.cost-track { position: relative; height: 22px; background: #ebe7de; border: 1px solid var(--rule); }
+.cost-ceil {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 28.65%; /* 500,000 / 1,745,000 */
+  width: 3px;
+  background: var(--line-vt);
+  border-left: 1px solid var(--ink);
+  z-index: 2;
+}
+.cost-fill { position: absolute; top: 3px; bottom: 3px; }
+.cost-val { font: 700 14px/1.5 var(--lat); font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+.cost-val small { display: block; font-family: var(--th); font-size: 13px; font-weight: 600; }
+.ok-txt { color: var(--line-pw); }
+.over-txt { color: var(--line-mk); }
+
+/* Action Stops (Slide 8) */
+.stops-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s4);
+}
+.stop-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-top: 6px solid var(--navy);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stop-card.s1 { border-top-color: var(--line-60); }
+.stop-card.s2 { border-top-color: var(--line-mk); }
+.stop-card.s3 { border-top-color: var(--line-vt); }
+.stop-card.s4 { border-top-color: var(--line-pw); }
+.stop-time { font: 700 13px/1.5 var(--lat); color: var(--muted); }
+.stop-card h3 { margin: 0; font: 700 16px/1.4 var(--th); color: var(--ink); }
+.stop-card p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.stop-owner { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 13px; font-weight: 600; color: var(--navy); }
+
+.num { font-family: var(--lat); font-variant-numeric: tabular-nums; }
+.keep { white-space: nowrap; }
+
+/* ---------- Exact 16:9 Print / PDF Export ---------- */
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+@media print {
+  html, body { background: var(--paper); width: 1280px; height: auto; margin: 0; padding: 0; }
+  .deck-bar { display: none !important; }
+  .deck-stage,
+  body.single-mode .deck-stage {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+  body.single-mode .slide { display: grid !important; }
+  .slide {
+    width: 1280px;
+    height: 718px;
+    max-height: 718px;
+    overflow: hidden;
+    border: 0;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+}
+
+/* Keep the architecture diagram and its explanatory notes above the footer. */
+.architecture-body .map-box svg { width: auto; height: 275px; max-width: 100%; margin: 0 auto; }
+
+/* One modular grid, with different entry points for the different decisions. */
+.slide-head { border-top-width: 4px; }
+.slide-kicker > span:not(.bullet) { display: none; }
+.slide-kicker { margin-bottom: 4px; }
+.slide-title { font-size: 38px; line-height: 1.3; }
+.slide-num { align-self: start; }
+.cover-h1 { font-size: 60px; line-height: 1.3; }
+.cover-left { justify-content: start; }
+.cover-index { font-size: 16px; margin: 28px 0 0; }
+.cover-stops { margin-top: 6px; }
+.cover-dg-quote p { margin: 0; }
+.dg-guide-btn { margin-top: 8px; min-height: 44px; border: 0; background: var(--line-vt); color: var(--ink); font: inherit; cursor: pointer; }
+.dg-guide-btn:focus-visible { outline-color: #005b8d; }
+.cover-svg .guide-current { stroke: var(--line-vt); stroke-width: 5; }
+.slide-problem .slide-head, .slide-decision .slide-head { background: var(--navy); color: white; }
+.slide-problem .slide-title, .slide-decision .slide-title,
+.slide-problem .slide-num, .slide-decision .slide-num,
+.slide-problem .slide-num span, .slide-decision .slide-num span { color: white; }
+.slide-problem .cols-3 .panel, .slide-partners .cols-4 .panel,
+.slide-journey .cols-3 .panel { border: 0; border-top: 1px solid var(--rule); background: transparent; padding: 10px 0 0; }
+.slide-journey .architecture-body { gap: 12px; }
+.slide-journey .architecture-body .map-box svg { height: 360px; } /* draws the 1160 viewBox at 1:1, so 13-unit labels are 13 px */
+.slide-authority .slide-body { gap: 12px; }
+.slide-authority .slide-body .panel { background: transparent; border-width: 1px 0 0; padding: 10px 0 0; }
+.slide-comparison .slide-body { gap: 12px; }
+.slide-comparison .sched td { font-size: 15px; }
+.slide-price .slide-body > .cols-2 > .panel { padding: 10px 16px; border-width: 1px; }
+.slide-price .slide-body > .cols-2 > .panel:first-child { background: var(--navy); color: white; border-color: var(--navy); }
+.slide-price .slide-body > .cols-2 > .panel:first-child :is(h3,p) { color: white; }
+.price-display { font: 700 42px/1.05 var(--lat); color: #005b8d; }
+.slide-price .panel:first-child .price-display { color: var(--line-vt); }
+.price-display small { font: 600 16px/1.5 var(--th); }
+.slide-decision .stops-grid { gap: 18px; }
+.slide-decision .stop-card { border-width: 4px 0 0; background: transparent; padding-inline: 0; }
+.slide-decision .dg-callout { grid-template-columns: 80px 1fr !important; }
+.slide-decision .dg-callout img { width: 72px; }
+
+@media screen {
+  .deck-bar { height: auto; min-height: 48px; flex-wrap: wrap; padding-block: 4px; gap: 4px 12px; }
+  .deck-bar-controls { flex-wrap: wrap; }
+  .deck-btn { min-height: 44px; }
+}
+@media screen and (max-width: 1312px) {
+  .slide { width: 100%; min-height: min(720px, 55vw); height: auto; grid-template-rows: auto 1fr auto; overflow: visible; }
+  .slide-cover { grid-template-rows: 1fr auto; }
+  .slide-foot { padding-block: 10px; }
+  .cover-h1 { font-size: clamp(34px, 5vw, 60px); }
+}
+@media screen and (max-width: 760px) {
+  .deck-bar { position: static; padding-inline: 12px; }
+  .deck-stage, body.single-mode .deck-stage { padding: 8px; justify-content: start; min-height: 0; }
+  .slide { min-width: 0; }
+  .slide-head, .slide-body, .slide-foot, .cover-grid { padding-inline: 14px; }
+  .slide-title { font-size: 27px; }
+  .cover-grid, .slide-body :is(.cols-2,.cols-3,.cols-4,.cols-7-5,.cols-8-4,.stops-grid) { grid-template-columns: minmax(0,1fr); }
+  .cover-grid { padding-block: 20px; gap: 16px; }
+  .cover-right { padding: 12px; }
+  .cover-tag { flex-wrap: wrap; }
+  .cover-dg { grid-template-columns: 84px minmax(0,1fr); }
+  .cover-dg img { width: 84px; }
+  .slide-foot { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .slide-body { grid-template-columns: minmax(0, 1fr); }
+  .map-box:has(svg), .comparison-scroll { min-width: 0; overflow-x: auto; }
+  .map-box svg, .slide-journey .architecture-body .map-box svg { min-width: 780px; width: 780px; height: auto; }
+  .sched { min-width: 680px; }
+  .slide-comparison .panel.navy { grid-template-columns: minmax(0,1fr) !important; }
+  .cost-row { grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; }
+  .cost-track { grid-column: 1 / -1; grid-row: 2; }
+  .slide-decision .dg-callout { grid-template-columns: 60px minmax(0,1fr) !important; }
+  .slide-decision .dg-callout img { width: 60px; }
+}
+@media print { .dg-guide-btn { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cover-dg img.is-speaking { animation: dg-cue 240ms ease-out; }
+  @keyframes dg-cue { from { transform: translateY(5px); } to { transform: translateY(0); } }
+}
+
+.cover-right { justify-content: center; gap: 28px; }
+.slide-comparison .panel.navy { border: 0; }
+.slide-decision .slide-body { align-content: center; }
+.slide-decision .dg-callout { border: 0; }
+@media screen and (max-width: 760px) {
+  .cover-right { gap: 8px; }
+  .slide-decision .slide-body { align-content: start; }
+}
+@media screen and (max-width: 760px) {
+  .comparison-scroll .sched { min-width: 0; border: 0; background: transparent; }
+  .comparison-scroll .sched thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comparison-scroll :is(tbody,tr,td) { display: block; }
+  .comparison-scroll .sched tr { padding: 8px 0; border-top: 1px solid var(--rule); }
+  .comparison-scroll .sched td { border: 0; padding: 4px 0; background: transparent; }
+  .comparison-scroll .sched .city { font-size: 19px; white-space: normal; }
+}
+@media screen and (max-width: 760px) {
+  .deck-bar-title { white-space: normal; }
+  .cover-dg-quote { overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 760px) {
+  .map-box:has(svg)::before {
+    content: "เลื่อนแผนผังเพื่อดูต่อ →";
+    display: block;
+    position: sticky;
+    left: 0;
+    width: fit-content;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+}
+
+/* ---------- Review 9 Dec (independent render review, REVISE) ----------
+   Diagram labels: every SVG label is drawn at >= 13 px at the 1280 slide (attribute floors in deck.html);
+   when the slide reflows (<= 1312) each diagram keeps the width that holds 13 px (--minw) and scrolls inside its box. */
+@media screen and (max-width: 1312px) {
+  .map-box:has(svg) { min-width: 0; overflow-x: auto; }
+  .map-box svg[style*="--minw"], .slide-journey .architecture-body .map-box svg { min-width: var(--minw); width: 100%; }
+  .cover-right { overflow-x: auto; }
+  .cover-svg { min-width: var(--minw); }
+  .cover-dg { grid-template-columns: 96px minmax(0, 1fr); }
+  .cover-dg img { width: 96px; }
+}
+@media screen and (max-width: 1000px) { .cover-grid { grid-template-columns: minmax(0, 1fr); } } /* the 4.8fr column left the quote 32-100 px wide */
+@media screen and (max-width: 760px) {
+  .map-box svg[style*="--minw"], .slide-journey .architecture-body .map-box svg { min-width: var(--minw); width: var(--minw); }
+}
+/* Route bullets are square like every other shape (radius 0); the GO bullet on the navy kicker gets the veteran orange so it shows */
+.bullet { border-radius: 0; }
+.slide-decision .bullet.b-hub { background: var(--line-vt); color: var(--ink); }
+.slide-decision .slide-body { align-content: start; }

@@ -12,7 +12,7 @@
 <header class="publication-mast no-print">
   <div class="publication-mast-inner">
     <b>ตั๋วร่วม <span class="latin">17–45</span></b>
-    <nav aria-label="หน้าหลักของข้อเสนอ"><a href="/">สรุป</a><a href="/systems.html">ระบบ สนข.</a><a href="/report.html">รายงาน</a><a href="/demo.html" aria-current="page">ทดลองระบบ</a></nav>
+    <nav aria-label="หน้าหลักของข้อเสนอ"><a href="/">สรุป</a><a href="/systems.html"><span class="nav-long">ระบบ สนข.</span><span class="nav-short">ระบบ</span></a><a href="/report.html">รายงาน</a><a href="/demo.html" aria-current="page"><span class="nav-long">ทดลองระบบ</span><span class="nav-short">ทดลอง</span></a><a href="/kb.html"><span class="nav-long">ฐานความรู้</span><span class="nav-short">ความรู้</span></a><a href="/kb-compare.html"><span class="nav-long">เทียบเอกสาร</span><span class="nav-short">เทียบ</span></a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -74,8 +74,10 @@
       <h2 class="gap" id="h-queue"><span class="no">3</span>คิวเจ้าหน้าที่ตรวจ <span class="count" id="n-cases"></span></h2>
       <ol class="cases" id="reviews"></ol>
 
-      <h3 class="gap" id="h-log">บันทึกตรวจสอบ <span class="count" id="n-log"></span></h3>
-      <div class="scroll-x log-wrap"><table class="t log" id="audit"></table></div>
+      <details class="demo-audit">
+        <summary id="h-log">บันทึกตรวจสอบ <span class="count" id="n-log"></span></summary>
+        <div class="scroll-x log-wrap"><table class="t log" id="audit"></table></div>
+      </details>
     </section>
   </div>
 </main>

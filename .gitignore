@@ -5,3 +5,6 @@ logs/
 
 # non-slop render screenshots
 non-slop-shots/
+studies/*.pdf
+studies/text/
+studies/pages/

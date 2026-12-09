@@ -10,7 +10,7 @@ import { REASONS } from './engine.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = join(HERE, '..');
 const PORT = Number(process.env.PORT || 4517);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
 const publicHosts = String(process.env.PUBLIC_HOST || '').split(',').map((host) => host.trim()).filter(Boolean);
 const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, ...publicHosts]);
@@ -81,16 +81,18 @@ async function api(req, res, path) {
   const now = Date.now();
   if (path === '/api/session') {
     for (const [id, entry] of sessions) if (entry.expires <= now) sessions.delete(id);
-    if (sessions.size >= maxSessions) { // full: drop the least recently used visitor (expires is refreshed on each use)
-      let oldest; for (const [id, e] of sessions) if (!oldest || e.expires < sessions.get(oldest).expires) oldest = id;
-      sessions.delete(oldest);
-    }
+    if (sessions.size >= maxSessions) sessions.delete(sessions.keys().next().value);
     const session = randomUUID();
     sessions.set(session, { engine: newEngine(), expires: now + sessionLifetime });
     return send(res, 201, { session });
   }
-  const entry = sessions.get(req.headers['x-otp-session']);
+  const sessionId = req.headers['x-otp-session'];
+  const entry = sessions.get(sessionId);
   if (!entry || entry.expires <= now) return send(res, 410, { error: 'รอบทดลองหมดอายุ กรุณาโหลดหน้าใหม่' });
+  entry.expires = now + sessionLifetime;
+  // Map insertion order records use even when requests share the same millisecond.
+  sessions.delete(sessionId);
+  sessions.set(sessionId, entry);
   const { engine } = entry;
   // Only send the fields used by the console. Internal HMACs and arbitrary reviewer input stay server-side.
   const caseView = ({ case_id, cid_masked, status, final_reason, reason_code, registry_finding, approve_as }) =>
@@ -130,6 +132,7 @@ async function api(req, res, path) {
 
 async function staticFile(res, path) {
   if (path === '/report.pdf') return send(res, 200, await readFile(join(PKG, 'report.pdf')), 'application/pdf');
+  if (path === '/otp-dg-deck.pdf') return send(res, 200, await readFile(join(PKG, 'otp-dg-deck.pdf')), 'application/pdf');
   // Package docs, read-only: only 00–07 and README from the package root.
   const doc = /^\/docs\/((?:\d\d-[\w-]+|README)\.md)$/.exec(path);
   if (doc) {

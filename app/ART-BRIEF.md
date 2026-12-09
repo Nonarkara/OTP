@@ -7,14 +7,20 @@ Each slot on the site is a labelled placeholder, `<span class="art-slot" data-ar
    `<img class="art-slot" src="/art/NAME.webp" width="W" height="H" alt="ALT" style="aspect-ratio:RATIO">`, using the Thai alt text below.
 3. Don't change any text, number or layout around the slot.
 
-## Style (match the owner's reference)
+## Style (the SD plate)
 
-- Semi-realistic manga line art: clean black ink lines, flat colour with at most one shadow tone, white or transparent background, no gradients and no photo textures.
-- Palette: navy #1b2440, Yellow Orange #f99d1b, Helvetia Blue #005b8d, Artemesia Green #709390, Burnt Sienna #ae5224, skin tones and greys. No other bright colours.
+**Read [ART-STYLE.md](ART-STYLE.md) before drawing anything.** It holds the measured rules — head 52% of the figure height, head 78% of shoulder width, outline #0b1121 at 1.3% of the frame width, two tones per colour, the palette read off the owner's own drawing. A new slot that misses those numbers does not belong to the set.
+
+In short: super-deformed chibi anime sticker art, one thick uniform near-black navy outline, flat colour with a single hard-edged shadow, hair hatched, transparent ground. No gradients, no glow, no texture, no frame.
+
 - Thai setting: Thai faces and clothing; the Pao Tang (เป๋าตัง) app shown only as a generic phone screen, with no real logos, no bank branding and no OTP seal.
-- People in the eligibility walkthrough are fictional. The opening uses the owner-selected SD manga portrait of the Director-General from the supplied reference photos, beside a factual caption. The report and cost narrators depict Dr Non.
-- The narrator is **Dr Non** (the owner's own likeness). Take the narrator's appearance only from a reference photo the owner supplies, and ask for one if you have none. The owner's reference image (a man in a grey patterned Thai shirt holding a blue book) sets the **drawing style only**: do not copy that person's face. Use the same narrator design in every narrator slot.
+- People in the eligibility walkthrough are fictional. The report and cost narrators depict Dr Non.
+- **`dg-manga` is a portrait of the Director-General, drawn from his own photographs.** The slot previously held the owner's own drawing while the alt text named the Director-General; that was measured on 7 December 2026 (the file was the owner's reference downscaled to 440 × 403, mean absolute RGB difference 4.6 of 255) and replaced the same day. **The likeness must come from the Director-General's photographs, never from the narrator's reference** — see the note at the end of this file.
 - No text inside the image. The speech bubbles are HTML beside the art.
+
+## The narrator's likeness
+
+The narrator is **Dr Non Arkaraprasertkul**, drawn from the owner's own SD drawing — the same reference that sets the style. The owner confirmed on 7 December 2026 that the drawing is him and that the alt text may name him. Earlier revisions of this brief said the reference set the style only and that the narrator's face had to come from a supplied photo; that instruction is superseded. Use the same narrator design in every narrator slot.
 
 ## Slots
 
@@ -30,3 +36,21 @@ Each slot on the site is a labelled placeholder, `<span class="art-slot" data-ar
 | `officer-demo` | `/demo.html` empty result | 1 / 1 | A generic officer, head and shoulders, waiting with a clipboard | เจ้าหน้าที่รอผลตรวจ |
 
 Small slots (`1 / 1`) show at 72–112 px, so keep the face large and the outline bold. Slots in the hero sit on the navy field, so a transparent background works there.
+
+## Status, 7 December 2026
+
+Eight slots were redrawn in the SD plate. They sit **uncommitted** in the working tree, held for the owner to look at: `narrator-cost`, `narrator-report`, `narrator-hero`, `officer-questions`, `officer-check`, `officer-demo`, `senior-register`, `veteran-refund`. `git checkout -- app/public/art` restores the previous set.
+
+- `dg-manga` was redrawn on 7 December 2026 from the Director-General's own photographs, in the same SD plate, at 880 × 806.
+- `narrator-hero` is referenced by no page. It is a spare.
+- `officer-questions` sits inside a collapsed `<details>` (`index.html:159`), so no reader sees it unless the questions are opened. The owner chose to leave that as it is on 7 December 2026.
+
+The previous set failed at the size the phone actually uses: at 72 px the old narrator face was not readable as a person, and on the navy field the old dark floral shirt lost its edge against #1b2440. The measurements are in [ART-STYLE.md](ART-STYLE.md).
+
+## The hero portrait named the wrong person — replaced 7 December 2026
+
+`app/public/art/dg-manga.webp` was the owner's own drawing, and `index.html` served it with the alt text ภาพประกอบมังงะของผู้อำนวยการ สนข. — "manga illustration of the Director-General of OTP" — beside the caption โจทย์จาก ผอ. สนข. The owner confirmed that the man in the drawing is Dr Non Arkaraprasertkul, and asked for the portrait to be replaced by one drawn from the Director-General's own photographs.
+
+**Why the style reference must not be in the same request.** The first two attempts passed the SD style reference alongside the Director-General's photographs and asked for both. Both came back with the style reference's face — side-parted hair, the same moles — wearing the Director-General's medals. A reference image that contains a face will supply that face. The working request passes only the photographs, and takes the style from the measured rules in this file plus a face-free swatch of the reference (shirt, cuffs, ground bar, line weight).
+
+**How to redraw it:** pass the subject's photographs as the only reference images that contain a face. Describe the plate in words from [ART-STYLE.md](ART-STYLE.md). If a style swatch is used, crop it so it contains no head.

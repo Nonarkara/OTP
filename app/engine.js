@@ -158,7 +158,7 @@ export function createEngine({ hmacKey, dopa, wvoIndex, legacyIndex, config = {}
         r.case_id = case_id;
       }
     }
-    log('VERIFY', { cid_hmac: ctx.cidHmac || null, outcome, reason_code: code, upstreams: ctx.trace.filter((t) => t.upstream).map((t) => t.upstream) });
+    log('VERIFY', { cid_hmac: ctx.cidHmac || null, outcome, reason_code: code, upstreams: ctx.trace.filter((t) => t.upstream).map((t) => t.upstream), ...(ctx.request_id.startsWith('seed-') && { source: 'fixture' }) });
     byRequest.set(ctx.request_id, { fp: ctx.fp, r });
     return r;
   }

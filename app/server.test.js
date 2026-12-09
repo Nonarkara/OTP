@@ -61,9 +61,14 @@ test('public demo isolates review, audit, outage and reset between visitors', as
     assert.equal(result.data.reason_code, expect, id);
   }
   // A full server drops the least recently used visitor instead of refusing new ones.
-  await api('/api/state', { session: other }); // other is now more recent than session
-  for (let i = 0; i < 128; i++) assert.equal((await api('/api/session', { body: {} })).status, 201);
+  for (let i = 0; i < 126; i++) assert.equal((await api('/api/session', { body: {} })).status, 201);
+  await api('/api/state', { session: other }); // other stays alive even though it was created earlier
+  assert.equal((await api('/api/session', { body: {} })).status, 201);
   assert.equal((await api('/api/state', { session })).status, 410);
+  assert.equal((await api('/api/state', { session: other })).status, 200);
+  const pdf = await fetch(`http://127.0.0.1:${port}/otp-dg-deck.pdf`);
+  assert.equal(pdf.status, 200);
+  assert.match(pdf.headers.get('content-type'), /^application\/pdf/);
   const headers = (await fetch(`http://127.0.0.1:${port}/`)).headers;
   assert.match(headers.get('strict-transport-security'), /max-age=/);
   assert.match(headers.get('permissions-policy'), /camera=\(\)/);

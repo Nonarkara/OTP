@@ -84,7 +84,7 @@ async function refresh() {
   const wb = (s) => esc(s).replace(/_/g, '_<wbr>');
   $('audit').innerHTML = `<thead><tr><th>#<br>เวลา</th><th>เหตุการณ์<br>ผล</th><th>cid_hmac<br>hash</th></tr></thead><tbody>${aud.tail.map((e) => `<tr>
     <td class="num">${e.seq}<br>${esc(e.ts.slice(11, 19))}</td>
-    <td>${esc(e.event)}<br><span class="code st-${esc(e.outcome || e.decision || '')}">${wb(e.reason_code || e.dopa || '')}</span></td>
+    <td>${esc(e.event)}${e.source === 'fixture' ? ' · ข้อมูลตั้งต้น' : ''}<br><span class="code st-${esc(e.outcome || e.decision || '')}">${wb(e.reason_code || e.dopa || '')}</span></td>
     <td class="code">${e.cid_hmac ? esc(e.cid_hmac.slice(0, 10)) + '…' : '—'}<br>${esc(e.hash.slice(0, 8))}</td></tr>`).join('')}</tbody>`;
 }
 

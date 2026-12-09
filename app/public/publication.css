@@ -52,6 +52,9 @@
   text-underline-offset: 6px;
 }
 .publication-mast .latin { font-family: var(--lat); }
+/* The phone masthead has one row for six links. Each link carries its full name
+   and a short one; the short one is shown only where the full set cannot fit. */
+.publication-mast .nav-short { display: none; }
 
 /* Keep wrapping natural for Thai prose without breaking inside short proper nouns */
 .opening, .handoff, .systems-main { overflow-wrap: break-word; }
@@ -314,10 +317,19 @@
   .report .keep { white-space: normal; overflow-wrap: anywhere; }
   .commission { grid-template-columns: minmax(0, 1fr) 72px; }
   .commission img { width: 72px; }
-  .publication-mast-inner, .publication-mast nav { flex-wrap: wrap; row-gap: 0; }
-  .publication-mast nav { margin-inline-start: 0; }
+  .publication-mast-inner { flex-wrap: wrap; row-gap: 0; }
+  .publication-mast nav { margin-inline-start: 0; flex-wrap: nowrap; }
+  .publication-mast .nav-long { display: none; }
+  .publication-mast .nav-short { display: inline; }
 }
 @media (max-width: 360px) {
   .publication-mast-inner { justify-content: space-between; column-gap: 0; }
   .publication-mast a { padding-inline: 2px; }
 }
+
+.brief-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; }
+.brief-actions .read-on + .read-on { font-weight: 500; }
+.demo-audit { margin-top: var(--s3); border-top: 1px solid var(--rule); padding-top: var(--s2); }
+.demo-audit summary { width: fit-content; cursor: pointer; }
+.console > section > #h-result { border-bottom: 3px solid var(--navy); }
+.console > section > #h-queue { color: var(--muted); }

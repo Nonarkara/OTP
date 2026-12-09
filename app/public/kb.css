@@ -1,0 +1,273 @@
+/* Knowledge base: manga panel grammar.
+   Reuses the house tokens in style.css. Text is always HTML; art is always text-free. */
+
+.kb-wrap { max-width: 1248px; margin: 0 auto; padding: 0 var(--wrap-pad, var(--s5)); }
+
+/* ---- opening: one navy panel, guide on the left, headline on its exit ---- */
+.kb-opening {
+  background: var(--navy);
+  color: #fff;
+  padding: var(--s7) var(--s6);
+  margin: var(--s5) 0 var(--s5);
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: var(--s6);
+  align-items: center;
+}
+.kb-opening img { width: 100%; height: auto; display: block; }
+.kb-opening .kb-kicker {
+  margin: 0 0 var(--s3);
+  font: 600 13px / 1.5 var(--th);
+  color: var(--hot);
+}
+.kb-opening h1 {
+  margin: 0 0 var(--s4);
+  font: 700 56px / 1.35 var(--th);
+}
+.kb-opening h1 em { line-height: 1.5; }
+.kb-opening h1 em { font-style: normal; color: var(--hot); }
+.kb-opening .kb-lede {
+  margin: 0;
+  font: 400 20px / 1.6 var(--th);
+  color: #dfe3ee;
+  max-width: 46ch;
+}
+
+/* ---- contents strip: 8 items, 4 columns, so no row strands a card ---- */
+.kb-toc {
+  list-style: none;
+  margin: 0 0 var(--s7);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--navy);
+  border-left: 1px solid var(--rule);
+}
+.kb-toc li { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.kb-toc a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: baseline;
+  padding: var(--s4);
+  color: var(--ink);
+  text-decoration: none;
+}
+.kb-toc a:hover { background: #fff; }
+.kb-toc a:focus-visible { outline: 3px solid var(--hot); outline-offset: -3px; }
+.kb-toc .n { font: 700 13px / 1.5 var(--lat); color: var(--amber-ink); font-variant-numeric: tabular-nums; }
+.kb-toc .t { font: 600 16px / 1.5 var(--th); }
+
+/* ---- chapter head: one band, number and title on the same line ---- */
+.kb-chapter { margin: 0 0 var(--s7); scroll-margin-top: 72px; }
+.kb-ch-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: center;
+  padding-bottom: var(--s4);
+  margin-bottom: var(--s5);
+  border-bottom: 2px solid var(--navy);
+}
+.kb-ch-head .kb-no {
+  grid-row: 1;
+  background: var(--hot);
+  color: var(--navy);
+  font: 800 24px / 1.5 var(--lat);
+  font-variant-numeric: tabular-nums;
+  padding: var(--s2) var(--s3);
+  min-width: 56px;
+  text-align: center;
+}
+.kb-ch-head h2 { margin: 0; font: 700 32px / 1.5 var(--th); text-wrap: balance; }
+.kb-ch-head .kb-lead {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 400 20px / 1.6 var(--th);
+  color: var(--muted);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+/* ---- panels: 4 per chapter, 2 columns, so the count divides ---- */
+.kb-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s6) var(--s5);
+}
+.kb-panel { margin: 0; }
+.kb-panel img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  border: 2px solid var(--ink);
+  background: var(--rule-2);
+}
+.kb-panel figcaption { padding-top: var(--s3); }
+.kb-beat {
+  margin: 0 0 var(--s2);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s3);
+  align-items: start;
+  font: 700 20px / 1.5 var(--th);
+  /* Thai has no word spaces, so a two-line beat otherwise strands a negation
+     or a conjunction at the end of the first line. Balance the two lines. */
+  text-wrap: balance;
+}
+.kb-beat .pn {
+  background: var(--hot);
+  color: var(--navy);
+  font: 800 13px / 1.5 var(--lat);
+  font-variant-numeric: tabular-nums;
+  padding: 2px 7px;
+  margin-top: 2px;
+}
+.kb-say {
+  margin: 0; font: 400 16px / 1.6 var(--th); max-width: 60ch;
+  /* balance, not pretty: a Thai list otherwise strands its last item alone on
+     the final line, and pretty only avoids a single stranded Latin word. */
+  text-wrap: balance;
+}
+.kb-src {
+  margin: var(--s2) 0 0;
+  font: 500 13px / 1.5 var(--th);
+  color: var(--muted);
+}
+
+/* ---- the functional matrix: the page's one data surface ---- */
+.kb-matrix-block { margin: var(--s6) 0 0; scroll-margin-top: 72px; }
+.kb-matrix-block h3 { margin: 0 0 var(--s2); font: 700 24px / 1.3 var(--th); }
+.kb-matrix-note { margin: 0 0 var(--s4); font: 400 16px / 1.6 var(--th); color: var(--muted); max-width: 60ch; }
+/* position:relative makes the scrollport a containing block, so the wide table's
+   overflow stops at this box instead of widening the document at phone widths. */
+.kb-scroll { position: relative; overflow-x: auto; border: 1px solid var(--rule); }
+.kb-scroll:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.kb-scroll-hint { display: none; margin: 0 0 var(--s2); font: 500 13px / 1.5 var(--th); color: var(--muted); }
+.kb-matrix { border-collapse: collapse; width: 100%; min-width: 980px; table-layout: fixed; font: 400 16px / 1.5 var(--th); }
+.kb-matrix th, .kb-matrix td { padding: var(--s3) var(--s4); border-top: 1px solid var(--rule-2); text-align: left; }
+.kb-matrix thead th {
+  border-top: 0; border-bottom: 2px solid var(--navy);
+  font: 700 13px / 1.5 var(--th); padding: var(--s3) var(--s2);
+}
+.kb-matrix thead th span { display: block; font: 500 13px / 1.5 var(--th); color: var(--muted); }
+.kb-matrix td.mark { text-align: center; }
+.kb-matrix td.mark i { display: block; width: 14px; height: 14px; margin: 0 auto; background: var(--navy); }
+.kb-matrix tr.key { background: #fff4df; }
+.kb-matrix tr.key th { font-weight: 700; }
+.kb-matrix tr.key td.mark i { background: var(--hot); }
+.kb-legend { margin: var(--s3) 0 0; font: 500 13px / 1.5 var(--th); color: var(--muted); display: flex; gap: var(--s5); flex-wrap: wrap; }
+.kb-legend span { display: inline-flex; align-items: center; gap: var(--s2); }
+.kb-legend i { display: inline-block; width: 14px; height: 14px; background: var(--navy); }
+.kb-legend .hot { background: var(--hot); }
+
+/* ---- sources ---- */
+.kb-sources { border-top: 2px solid var(--navy); padding: var(--s5) 0 var(--s7); }
+.kb-sources h2 { margin: 0 0 var(--s4); font: 700 24px / 1.3 var(--th); }
+.kb-sources ol { margin: 0; padding-left: var(--s5); font: 400 16px / 1.6 var(--th); max-width: 70ch; }
+.kb-sources li { margin-bottom: var(--s2); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---- 1024 ---- */
+@media (max-width: 1024px) {
+  .kb-opening { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); padding: var(--s6) var(--s5); }
+  .kb-opening h1 { font-size: 40px; }
+  .kb-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- phone: one column of panels, the reading column does the work ---- */
+@media (max-width: 720px) {
+  .kb-opening { grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding: var(--s5) var(--s4); }
+  /* the guide is centred and given room, so the navy band reads as a composed
+     opening instead of a figure stranded against its left edge */
+  .kb-opening img { max-width: 200px; margin: 0 auto; }
+  .kb-opening h1 { font-size: 32px; }
+  .kb-opening .kb-lede { font-size: 16px; }
+  .kb-ch-head { grid-template-columns: auto minmax(0, 1fr); }
+  .kb-ch-head h2 { font-size: 24px; }
+  .kb-ch-head .kb-lead { font-size: 16px; }
+  .kb-panels { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .kb-chapter { margin-bottom: var(--s6); }
+  .kb-findings dt { padding-top: var(--s3); }
+  .kb-findings dd { padding-bottom: var(--s3); }
+  /* phone only: the art is 4:3 and the reading column is narrow, so the frame
+     crops rather than letterboxes. 16:9 keeps 75% of the height, costs 22px
+     less scroll per panel than 16:10, and every panel was checked at this crop
+     for a face or a subject lost to the edge. */
+  .kb-panel img { aspect-ratio: 16 / 9; object-position: 50% 38%; }
+  .kb-toc a { padding: var(--s3); }
+  .kb-ch-head { margin-bottom: var(--s4); }
+}
+
+@media print {
+  .publication-mast { display: none; }
+  .kb-panel, .kb-chapter { break-inside: avoid; }
+}
+
+/* the scroll hint only appears where the table actually scrolls */
+@media (max-width: 1024px) { .kb-scroll-hint { display: block; } }
+
+/* ---- sourced findings: the operational half of the DG's question ---- */
+.kb-findings { margin: var(--s6) 0 0; scroll-margin-top: 72px; }
+.kb-findings h3 { margin: 0 0 var(--s2); font: 700 24px / 1.5 var(--th); }
+.kb-findings dl { margin: 0; border-top: 2px solid var(--navy); }
+.kb-findings dt {
+  margin: 0; padding: var(--s4) 0 var(--s1);
+  font: 700 20px / 1.5 var(--th);
+}
+.kb-findings dd {
+  margin: 0; padding: 0 0 var(--s4);
+  border-bottom: 1px solid var(--rule-2);
+  font: 400 16px / 1.6 var(--th);
+  max-width: 70ch;
+}
+.kb-findings .kb-src { margin-top: var(--s3); }
+/* at reading width the term sets the row and the finding fills it, so the list
+   does not leave half the measure empty beside every row */
+@media (min-width: 900px) {
+  .kb-findings dl { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.75fr); column-gap: var(--s5); }
+  .kb-findings dt { padding: var(--s4) 0; border-bottom: 1px solid var(--rule-2); }
+  .kb-findings dd { padding: var(--s4) 0; max-width: none; }
+}
+
+/* ---- comparison page: the same questions put to all six documents ---- */
+.cmp-table { border-collapse: collapse; width: 100%; table-layout: fixed; font: 400 16px / 1.6 var(--th); }
+.cmp-table th, .cmp-table td { padding: var(--s4); border-top: 1px solid var(--rule-2); text-align: left; vertical-align: top; }
+.cmp-table thead th { border-top: 0; border-bottom: 2px solid var(--navy); font: 700 13px / 1.5 var(--th); color: var(--muted); }
+.cmp-table tbody th { font-weight: 700; }
+/* a row no document answers is the finding, so it is marked, not hidden */
+.cmp-table tr.silent { background: #fff9ec; }
+.cmp-table td.none { color: var(--amber-ink); font-weight: 600; }
+/* the column label lives in the DOM and appears only where the table stacks */
+.cmp-l { display: none; }
+
+.cmp-panel { margin: 0 0 var(--s6); }
+.cmp-panel img { aspect-ratio: 16 / 10; object-position: 50% 50%; }
+.cmp-panel figcaption { padding-top: var(--s3); }
+
+.cmp-back { margin: 0 0 var(--s6); font: 600 16px / 1.6 var(--th); }
+.cmp-back a { color: var(--navy); }
+
+@media (max-width: 720px) {
+  .cmp-table, .cmp-table tbody, .cmp-table tr, .cmp-table th, .cmp-table td { display: block; width: 100%; }
+  .cmp-table thead { display: none; }
+  .cmp-table tr { border-top: 2px solid var(--navy); padding: var(--s3) 0; }
+  .cmp-table th, .cmp-table td { border: 0; padding: var(--s1) 0; }
+  .cmp-l { display: block; font: 700 13px / 1.5 var(--th); color: var(--muted); }
+}
+
+/* Review 9 Dec: on phone and tablet the 294 px row-name column scrolled away with the levels. It stays put now, 128 px wide. */
+@media (max-width: 860px) {
+  .kb-matrix { min-width: 768px; }
+  .kb-matrix col:first-child { width: 168px !important; } /* beats the colgroup's inline 30% */
+  .kb-matrix col:not(:first-child) { width: auto !important; } /* else fixed layout hands the spare width back to column 1 */
+  .kb-matrix tbody th, .kb-matrix thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); border-right: 1px solid var(--rule-2); }
+  .kb-matrix tr.key th { background: #fff4df; }
+}

@@ -210,3 +210,10 @@
   .systems-lead { margin-top: var(--s3); }
 }
 @media (max-width: 360px) { .systems-lead h1 { font-size: 24px; } }
+
+/* Review 9 Dec: the three stage boxes stretched to equal tracks (3x their text). They now fit their words, joined by arrows. */
+.case-stages { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.case-stages li { width: fit-content; }
+.case-stages li + li { position: relative; margin-left: var(--s5); }
+.case-stages li + li::before { content: "→"; position: absolute; left: -28px; top: 50%; transform: translateY(-50%); color: var(--navy); font-weight: 700; }
+@media (max-width: 860px) { .case-stages { flex-direction: column; align-items: flex-start; } .case-stages li + li { margin-left: 0; } .case-stages li + li::before { content: none; } }

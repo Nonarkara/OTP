@@ -48,6 +48,9 @@ const SURFACES = [
   { id: 'systems', path: '/systems.html' },
   { id: 'report', path: '/report.html' },
   { id: 'demo', path: '/demo.html' },
+  { id: 'kb', path: '/kb.html' },
+  { id: 'compare', path: '/kb-compare.html' },
+  { id: 'deck', path: '/deck.html' },
 ];
 const WIDTHS = [
   { w: 390, h: 844 },
@@ -67,7 +70,19 @@ const GATED_S1 = new Set([
 // the source list — move behind one click on screen. Measured 12.2 screens
 // collapsed, 14.2 with both blocks opened; the cap is 13 on the collapsed
 // reading, and the print still carries everything (08-audit-record.md §5).
-const SP02_BUDGET = { briefing: 10, systems: 7, report: 13, demo: 3 };
+// The report's budget was the OWNER'S decision on 4 December 2026 (see above).
+// kb and compare were set by the owner on 7 December 2026.
+//
+// SP-02 only emits a finding above 10 screens (slop-page-fn.mjs:117), and above
+// 20 it is an S0 failure that no budget can soften. So a budget is only ever
+// consulted inside the 10-20 band:
+//   compare 10 — live. compare@390 measures 8.9; the moment it passes 10 the
+//                finding appears and the budget turns it from a report into a FAIL.
+//   kb 20      — inert. kb@390 measures 19.5; any growth past 20 is already an
+//                S0 failure, so this budget can never fire on its own. It records
+//                the owner's number; it does not add a guard. Set it to 19 to get
+//                one that bites with 0.5 screens of headroom.
+const SP02_BUDGET = { briefing: 10, systems: 7, report: 13, demo: 3, kb: 20, compare: 10 };
 
 function findChrome() {
   if (CHROME && existsSync(CHROME)) return CHROME;
@@ -237,6 +252,24 @@ async function main() {
       cdp.on('Network.loadingFinished', sessionId, (p) => { pending.delete(p.requestId); });
       cdp.on('Network.loadingFailed', sessionId, (p) => { pending.delete(p.requestId); });
       await cdp.send('Page.navigate', { url: BASE + surface.path }, sessionId);
+      // A reader scrolls; so does the gate. Without this pass a page that defers
+      // its images (loading="lazy") can never satisfy the images-done test below,
+      // because the images are only requested once they approach the viewport —
+      // and the gate would then refuse to measure a page that is in fact
+      // finished. Walking the page once loads what a reader would load.
+      await sleep(400);
+      await cdp.send('Runtime.evaluate', {
+        expression: `(async () => {
+          const d = document.documentElement;
+          const step = Math.max(400, d.clientHeight * 0.8);
+          for (let y = 0; y <= d.scrollHeight; y += step) {
+            scrollTo(0, y);
+            await new Promise(r => setTimeout(r, 120));
+          }
+          scrollTo(0, 0);
+        })()`,
+        awaitPromise: true, returnByValue: true,
+      }, sessionId);
       // A real settle: the page must be FINISHED, not merely parsed. A fixed
       // sleep measures a half-rendered page — on the live site the report's
       // figures are drawn by script from the data, and a 1.2 s wait caught the

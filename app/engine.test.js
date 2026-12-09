@@ -203,3 +203,11 @@ test('manually entered demo cases validate DOB and the requested entitlement typ
   assert.throws(() => engine.verify({ ...request, dob: '2500-02-30' }), /dob must/);
   assert.throws(() => engine.verify({ ...request, requested_type: 'UNKNOWN' }), /requested_type must/);
 });
+
+test('the pre-registered fixture is marked in the audit log, a visitor check is not', () => {
+  const { engine, scenarios } = buildWorld({ bulkVeterans: 10 });
+  assert.ok(engine.audit.length >= 1 && engine.audit.every((e) => e.source === 'fixture'));
+  engine.verify({ ...scenarios.find(({ id }) => id === 'senior').request, request_id: 'visitor-1' });
+  assert.equal(engine.audit.at(-1).source, undefined);
+  assert.ok(engine.verifyChain().ok);
+});

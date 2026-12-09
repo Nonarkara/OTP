@@ -44,3 +44,17 @@ test('the PDF carries the report\'s own words, not an older draft', () => {
     `report.pdf does not carry the report's headline ("${heading.slice(0, 40)}")`,
   );
 });
+
+test('the shareable deck PDF contains the current decision brief', () => {
+  const deck = resolve(PKG, 'otp-dg-deck.pdf');
+  assert.ok(existsSync(deck), 'deck PDF is missing — run tools/build-deck-pdf.sh');
+  let text;
+  try {
+    text = execFileSync('pdftotext', ['-layout', deck, '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch (e) {
+    if (e.code === 'ENOENT') return;
+    throw e;
+  }
+  assert.match(text.replace(/\s+/g, ''), /รอยืนยันAPI/, 'regenerate the deck PDF from the current source');
+  assert.doesNotMatch(text, /Cabinet approval/);
+});

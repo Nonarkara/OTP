@@ -496,3 +496,7 @@ img.art-slot { display: block; height: auto; padding: 0; border: 0; background: 
   .hero .sum { margin-top: var(--s2); }
   .hero-strip { padding-block: var(--s3); row-gap: var(--s2); }
 }
+
+/* Review 9 Dec (demo): the starter button fits its label in the flex column; the outcome word is the 40 px display size at 1200+ (STYLE.md) */
+#run-example { align-self: flex-start; width: auto; }
+@media (min-width: 1200px) { .outcome .big { font-size: 40px; } }

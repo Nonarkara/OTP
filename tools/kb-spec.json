@@ -1,0 +1,529 @@
+{
+  "style": "Japanese manga illustration, bold cel-shaded anime style, vivid saturated colours. Thick confident black ink outlines, flat colour fills with hard-edged cel shadows, fine halftone screen-tone in the shadows, clean precise line art, large expressive eyes, simplified noses, warm natural skin. Bright daylight, warm rim light, slight paper grain. One single continuous scene filling the whole frame, people shown in three-quarter view.",
+  "negative": " Absolutely no text, no letters, no Thai or Latin characters, no numbers, no speech bubbles, no captions, no logos, no watermark, no signature, no white border, no panel frame, no split into multiple panels, no chibi or super-deformed proportions.",
+  "hero": {
+    "prompt": "A cheerful chibi mascot character: a Thai man with a shaved-sided short dark haircut, round black glasses, a short dark beard, a charcoal suit, white shirt, dark tie, a small gold lapel pin and a Thai flag armband on his left arm, drawn in bold cel-shaded manga style with a big head and small body, exactly the character in 图1. He stands in the centre of the frame, facing the viewer, and points upward with one raised finger as if about to explain something, smiling. Three yellow emphasis tick marks beside his head. Plain flat warm off-white background with nothing else in it.",
+    "reference": "ref-chibi.jpg",
+    "aspect": "1:1",
+    "art": "art/kb-hero.webp",
+    "alt": "ตัวละครผู้บรรยายชี้นิ้วขึ้นเตรียมอธิบาย"
+  },
+  "chapters": [
+    {
+      "no": "01",
+      "title": "ตั๋วร่วมคืออะไร",
+      "lead": "คำสี่คำที่ถูกใช้ปนกันบ่อยที่สุด อยู่ในตารางนิยามหน้าเดียวกันของรายงาน",
+      "panels": [
+        {
+          "id": "c1p1",
+          "beat": "หลายระบบ หนึ่งคน",
+          "say": "เป้าหมายของตั๋วร่วมคือให้ผู้โดยสารใช้บัตรใบเดียวจ่ายค่าโดยสารได้ทุกระบบ ทุกวันนี้บัตรโดยสารเป็นแบบ Card-Centric ผูกกับระบบคอมพิวเตอร์ของผู้ประกอบการ",
+          "src": "รายงานฉบับสมบูรณ์ หน้า 1-13",
+          "alt": "ผู้โดยสารหญิงยืนบนชานชาลาถือบัตรสามใบ",
+          "prompt": "Scene: a young Thai woman office worker in a white blouse and dark skirt stands on an elevated Bangkok skytrain platform at golden hour, looking down at three different coloured plastic transit cards with gold chips fanned out in her open hand, puzzled, three small yellow emphasis tick marks beside her head. Background: platform edge, a train arriving, city skyline, hanging sign shapes with no writing on them."
+        },
+        {
+          "id": "c1p2",
+          "beat": "ข้ามระบบ ≠ เปลี่ยนระบบ",
+          "say": "“การข้ามระบบ” คือเปลี่ยนรูปแบบการเดินทาง ส่วน “การเปลี่ยนระบบ” คือเปลี่ยนระบบรถไฟฟ้า คนละเรื่องกัน",
+          "src": "ตารางนิยาม รายงานฉบับสมบูรณ์ หน้า ก",
+          "alt": "ผู้โดยสารก้าวจากขบวนรถไฟฟ้าขึ้นรถโดยสารประจำทาง",
+          "prompt": "Scene: a Thai commuter in a light blue shirt steps off a skytrain carriage door onto a platform and walks toward a waiting city bus, seen from the side in three-quarter view, carrying a shoulder bag. The train is on the left, the bus on the right, the passenger in the middle crossing between them. Morning light, street trees, an elevated walkway. Three yellow emphasis tick marks above the passenger."
+        },
+        {
+          "id": "c1p3",
+          "beat": "ค่าโดยสารร่วม ไม่รวมค่าธรรมเนียมระบบ",
+          "say": "“อัตราค่าโดยสารร่วม” ใช้เมื่อเชื่อมต่อต่างระบบหรือต่างผู้ให้บริการ และไม่รวมค่าธรรมเนียมการดำเนินงานของระบบตั๋วร่วมเอง",
+          "src": "ตารางนิยาม รายงานฉบับสมบูรณ์ หน้า ก",
+          "alt": "ประตูกั้นค่าโดยสารสองระบบต่างกันเชื่อมต่อกัน",
+          "prompt": "Scene: two different automatic fare gates standing side by side in a station concourse, one painted teal and one painted orange, with a short connecting walkway between them and a single glowing coin-shaped token floating in the gap between the two gates. A Thai station attendant in a uniform stands beside them gesturing at the gap. Clean modern station, bright morning light. Three yellow emphasis tick marks above the token."
+        },
+        {
+          "id": "c1p4",
+          "beat": "“อัตราค่าโดยสารเดียว” ไม่ใช่ Single Fare",
+          "say": "รายงานเขียนกำกับไว้ตรง ๆ ว่าไม่ใช่ความหมายเดียวกับ Single Fare ในระบบขนส่งมวลชน",
+          "src": "ตารางนิยาม รายงานฉบับสมบูรณ์ หน้า ก",
+          "alt": "ตู้ขายตั๋วแสดงราคาเดียว",
+          "prompt": "Scene: a Thai ticket machine in a station hall with one single bright highlighted price bar on its screen, and a Thai woman student in a school uniform standing in front of it pointing at that one bar with one finger, thoughtful. The machine screen shows only flat abstract bars and one plain solid gold coin symbol that is completely empty inside, with no numeral, no digit, no writing and no characters of any kind anywhere in the picture. Afternoon light through high windows. Three yellow emphasis tick marks beside the screen."
+        }
+      ]
+    },
+    {
+      "no": "02",
+      "title": "หกระดับ ใครทำอะไร",
+      "lead": "ตารางที่ 2-2 ระบุว่าฟังก์ชันใดต้องอยู่ที่ชั้นใด มีหนึ่งแถวที่ตอบคำถามของผู้อำนวยการ สนข.",
+      "panels": [
+        {
+          "id": "c2p1",
+          "beat": "หกระดับจากบัตรถึงศูนย์กลาง",
+          "say": "ตั้งแต่สื่อเก็บค่าโดยสาร (L1) ผ่านผู้ประกอบการ ไปถึงศูนย์บริหารจัดการรายได้กลาง (L5) และ FCCH (L6)",
+          "src": "ตารางที่ 2-2 รายงานฉบับสมบูรณ์ หน้า 2-4",
+          "alt": "ภาพตัดขวางของสถานีแสดงชั้นของระบบ",
+          "prompt": "Scene: a cut-away cross-section illustration of a Bangkok rail station building seen from the side, showing stacked floors like a layer cake: at the bottom a passenger tapping a card on a gate, above that a small equipment room with servers, above that a control room with an operator at a desk, and at the top a large central computer hall with tall server racks. Each floor is a distinct colour band. Clean architectural cutaway, bright daylight."
+        },
+        {
+          "id": "c2p2",
+          "beat": "สิบฟังก์ชัน สิบแถว",
+          "say": "ประมวลผลหลัก จัดการบัตร สินค้าและบริการ จัดการอุปกรณ์ โครงสร้างพื้นฐาน การเงิน กระเป๋าเงิน ค่าโดยสารและส่วนลด รายงาน ความปลอดภัย",
+          "src": "ตารางที่ 2-2 รายงานฉบับสมบูรณ์ หน้า 2-4",
+          "alt": "ตารางบนผนัง ช่องส่วนใหญ่ว่าง มีช่องที่ระบายสีทึบเพียงไม่กี่ช่อง",
+          "prompt": "Scene: a large wall-mounted board in a Thai government meeting room showing a grid of ten rows and eight columns of small square cells, most cells left empty white and only a few cells in each row containing a small solid dark navy square, the cells drawn as plain squares with no writing. A Thai civil servant in a white shirt and dark trousers stands to one side holding a pointer toward the board. Bright office light."
+        },
+        {
+          "id": "c2p3",
+          "beat": "ค่าโดยสารและส่วนลด อยู่ที่ L2 L3 และ L5",
+          "say": "ฟังก์ชันที่เก็บกติกาส่วนลดต้องอยู่ที่ตัวประมวลผลหน้าบ้าน ที่คอมพิวเตอร์กลางของผู้ประกอบการ และที่ CCH",
+          "src": "ตารางที่ 2-2 แถวที่ 8",
+          "alt": "สามโหนดที่เชื่อมกันและส่องสว่าง",
+          "prompt": "Scene: three glowing circular nodes floating in a dark navy control room, connected by bright yellow lines into a triangle, one node at the top and two below, each node holding a small abstract icon of a server or a card reader. A Thai engineer in a dark suit stands in the foreground looking up at them, seen from behind in three-quarter view. Dramatic rim light. Three yellow emphasis tick marks near the top node."
+        },
+        {
+          "id": "c2p4",
+          "beat": "และไม่ต้องอยู่ที่ L4",
+          "say": "ทั้งฝั่งผู้รับบัตรและฝั่งผู้ออกบัตร ไม่ถูกกำหนดให้ต้องมีฟังก์ชันนี้",
+          "src": "ตารางที่ 2-2 แถวที่ 8",
+          "alt": "ช่องว่างในตู้ของผู้ออกบัตร",
+          "prompt": "Scene: a Thai bank card-issuing office counter where a wall of small labelled equipment cabinets has one single empty slot glowing faintly in the middle of the row, an empty shelf where a component is missing. A Thai woman officer in a dark blazer stands beside it holding a clipboard and looking at the empty slot, calm. Warm office light, wooden counter. Three yellow emphasis tick marks beside the empty slot."
+        }
+      ]
+    },
+    {
+      "no": "03",
+      "title": "ตารางส่วนลดผูกกับผู้ประกอบการ",
+      "lead": "ตารางที่ 3.3-8 ใช้รหัสผู้ประกอบการเป็นกุญแจ ประเภทผู้โดยสารอยู่ในตารางที่ 3.3-10 แต่ไม่ได้กำหนดให้ตรวจกับทะเบียนภายนอก",
+      "panels": [
+        {
+          "id": "c3p1",
+          "beat": "ผังระบบค่าโดยสารและส่วนลด",
+          "say": "รูปที่ 3.1-10 มีสี่โหนด โหนดที่จัดการส่วนลดคือ 1.7.2 ประมวลผลค่าโดยสารและส่วนลด",
+          "src": "รูปที่ 3.1-10 รายงานฉบับสมบูรณ์ หน้า 3-10",
+          "alt": "ผังการไหลข้อมูลสี่โหนด",
+          "prompt": "Scene: a Thai operations control room at night with a huge wall display showing a flow diagram of exactly four round nodes joined by arrows: one coral red node at the top centre and three green nodes in a row beneath it. A Thai operator in a dark suit stands in the foreground pointing at the display. Cool blue room light with warm glow from the display."
+        },
+        {
+          "id": "c3p2",
+          "beat": "กุญแจของตารางคือรหัสผู้ประกอบการ",
+          "say": "ตารางที่ 3.3-8 มีสามช่อง รหัสผู้ประกอบการ โครงสร้างอัตราค่าโดยสาร และโครงสร้างส่วนลด ไม่มีช่องใดเป็นข้อมูลของผู้โดยสาร",
+          "src": "ตารางที่ 3.3-8 รายงานฉบับสมบูรณ์ หน้า 3-18",
+          "alt": "จอภาพแสดงตารางข้อมูลสามคอลัมน์ ช่องมุมบนซ้ายมีรูปกุญแจ",
+          "prompt": "Scene: a close view of a computer monitor on a desk showing a simple data table with exactly three columns and five rows, the cells empty white with thin dark rules, the header cell of the first column marked with a small key icon. A Thai analyst hand rests on the desk beside a closed notebook. Cool office light."
+        },
+        {
+          "id": "c3p3",
+          "beat": "ส่วนลดคือโครงสร้างอัตรา ไม่ใช่ธงสิทธิ์",
+          "say": "โครงสร้างส่วนลดเป็นตารางอัตราของผู้ประกอบการแต่ละราย ใช้คำนวณเพื่อจัดสรรรายได้ระหว่างผู้ประกอบการ ไม่ใช่สถานะสิทธิ์ของบุคคล",
+          "src": "ตารางที่ 3.3-8 รายงานฉบับสมบูรณ์ หน้า 3-18",
+          "alt": "ตารางอัตราของผู้ประกอบการสามรายวางเทียบกัน",
+          "prompt": "Scene: three separate rate tables printed on paper laid side by side on a wooden desk, each a small grid of rows and columns with a different coloured header band, coral red, golden yellow and teal blue. A Thai accountant hand points at the middle table. Warm desk lamp light, no faces visible."
+        },
+        {
+          "id": "c3p4",
+          "beat": "และโครงสร้างนั้นยังไม่ถูกกำหนด",
+          "say": "รายงานเขียนเองว่าโครงสร้างอัตราค่าโดยสารและโครงสร้างส่วนลดต้องศึกษาเพิ่มเติมในขั้น Detailed Design ส่วนกลไกตรวจว่าผู้โดยสารมีสิทธิ์จริงยังไม่ได้ออกแบบ",
+          "src": "ตารางที่ 3.3-8 รายงานฉบับสมบูรณ์ หน้า 3-18",
+          "alt": "แผนผังที่ยังวาดไม่เสร็จ",
+          "prompt": "Scene: a large blueprint spread across a table, half finished: the left half shows a completed flow diagram of boxes and arrows, the right half is empty grid paper. A hand holds a pencil over the empty half. Warm desk lamp light, no faces visible."
+        }
+      ]
+    },
+    {
+      "no": "04",
+      "title": "ข้อมูลการเดินทางไม่มีชื่อ",
+      "lead": "ข้อมูลการเดินทางแยกจากตัวตน แต่ตารางลงทะเบียนของ CCH ยังเก็บชื่อ",
+      "panels": [
+        {
+          "id": "c4p1",
+          "beat": "เก้าช่องที่ผู้ประกอบการเก็บ",
+          "say": "เลขบัตรประชาชน ชื่อ วันเดือนปีเกิด เพศ รหัสไปรษณีย์ ภาษา ที่อยู่ เบอร์โทรศัพท์ เบอร์มือถือ",
+          "src": "ตารางที่ 1.2-6 รายงานฉบับสมบูรณ์ หน้า 1-10",
+          "alt": "เคาน์เตอร์ลงทะเบียนกับแบบฟอร์มเก้าช่อง",
+          "prompt": "Scene: a Thai registration counter where a staff member in a uniform hands a clipboard to an elderly Thai woman; on the counter lies a paper form drawn as nine empty rectangular boxes arranged in a grid, completely blank with no writing. Soft daylight from a window, a queue rail beside them. Three yellow emphasis tick marks above the form."
+        },
+        {
+          "id": "c4p2",
+          "beat": "ต้องไม่จัดเก็บข้อมูลเหล่านี้ในระบบ",
+          "say": "รายงานเขียนว่าแนวคิดการจัดทำข้อมูลการเดินทาง “ต้องไม่จัดเก็บข้อมูลเหล่านี้ในระบบ”",
+          "src": "รายงานฉบับสมบูรณ์ หน้า 1-10",
+          "alt": "เอกสารข้อมูลส่วนบุคคลสลายไปในห้องข้อมูล",
+          "prompt": "Scene: inside a data centre aisle of tall server racks, a single paper document with a portrait silhouette on it is dissolving into small drifting paper fragments that scatter into the air and fade, while the racks keep glowing steadily. A Thai technician in a dark suit watches from the end of the aisle, calm. Cool blue rack light with warm fragments. Three yellow emphasis tick marks beside the dissolving page."
+        },
+        {
+          "id": "c4p3",
+          "beat": "Anonymous ID สร้างขณะเกิดรายการ",
+          "say": "แทนที่จะเก็บชื่อ ระบบบันทึกรหัสนิรนามที่สร้างขึ้น ณ วินาทีที่เกิดรายการนั้น",
+          "src": "รายงานฉบับสมบูรณ์ หน้า 1-10",
+          "alt": "เครื่องอ่านบัตรบนประตูกั้นปล่อยแผ่นป้ายเปล่าลอยขึ้น มือหนึ่งยื่นอยู่ด้านขวา",
+          "prompt": "Scene: extreme close-up of a fare gate card reader mounted on a station gate, drawn large and solid, filling the left half of the frame. A small blank white tag shape, completely empty with no markings, rises out of the top of the reader and floats upward. Three yellow emphasis tick marks beside the floating tag. A passenger's hand has just pulled away from the reader and is at the right edge of the frame. Behind, a station concourse drawn in flat colour with hard shadows, everything in sharp focus, no blur, no glow. Warm morning light, teal and amber accents."
+        },
+        {
+          "id": "c4p4",
+          "beat": "ข้อมูลการเดินทางที่ส่งให้ CCH ไม่มีชื่อ",
+          "say": "ข้อมูลที่ส่งให้ CCH มีเวลา รหัสรายการ ผู้ให้บริการ รหัสอุปกรณ์ จำนวนเงิน และรหัสสถานี ไม่มีชื่อ ส่วนตารางที่ 3.3-15 เก็บชื่อ วันเกิด โทรศัพท์ และอีเมลของผู้ลงทะเบียน",
+          "src": "รูปที่ 1.2-1 รายงานฉบับสมบูรณ์ หน้า 1-10 · ตารางที่ 3.3-15 หน้า 3-21",
+          "alt": "จุดข้อมูลการเดินทางไหลไปยังอาคารศูนย์กลาง",
+          "prompt": "Scene: a wide night city view from above. A thick stream of hundreds of small glowing yellow dots flows along an elevated rail line from the left edge of the frame, crosses the whole frame, and pours into the doorway of one tall glass building on the right. The dots are plain circles with no faces. A Thai official in a dark suit stands on a rooftop in the lower left foreground watching the stream, seen from behind. Deep blue night sky, warm glow from the building."
+        }
+      ]
+    },
+    {
+      "no": "05",
+      "title": "กฎหมายไม่พูดถึงธนาคารเลย",
+      "lead": "ตัวบทของ พ.ร.บ.การบริหารจัดการระบบตั๋วร่วม พ.ศ. ๒๕๖๘ ยาว 20 หน้า คำว่าธนาคารไม่ปรากฏในตัวบทเลย",
+      "panels": [
+        {
+          "id": "c5p1",
+          "beat": "ใบอนุญาตสามประเภท",
+          "say": "ศูนย์บริหารจัดการรายได้กลาง · บริการออกบัตรชำระค่าโดยสาร · บริการระบบตั๋วร่วมในระบบขนส่งสาธารณะ",
+          "src": "พ.ร.บ.ตั๋วร่วม มาตรา ๑๗",
+          "alt": "ใบอนุญาตสามใบติดบนผนัง",
+          "prompt": "Scene: a Thai government office wall where three framed licence certificates hang side by side, each certificate drawn as a plain cream sheet with a gold seal and ribbon and abstract grey lines, no writing. A Thai official in a dark suit stands in front of them holding a folder, seen from behind in three-quarter view. Bright even office light, wooden floor. Three yellow emphasis tick marks above the middle certificate."
+        },
+        {
+          "id": "c5p2",
+          "beat": "ไม่ใช่นิติบุคคลใดก็ได้",
+          "say": "ใบอนุญาตมีอายุสิบปี แต่ผู้ขอต้องมีคุณสมบัติสี่ข้อ ประเภทนิติบุคคล ทุนชำระแล้ว ฐานะการเงินมั่นคง และกรรมการไทยอย่างน้อยหนึ่งคน รัฐวิสาหกิจได้รับยกเว้นถึงสามข้อ",
+          "src": "พ.ร.บ.ตั๋วร่วม มาตรา ๑๗ และ ๑๘",
+          "alt": "เจ้าหน้าที่ประทับตราลงบนใบสมัคร",
+          "prompt": "Scene: a Thai official's hand pressing a rubber stamp down onto an application document on a desk, the document drawn with abstract grey lines and no writing, a small ink seal appearing. Beside the desk a queue of three different applicants waits: a woman in a business suit, a man in a plain shirt, and a young man with a backpack. Warm office light. Three yellow emphasis tick marks beside the stamp."
+        },
+        {
+          "id": "c5p3",
+          "beat": "“บัตรหรือสิ่งอื่นใดที่ใช้แทนบัตร”",
+          "say": "กฎหมายเป็นกลางเรื่องเทคโนโลยี รูปแบบและมาตรฐานกำหนดโดยคณะกรรมการ ไม่ใช่โดยผู้ออกบัตร",
+          "src": "พ.ร.บ.ตั๋วร่วม มาตรา ๓ และ ๙(๒)",
+          "alt": "บัตรกลายเป็นโทรศัพท์และนาฬิกา",
+          "prompt": "Scene: a row of four objects floating in a bright clean studio space, transforming into one another from left to right: a plastic transit card, a smartphone showing a blank glowing screen, a smartwatch, and a paper ticket stub, connected by soft glowing arcs. A Thai technician's hand reaches in from the right toward the phone. Bright daylight, soft shadows, no writing on any object. Three yellow emphasis tick marks above the phone."
+        },
+        {
+          "id": "c5p4",
+          "beat": "คำว่า “ธนาคาร” ไม่ปรากฏในตัวบท",
+          "say": "ค้นทั้งตัวบทไม่พบคำนี้ ธนาคารปรากฏเฉพาะในรายงานของคณะกรรมาธิการ ซึ่งเป็นประวัติการร่างกฎหมาย ไม่ใช่ตัวกฎหมาย ข้อสังเกตหน้า ๖๓: ผู้ออกบัตรที่รับเงินล่วงหน้าอาจต้องขออนุญาตตาม พ.ร.บ.ระบบการชำระเงิน ๒๕๖๐",
+          "src": "ตัวบท หน้า ๑๐–๒๙ เทียบกับรายงาน หน้า ๖๒–๖๔ (เลขหน้าของไฟล์ PDF)",
+          "alt": "แว่นขยายส่องหน้าหนังสือกฎหมาย",
+          "prompt": "Scene: a thick open law book on a wooden desk, its pages filled with neat rows of abstract grey line marks, and a hand holding a magnifying glass over the middle of the page where the magnified area is completely blank white, nothing found. Warm desk lamp light, dark background. Three yellow emphasis tick marks beside the magnifying glass."
+        }
+      ]
+    },
+    {
+      "no": "06",
+      "title": "ช่องว่าง: ไม่มีกลไกตรวจสิทธิ์",
+      "lead": "ข้อนี้สำคัญที่สุดสำหรับข้อเสนอ ๑๗–๔๕",
+      "panels": [
+        {
+          "id": "c6p1",
+          "beat": "มาตรา ๓๑(๓) กล่าวถึงกลุ่มผู้โดยสารเพียงครั้งเดียว",
+          "say": "“สิทธิของผู้โดยสารที่เป็นผู้สูงอายุ เด็ก คนพิการ หรือผู้ด้อยโอกาส” เป็นปัจจัยที่คณะกรรมการต้องนำไปพิจารณา ไม่ใช่สิทธิลดค่าโดยสาร",
+          "src": "พ.ร.บ.ตั๋วร่วม มาตรา ๓๑(๓)",
+          "alt": "โต๊ะประชุมกับรายการยาวที่มีบรรทัดเดียวถูกเน้น",
+          "prompt": "Scene: a long Thai committee meeting table seen from one end, with several officials in white shirts seated along both sides and a long printed agenda sheet lying on the table in the foreground; on that sheet a single line is highlighted in bright yellow while all the other lines are pale grey, no writing visible. Bright meeting room, window light. Three yellow emphasis tick marks beside the highlighted line."
+        },
+        {
+          "id": "c6p2",
+          "beat": "คำว่า “ส่วนลด” ไม่ปรากฏทั้งฉบับ",
+          "say": "ค้นตัวบททั้ง 20 หน้าไม่พบคำว่าส่วนลด ไม่มีมาตราใดให้ลดค่าโดยสาร และไม่มีมาตราใดบอกว่าต้องพิสูจน์สิทธิ์อย่างไร",
+          "src": "พ.ร.บ.ตั๋วร่วม ตัวบททั้งฉบับ",
+          "alt": "หน้ากฎหมายที่ว่างเปล่าใต้แว่นขยาย",
+          "prompt": "Scene: a tall stack of closed law books on a desk with one book open in front, a magnifying glass resting on the open page and the area under the lens showing nothing but empty cream paper, a Thai legal researcher in a dark blazer leaning over with a thoughtful expression. Warm lamp light, dark wood. Three yellow emphasis tick marks beside the lens."
+        },
+        {
+          "id": "c6p3",
+          "beat": "ไม่มีทะเบียนผู้มีสิทธิ์ ไม่มีการยืนยันตัวตน",
+          "say": "ไม่มีคำว่าบัตรประชาชน ไม่มีคำว่ายืนยันตัวตน ไม่มีทะเบียนผู้มีสิทธิ์ และไม่มีกติกาว่าส่วนลดคิดที่ประตูหรือที่เครื่องอ่าน",
+          "src": "พ.ร.บ.ตั๋วร่วม ตัวบททั้งฉบับ",
+          "alt": "โต๊ะทำงานว่างเปล่า มีเพียงปากกา เก้าอี้ถูกถอยออก หน้าต่างมีต้นไม้",
+          "prompt": "NOT a photograph and not a 3D render. Scene: a completely bare wooden Thai government office desk whose surface is empty except for one unused pen lying on it. An empty office chair is pushed back from the desk. A window with morning light behind the desk, and a single potted plant standing on the windowsill. There is no book, no paper, no register, no folder, no document, no screen and no writing anywhere in the picture — the desk surface is bare wood. Three yellow emphasis tick marks float above the empty desk surface."
+        },
+        {
+          "id": "c6p4",
+          "beat": "ดังนั้น สนข. ต้องออกแบบกลไกเอง",
+          "say": "กฎหมายให้อำนาจกำหนดมาตรฐานเทคโนโลยีและรูปแบบบัตร กลไกตรวจสิทธิ์จึงเป็นสิ่งที่ต้องสร้าง ไม่ใช่สิ่งที่มีอยู่แล้ว",
+          "src": "พ.ร.บ.ตั๋วร่วม มาตรา ๙(๒) และ ๑๓",
+          "alt": "ผังงานเปล่าที่กำลังถูกวาด",
+          "prompt": "Scene: a Thai transport planner in a white shirt standing at a large sheet of blueprint paper pinned to a wall, drawing the first lines of a diagram with a marker; the blueprint is mostly empty with only a few bold blue outlines of boxes and arrows, no writing. Daylight from the side, a ruler and set square in the other hand. Three yellow emphasis tick marks beside the pen tip."
+        }
+      ]
+    },
+    {
+      "no": "07",
+      "title": "ข้อมูลส่วนบุคคล แยกสามกรณี",
+      "lead": "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. ๒๕๖๒ ให้คำตอบสามกรณีของข้อเสนอนี้ไม่เหมือนกัน",
+      "panels": [
+        {
+          "id": "c7p1",
+          "beat": "อายุ เป็นข้อมูลทั่วไป",
+          "say": "อายุไม่อยู่ในรายการมาตรา ๒๖ จึงใช้ฐานกฎหมายทั่วไปได้ ไม่ต้องขอความยินยอมชัดแจ้ง",
+          "src": "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล มาตรา ๒๖ และ ๒๔",
+          "alt": "เค้กวันเกิดกับปฏิทิน",
+          "prompt": "Scene: an elderly Thai woman smiling at a table with a small birthday cake and a few lit candles, a wall calendar beside her with one date circled in red, no writing on the calendar. Her granddaughter sits beside her. Warm home light, soft shadows. Three yellow emphasis tick marks above the cake."
+        },
+        {
+          "id": "c7p2",
+          "beat": "ความพิการและสุขภาพ อยู่ในรายการมาตรา ๒๖",
+          "say": "ต้องได้รับความยินยอมชัดแจ้ง เว้นแต่มีข้อยกเว้นตามมาตรานั้น",
+          "src": "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล มาตรา ๒๖",
+          "alt": "ตู้เอกสารที่ล็อกอยู่กับแฟ้มเอกสารบนตู้",
+          "prompt": "Scene: a closed metal file cabinet drawer with a heavy padlock on it, and on top of the cabinet a single paper folder marked only with a small red cross symbol, no writing. A Thai nurse in a light uniform stands beside it with a hand resting on the folder, careful. Soft hospital corridor light, teal walls. Three yellow emphasis tick marks beside the padlock."
+        },
+        {
+          "id": "c7p3",
+          "beat": "สถานะทหารผ่านศึก กฎหมายไม่ได้ระบุ",
+          "say": "คำนี้ไม่ปรากฏในทั้ง ๔๔ หน้า จะอยู่ในรายการมาตรา ๒๖ ก็ต่อเมื่อคณะกรรมการประกาศกำหนด ซึ่งเอกสารนี้ไม่มีหลักฐานทั้งสองทาง",
+          "src": "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล มาตรา ๒๖",
+          "alt": "แฟ้มสีเขียวบนโต๊ะกับเหรียญตราบนผนัง",
+          "prompt": "Scene: an old Thai veteran in a simple olive jacket sits at a wooden table with a folded green cap resting in front of him, an empty space on the table beside the cap where a document would be. He looks at the empty space, thoughtful. Warm afternoon light through a window, a framed medal on the wall. Three yellow emphasis tick marks above the empty space."
+        },
+        {
+          "id": "c7p4",
+          "beat": "หน่วยงานของรัฐที่คณะกรรมการกำหนดต้องมีเจ้าหน้าที่คุ้มครองข้อมูล",
+          "say": "ไม่มีข้อยกเว้นทั่วไปสำหรับหน่วยงานของรัฐ และมาตรา ๔๑(๑) ให้หน่วยงานของรัฐตามที่คณะกรรมการประกาศกำหนดต้องมีเจ้าหน้าที่คุ้มครองข้อมูลส่วนบุคคล",
+          "src": "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล มาตรา ๔๑(๑)",
+          "alt": "โต๊ะเจ้าหน้าที่คุ้มครองข้อมูล",
+          "prompt": "Scene: a Thai government office where a data protection officer in a dark blazer sits at a desk with a monitor showing a simple shield symbol, a locked drawer cabinet beside the desk, and a second chair for visitors. Calm, orderly, bright daylight from a window. Three yellow emphasis tick marks beside the monitor."
+        }
+      ]
+    },
+    {
+      "no": "08",
+      "title": "คำถามของผู้อำนวยการ สนข.",
+      "lead": "ระบบ กระบวนการ และโปรโตคอลที่ทำได้โดยไม่ต้องพึ่งธนาคารผู้ออกบัตร มีอยู่จริงหรือไม่",
+      "panels": [
+        {
+          "id": "c8p1",
+          "beat": "คำถาม",
+          "say": "ทำงานตามที่ผู้อำนวยการขอได้ตามลำดับ โดยไม่ต้องพึ่งความช่วยเหลือของธนาคารผู้ออกบัตร เป็นไปได้หรือไม่",
+          "src": "สรุปความจากโจทย์ของผู้อำนวยการ สนข. ไม่ใช่ถ้อยคำเดิม",
+          "alt": "เก้าอี้ว่างกับเอกสารบนโต๊ะ",
+          "prompt": "Scene: an empty high-backed chair at the head of a long polished meeting table in a Thai government boardroom, a single document folder lying on the table in front of it with a large blank space on its cover. Morning light through tall windows, the room otherwise empty. Three yellow emphasis tick marks above the folder."
+        },
+        {
+          "id": "c8p2",
+          "beat": "คำตอบอยู่ในตัวบท",
+          "say": "พ.ร.บ.ตั๋วร่วมไม่กำหนดให้ต้องมีธนาคาร การออกบัตรต้องขอใบอนุญาต และผู้ขอต้องมีคุณสมบัติตามมาตรา ๑๘ ซึ่งรัฐวิสาหกิจได้รับยกเว้นถึงสามข้อ",
+          "src": "พ.ร.บ.ตั๋วร่วม มาตรา ๑๗ ๑๘ และตัวบททั้งฉบับ",
+          "alt": "ประตูที่เปิดออกสู่ทางเดิน",
+          "prompt": "Scene: a Thai official in a dark suit standing in a doorway that has just swung open, looking out at a bright corridor beyond, holding a licence folder under one arm. Warm light spills in from the corridor. The door frame is navy, the corridor beyond is bright cream. Three yellow emphasis tick marks beside the door edge."
+        },
+        {
+          "id": "c8p3",
+          "beat": "สิ่งที่ต้องออกแบบเอง",
+          "say": "กลไกตรวจสิทธิ์ ทะเบียนผู้มีสิทธิ์ และกติกาว่าส่วนลดคิดที่ไหน กฎหมายไม่ได้ให้ไว้ ต้องสร้างเอง",
+          "src": "พ.ร.บ.ตั๋วร่วม มาตรา ๙(๒) ๑๓ และ ๓๑(๓)",
+          "alt": "ผังงานที่มีสามช่องว่าง",
+          "prompt": "Scene: a large sheet of blueprint paper on a table with three empty rectangular boxes outlined in bold blue and connected by arrows, all three boxes empty, and a Thai planner's hand holding a pencil hovering over the first box. A desk lamp, a ruler, a cup of coffee. Warm evening light. Three yellow emphasis tick marks above the middle box."
+        },
+        {
+          "id": "c8p4",
+          "beat": "สิ่งที่ยังไม่รู้",
+          "say": "คณะกรรมาธิการเขียนเองว่าศูนย์รายได้กลางจะเข้าข่ายธุรกิจชำระเงินหรือไม่ “ยังไม่ปรากฏรายละเอียด” ต้องดูรูปแบบบริการจริง",
+          "src": "รายงานคณะกรรมาธิการ หน้า ๖๓ (เลขหน้าของไฟล์ PDF)",
+          "alt": "ทางแยกสองสาย สายหนึ่งปูอิฐชัดเจน อีกสายเลี้ยวเข้าหมอก",
+          "prompt": "NOT a photograph and not a 3D render. Scene: a road that clearly splits into two separate paths at a fork in the foreground, the left path paved and clear, the right path vanishing into fog. The two paths must be visibly separate and diverge to the left and to the right. The fog is drawn as flat white shapes with hard inked edges and halftone screen-tone, never as a soft airbrushed gradient. The hills are flat teal colour fills with hard-edged shadows. A Thai traveller with a backpack stands exactly at the fork, seen from behind, drawn with black ink outlines. Flat dawn sky in two flat colour bands."
+        }
+      ],
+      "findings": {
+        "title": "ตรวจสิทธิ์ได้จริงหรือไม่ เมื่อไม่มีธนาคาร",
+        "note": "กรมการปกครองกำหนดสิทธิเข้าใช้ระบบ Linkage Center ไว้สองแบบ ข้อเท็จจริงสี่ข้อที่ตัดสินว่าจะทำได้หรือไม่",
+        "rows": [
+          [
+            "Web Service คือการวางข้อมูลของตนให้บริการ",
+            "หน่วยงานพัฒนา RESTful Web-Service เพื่อวางข้อมูลของตนให้หน่วยงานอื่นใช้ ไม่ใช่ช่องทางตรวจสิทธิ์"
+          ],
+          [
+            "ไม่เสียบบัตรได้เฉพาะสิทธิของเจ้าหน้าที่",
+            "สิทธิของประชาชนต้องเสียบบัตรของผู้รับบริการ สิทธิของเจ้าหน้าที่ใช้กับงานความมั่นคง ความสงบเรียบร้อย และกระบวนการยุติธรรม เอกสารไม่ได้บอกว่าส่วนลดค่าโดยสารเข้าเกณฑ์นี้"
+          ],
+          [
+            "ทั้งสองแบบมีเงื่อนไข",
+            "สิทธิของประชาชนไม่ต้องขออนุญาตเจ้าของข้อมูล แต่ต้องเสียบบัตรทุกครั้ง สิทธิของเจ้าหน้าที่ต้องได้รับอนุมัติจากรัฐมนตรีว่าการกระทรวงมหาดไทยหรือเจ้าของข้อมูลตามที่กฎหมายกำหนด"
+          ],
+          [
+            "ไม่มีกำหนดเวลาไว้ในเอกสาร",
+            "ค้นทั้งสี่หน้าไม่พบคำว่าระยะเวลา ภายใน วัน หรือเดือน แผนงานใดที่ระบุวันตอบกลับจึงเป็นสมมติฐานของผู้วางแผน ไม่ใช่ของเอกสาร"
+          ]
+        ],
+        "src": "กรมการปกครอง, แนวทางการขอเชื่อมโยงข้อมูลผ่านระบบ Linkage Center, หน้า 1–4"
+      }
+    }
+  ],
+  "matrix": {
+    "title": "ตารางที่ 2-2 — ฟังก์ชันที่แต่ละระดับต้องมี",
+    "note": "ตารางที่ 2-2 จากรายงานฉบับสมบูรณ์ (หน้า 2-4) ช่องที่มีเครื่องหมายคือระดับที่ถูกกำหนดให้ต้องมีฟังก์ชันนั้น",
+    "cols": [
+      [
+        "L1",
+        "สื่อเก็บค่าโดยสาร"
+      ],
+      [
+        "L2",
+        "หน้าบ้าน"
+      ],
+      [
+        "L2",
+        "สถานี"
+      ],
+      [
+        "L3",
+        "ผู้ประกอบการ"
+      ],
+      [
+        "L4",
+        "ผู้รับบัตร"
+      ],
+      [
+        "L4",
+        "ผู้ออกบัตร"
+      ],
+      [
+        "L5",
+        "CCH"
+      ],
+      [
+        "L6",
+        "FCCH"
+      ]
+    ],
+    "rows": [
+      [
+        "ระบบประมวลผลหลัก",
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "ระบบจัดการบัตร",
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        "ระบบสินค้าและบริการ",
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "ระบบจัดการอุปกรณ์",
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        "ระบบจัดการโครงสร้างพื้นฐาน",
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        "ระบบการเงิน",
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      [
+        "ระบบจัดการกระเป๋าเงินในบัตรโดยสาร",
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        "ระบบค่าโดยสารและส่วนลด",
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        true
+      ],
+      [
+        "ระบบการออกรายงาน",
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        "ระบบรักษาความปลอดภัย",
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "legend": [
+      "ต้องมี",
+      "แถวที่ตอบคำถามของผู้อำนวยการ สนข."
+    ]
+  },
+  "sources": [
+    "สนข., โครงการศึกษาจัดทำแผนการกำกับการบริหารจัดการระบบตั๋วร่วม, รายงานฉบับสมบูรณ์, AMP Consultants Ltd., กรกฎาคม ๒๕๖๖",
+    "สำนักงานเลขาธิการวุฒิสภา, พระราชบัญญัติการบริหารจัดการระบบตั๋วร่วม พ.ศ. ๒๕๖๘ พร้อมทั้งสรุปสาระสำคัญ … (ก.ป. ๒๗๗/๒๕๖๙)",
+    "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. ๒๕๖๒",
+    "กรมการปกครอง, แนวทางการขอเชื่อมโยงข้อมูลผ่านระบบ Linkage Center"
+  ]
+}
