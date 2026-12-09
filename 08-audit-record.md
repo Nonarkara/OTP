@@ -229,5 +229,10 @@ The same three changes — the real settle, the step-scaled stall test and the r
 | กฎกระทรวงกำหนดวงเงินฯ พ.ศ. 2560 (ราชกิจจานุเบกษา เล่ม 134 ตอนที่ 86 หน้า 20) | 3 Dec 2026 | — | §1 ≤500k, §2(1) ≤500k, §2(2) ≤5M, §4 ≤100k |
 | Thai PBS 573299 · NHRC ticket-act note | 3 Dec 2026 | — | 8 lines, 15 ธ.ค. 2569, 1 ม.ค. 2570, 1 person = 1 right, 3-business-day refund |
 | `pdmo.go.th` (agency pages) | 3 Dec 2026 | — | "สำนักงานบริหารหนี้สาธารณะ (สบน.)" — F8 withdrawn |
+| `pptvhd36.com/wealth/economic/287868` | 9 Dec 2026 | — | Refund "เข้ากระเป๋าเงินอิเล็กทรอนิกส์ G-Wallet ภายใน 3 วันทำการ"; Krungthai as clearing house; a minister says seniors keep the 50% discount. Sources the G-Wallet claim (news report) |
+| `infoquest.co.th/2026/685506` | 9 Dec 2026 | — | MOU of 25 พ.ย. 2569 signed by six agencies (สนข., กรมการขนส่งทางราง, รฟม., รฟท., กทม., ธนาคารกรุงไทย); refund through เป๋าตัง within 3 days |
+| `otp-commonticket.com` (ข้อมูลโครงการประจำเดือน พฤศจิกายน 2569) | 9 Dec 2026 | — | Refund "ผ่าน G-Wallet ในแอปพลิเคชัน เป๋าตัง"; a passenger who turns 60 after registering must re-register for the senior discount. Titled as the สนข. common-ticket study; the publisher is not stated, so it is not treated as an official OTP page |
+
+Checked 9 Dec 2026 and still unsourced in public: a veteran (ทหารผ่านศึก) entitlement under the 17–45 measure — it rests on the Director-General's request alone. The ministerial ceiling above could not be re-fetched that day (ratchakitcha returned 403).
 
 `https://www.otp.go.th/post/view/13799` — **not retrievable** (Cloudflare challenge). `https://www.otp.go.th/category/view/141?M=94` — not fetched. `https://www.consultant.pdmo.go.th/` — behind Incapsula; `pdmo.go.th` used instead for F8.
