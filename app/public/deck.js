@@ -35,7 +35,6 @@
 
   const guide = document.getElementById('dg-guide');
   const guideButton = document.getElementById('dg-next');
-  const portrait = document.querySelector('.cover-dg img');
   const captions = [
     guide.textContent,
     'ให้เจ้าของหลักฐานยืนยันสิทธิ์ แล้วผูกผลกับบัตรที่ผู้เดินรถรับ',
@@ -47,11 +46,7 @@
     guideStep = (guideStep + 1) % captions.length;
     guide.textContent = captions[guideStep];
     guideStops.forEach((stop, index) => stop.classList.toggle('guide-current', index === guideStep));
-    portrait.classList.remove('is-speaking');
-    void portrait.offsetWidth;
-    portrait.classList.add('is-speaking');
   });
-  portrait.addEventListener('animationend', () => portrait.classList.remove('is-speaking'));
 
   window.addEventListener('keydown', (e) => {
     // ponytail: the deck-bar buttons keep the slide keys, so a click on "next" doesn't strand the arrows

@@ -115,7 +115,7 @@
 .read-on span { color: var(--hot); }
 
 .commission {
-  display: grid;
+  display: block;
   grid-template-columns: minmax(0, 1fr) 144px;
   gap: var(--s3);
   align-items: end;
@@ -130,7 +130,6 @@
   padding-bottom: var(--s2);
 }
 .commission b { display: block; color: var(--hot); margin-bottom: var(--s1); }
-.commission img { width: 144px; height: auto; justify-self: end; }
 
 /* Section 1 handoff panels + interactive control bar */
 .handoff { margin-top: var(--s5); }
@@ -243,7 +242,6 @@
   .decision { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding: var(--s4); }
   .decision h1 { font-size: 32px; }
   .commission { grid-template-columns: minmax(0, 1fr) 96px; gap: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--rule); }
-  .commission img { width: 96px; }
   .route { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
   .cost-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cost-ledger .win { grid-column: 1 / -1; }
@@ -261,7 +259,6 @@
   .read-on { margin-top: 0; font-size: 13px; min-height: 44px; }
   .commission { grid-template-columns: minmax(0, 1fr) 56px; padding-top: var(--s1); }
   .commission figcaption { padding-bottom: 0; }
-  .commission img { width: 56px; }
   .handoff { margin-top: var(--s2); }
   .handoff > h2 { margin-bottom: 0; }
   .handoff .section-signal { margin-bottom: var(--s1); font-size: 13px; line-height: 1.5; }
@@ -316,7 +313,6 @@
   .publication-mast { position: static; }
   .report .keep { white-space: normal; overflow-wrap: anywhere; }
   .commission { grid-template-columns: minmax(0, 1fr) 72px; }
-  .commission img { width: 72px; }
   .publication-mast-inner { flex-wrap: wrap; row-gap: 0; }
   .publication-mast nav { margin-inline-start: 0; flex-wrap: nowrap; }
   .publication-mast .nav-long { display: none; }

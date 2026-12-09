@@ -15,7 +15,7 @@ In short: super-deformed chibi anime sticker art, one thick uniform near-black n
 
 - Thai setting: Thai faces and clothing; the Pao Tang (เป๋าตัง) app shown only as a generic phone screen, with no real logos, no bank branding and no OTP seal.
 - People in the eligibility walkthrough are fictional. The report and cost narrators depict Dr Non.
-- **`dg-manga` is a portrait of the Director-General, drawn from his own photographs.** The slot previously held the owner's own drawing while the alt text named the Director-General; that was measured on 7 December 2026 (the file was the owner's reference downscaled to 440 × 403, mean absolute RGB difference 4.6 of 255) and replaced the same day. **The likeness must come from the Director-General's photographs, never from the narrator's reference** — see the note at the end of this file.
+- **No real official is depicted.** `dg-manga` (a portrait of the Director-General) was removed on 9 December 2026 at the owner's instruction; the briefing and deck carry the brief as text only. Only Dr Non may appear, from a photo the owner supplies. Any other person is generic and labelled ภาพประกอบเป็นบุคคลสมมติ.
 - No text inside the image. The speech bubbles are HTML beside the art.
 
 ## The narrator's likeness
@@ -26,7 +26,6 @@ The narrator is **Dr Non Arkaraprasertkul**, drawn from the owner's own SD drawi
 
 | NAME | Page | Ratio | Subject and pose | Thai alt |
 |---|---|---|---|---|
-| `dg-manga` | `/` hero | 440 / 403 | Original SD manga portrait of the Director-General, holding an open blue book | ภาพประกอบมังงะของผู้อำนวยการ สนข. |
 | `senior-register` | `/` panel 1 | 4 / 3 | A Thai woman about 65 at home, registering on her phone, at ease | ผู้สูงอายุลงทะเบียนในเป๋าตัง |
 | `officer-check` | `/` panel 2 | 4 / 3 | An OTP staff member (generic) at a desk, checking a list on screen, ID card on lanyard with no readable text | เจ้าหน้าที่ สนข. ตรวจรายการ |
 | `veteran-refund` | `/` panel 3 | 4 / 3 | A Thai man about 55 in civilian clothes with a small veteran pin, smiling at a refund notice on his phone | ทหารผ่านศึกได้รับเงินคืน |
@@ -41,13 +40,15 @@ Small slots (`1 / 1`) show at 72–112 px, so keep the face large and the outlin
 
 Eight slots were redrawn in the SD plate. They sit **uncommitted** in the working tree, held for the owner to look at: `narrator-cost`, `narrator-report`, `narrator-hero`, `officer-questions`, `officer-check`, `officer-demo`, `senior-register`, `veteran-refund`. `git checkout -- app/public/art` restores the previous set.
 
-- `dg-manga` was redrawn on 7 December 2026 from the Director-General's own photographs, in the same SD plate, at 880 × 806.
+- `dg-manga` was redrawn on 7 December 2026 from the Director-General's photographs, then removed on 9 December 2026 (see above). Do not redraw it.
 - `narrator-hero` is referenced by no page. It is a spare.
 - `officer-questions` sits inside a collapsed `<details>` (`index.html:159`), so no reader sees it unless the questions are opened. The owner chose to leave that as it is on 7 December 2026.
 
 The previous set failed at the size the phone actually uses: at 72 px the old narrator face was not readable as a person, and on the navy field the old dark floral shirt lost its edge against #1b2440. The measurements are in [ART-STYLE.md](ART-STYLE.md).
 
 ## The hero portrait named the wrong person — replaced 7 December 2026
+
+**Superseded 9 December 2026:** the owner decided that no real official appears. The file and every `<img>` that used it are gone; the notes below are kept as the record of why a face reference must never travel with a subject's photographs.
 
 `app/public/art/dg-manga.webp` was the owner's own drawing, and `index.html` served it with the alt text ภาพประกอบมังงะของผู้อำนวยการ สนข. — "manga illustration of the Director-General of OTP" — beside the caption โจทย์จาก ผอ. สนข. The owner confirmed that the man in the drawing is Dr Non Arkaraprasertkul, and asked for the portrait to be replaced by one drawn from the Director-General's own photographs.
 
