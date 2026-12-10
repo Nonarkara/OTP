@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const b = JSON.parse(readFileSync(new URL('data/briefing.json', import.meta.url), 'utf8'));
-const html = readFileSync(new URL('public/index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('public/eligibility.html', import.meta.url), 'utf8');
 const text = html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 const n = (x) => x.toLocaleString('en-US');
 const flat = (s) => s.replace(/\s+/g, ' '); // NBSP in the JSON headline counts as a space

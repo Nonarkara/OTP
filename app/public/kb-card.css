@@ -1,0 +1,414 @@
+/* The card page: ตั๋วร่วม 17–45.
+   Grid: 12 columns, 24 px gutter, 1200 px content inside a 1248 px .kc-wrap.
+   Spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 (the house --s1..--s7).
+   Type scale 13 / 16 / 20 / 32 / 56 — five sizes, two families (Anuphan, Jost).
+   Radius 0 on every box. The one rounded thing on the page is the card, because
+   a card with square corners would be a false drawing of the object.
+   Colour: paper ground, navy for structure, Wada Yellow Orange for the one thing
+   that must be found (the cap, the flagged row, the card's two features). The
+   pass / fail / review marks are one semantic scale, always paired with a word. */
+
+.kc-wrap { max-width: 1248px; margin: 0 auto; padding: 0 var(--wrap-pad); }
+
+/* ---------- opening: the card is the subject, the numbers sit beside it ---------- */
+.kc-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  column-gap: var(--s7);
+  row-gap: var(--s6);
+  align-items: start;
+  padding: var(--s6) 0 var(--s5);
+}
+.kc-card { margin: 0; }
+.kc-card-face { display: block; width: 100%; height: auto; }
+.kc-card figcaption {
+  margin-top: var(--s3);
+  font: 500 13px / 1.5 var(--th);
+  color: var(--muted);
+}
+.kc-open-copy { padding-top: var(--s2); }
+.kc-kicker {
+  margin: 0 0 var(--s4);
+  font: 600 13px / 1.5 var(--th);
+  color: var(--amber-ink);
+  text-wrap: balance;
+}
+.kc-opening h1 {
+  margin: 0 0 var(--s3);
+  /* 1.5, not 1.35: at 56 px a 1.35 line box clips the Thai tone marks below the
+     baseline, which the gate measures as SP-12 spill */
+  font: 700 56px / 1.5 var(--th);
+  color: var(--navy);
+  text-wrap: balance;
+}
+.kc-sub {
+  margin: 0 0 var(--s5);
+  font: 600 20px / 1.6 var(--th);
+  color: var(--ink);
+  max-width: 40ch;
+  text-wrap: balance;
+}
+.kc-lede {
+  margin: 0;
+  font: 400 16px / 1.6 var(--th);
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* ---------- the four numbers: a ruled strip sized to its text, not equal tracks ---------- */
+.kc-stats-wrap { grid-column: 1 / -1; }
+.kc-stats-wrap .kc-src { margin-top: var(--s2); }
+.kc-stats {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--rule);
+}
+.kc-stat {
+  flex: 0 0 auto;
+  padding: var(--s4) var(--s6) var(--s4) 0;
+  margin-right: var(--s6);
+  border-right: 1px solid var(--rule);
+}
+.kc-stat:last-child { border-right: 0; margin-right: 0; }
+.kc-stat dt { font: 500 13px / 1.5 var(--th); color: var(--muted); }
+.kc-stat dd { margin: 0; font: 400 16px / 1.5 var(--th); color: var(--ink); }
+.kc-stat dd b {
+  font: 700 32px / 1.3 var(--lat);
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+  margin-right: var(--s1);
+}
+
+/* ---------- contents: one line, no boxes ---------- */
+.kc-contents { margin: 0 0 var(--s6); }
+.kc-contents p {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s5);
+  max-width: none;
+}
+.kc-contents a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  font: 500 13px / 1.5 var(--th);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+}
+.kc-contents a:hover { text-decoration-color: var(--ink); }
+.kc-code { font-family: var(--lat); font-variant-numeric: tabular-nums; }
+.kc-contents .kc-code { color: var(--amber-ink); font-weight: 700; }
+
+/* ---------- section head: number and title on one line, lead under both ---------- */
+.kc-sec { margin: 0 0 var(--s7); scroll-margin-top: 72px; }
+.kc-sec-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s4);
+  align-items: baseline;
+  padding-bottom: var(--s4);
+  margin-bottom: var(--s5);
+  border-bottom: 2px solid var(--navy);
+}
+.kc-no {
+  background: var(--hot);
+  color: var(--navy);
+  font: 800 20px / 1.5 var(--lat);
+  font-variant-numeric: tabular-nums;
+  padding: 0 var(--s3);
+}
+.kc-sec-head h2 { margin: 0; font: 700 32px / 1.4 var(--th); text-wrap: balance; }
+.kc-lead {
+  grid-column: 1 / -1;
+  margin: var(--s3) 0 0;
+  font: 400 20px / 1.6 var(--th);
+  color: var(--muted);
+  max-width: 58ch;
+  /* balance, not pretty: Thai has no word spaces, so pretty only avoids a stranded
+     Latin word and leaves a Thai phrase alone on the last line */
+  text-wrap: balance;
+}
+
+/* ---------- blocks ---------- */
+.kc-block { margin: 0 0 var(--s6); }
+.kc-block:last-child { margin-bottom: 0; }
+.kc-block h3 { margin: 0 0 var(--s3); font: 600 20px / 1.5 var(--th); text-wrap: balance; }
+.kc-src {
+  margin: var(--s3) 0 0;
+  font: 500 13px / 1.5 var(--th);
+  color: var(--muted);
+  max-width: 75ch;
+  text-wrap: balance;
+}
+
+/* ---------- tables: ruled, no zebra, no cards ---------- */
+.kc-scroll { position: relative; overflow-x: auto; }
+.kc-scroll:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.kc-table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font: 400 16px / 1.6 var(--th);
+}
+.kc-table th, .kc-table td {
+  padding: var(--s3) var(--s4) var(--s3) 0;
+  border-bottom: 1px solid var(--rule-2);
+  text-align: left;
+  vertical-align: top;
+  /* Thai has no word spaces, so a cell otherwise strands one short word alone on its
+     last line; balance the lines instead */
+  text-wrap: balance;
+}
+.kc-table thead th {
+  border-bottom: 1px solid var(--navy);
+  font: 600 13px / 1.5 var(--th);
+  color: var(--muted);
+  padding-bottom: var(--s2);
+}
+.kc-table tbody th { font-weight: 600; }
+/* Column widths come from the spec as custom properties, so the phone can restate
+   them without a second stylesheet. The matrix sets its own inline widths. */
+.kc-table col:nth-child(1) { width: var(--c0, auto); }
+.kc-table col:nth-child(2) { width: var(--c1, auto); }
+.kc-table col:nth-child(3) { width: var(--c2, auto); }
+.kc-table col:nth-child(4) { width: var(--c3, auto); }
+/* a row no public source supports is the finding, so it is marked, not hidden */
+.kc-table tr.flag, .kc-table tr.flag th, .kc-table tr.flag td { background: #fff4df; }
+.kc-table tr.flag th { font-weight: 700; }
+.kc-matrix tbody th { font-weight: 500; }
+/* the column name lives in the DOM and appears only where the table stacks */
+.kc-l { display: none; }
+.kc-hint { display: none; margin: var(--s2) 0 0; font: 500 13px / 1.5 var(--th); color: var(--muted); }
+
+/* ---------- the eight lines: a ruled strip of names ---------- */
+.kc-strip {
+  list-style: none;
+  margin: 0;
+  padding: var(--s3) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font: 400 16px / 1.6 var(--th);
+}
+
+/* ---------- one caveat, ruled on the left ---------- */
+.kc-note { border-left: 2px solid var(--navy); padding-left: var(--s5); }
+.kc-note p { margin: 0; max-width: 65ch; text-wrap: balance; }
+
+/* ---------- pairs: the rule, then why it exists ---------- */
+.kc-pairs { margin: 0; border-top: 1px solid var(--navy); }
+.kc-pairs dt {
+  margin: 0;
+  padding: var(--s4) 0 var(--s1);
+  font: 600 16px / 1.6 var(--th);
+  text-wrap: balance;
+}
+.kc-pairs dd {
+  margin: 0;
+  padding: 0 0 var(--s4);
+  border-bottom: 1px solid var(--rule-2);
+  max-width: 68ch;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  /* The rail is as wide as the longest label in that block and no wider. A shorter
+     label in the same block still leaves space beside its row — that is the price of
+     one shared rail, and the rail is the job: it lets the eye scan the labels. */
+  .kc-pairs { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--s5); }
+  .kc-pairs dt { padding: var(--s4) 0; border-bottom: 1px solid var(--rule-2); }
+  .kc-pairs dd { padding: var(--s4) 0; max-width: none; }
+}
+
+/* ---------- findings: what the documents say, then what it means ---------- */
+.kc-findings {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: kcf;
+  border-top: 1px solid var(--navy);
+}
+.kc-findings li {
+  counter-increment: kcf;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s4);
+  padding: var(--s4) 0;
+  border-bottom: 1px solid var(--rule-2);
+  max-width: 75ch;
+  text-wrap: balance;
+}
+.kc-findings li::before {
+  content: counter(kcf);
+  font: 700 16px / 1.6 var(--lat);
+  font-variant-numeric: tabular-nums;
+  color: var(--amber-ink);
+}
+.kc-concl {
+  margin: var(--s5) 0 0;
+  padding-left: var(--s5);
+  border-left: 2px solid var(--hot);
+  font: 600 20px / 1.6 var(--th);
+  max-width: 52ch;
+  text-wrap: balance;
+}
+
+/* ---------- the fifteen answers ---------- */
+.kc-note-line { margin: 0 0 var(--s4); color: var(--muted); max-width: 65ch; }
+.kc-counts {
+  list-style: none;
+  margin: 0 0 var(--s3);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s6);
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--rule);
+}
+.kc-counts li {
+  flex: 0 0 auto;
+  padding: var(--s3) var(--s5) var(--s3) 0;
+  font: 400 16px / 1.5 var(--th);
+  color: var(--muted);
+}
+.kc-counts b {
+  font: 700 32px / 1.3 var(--lat);
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
+  margin-right: var(--s2);
+}
+.kc-legend { margin: 0 0 var(--s3); font: 500 13px / 1.5 var(--th); color: var(--muted); max-width: none; }
+.kc-legend .kc-code { color: var(--ink); font-weight: 700; }
+.kc-codes th[scope="row"] { font-weight: 400; }
+.kc-codes .kc-code { font-size: 13px; line-height: 1.6; word-break: break-word; }
+.kc-out { font: 500 13px / 1.6 var(--th); color: var(--muted); }
+.kc-out i { display: inline-block; width: 10px; height: 10px; margin-right: var(--s2); background: var(--muted); }
+/* the mark is never the only signal: the code's own prefix and the word carry it too */
+.kc-codes tr.pass .kc-out i { background: var(--pass); }
+.kc-codes tr.fail .kc-out i { background: var(--fail); }
+.kc-codes tr.review .kc-out i { background: var(--amber-ink); }
+/* one status mark per row, not two: the square in the outcome column carries the
+   state, the word beside it names it, and the code's own PASS/FAIL/REVIEW prefix
+   also says it on the phone, where the outcome stays visible. No left stripe —
+   that would be a second accent border over a state already stated in words. */
+
+/* ---------- sources ---------- */
+.kc-sources { border-top: 2px solid var(--navy); padding: var(--s5) 0 var(--s7); }
+.kc-sources h2 { margin: 0 0 var(--s4); font: 700 32px / 1.4 var(--th); }
+.kc-sources ol { margin: 0; padding-left: var(--s5); font: 400 16px / 1.6 var(--th); max-width: 78ch; }
+.kc-sources li { margin-bottom: var(--s2); }
+
+/* ---------- 1024 ---------- */
+@media (max-width: 1024px) {
+  .kc-opening { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); column-gap: var(--s6); }
+  .kc-opening h1 { font-size: 40px; }
+  .kc-stat dd b { font-size: 24px; }
+  .kc-hint { display: block; }
+}
+
+/* the matrix keeps its label column in view while the three options scroll past */
+@media (max-width: 860px) {
+  .kc-matrix { min-width: 640px; }
+  .kc-matrix th[scope="row"], .kc-matrix thead th:first-child {
+    position: sticky; left: 0; z-index: 1;
+    background: var(--paper); border-right: 1px solid var(--rule-2); padding-right: var(--s3);
+  }
+  .kc-matrix tbody th { background: var(--paper); }
+}
+
+/* ---------- 721–899: the band between the phone and the tablet ----------
+   Both flex strips strand their last item here (the eight lines wrap 7+1, the four
+   numbers 3+1). Fixing the column count makes the count divide. */
+@media (min-width: 721px) and (max-width: 899px) {
+  .kc-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2) var(--s4); }
+  .kc-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kc-stat {
+    padding: var(--s4) var(--s5) var(--s4) 0;
+    margin-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .kc-stat:nth-child(2n) { padding-right: 0; }
+  .kc-stat:nth-last-child(-n+2) { border-bottom: 0; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 720px) {
+  .kc-opening { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); padding-top: var(--s5); }
+  .kc-opening h1 { font-size: 32px; }
+  .kc-sub { font-size: 16px; }
+  .kc-stat { padding: var(--s3) var(--s5) var(--s3) 0; margin-right: var(--s5); }
+  .kc-stat dd b { font-size: 20px; }
+  .kc-sec { margin-bottom: var(--s6); }
+  .kc-sec-head h2 { font-size: 24px; }
+  .kc-lead { font-size: 16px; }
+  .kc-block h3 { font-size: 16px; }
+  .kc-concl { font-size: 16px; }
+  .kc-sources h2 { font-size: 24px; }
+
+  /* A three- or four-column table cannot hold its columns at 342 px, so the plain
+     tables stack and each cell names its own column. A block that names phoneWidths
+     keeps its table shape: its first column is short enough to sit beside its value.
+     The matrix stays a table too — it is a row-against-row comparison. */
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep),
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) tbody,
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) tr,
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) th,
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) td { display: block; width: 100%; }
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) thead { display: none; }
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) colgroup { display: none; }
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) tr {
+    padding: var(--s3) 0; border-bottom: 1px solid var(--rule-2);
+  }
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) th,
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) td { border: 0; padding: var(--s1) 0; }
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) tbody th { font-size: 16px; }
+  .kc-table:not(.kc-matrix):not(.kc-codes):not(.kc-keep) .kc-l {
+    display: block;
+    font: 600 13px / 1.5 var(--th);
+    color: var(--muted);
+  }
+  .kc-table tr.flag, .kc-table tr.flag th, .kc-table tr.flag td { background: transparent; }
+  .kc-table:not(.kc-keep) tr.flag { border-left: 3px solid var(--hot); padding-left: var(--s3); }
+
+  /* the two blocks that keep their table shape restate their widths here */
+  .kc-keep col:nth-child(1) { width: var(--p0, var(--c0, auto)); }
+  .kc-keep col:nth-child(2) { width: var(--p1, var(--c1, auto)); }
+  .kc-keep th, .kc-keep td { padding-right: var(--s3); }
+
+  /* four numbers, two columns: the vertical rules would sit at a different x in each
+     row, so the phone drops them and lets the columns align */
+  .kc-stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .kc-stat {
+    padding: var(--s3) var(--s4) var(--s3) 0;
+    margin-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-2);
+  }
+  .kc-stat:nth-child(2n) { padding-right: 0; }
+  .kc-stat:nth-last-child(-n+2) { border-bottom: 0; }
+
+  /* eight names: flex-wrap strands the last one alone, so the phone fixes the columns
+     and 8 divides by 2 */
+  .kc-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s1) var(--s4); }
+
+  /* Keep each Thai outcome visible in the mobile reading order. */
+  .kc-codes thead { display: none; }
+  .kc-codes, .kc-codes tbody, .kc-codes tr, .kc-codes th, .kc-codes td { display: block; width: 100%; }
+  .kc-codes tr { padding: var(--s3) 0; border-bottom: 1px solid var(--rule-2); }
+  .kc-codes th, .kc-codes td { border: 0; padding: 0; }
+  .kc-codes .kc-out { display: block; margin-top: var(--s1); color: var(--ink); }
+}
+
+@media print {
+  .publication-mast { display: none; }
+  .kc-sec, .kc-block { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -44,7 +44,8 @@ const OUT = arg('json', '');
 const CHROME = arg('chrome', process.env.CHROME_PATH || '');
 
 const SURFACES = [
-  { id: 'briefing', path: '/' },
+  { id: 'overview', path: '/' },
+  { id: 'briefing', path: '/eligibility.html' },
   { id: 'systems', path: '/systems.html' },
   { id: 'report', path: '/report.html' },
   { id: 'demo', path: '/demo.html' },
@@ -78,10 +79,12 @@ const GATED_S1 = new Set([
 // consulted inside the 10-20 band:
 //   compare 10 — live. compare@390 measures 8.9; the moment it passes 10 the
 //                finding appears and the budget turns it from a report into a FAIL.
-//   kb 20      — inert. kb@390 measures 19.5; any growth past 20 is already an
-//                S0 failure, so this budget can never fire on its own. It records
-//                the owner's number; it does not add a guard. Set it to 19 to get
-//                one that bites with 0.5 screens of headroom.
+//   kb 20      — inert. kb@390 measured 15.9 on 10 Dec 2026, after the page was
+//                rebuilt as the common-ticket card page (it measured 19.5 as the
+//                manga page). Any growth past 20 is already an S0 failure, so
+//                this budget can never fire on its own. It records the owner's
+//                number; it does not add a guard. The number is the owner's to
+//                change, not the builder's.
 const SP02_BUDGET = { briefing: 10, systems: 7, report: 13, demo: 3, kb: 20, compare: 10 };
 
 function findChrome() {
@@ -216,7 +219,7 @@ async function measureReaderPath(cdp, sessionId, w, h) {
     const moved = after.y - before.y;
     const evidence = { readerPath: true, scrollablePx: Math.round(scrollable), wheelMovedPx: Math.round(moved) };
     if (scrollable <= 20) return { trapped: false, skipped: false, evidence: { ...evidence, note: 'nothing to scroll' } };
-    return { trapped: moved < 50, skipped: false, evidence };
+    return { trapped: moved + 1 < Math.min(50, scrollable - before.y), skipped: false, evidence };
   } catch (e) {
     return { trapped: false, skipped: true, evidence: { readerPath: false, error: e.message } };
   }
@@ -330,12 +333,13 @@ async function main() {
       const label = `${surface.id}@${w}`;
 
       // The decision, condition, next action and first handoff share the initial view.
-      if (surface.id === 'briefing') {
+      if (['overview', 'briefing'].includes(surface.id)) {
         const decision = await cdp.send('Runtime.evaluate', {
           expression: `(() => {
             scrollTo(0, 0);
-            const selectors = ['#answer', '.answer .condition', '.read-on', '.route .register', '.publication-mast a[href="/systems.html"]'];
-            if (innerWidth === 390) selectors.push('.case-workbench #cases', '.case-workbench .outcomes');
+            const selectors = ${JSON.stringify(surface.id === 'overview'
+              ? ['.interchange h1', '.publication-mast a[href="/eligibility.html"]']
+              : ['.answer h1', '.answer .condition', '.read-on', '.publication-mast a[href="/eligibility.html"]'])};
             return selectors.flatMap((selector) => {
               const bounds = document.querySelector(selector)?.getBoundingClientRect();
               if (bounds && bounds.width > 0 && bounds.height > 0 &&
@@ -372,9 +376,33 @@ async function main() {
             const r = el.getBoundingClientRect();
             const txt = (el.innerText || '').trim();
             if (r.width === 0 || r.height === 0 || txt.length < 4) continue;
-            const fs = parseFloat(cs.fontSize) || 16;
-            const lh = parseFloat(cs.lineHeight) || fs * 1.4;
-            const lines = Math.round(r.height / lh);
+            // Count the element's own TEXT line boxes. Three earlier attempts were
+            // each wrong, and each was measured before it was replaced:
+            //  1. height / line-height over-counts a padded box, and over-counts a
+            //     dt stretched to the tallest cell in its grid row — kb.html's 16
+            //     one-line labels read as three-line crushes.
+            //  2. A Range over the element's CONTENTS also returns the boxes of
+            //     child elements, so a <label> wrapping a checkbox read 3 for one
+            //     line of text (briefing, systems).
+            //  3. line-height: normal parses to NaN, so the 1.4em fallback
+            //     under-counted Thai, whose default line box is taller than that.
+            // Text nodes only, then distinct line tops within half a line box.
+            const lh = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) || 16) * 1.4;
+            const tops = [];
+            const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+              if (!n.nodeValue.trim()) continue;
+              const rg = document.createRange();
+              rg.selectNodeContents(n);
+              const rs = rg.getClientRects();
+              for (let i = 0; i < rs.length; i++) {
+                const t = Math.round(rs[i].top);
+                let seen = false;
+                for (let j = 0; j < tops.length; j++) if (Math.abs(tops[j] - t) <= lh * 0.5) seen = true;
+                if (!seen) tops.push(t);
+              }
+            }
+            const lines = Math.max(1, tops.length);
             if (r.width < 105 && lines >= 3) {
               out.push({ pattern: 'SP-15', kind: 'box-crushed', tag: el.tagName, w: Math.round(r.width), lines, text: txt.slice(0, 24) });
             }

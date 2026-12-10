@@ -55,6 +55,8 @@ test('the shareable deck PDF contains the current decision brief', () => {
     if (e.code === 'ENOENT') return;
     throw e;
   }
-  assert.match(text.replace(/\s+/g, ''), /รอยืนยันAPI/, 'regenerate the deck PDF from the current source');
+  const flat = text.replace(/\s+/g, '');
+  assert.match(flat, /ตั๋วร่วมทำงานอย่างไร/, 'regenerate the deck PDF from the current source');
+  assert.match(flat, /สี่วิธี|ตรวจเป็นรอบ/, 'eligibility comparison is missing');
   assert.doesNotMatch(text, /Cabinet approval/);
 });

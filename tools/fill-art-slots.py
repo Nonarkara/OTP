@@ -7,12 +7,12 @@ import sys
 
 SLOTS = {
     # name: (page file, width, height, alt)
-    "narrator-hero": ("index.html", 912, 1152, "ดร.นน อธิบายข้อเสนอ"),
-    "senior-register": ("index.html", 1184, 880, "ผู้สูงอายุลงทะเบียนในเป๋าตัง"),
-    "officer-check": ("index.html", 1184, 880, "เจ้าหน้าที่ สนข. ตรวจรายการ"),
-    "veteran-refund": ("index.html", 1184, 880, "ทหารผ่านศึกได้รับเงินคืน"),
-    "narrator-cost": ("index.html", 1024, 1024, "ดร.นน ชี้ที่เพดาน 500,000"),
-    "officer-questions": ("index.html", 1024, 1024, "เจ้าหน้าที่ชี้ตารางคำถาม"),
+    "narrator-hero": ("eligibility.html", 912, 1152, "ดร.นน อธิบายข้อเสนอ"),
+    "senior-register": ("eligibility.html", 1184, 880, "ผู้สูงอายุลงทะเบียนในเป๋าตัง"),
+    "officer-check": ("eligibility.html", 1184, 880, "เจ้าหน้าที่ สนข. ตรวจรายการ"),
+    "veteran-refund": ("eligibility.html", 1184, 880, "ทหารผ่านศึกได้รับเงินคืน"),
+    "narrator-cost": ("eligibility.html", 1024, 1024, "ดร.นน ชี้ที่เพดาน 500,000"),
+    "officer-questions": ("eligibility.html", 1024, 1024, "เจ้าหน้าที่ชี้ตารางคำถาม"),
     "narrator-report": ("report.html", 1024, 1024, "ดร.นน ถือรายงาน"),
     "officer-demo": ("demo.html", 1024, 1024, "เจ้าหน้าที่รอผลตรวจ"),
 }

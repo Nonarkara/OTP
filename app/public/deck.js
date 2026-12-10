@@ -3,6 +3,7 @@
   const counter = document.getElementById('counter');
   const modeBtn = document.getElementById('mode');
   if (!slides.length) return;
+  document.body.classList.add('single-mode');
   let idx = 0;
 
   function show(n, updateAddress = false) {

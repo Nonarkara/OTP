@@ -4,7 +4,7 @@
   --amber-ink: #7a4a00; --navy: #1b2440; --hot: #f99d1b; /* navy field and Wada Yellow Orange highlight (STYLE.md) */
   --real-time: #ae5224; --batch: #709390; --hybrid: #005b8d; --ceiling-light: #f99d1b;
   --pass: #1d6b3a; --fail: #a12622;
-  --th: "Prompt", "Thonburi", sans-serif; --lat: "Jost", "Prompt", sans-serif;
+  --th: "Anuphan", "Thonburi", sans-serif; --lat: "Jost", "Anuphan", sans-serif;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
 }
 * { box-sizing: border-box; }

@@ -3,6 +3,10 @@
 Reading this as: a decision briefing and printed report for Dr Non and the OTP Director-General, read at a desk or on paper, plus an operator demo console, in the **Institutional** register drawn as a **comic broadsheet** (demo: Index).
 Dials (variance / motion / density): briefing and report 4 / 1 / 5; demo 4 / 1 / 6.
 
+## Integrated ticketing chapter, 10 December
+
+The overview uses a column grid with the SD station scene and its tap as the visual entry. Follow the passenger and the settlement trails to the eligibility link. Anuphan is the Thai face for the current edition. References to earlier type choices below describe the previous edition. The narrator is Dr Non. The Director-General’s role is credited in text per the 9 December art decision.
+
 ## Hierarchy (glance path)
 
 | Surface | 1st (entry, heaviest) | 2nd (on the exit) | 3rd |

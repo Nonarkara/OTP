@@ -1,0 +1,13 @@
+/* Supporting pages: one reading column and a four-stop settlement route. */
+.settlement-route { list-style: none; margin: var(--s4) 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+.settlement-route li { border-top: 4px solid var(--navy); padding-top: var(--s2); }
+.settlement-route b, .settlement-route span { display: block; }
+.settlement-route span { margin-top: var(--s1); }
+.settlement-note { max-width: 70ch; }
+.review-intro { display: flex; gap: var(--s3); align-items: center; }
+.review-intro img { width: 72px; height: 72px; object-fit: contain; flex: none; }
+.review-intro p { margin: 0; font-size: 13px; }
+@media (max-width: 720px) {
+  .settlement-route { grid-template-columns: 1fr; gap: 0; border-left: 4px solid var(--navy); margin-left: var(--s2); }
+  .settlement-route li { border: 0; padding: var(--s2) 0 var(--s2) var(--s4); }
+}

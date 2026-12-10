@@ -24,13 +24,13 @@ const OUT = path.join(PKG, 'app/public/fonts');
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const FAMILIES = [
-  { name: 'Prompt', query: 'Prompt:wght@400;500;600;700;800', subsets: ['thai', 'latin'] },
+  { name: 'Anuphan', query: 'Anuphan:wght@400;500;600;700', subsets: ['thai', 'latin'] },
   { name: 'Jost', query: 'Jost:wght@400;500;600;700', subsets: ['latin', 'latin-ext'] },
 ];
 
 fs.mkdirSync(OUT, { recursive: true });
 
-let css = `/* Vendored house faces: Prompt (Thai) and Jost (Latin), served from this package.
+let css = `/* Vendored house faces: Anuphan (Thai) and Jost (Latin), served from this package.
    Regenerate with: node tools/vendor-fonts.mjs — never edit by hand.
    Source: Google Fonts css2 API, SIL Open Font License 1.1. */\n`;
 const files = [];

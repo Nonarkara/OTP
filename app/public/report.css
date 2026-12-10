@@ -204,3 +204,7 @@ ol.flow.path li::before { content: ""; width: 10px; height: 10px; left: -6px; to
 
 .masthead .report-subject { margin: var(--s1) 0 var(--s2); font-size: 20px; font-weight: 600; color: var(--hot); }
 @media print { .masthead .report-subject { color: var(--navy); font-size: 11pt; } }
+
+/* The settlement context precedes the eligibility decision. */
+.journey-summary { border-left: 5px solid #005b8d; padding: 8px 0 8px 16px; margin: 0 0 20px; font-size: 1.05em; }
+@media print { .journey-summary { break-inside: avoid; } }

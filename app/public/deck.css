@@ -15,8 +15,8 @@
   --line-pw: #1d6b3a;   /* Disability — Emerald */
   --line-st: #4b5563;   /* Student — Slate */
   --amber-ink: #7a4a00;
-  --th: "Prompt", "Thonburi", sans-serif;
-  --lat: "Jost", "Prompt", sans-serif;
+  --th: "Anuphan", "Thonburi", sans-serif;
+  --lat: "Jost", "Anuphan", sans-serif;
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -550,3 +550,73 @@ table.sched .tag-best {
 .slide-decision .bullet.b-hub { background: var(--line-vt); color: var(--ink); }
 .slide-decision .slide-body { align-content: start; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* 10 December: a passenger journey and decision-led comparison. */
+.cover-scene { display:block; width:100%; max-height:240px; object-fit:contain; }
+.cover-right { gap: 8px; }
+.cover-right .cover-svg { max-height: 145px; }
+.settlement-route { padding: 18px 22px; background: var(--navy); color: white; }
+.route-caption { margin: 0 0 20px; color: #ffbf54; font-weight: 700; }
+.settlement-stops { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; margin:0; }
+.settlement-stops li { border-top: 7px solid var(--line-vt); padding:14px 14px 0 0; }
+.settlement-stops b, .settlement-stops span { display:block; }
+.settlement-stops b { font-size:20px; }
+.settlement-stops span { margin-top:6px; font-size:15px; }
+.route-condition { margin:22px 0 0; font-weight:600; }
+.problem-evidence, .comparison-evidence { font-size:14px; }
+.problem-evidence summary, .comparison-evidence summary { cursor:pointer; font-weight:700; }
+.problem-evidence[open], .comparison-evidence[open] { position:relative; z-index:2; background:var(--paper); }
+.phone-route { display:none; }
+.option-lead { margin:0; font-size:20px; font-weight:600; }
+.option-lines { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 30px; }
+.option-lines div { border-top:4px solid var(--line-60); padding-top:8px; }
+.option-lines div:nth-child(2), .option-lines div:nth-child(4) { border-color:var(--line-vt); }
+.option-lines b, .option-lines span, .option-lines small { display:block; }
+.option-lines b { font-size:19px; }
+.option-lines span { font-size:16px; }
+.option-lines small { font-size:14px; color:var(--muted); }
+.option-answer { margin:0; padding:12px 16px; background:var(--navy); color:white; font-size:18px; font-weight:700; }
+@media print { .no-print { display:none !important; } }
+@media screen and (max-width:760px) {
+  .cover-right .cover-svg { display:none; }
+  .cover-right { overflow:visible; }
+  .settlement-stops { grid-template-columns:1fr; }
+  .settlement-stops li { border-top:0; border-left:6px solid var(--line-vt); padding:5px 0 15px 16px; }
+  .map-box:has(.phone-route) { overflow:visible; padding:12px !important; }
+  .map-box:has(.phone-route)::before { display:none; }
+  .map-box:has(.phone-route) svg { display:none; }
+  .phone-route { display:block; list-style:none; margin:0; padding:0; }
+  .phone-route li { border-left:5px solid var(--line-60); padding:0 0 16px 16px; }
+  .phone-route li:last-child { padding-bottom:0; }
+  .phone-route b, .phone-route span { display:block; }
+  .phone-route b { font-size:17px; }
+  .phone-route span { font-size:15px; }
+  .option-lines { grid-template-columns:1fr; }
+}
+@media screen and (min-width:761px) and (max-width:1000px) {
+  .map-box:has(.phone-route) { overflow:visible; }
+  .map-box:has(.phone-route) svg { display:none; }
+  .phone-route { display:block; list-style:none; margin:0; padding:0; }
+  .phone-route li { border-left:5px solid var(--line-60); padding:0 0 14px 16px; }
+  .phone-route b, .phone-route span { display:block; }
+}
+
+.cover-questions { margin-top: 12px; }
+.cover-status { margin: 20px 0 5px; font-size: 14px; }
+.deck-marks { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.deck-marks img { width: auto; max-width: 132px; height: 42px; object-fit: contain; }
+.cover-scene { max-height: none; }
+.cover-right .cover-svg { max-height: 104px; }
+@media print {
+  .slide-journey .architecture-body .map-box svg { display: none; }
+  .slide-journey .phone-route { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; list-style: none; padding: 24px 12px; }
+  .slide-journey .phone-route li { border-top: 6px solid var(--line-60); padding-top: 14px; }
+  .slide-journey .phone-route b { display: block; font-size: 25px; margin-bottom: 8px; }
+  .slide-journey .phone-route span { font-size: 18px; }
+}
+@media (min-width: 1024px), print {
+  .cover-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .cover-left { justify-content: center; }
+  .cover-right { padding: 16px; }
+  .cover-scene { max-height: 342px; object-fit: cover; object-position: center 52%; }
+}

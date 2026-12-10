@@ -5,8 +5,8 @@ Owner: Dr Non Arkaraprasertkul. Last checked: 2026-12-04.
 Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibility briefing, systems analysis, printed proposal report, and synthetic verification demo. Full typography, colour, spacing, and broadsheet tokens live in [app/STYLE.md](app/STYLE.md).
 
 ## Type
-- Display: Prompt (Thai, non-looped, weights 500–800) paired with Jost (Latin headings and tabular numerals).
-- Body: Prompt (16 px, line-height 1.6 Thai) and Jost (tabular-nums for Baht figures, CIDs, and HMAC hashes). No monospace family.
+- Display: Anuphan (Thai, non-looped, weights 500–700) paired with Jost (Latin headings and tabular numerals).
+- Body: Anuphan (16 px, line-height 1.6 Thai) and Jost (tabular-nums for Baht figures, CIDs, and HMAC hashes). No monospace family.
 
 ## Colour
 - Ground #f6f4ef (warm paper), ink #161616, muted #565656, rules #d6d1c6 / #ebe7de.
@@ -14,7 +14,7 @@ Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibil
 - Option identity (Sanzo Wada Plate 312, Palette catalogue): Burnt Sienna #ae5224 (real-time Option 1), Artemesia Green #709390 (nightly batch Option 2), Helvetia Blue #005b8d (hybrid Option 3).
 
 ## Devices
-- Comic broadsheet framing: framed #1b2440 opening panel inside `.wrap`, `#f99d1b` numbered `.no` badges, speech bubbles for narrator takeaways, and original DG manga + situational illustrations.
+- Comic broadsheet framing: framed #1b2440 opening panel inside `.wrap`, `#f99d1b` numbered `.no` badges, speech bubbles for narrator takeaways, and Dr Non’s SD interchange scene + situational illustrations.
 - Selectable Thai HTML text paired beside illustrations (never baked into raster art).
 
 ## Layout
@@ -30,7 +30,7 @@ Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibil
 
 ## Allow
 - rule cream-terracotta: #f6f4ef warm paper and Sanzo Wada Plate 312 #ae5224 (real-time option highlight) are documented project palette tokens in app/STYLE.md (Owner: Dr Non Arkaraprasertkul, 2026-12-04).
-- font "Prompt": non-looped Thai primary UI and editorial face.
+- font "Anuphan": non-looped Thai primary UI and editorial face.
 - font "Jost": geometric Latin and tabular-numeral companion face.
 - colour #f6f4ef: warm broadsheet paper ground.
 - colour #1b2440: navy framing panel and structural rule colour.

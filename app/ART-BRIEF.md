@@ -11,7 +11,7 @@ Each slot on the site is a labelled placeholder, `<span class="art-slot" data-ar
 
 **Read [ART-STYLE.md](ART-STYLE.md) before drawing anything.** It holds the measured rules — head 52% of the figure height, head 78% of shoulder width, outline #0b1121 at 1.3% of the frame width, two tones per colour, the palette read off the owner's own drawing. A new slot that misses those numbers does not belong to the set.
 
-In short: super-deformed chibi anime sticker art, one thick uniform near-black navy outline, flat colour with a single hard-edged shadow, hair hatched, transparent ground. No gradients, no glow, no texture, no frame.
+In short: super-deformed chibi anime illustration, one thick uniform near-black navy outline, flat colour with a single hard-edged shadow, hair hatched, transparent ground. No gradients, no glow, no texture, no frame.
 
 - Thai setting: Thai faces and clothing; the Pao Tang (เป๋าตัง) app shown only as a generic phone screen, with no real logos, no bank branding and no OTP seal.
 - People in the eligibility walkthrough are fictional. The report and cost narrators depict Dr Non.
@@ -21,6 +21,10 @@ In short: super-deformed chibi anime sticker art, one thick uniform near-black n
 ## The narrator's likeness
 
 The narrator is **Dr Non Arkaraprasertkul**, drawn from the owner's own SD drawing — the same reference that sets the style. The owner confirmed on 7 December 2026 that the drawing is him and that the alt text may name him. Earlier revisions of this brief said the reference set the style only and that the narrator's face had to come from a supplied photo; that instruction is superseded. Use the same narrator design in every narrator slot.
+
+## Interchange scene
+
+The overview and deck use `interchange-hero.webp`. The narrator’s hand, card and station reader share the same illustrated space. The study scene `student-proof.webp` shows fictional people checking student proof at a staffed counter. Labels, fare rules and routes sit in live text.
 
 ## Slots
 
