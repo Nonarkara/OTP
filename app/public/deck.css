@@ -620,3 +620,24 @@ table.sched .tag-best {
   .cover-right { padding: 16px; }
   .cover-scene { max-height: 342px; object-fit: cover; object-position: center 52%; }
 }
+
+/* The illustration occupies the entire right half of the cover like a printed spread. */
+@media (min-width: 1024px), print {
+  .cover-grid { padding: 0; gap: 0; }
+  .cover-left { padding: 28px 36px 24px 44px; }
+  .cover-right { background: var(--paper); padding: 0; border: 0; gap: 0; }
+  .cover-scene { flex: 1; height: 0; min-height: 0; max-height: none; object-position: 51% center; }
+  .cover-dg-quote { background: var(--navy); color: white; border: 0; }
+  .cover-dg-quote span { color: var(--line-vt); }
+  .cover-right .cover-svg { margin: 0; background: var(--navy); }
+}
+.slide-comparison .option-lines { grid-template-columns: 1fr; gap: 0; }
+.slide-comparison .option-lines > div { display: grid; grid-template-columns: 1fr 1fr 1.25fr; align-items: baseline; gap: 12px; border: 0; border-top: 1px solid var(--rule); padding: 9px 6px; }
+.slide-comparison .option-lines .option-pilot { background: #ebe7de; border-top: 3px solid var(--line-60); }
+.slide-comparison .option-lines small { font-size: 16px; }
+@media screen and (max-width: 760px) {
+  .slide-comparison .option-lines > div { grid-template-columns: 1fr; gap: 2px; }
+}
+.cover-map-detail { background: var(--navy); color: white; }
+.cover-map-detail summary { cursor: pointer; padding: 8px 12px; }
+.cover-map-detail[open] .cover-svg { display: block; width: min(100%,460px); min-width: 0; max-height: none; margin-inline: auto; }
