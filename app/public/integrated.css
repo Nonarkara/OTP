@@ -1,40 +1,123 @@
-/* Column grid for the overview and its adjacent eligibility chapter. */
-.integrated-page { max-width: 1248px; margin: auto; padding: 0 clamp(16px, 3vw, 32px); }
-.skip-main { position: absolute; z-index: 3; inset: 8px auto auto 8px; padding: 8px 12px; background: #fff; color: #161616; transform: translateY(-150%); }
+/* The overview (/) and its adjacent eligibility chapter share this file.
+   Grid: 12 columns, 24 px gutter, 1200 px content inside a 1248 px wrap.
+   Spacing: --s1..--s7 (4 / 8 / 12 / 16 / 24 / 32 / 48). Type: 13 / 16 / 20 / 24 / 32 / 56.
+   The wrap padding is --wrap-pad, the same token the masthead uses, so the two
+   left edges are the same line at every width. */
+
+.integrated-page { max-width: 1248px; margin: 0 auto; padding: 0 var(--wrap-pad); }
+/* The masthead is sticky at z-index 10 and opaque, so a skip link at z-index 3 was
+   painted underneath it: on desktop the focused control was 98% hidden. It has to
+   sit above the masthead to be usable at all. */
+.skip-main { position: absolute; z-index: 20; inset: var(--s2) auto auto var(--s2); padding: var(--s2) var(--s3); background: var(--paper); color: var(--ink); transform: translateY(-150%); }
 .skip-main:focus { transform: none; }
-.interchange { display: grid; grid-template-columns: 4fr 8fr; align-items: center; gap: 0; border-block: 1px solid #1b2440; margin-top: 20px; }
-.interchange-lead { padding: 24px clamp(8px, 3vw, 40px) 24px 0; }
-.interchange h1 { font-size: clamp(42px, 6.5vw, 92px); line-height: 1.32; color: #1b2440; margin: 0 0 16px; }
-.interchange-lead p { max-width: 34ch; font-size: clamp(17px, 2vw, 23px); line-height: 1.5; }
-.interchange-lead .interchange-credit { margin-top: 16px; font-size: 14px; }
-.interchange-scene { margin: 0; }
-.interchange-scene img { width: 100%; height: auto; display: block; }
-.interchange-scene figcaption { font-size: 14px; margin: 6px 0; color: #565656; }
-.interchange-routes { margin-block: 24px; }
-.interchange-routes h2 { font-size: clamp(24px, 3vw, 38px); margin: 0 0 14px; }
-.route-spread { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.route-spread h3 { font-size: 19px; margin: 0 0 10px; }
-.route-stops { --rail: #005b8d; padding: 0; margin: 0 0 0 7px; border-inline-start: 4px solid var(--rail); list-style: none; }
-.route-stops.settlement { --rail: #7a4a00; }
-.route-stops li { position: relative; padding: 0 0 9px 20px; }
-.route-stops li::before { content: ""; position: absolute; left: -9px; top: .45em; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--rail); background: #f6f4ef; }
-.route-stops b, .route-stops span { display: block; }
-.route-exit { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 16px; }
-.route-exit a { padding: 8px 0; }
-.route-exit a:first-child { background: #1b2440; color: white; padding-inline: 12px; font-weight: 700; }
-.integrated-footer { border-top: 1px solid #d6d1c6; padding-block: 10px; }
-.integrated-footer p { margin: 6px 0; }
-@media (max-width: 650px) {
-  .interchange, .route-spread { grid-template-columns: minmax(0,1fr); }
-  .interchange { margin-top: 12px; }
-  .interchange-lead { padding: 12px 0 8px; }
-  .interchange h1 { font-size: clamp(34px, 9vw, 58px); margin-bottom: 6px; }
-  .interchange h1 br { display: none; }
-  .interchange-lead p { margin: 0 0 4px; }
-  .interchange-lead .interchange-credit { margin-top: 5px; }
-  .route-spread { gap: 16px; }
+
+/* L13: a tap target is at least 44x44 CSS px. On this page the masthead carries four
+   links and the shortest, สไลด์, measures 31 px at 320 and 35 px at 390. It is given
+   the minimum width here; the seven-link mastheads on the other surfaces have no
+   slack at 320 (the nav already ends exactly on the content edge), so the same rule
+   cannot be applied to them without shortening their labels. That is the owner's call. */
+.integrated-overview .publication-mast a { min-width: 44px; }
+
+/* ---------- opening: the interchange scene, framed, headline beside it ---------- */
+/* The scene keeps its own frame cropped to 1.7:1 from the top, so the head and the
+   tap are both inside the frame at every width. The 2.15:1 crop this replaced cut
+   the top of the head and the bottom of the reader at desktop. */
+.ov-opening {
+  margin-top: var(--s4);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s5);
+  align-items: center;
+  background: var(--navy);
+}
+.ov-scene { grid-column: span 5; margin: 0; }
+.ov-scene img { display: block; width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; object-position: 50% 0; }
+.ov-scene figcaption { padding: var(--s2) var(--s4); font-size: 13px; line-height: 1.5; color: #c9d0e4; text-wrap: balance; }
+.ov-copy { grid-column: span 7; padding: var(--s5) var(--s6); color: #fff; }
+.ov-copy .tag { margin-bottom: var(--s4); }
+.ov-opening h1 { margin: 0 0 var(--s4); font: 700 56px/1.5 var(--th); color: #fff; text-wrap: balance; }
+.ov-lede { margin: 0; max-width: 34ch; font-size: 20px; line-height: 1.6; color: #dde3f1; }
+/* Row 2: the primary action has to be on the first screen at every width. It sat at
+   the end of the route, which is 1519 px down at 390 and 930 px at 1024, so it belongs
+   here, beside the heaviest visual, where the reader decides. */
+.ov-go { margin: var(--s4) 0 0; }
+/* .btn is ink-on-paper; on the navy panel it has to invert or it disappears into it.
+   No hover rule here: the house .btn has none, and #fff is not a palette value. */
+.ov-copy .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+/* ---------- the route: three numbered stations, one sequence ---------- */
+.ov-route { margin-block: var(--s6); }
+.ov-route h2 { margin: 0 0 var(--s3); font-size: 32px; line-height: 1.5; }
+.ov-route-lede { margin: 0 0 var(--s2); max-width: 60ch; font-size: 20px; line-height: 1.6; }
+.ov-route-rule { margin: 0 0 var(--s5); max-width: 65ch; font-size: 16px; line-height: 1.6; color: var(--muted); }
+/* Row 7: the three stations share five rows (badge, name, passenger, system, figure) so
+   the hairline and the number land on one line across the columns. Without it the middle
+   column's two-line passenger sentence pushed its figure 25.6 px below the other two at
+   1024. Each li spans the parent's five rows and inherits them as a subgrid. */
+.ov-stops { position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: var(--s6); }
+.ov-stops li { position: relative; min-width: 0; display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+.ov-stops .no { display: grid; margin-bottom: var(--s2); }
+.ov-stops h3 { margin: 0 0 var(--s2); font-size: 24px; line-height: 1.5; }
+.ov-who { margin: 0 0 var(--s2); font-size: 16px; line-height: 1.6; }
+.ov-who b { font-weight: 600; }
+.ov-figure { margin: var(--s3) 0 0; padding-top: var(--s2); border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.5; }
+.ov-figure b { font: 700 32px/1 var(--lat); color: var(--navy); font-variant-numeric: tabular-nums; }
+.ov-figure span { display: block; margin-top: var(--s1); font-size: 13px; line-height: 1.5; color: var(--muted); }
+/* The chevron joins one station to the next, so the three read as one sequence
+   rather than three cards. The number on the badge carries the same order. */
+.ov-stops li:not(:last-child)::after {
+  content: ""; position: absolute; top: 17px; right: calc(var(--s6) / -2 - 5px);
+  width: 10px; height: 10px; border-top: 2px solid var(--navy); border-right: 2px solid var(--navy); transform: rotate(45deg);
+}
+/* The global p measure is 65ch, which is right for prose and wrong for a citation:
+   at 13px it is 507px, and the source line wrapped to two lines and pushed the
+   primary action below the fold. A source line runs the full measure. */
+.ov-src { margin: var(--s4) 0 0; max-width: none; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.ov-exit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin: var(--s4) 0 0; }
+/* L13: the remaining exit is a page-level action, so it takes the same 44 px height as
+   the button above rather than the 25.6 px of a bare inline link. */
+.ov-exit a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.ov-footer { margin-top: var(--s7); border-top: 1px solid var(--rule); padding-block: var(--s4); }
+.ov-footer p { margin: var(--s2) 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.ov-footer p:first-child { font-size: 16px; color: var(--ink); }
+/* L13: inline-block with block padding rather than inline-flex, so the link text keeps
+   the baseline of the separators around it while the hit area reaches 44 px. */
+.ov-footer a { display: inline-block; padding-block: 12px; }
+
+/* L13: at phone width the four masthead links are 44 px wide but only 4 px apart, with
+   23 px of the content width unused at 320. Eight is the canon minimum between targets.
+   The seven-link mastheads on the other surfaces have no slack at 320, so this is
+   scoped to this page. */
+@media (max-width: 480px) { .integrated-overview .publication-mast nav { gap: var(--s2); } }
+
+/* The .keep phrases hold at every width from 320 up, but below 280 px (200% browser zoom
+   on a 390 px phone) a phrase alone is wider than the column and nowrap pushes it off the
+   page: 16 px of overflow at 260, 81 px at 195. Same fallback the report page already
+   uses, where breaking inside a phrase is the lesser fault. */
+@media (max-width: 280px) { .integrated-overview .keep { white-space: normal; overflow-wrap: anywhere; } }
+
+@media (max-width: 860px) {
+  .ov-opening { grid-template-columns: minmax(0, 1fr); }
+  .ov-scene, .ov-copy { grid-column: 1 / -1; }
+  .ov-copy { padding: var(--s5) var(--s4); }
+  .ov-opening h1 { font-size: 32px; }
+  .ov-route h2 { font-size: 24px; }
+  .ov-stops h3 { font-size: 20px; }
+  .ov-lede { max-width: none; font-size: 16px; }
+  /* Phone: the route becomes a vertical reading column. The chevron has no room
+     between stacked stations, so a hairline carries the sequence instead. The
+     subgrid is dropped with it: there is nothing to align across one column. */
+  .ov-stops { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--s5); }
+  .ov-stops li { display: block; grid-row: auto; padding-left: 64px; }
+  .ov-stops .no { position: absolute; top: 0; left: 0; margin: 0; }
+  .ov-stops li:not(:last-child)::after { display: none; }
+  .ov-stops li:not(:last-child)::before {
+    content: ""; position: absolute; left: 21px; top: 44px; bottom: calc(var(--s5) * -1); width: 1px; background: var(--rule);
+  }
 }
 
+/* ---------- eligibility chapter ---------- */
 .eligibility-edition .eligibility-answer { font-size: 19px; font-weight: 700; margin: 10px 0; }
 .eligibility-answer br { display: none; }
 .eligibility-examples { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-block: 16px; }
@@ -51,31 +134,6 @@
 @media (max-width: 650px) {
   .eligibility-examples, .eligibility-options dl > div { grid-template-columns: minmax(0,1fr); }
   .eligibility-options dl > div { gap: 2px; }
-}
-
-/* Illustration first. The headline and next step sit together at its exit. */
-.interchange { display: block; background: #1b2440; border: 0; }
-.interchange-scene { position: relative; }
-.interchange-scene img { aspect-ratio: 2.15; object-fit: cover; object-position: 50% 42%; }
-.interchange-scene figcaption { position: absolute; inset: auto auto 0 0; margin: 0; padding: 4px 12px; background: #f6f4ef; color: #161616; }
-.interchange-lead { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 16px; padding: 16px 24px 20px; color: #fff; }
-.interchange h1 { font-size: clamp(34px, 5vw, 70px); color: #fff; margin: 0 0 4px; }
-.interchange h1 br { display: none; }
-.interchange-lead p { max-width: 52ch; margin: 0; }
-.interchange-action { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px; background: #f99d1b; color: #161616; font-weight: 700; }
-.interchange-action:focus-visible { outline: 2px solid white; outline-offset: 2px; }
-.route-spread { grid-template-columns: 1fr; gap: 18px; }
-.route-rule { margin: 14px 0; font-weight: 700; }
-@media (min-width: 900px) {
-  .route-stops { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 0; margin: 0; }
-  .route-stops li { border-top: 4px solid var(--rail); padding: 10px 16px 0 0; }
-  .route-stops li::before { left: 0; top: -9px; }
-}
-@media (max-width: 650px) {
-  .interchange-scene img { aspect-ratio: 1.5; }
-  .interchange-scene figcaption { position: static; padding: 4px 12px; }
-  .interchange-lead { grid-template-columns: 1fr; gap: 8px; padding: 12px; }
-  .interchange-action { justify-self: start; }
 }
 .eligibility-decision { background: #1b2440; color: #fff; font-weight: 700; font-size: clamp(19px,2.4vw,26px); padding: 12px 16px; max-width: none; }
 .eligibility-options .verification-choices > div { grid-template-columns: minmax(0,1fr) repeat(2,minmax(0,1.3fr)); }

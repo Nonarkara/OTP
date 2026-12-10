@@ -338,7 +338,7 @@ async function main() {
           expression: `(() => {
             scrollTo(0, 0);
             const selectors = ${JSON.stringify(surface.id === 'overview'
-              ? ['.interchange h1', '.publication-mast a[href="/eligibility.html"]']
+              ? ['.ov-opening h1', '.publication-mast a[href="/eligibility.html"]']
               : ['.answer h1', '.answer .condition', '.read-on', '.publication-mast a[href="/eligibility.html"]'])};
             return selectors.flatMap((selector) => {
               const bounds = document.querySelector(selector)?.getBoundingClientRect();
