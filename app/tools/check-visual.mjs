@@ -47,6 +47,8 @@ const SURFACES = [
   { id: 'overview', path: '/' },
   { id: 'briefing', path: '/eligibility.html' },
   { id: 'systems', path: '/systems.html' },
+  { id: 'studies', path: '/studies.html' },
+  { id: 'architecture', path: '/architecture.html' },
   { id: 'report', path: '/report.html' },
   { id: 'demo', path: '/demo.html' },
   { id: 'kb', path: '/kb.html' },

@@ -1,0 +1,131 @@
+/* Research broadsheet. Enter through the question beside the manga scene.
+   Source rows and architectural lanes use the same column measure. */
+.study-wrap { max-width: 1248px; margin-inline: auto; padding: 12px var(--wrap-pad) 24px; }
+.study-wrap :is(h1,h2,h3,dt,p) { overflow-wrap: break-word; }
+.study-skip { position: absolute; top: -80px; left: 12px; z-index: 20; padding: 8px; background: var(--paper); }
+.study-skip:focus { top: 8px; }
+.study-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: stretch;
+  border: 3px solid var(--navy);
+  background: var(--navy);
+  color: white;
+}
+.study-cover > div { padding: 20px 24px; align-content: center; }
+.study-cover h1 { margin: 0; font-size: 56px; line-height: 1.35; color: white; }
+.study-cover p { margin: 8px 0 0; }
+.study-cover img { display: block; width: 100%; min-height: 100%; max-height: 320px; object-fit: cover; object-position: center 45%; }
+.study-cover > div .study-kicker { color: #ffca77; font-size: 13px; font-weight: 700; margin-block: 0 4px; }
+.study-cover nav, .study-links, .study-foot { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.study-cover a, .study-section a, .study-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-underline-offset: 3px;
+}
+.study-cover a { color: #ffca77; }
+.study-cover a:focus-visible { outline-color: white; }
+.study-section { margin-block: 24px; scroll-margin-top: 105px; }
+.study-section h2 { margin: 0; font-size: 32px; line-height: 1.4; color: var(--navy); }
+.study-section > p { margin: 6px 0 12px; }
+.study-note { font-size: 13px; color: var(--muted); }
+
+.finding-ledger { margin-block: 12px; border-block: 2px solid var(--navy); }
+.finding-ledger > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 0 16px;
+  padding-block: 8px;
+}
+.finding-ledger > div + div { border-top: 1px solid var(--rule); }
+.finding-ledger dt, .paper-index h3 { font-size: 20px; line-height: 1.5; font-weight: 700; margin: 0; }
+.finding-ledger dd { margin: 0; }
+.paper-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; border-bottom: 2px solid var(--navy); }
+.paper-index article { min-width: 0; border-top: 2px solid var(--navy); padding-block: 10px; }
+.paper-index article p { margin: 5px 0 0; }
+.document-meta { font-size: 13px; color: var(--muted); }
+.study-section-head { display: flex; align-items: center; gap: 16px; }
+.study-section-head img { width: 92px; height: 86px; object-fit: cover; object-position: center 44%; flex: none; }
+.study-section-head p { margin: 3px 0 0; }
+.study-foot { padding-top: 8px; border-top: 2px solid var(--navy); }
+
+.study-cost { border-block: 2px solid var(--navy); }
+.study-cost > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr);
+  gap: 0 12px;
+  align-items: center;
+  padding-block: 10px;
+}
+.study-cost > div + div { border-top: 1px solid var(--rule); }
+.study-cost strong { color: var(--navy); }
+.cost-gauge { display: block; position: relative; height: 14px; background: #e4e6e0; border-right: 3px solid #7a4a00; }
+.cost-gauge i { position: absolute; height: 100%; left: var(--low); width: var(--range); background: #005b8d; }
+.study-cost > div:first-child .cost-gauge i { background: #457661; }
+
+.tech-figure { margin: 10px 0 0; border-block: 2px solid var(--navy); padding-block: 12px; }
+.tech-figure figcaption, .settle-fork figcaption { font-weight: 700; font-size: 20px; color: var(--navy); }
+.tech-line {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 0;
+  margin: 8px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.tech-line li { position: relative; padding: 12px 16px 0 0; min-width: 0; border-top: 4px solid #005b8d; }
+.tech-line li::before { content: ""; position: absolute; left: 0; top: -9px; width: 14px; height: 14px; border: 3px solid #005b8d; border-radius: 50%; background: var(--paper); }
+.tech-line b, .tech-line span, .tech-line small { display: block; }
+.tech-line b { font-size: 20px; line-height: 1.5; }
+.tech-line small { color: #005b8d; font-size: 13px; font-weight: 700; margin-top: 5px; }
+.tech-line small::after { content: " →"; }
+.tech-line small.exchange::after { content: " ↔"; }
+.finance-line { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 2px; }
+.finance-line li, .finance-line li::before { border-color: #7a4a00; }
+.finance-line small { color: #7a4a00; }
+.technical-exception { margin-block: 12px; padding: 8px 12px; border-block: 1px solid #7a4a00; }
+.technical-exception p { margin: 2px 0 0; }
+.settle-fork { margin: 12px 0 0; background: var(--navy); padding: 12px 16px; color: white; }
+.settle-fork figcaption { color: #ffca77; }
+.settle-fork dl { margin: 8px 0 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px 16px; }
+.settle-fork dl > div { position: relative; border-top: 3px solid #ffca77; padding-top: 6px; }
+.settle-fork dl > div:not(:first-child)::before { content: ""; position: absolute; left: 0; top: -15px; height: 12px; border-inline-start: 2px solid #ffca77; }
+.settle-fork dl > div:first-child { grid-column: 1 / -1; border-color: #78b8db; }
+.settle-fork dt { font-size: 20px; font-weight: 700; }
+.settle-fork dd { margin: 4px 0 0; }
+
+@media (max-width: 700px) {
+  .study-wrap { padding-top: 8px; }
+  .study-cover { grid-template-columns: minmax(0, 1fr); }
+  .study-cover > div { padding: 12px; }
+  .study-cover h1 { font-size: 24px; }
+  .study-cover img { grid-row: 1; min-height: 0; height: clamp(120px, 40vw, 180px); object-position: center 44%; }
+  .study-section { margin-block: 16px; scroll-margin-top: 60px; }
+  .study-section h2 { font-size: 24px; }
+  .finding-ledger > div, .paper-index { grid-template-columns: 1fr; }
+  .study-section-head { gap: 8px; }
+  .study-section-head img { width: 64px; height: 72px; }
+  .study-cost > div { grid-template-columns: 1fr 1fr; }
+  .study-cost strong { text-align: right; grid-column: 2; grid-row: 1; }
+  .cost-gauge { grid-column: 1 / -1; margin-top: 6px; }
+  .tech-line, .finance-line { grid-template-columns: 1fr; margin-left: 8px; }
+  .tech-line li, .finance-line li {
+    border-top: 0;
+    border-inline-start: 4px solid #005b8d; /* non-slop-allow: accent-border-card -- the station line becomes vertical on phones */
+    padding: 3px 6px 10px 14px;
+  }
+  .finance-line li { border-inline-start-color: #7a4a00; }
+  .tech-line li::before { top: 6px; left: -9px; }
+  .tech-line small::after { content: " ↓"; }
+  .tech-line small.exchange::after { content: " ↕"; }
+  .settle-fork { padding-inline: 10px; }
+}
+@media (max-width: 280px) {
+  .study-edition .publication-mast nav { display: flex; flex-wrap: wrap; gap: 0; }
+  .study-cover, .settle-fork dl, .study-cost > div { grid-template-columns: 1fr; }
+  .study-cover img { min-height: 0; max-height: 110px; }
+  .study-cost strong { grid-column: 1; grid-row: auto; text-align: left; }
+}

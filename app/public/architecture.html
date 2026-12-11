@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แผนผังเทคนิคระบบตั๋วร่วม · สนข. 17–45</title>
+  <meta name="description" content="ผังหกระดับจากรายงาน สนข. แผนการตรวจสิทธิ์ ข้อมูลที่ส่งต่อ จุดพักรายการ และการกระทบยอด">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/publication.css">
+  <link rel="stylesheet" href="/studies.css">
+</head>
+<body class="study-edition">
+<a class="study-skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="publication-mast">
+  <div class="publication-mast-inner">
+    <b>ตั๋วร่วม <span class="latin">17–45</span></b>
+    <nav aria-label="หน้าหลักของข้อเสนอ"><a href="/">ภาพรวม</a><a href="/systems.html">ระบบ</a><a href="/architecture.html" aria-current="page">แผนผัง</a><a href="/studies.html">งานศึกษา</a></nav>
+  </div>
+</header>
+<main class="study-wrap" id="main" tabindex="-1">
+  <header class="study-cover">
+    <div>
+      <p class="study-kicker">ข้อเสนอโดย ดร.นน</p>
+      <h1>แตะบัตรแล้วข้อมูล<br>ไปที่ไหน</h1>
+      <p>เริ่มจากแผนหกระดับของ สนข. แล้วตามข้อมูลคำขอส่วนลดและเงินชดเชยทีละจุดส่งต่อ</p>
+      <nav aria-label="เนื้อหาในหน้านี้"><a href="#levels">ระบบหกระดับ ↓</a><a href="#rights">ตรวจสิทธิ์</a><a href="#settle">กระทบยอด</a></nav>
+    </div>
+    <img src="/art/study-control.webp" width="1022" height="750" alt="" fetchpriority="high">
+  </header>
+
+  <section id="levels" class="study-section" aria-labelledby="levels-title">
+    <h2 id="levels-title">เครื่องอ่านเก็บรายการ ศูนย์กลางคำนวณและชำระดุล</h2>
+    <p>ผังย่อหน้าที่หกระดับจากรายงาน สนข. ปี 2566 ลำดับด้านล่างจัดตามงานที่ส่งต่อ</p>
+    <figure class="tech-figure">
+      <figcaption>เส้นทางรายการเดินทาง</figcaption>
+      <ol class="tech-line">
+        <li><b>L1 · บัตรหรืออุปกรณ์</b><span>ผู้โดยสารใช้สื่อที่ระบบรองรับ</span><small>แตะบัตร</small></li>
+        <li><b>L2 · ระบบที่สถานี</b><span>เครื่องอ่านและคอมพิวเตอร์สถานีรับรายการ</span><small>ส่งรายการแตะ</small></li>
+        <li><b>L3 · ศูนย์ผู้เดินรถ</b><span>รวบรวมข้อมูลจากสถานีและส่งเข้าศูนย์กลาง</span><small>ส่งข้อมูลเที่ยว</small></li>
+        <li><b>L5 · ศูนย์รายได้ CCH</b><span>ใช้กติกาค่าโดยสาร เก็บฐานข้อมูลกลาง และคำนวณส่วนที่ต้องจัดสรร</span></li>
+      </ol>
+      <figcaption>เส้นทางชำระดุล</figcaption>
+      <ol class="tech-line finance-line">
+        <li><b>L5 · ศูนย์รายได้ CCH</b><span>แลกข้อมูลธุรกรรมที่เกี่ยวข้องกับการเงิน</span><small class="exchange">แลกข้อมูลกับ FCCH</small></li>
+        <li><b>L6 · ศูนย์การเงิน FCCH</b><span>ประมวลผลธุรกรรมจากสื่อ ABT รวม cEMV และสร้างรายการชำระดุล</span><small>เทียบและส่งยอดการเงิน</small></li>
+        <li><b>L4 · ผู้รับบัตรและผู้ออกบัตร</b><span>ทำหน้าที่ด้านธุรกรรมและการเงินตามบทบาทของแต่ละฝ่าย</span></li>
+      </ol>
+    </figure>
+    <p class="study-note">ตาราง 2-2 วางระบบค่าโดยสารและส่วนลดไว้ที่ L2, L3 และ L5 ในรูป 2.6-1 ช่องทางชำระเงินส่งรายการเข้า FCCH เป็นอีกทางหนึ่ง ผังนี้อธิบายแบบศึกษา ส่วนวันเปิดใช้จริง ข้อมูลที่ส่ง และหน้าที่ผู้รับแต่ละรายต้องยืนยันกับโครงการ</p>
+    <p class="study-links"><a href="https://www.otp.go.th/uploads/tiny_uploads/ProjectOTP/2563/CommonTicket/POTP-27012024-002%20Final%20Rep%20comp.pdf#page=45">ตาราง 2-2 · หน้าที่แต่ละระดับ</a><a href="https://www.otp.go.th/uploads/tiny_uploads/ProjectOTP/2563/CommonTicket/POTP-27012024-002%20Final%20Rep%20comp.pdf#page=62">รูป 2.6-1 · เชื่อม CCH กับ FCCH</a></p>
+  </section>
+
+  <section id="media" class="study-section" aria-labelledby="media-title">
+    <h2 id="media-title">บัตรถือยอดเงิน หรือใช้เปิดบัญชีเดินทาง</h2>
+    <dl class="finding-ledger">
+      <div><dt>บัตรแบบ Card-centric</dt><dd>เก็บค่าหรือข้อมูลผลิตภัณฑ์โดยสารบนบัตร ตัวอ่านใช้ข้อมูลนั้นประกอบการตัดค่าโดยสาร</dd><dd>งานสำคัญอยู่ที่บัตรและเครื่องอ่าน</dd></div>
+      <div><dt>ระบบบัญชี ABT</dt><dd>บัตรหรืออุปกรณ์ทำหน้าที่อ้างอิงบัญชีเดินทาง ระบบหลังบ้านใช้รายการแตะและกติกาเพื่อคิดยอด</dd><dd>งานสำคัญอยู่ที่บัญชีและระบบหลังบ้าน</dd></div>
+    </dl>
+    <p class="study-note">cEMV คือสื่อการแตะจ่ายไร้สัมผัสที่แบบศึกษารองรับในกลุ่มสื่อ ABT การแตะจ่ายสำเร็จกับการมีสิทธิ์ส่วนลดเป็นผลคนละอย่าง การผูกสิทธิ์ต้องเป็นไปตามกติกาที่ผู้เดินรถตกลง</p>
+    <p class="study-links"><a href="https://www.otp.go.th/uploads/tiny_uploads/ProjectOTP/2563/CommonTicket/POTP-27012024-002%20Final%20Rep%20comp.pdf#page=45">รูป 2-2 · สื่อโดยสารในแต่ละระบบ</a></p>
+  </section>
+
+  <section id="rights" class="study-section" aria-labelledby="rights-title">
+    <header class="study-section-head">
+      <img src="/art/study-desk.webp" width="509" height="736" loading="lazy" alt="">
+      <div><h2 id="rights-title">ยืนยันที่เคาน์เตอร์ ใช้ผลตอนแตะ</h2><p>ตัวอย่างข้อเสนอสำหรับผู้เดินรถที่รับบัตรเดียวกัน ข้อมูลและผลทั้งหมดบนหน้านี้เป็นตัวอย่าง</p></div>
+    </header>
+    <figure class="tech-figure">
+      <figcaption>ตอนออกบัตรหรือต่ออายุ</figcaption>
+      <ol class="tech-line">
+        <li><b>ผู้โดยสาร</b><span>แสดงหลักฐานตามประเภทสิทธิ์</span><small>ขอใช้สิทธิ์</small></li>
+        <li><b>ผู้ตรวจที่ได้รับมอบหมาย</b><span>แยกเลขคำขอ หลักฐาน และแหล่งที่ใช้ยืนยัน</span><small>ขอตรวจเท่าที่ได้รับอนุญาต</small></li>
+        <li><b>เจ้าของข้อมูล</b><span>ยืนยันอายุหรือสถานะ เช่น ทะเบียนราษฎร หรือข้อมูลจาก อผศ.</span><small>ส่งผลยืนยัน</small></li>
+        <li><b>สิทธิ์ที่ผูกกับบัตร</b><span>ประเภทสิทธิ์ ผลยืนยัน และวันสิ้นสุดที่ใช้ตัดสินใจ</span></li>
+      </ol>
+      <figcaption>ตอนเดินทาง</figcaption>
+      <ol class="tech-line finance-line">
+        <li><b>เครื่องอ่าน / ระบบตั๋ว</b><span>จับคู่บัตรกับผลสิทธิ์ที่ยังใช้ได้</span><small>ส่งผลที่จำเป็นและเลขเที่ยว</small></li>
+        <li><b>ระบบค่าโดยสาร</b><span>ตรวจช่วงเวลาและใช้กติกาที่ตกลง</span><small>บันทึกยอดตัวอย่าง</small></li>
+        <li><b>ผู้โดยสาร</b><span>ได้ค่าโดยสารตามผลและกติกาของเที่ยว</span></li>
+      </ol>
+    </figure>
+    <div class="technical-exception"><b>เมื่อผลยังค้าง หรือทะเบียนขัดข้อง</b><p>พักการให้สิทธิ์ใหม่ ส่งคำขอให้เจ้าหน้าที่ และแจ้งสถานะผู้โดยสาร เมื่อหมดอายุหรือถูกเพิกถอน ให้ใช้กระบวนการทบทวนก่อนผูกสิทธิ์ใหม่ ข้อตกลงต้องระบุว่าสิทธิ์เดิมใช้ได้แค่ไหนระหว่างระบบต้นทางขัดข้อง</p></div>
+    <p class="study-links"><a href="/ride-lab.html">ลองเส้นทางนี้ในระบบจำลอง</a><a href="/studies.html#dopa-study">อ่านคู่มือขอใช้ทะเบียน</a><a href="/eligibility.html">ดูหลักฐานและผู้มีอำนาจ</a></p>
+  </section>
+
+  <section id="settle" class="study-section" aria-labelledby="settle-title">
+    <header class="study-section-head">
+      <img src="/art/study-receipt.webp" width="511" height="672" loading="lazy" alt="">
+      <div><h2 id="settle-title">หนึ่งเที่ยวสร้างเงินคนละปลายทาง</h2><p>การรับส่วนแบ่งของผู้เดินรถและการคืนเงินให้ผู้โดยสารขึ้นกับกติกาคนละชุด</p></div>
+    </header>
+    <figure class="settle-fork">
+      <figcaption>ใช้เลขเที่ยวเชื่อมข้อมูลกับยอดที่เกิดขึ้น</figcaption>
+      <dl>
+        <div><dt>รายการเที่ยวใน CCH</dt><dd>ผูกเหตุการณ์แตะจากผู้เดินรถ A และ B กับเลขเที่ยว แล้วใช้กติกาค่าโดยสารและผลสิทธิ์</dd></div>
+        <div><dt>ยอดผู้เดินรถ</dt><dd>คำนวณส่วนแบ่งและเงินชดเชยตามสัญญา แล้วเปรียบเทียบยอดที่ผู้รับชำระบันทึกไว้</dd></div>
+        <div><dt>ยอดผู้โดยสาร</dt><dd>คิดส่วนต่างคืนเมื่อเข้าเงื่อนไขในรูปแบบจ่ายก่อนคืนทีหลัง ใช้เลขอ้างอิงกันการคืนซ้ำ</dd></div>
+      </dl>
+    </figure>
+    <p class="study-note">รายงานแยกค่าแรกเข้าเมื่อข้ามระบบในรูป 3.1-10 และระบุโครงสร้างเงินชดเชยสำหรับชำระดุลในตาราง 3.3-9 จุดจับคู่และการกันคืนซ้ำเป็นข้อเสนอทดสอบ ต้องยืนยันคู่สัญญา ผู้จ่าย และวิธีแก้รายการที่ยอดไม่ตรงกัน</p>
+    <p class="study-links"><a href="https://www.otp.go.th/uploads/tiny_uploads/ProjectOTP/2563/CommonTicket/POTP-27012024-002%20Final%20Rep%20comp.pdf#page=73">รูป 3.1-10 · ค่าโดยสารและค่าแรกเข้า</a><a href="https://www.otp.go.th/uploads/tiny_uploads/ProjectOTP/2563/CommonTicket/POTP-27012024-002%20Final%20Rep%20comp.pdf#page=81">ตาราง 3.3-9 · โครงสร้างเงินชดเชย</a><a href="/systems.html#handoff">ตามคำขอหนึ่งรายการ</a></p>
+  </section>
+
+  <section id="fields" class="study-section" aria-labelledby="fields-title">
+    <h2 id="fields-title">ข้อมูลชุดไหนต้องไปถึงใคร</h2>
+    <p>ตัวอย่างขอบเขตข้อมูลที่เสนอสำหรับนำร่อง รายการจริงต้องผ่านการตกลงกับเจ้าของข้อมูลและผู้เดินรถ</p>
+    <dl class="finding-ledger">
+      <div><dt>หลักฐานตัวตน</dt><dd>ผู้ตรวจและเจ้าของทะเบียนที่ได้รับอนุญาตใช้ข้อมูลที่จำเป็นต่อการยืนยัน ตัวอย่างเช่นวันเกิดสำหรับเกณฑ์อายุ</dd><dd><a href="/studies.html#pdpa-study">ดูขอบเขตตาม PDPA</a></dd></div>
+      <div><dt>ผลสิทธิ์</dt><dd>ระบบตั๋วใช้รหัสอ้างอิง ประเภทผล และวันสิ้นสุดตามความจำเป็น ฮาชแบบมีกุญแจที่ยังใช้จับคู่กลับถึงบุคคลต้องป้องกันเป็นข้อมูลส่วนบุคคล</dd><dd><a href="/demo.html">ดูผลและประวัติในระบบทดลอง</a></dd></div>
+      <div><dt>เที่ยวและยอดเงิน</dt><dd>ศูนย์จัดการรายได้ใช้เลขรายการ ผู้เดินรถ จุดและเวลาขึ้นลงที่จำเป็น และยอดตามกติกา ผู้รับชำระใช้เฉพาะข้อมูลเพื่อกระทบยอด</dd><dd><a href="https://www.otp.go.th/uploads/tiny_uploads/ProjectOTP/2563/CommonTicket/POTP-27012024-002%20Final%20Rep%20comp.pdf#page=33">รูป 1.2-1 · การแยกข้อมูล</a></dd></div>
+    </dl>
+  </section>
+  <section id="replay" class="study-section" aria-labelledby="replay-title">
+    <h2 id="replay-title">ส่งคำขอซ้ำ ควรเกิดรายการใหม่เมื่อไหร่</h2>
+    <p>ตัวอย่างจากระบบทดลองตรวจสิทธิ์ ใช้เลขคำขอสมมติ <code>REQ-018</code> และเก็บผลเดิมไว้เรียกซ้ำ</p>
+    <dl class="finding-ledger">
+      <div><dt>เลขเดิม · ข้อมูลเดิม</dt><dd>ส่งผลเดิมกลับโดยไม่ตรวจซ้ำ เช่น เมื่อหน้าจอไม่ได้รับคำตอบครั้งแรก</dd><dd>ใช้ผลเดิม</dd></div>
+      <div><dt>เลขเดิม · ข้อมูลเปลี่ยน</dt><dd>พักคำขอที่ขัดกับรายการแรก ตรวจว่าผู้ส่งตั้งใจแก้ไขหรือสร้างคำขอใหม่</dd><dd>แจ้งข้อมูลขัดแย้ง</dd></div>
+      <div><dt>ทะเบียนกลับมาออนไลน์</dt><dd>ใช้คำขอใหม่ตามขั้นตอนที่ตกลง เชื่อมเลขเคสเดิมไว้ให้ตรวจย้อนหลัง โดยแยกผลเก่าจากผลใหม่</dd><dd>ขอตรวจใหม่</dd></div>
+    </dl>
+    <p class="study-note">เลขคำขอใช้คุมการตรวจซ้ำ ส่วนเลขเที่ยวและเลขอ้างอิงการจ่ายใช้คุมการกระทบยอดและการคืนเงิน ต้องออกแบบความเชื่อมโยงตามสัญญาการส่งรายการ</p>
+    <p class="study-links"><a href="/demo.html">เปิดระบบทดลองตรวจสิทธิ์และดูผล</a></p>
+  </section>
+
+  <footer class="study-foot"><a href="/studies.html#library">ตรวจเอกสารต้นทางทั้งหกฉบับ</a><a href="/systems.html">กลับไปบทวิเคราะห์ระบบ</a></footer>
+</main>
+</body>
+</html>

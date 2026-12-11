@@ -116,8 +116,7 @@ Supporting statements:
 | 2 | ระบบการเงิน (Financial System) | การสร้างรายการชำระดุลผู้ให้บริการแก่ผู้รับบัตร (Acquirer), การสร้างรายการชำระดุลให้ผู้ออกบัตร, การกระจายข้อมูลชำระดุล, การคำนวณค่าธรรมเนียม, การประมวลผลตอนสิ้นวัน, การบริหารเงินสด, การกระทบยอดบัญชี, การล้างยอดธุรกรรม, การกระทบยอดธุรกรรมเงินสด, การตรวจสอบรายการทางการเงิน. | p. 62 |
 | 3 | ระบบรักษาความปลอดภัย (Security System) | Same function set as the CCH Security System (p. 61): การจัดการข้อมูลรหัสผู้ใช้งาน, การจัดการข้อมูลบัญชีผู้ใช้, การจัดการเรื่องสิทธิเข้าใช้งาน, การรับรหัสผู้ใช้งาน, การตรวจสอบสิทธิการเข้าใช้งานระบบ, การดำเนินการตามกฎความปลอดภัยระบบ. | p. 62 |
 
-**FCCH sits between CCH and the financial institutions**: Fig 2.6-1 (p. 62) shows CCH → Payment
-Gateway → FCCH → Local/Internet Network → สถาบันการเงิน (Financial Organisation).
+**FCCH sits between CCH and the financial institutions**: Fig 2.6-1 (p. 62) shows a dashed two-way CCH link into FCCH core processing and a separate Payment Gateway input. The financial and security systems within FCCH lead to the Financial Organisation through the local/internet network.
 
 ---
 

@@ -46,26 +46,14 @@ the common ticket and the common fare are complete (`บัตรโดยสา
 
 ## 2. รูปที่ 3.1-10 — Data Flow Diagram ระบบค่าโดยสารและส่วนลด (PDF p.73 / report 3-10)
 
-Section 3.1.5 states the system consists of sub-functions such as fee management (Fare Policy), fare
-and discount processing, and **การคำนวณค่าแทนการใช้สิทธิ์** — calculating compensation for the use of a
-right. The diagram has four nodes:
+Section 3.1.5 covers fare policy, fare and rebate processing, and entry fare on cross-system travel or changes of route. The rendered figure has these four nodes:
 
-- **1.1 จัดการค่าธรรมเนียม** — fee management
-- **1.2 ประมวลผลค่าโดยสารและส่วนลด** — fare and discount processing
-- **1.3 ระบบจัดการฐานข้อมูลกลาง** — central database management
-- **1.7 คำนวณค่าแทนสิทธิ์** — **calculating compensation for rights**
+- **1.3** Central database management
+- **1.7.1** Fee management
+- **1.7.2** Fare and rebate processing
+- **1.7.3** Entry fare calculation
 
-Flows between them: fare and discount data and rights data (`ข้อมูลสิทธิ์`) into the central database;
-refund data (`ข้อมูลการคืนเงิน`) and billing data (`ข้อมูลการเรียกเก็บ`) into fare and discount
-processing; setting data (`ข้อมูล Setting`) into the central database and the rights-compensation
-node.
-
-**Node 1.7 is the mechanism.** A passenger's entitlement is not a discount the bank applies at the
-gate. It is a compensation figure the clearing house calculates, so the operator that carried the
-discount is made whole. That is a different object from a "discount flag", and it is the object the
-17–45 scheme's 50% senior and veteran reduction actually needs.
-
----
+In the rendered diagram the database exchanges travel and fare data with the processing nodes. The separate reference for operator compensation is `Setting.Subsidy Structure` in Table 3.3-9 (PDF p.81 / report 3-18). It specifies a structure for subsidy and entry-fare inputs to operator settlement and leaves details to Detailed Design.
 
 ## 3. รูปที่ 4-1 — แผนบูรณาการเพื่อการพัฒนาระบบตั๋วร่วม ABT (PDF p.87 / report 4-2)
 
@@ -96,7 +84,7 @@ the CCH/FCCH itself in this year, and full ABT across all mass transit in 2570.
 เบอร์โทรศัพท์ · เบอร์โทรศัพท์มือถือ
 
 **What the study requires instead.** The central database must be designed under พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล
-พ.ศ. 2562 and พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. 2560, with an access log. And then the
+พ.ศ. 2562 and the Computer Crime Act (No. 2), B.E. 2560, with an access log. And then the
 sentence that decides the architecture:
 
 > แนวคิดในการจัดทำข้อมูลการเดินทาง **ต้องไม่จัดเก็บข้อมูลเหล่านี้ในระบบ** แต่ต้องบันทึกเป็น **Anonymous ID**
@@ -127,9 +115,7 @@ required at Levels 2, 3 and 5, and not at Level 4. A question about verifying en
 the bank that issues the card" is answered by the study's own functional matrix: the issuer is not
 the layer that owns discount conditions.
 
-**2. An entitlement is a compensation calculation, not a flag.** Node 1.7 (`คำนวณค่าแทนสิทธิ์`) means the
-right is settled as money owed to the operator who carried the discount. A 50% senior or veteran
-reduction is therefore a clearing-house calculation with an audit trail, not a property of a card.
+**2. Entry fare and operator compensation are separate design questions.** Fig. 3.1-10 covers entry fare across systems. Table 3.3-9 places subsidy and entry-fare inputs under settings for operator settlement. Identifying the payer and calculating operator compensation require an implementation agreement.
 
 **3. Identity and journey are deliberately separated.** Registration needs identity; the journey
 does not. The study keeps the identity at the operator and gives the clearing house an Anonymous ID
