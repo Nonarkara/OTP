@@ -109,6 +109,18 @@
   }
 }
 
+/* Row 2 at 320x568: the primary action sat 54 px below the fold. The opening has to
+   give them back. publication.css already drops a decision headline to 24 px at this
+   width, so the opening follows the house step rather than inventing one. 360 px is
+   left alone — it is a common Android width and already passes at 800 px tall. */
+@media (max-width: 340px) {
+  .ov-opening { margin-top: var(--s2); }
+  .ov-scene figcaption { padding: var(--s1) var(--s4); }
+  .ov-copy { padding: var(--s3) var(--s4); }
+  .ov-opening h1 { font-size: 24px; margin-bottom: var(--s3); }
+  .ov-go { margin-top: var(--s3); }
+}
+
 /* ---------- eligibility chapter ---------- */
 .eligibility-edition .eligibility-answer { font-size: 19px; font-weight: 700; margin: 10px 0; }
 .eligibility-answer br { display: none; }

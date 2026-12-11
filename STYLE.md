@@ -29,7 +29,6 @@ Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibil
 - marker "Sanzo Wada": intentional palette attribution from the Palette Wada plate 312 series.
 
 ## Allow
-- rule cream-terracotta: #f6f4ef warm paper and Sanzo Wada Plate 312 #ae5224 (real-time option highlight) are documented project palette tokens in app/STYLE.md (Owner: Dr Non Arkaraprasertkul, 2026-12-04).
 - font "Anuphan": non-looped Thai primary UI and editorial face.
 - font "Jost": geometric Latin and tabular-numeral companion face.
 - colour #f6f4ef: warm broadsheet paper ground.
@@ -38,6 +37,8 @@ Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibil
 - colour #ae5224: Wada Plate 312 Burnt Sienna for real-time option data series.
 - colour #709390: Wada Plate 312 Artemesia Green for batch option data series.
 - colour #005b8d: Wada Plate 312 Helvetia Blue for hybrid option data series.
+- colour #fff4df: key-row highlight in the knowledge-base matrices — a lighter warm tint of the house paper, not a second ground.
+- colour #d9381e: bottleneck and unconfirmed markers in the deck diagrams — a semantic status colour, always paired with a label, never the only signal.
 
 ## Waivers
 - L1 (boxes fit content) is waived for the numbered `.no` badge, 10 December 2026, by the owner. A 32 px square holding one numeral measures 3.05–3.92× its content width against L1's 2× limit, and no square badge can satisfy the rule as written. The device stays on all eight surfaces. Audit row 5 therefore carries a recorded exception, not a pass.
