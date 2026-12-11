@@ -52,6 +52,7 @@ const SURFACES = [
   { id: 'kb', path: '/kb.html' },
   { id: 'compare', path: '/kb-compare.html' },
   { id: 'deck', path: '/deck.html' },
+  { id: 'ride-lab', path: '/ride-lab.html' },
 ];
 const WIDTHS = [
   { w: 390, h: 844 },
@@ -240,7 +241,8 @@ async function main() {
   let failures = 0;
 
   for (const surface of SURFACES) {
-    for (const { w, h } of WIDTHS) {
+    const widths = surface.id === 'overview' ? [{ w: 320, h: 568 }, ...WIDTHS] : WIDTHS;
+    for (const { w, h } of widths) {
       await cdp.send('Emulation.setDeviceMetricsOverride',
         { width: w, height: h, deviceScaleFactor: 1, mobile: false }, sessionId);
       await cdp.send('Page.enable', {}, sessionId);
@@ -338,7 +340,8 @@ async function main() {
           expression: `(() => {
             scrollTo(0, 0);
             const selectors = ${JSON.stringify(surface.id === 'overview'
-              ? ['.ov-opening h1', '.publication-mast a[href="/eligibility.html"]']
+              ? ['.ov-opening h1', '.ov-primary', '.ov-actions a[href="/ride-lab.html"]',
+                 ...(w === 1440 ? ['.ov-operators', '.ov-refund'] : [])]
               : ['.answer h1', '.answer .condition', '.read-on', '.publication-mast a[href="/eligibility.html"]'])};
             return selectors.flatMap((selector) => {
               const bounds = document.querySelector(selector)?.getBoundingClientRect();

@@ -27,6 +27,19 @@
   if (prevBtn) prevBtn.addEventListener('click', () => show(idx - 1, true));
   if (nextBtn) nextBtn.addEventListener('click', () => show(idx + 1, true));
   if (printBtn) printBtn.addEventListener('click', () => window.print());
+  const share = document.getElementById('share-slide');
+  const shareStatus = document.querySelector('.share-status');
+  if (share) share.addEventListener('click', async () => {
+    const link = new URL(location.href);
+    link.hash = String(idx + 1);
+    try {
+      await navigator.clipboard.writeText(link.href);
+      shareStatus.textContent = 'คัดลอกลิงก์แล้ว';
+    } catch {
+      history.replaceState(null, '', link.hash);
+      shareStatus.textContent = 'คัดลอกลิงก์จากแถบที่อยู่';
+    }
+  });
   if (modeBtn) {
     modeBtn.addEventListener('click', () => {
       const all = !document.body.classList.toggle('single-mode');
@@ -53,6 +66,7 @@
     // ponytail: the deck-bar buttons keep the slide keys, so a click on "next" doesn't strand the arrows
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
         (e.target.closest('a, button, input, select, textarea, [tabindex], [contenteditable]') && !e.target.closest('.deck-bar button'))) return;
+    if (e.key === ' ' && e.target.closest('button')) return;
     if (!document.body.classList.contains('single-mode')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();

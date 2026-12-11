@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลองใช้สิทธินักเรียน · ห้องทดลองตั๋วร่วม</title>
+<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/ride-lab.css">
+</head>
+<body>
+<header class="mast"><a href="/#ride-lab">← กลับไปตั๋วร่วม</a><span>ห้องทดลอง · ข้อมูลสมมติ</span></header>
+<main class="lab">
+  <div class="intro"><img src="/art/student-proof.webp" alt="นักเรียนแสดงบัตรให้เจ้าหน้าที่ตรวจ" width="800" height="600"><div><h1>ลองใช้สิทธิ์นักเรียน</h1><p>ยื่นบัตร แล้วลองแตะผ่านประตู</p></div><p class="disclaimer">บัตร ราคา และโรงเรียนในหน้านี้เป็นตัวอย่างสมมติ</p></div>
+  <fieldset class="choices"><legend>เลือกวิธีตรวจสิทธิ์</legend>
+    <label><input type="radio" name="mode" value="once" checked><span><b>ตรวจเมื่อซื้อ / เติมบัตร</b><small>ประตูอ่านสิทธิ์ที่ยังใช้ได้จากบัตรเดินทาง</small></span></label>
+    <label><input type="radio" name="mode" value="gate"><span><b>ตรวจโรงเรียนที่ประตูทุกครั้ง</b><small>ประตูขอผลตรวจผ่าน MCP จำลองทุกเที่ยว</small></span></label>
+  </fieldset>
+  <div class="story">
+    <section class="counter" aria-labelledby="counter-title"><h2 id="counter-title"><span>1</span> เคาน์เตอร์</h2><p>แสดงบัตรนักเรียนสมมติ แล้วผูกสิทธิ์กับบัตรเดินทาง</p>
+      <div class="cards" aria-label="บัตรสมมติสองใบ"><div class="school-card"><b>บัตรนักเรียน</b><span>นักเรียนตัวอย่าง</span><small>ใช้แสดงหลักฐาน</small></div><div class="travel-card"><b>บัตรเดินทาง</b><span id="card-state">ยังไม่ผูกสิทธิ์</span><small>บัตรสมมติ</small></div></div>
+      <label for="school-status">สถานการณ์ใหม่: สถานะโรงเรียนสมมติ</label><select id="school-status"><option value="valid">ยังเป็นนักเรียน</option><option value="pending">รอยืนยันจากโรงเรียน</option><option value="expired">สิทธิ์หมดอายุ</option></select>
+      <button id="bind" type="button">แสดงบัตรและผูกสิทธิ์</button><p id="counter-result" class="readout">ยังไม่ได้แสดงบัตร</p><p id="counter-data" class="data-label">เคาน์เตอร์ยังไม่ได้ตรวจหรือบันทึกสิทธิ์</p>
+    </section>
+    <section class="gate" aria-labelledby="gate-title"><h2 id="gate-title"><span>2</span> ประตูโดยสาร</h2><div class="gate-visual" id="gate-visual" aria-hidden="true"><div class="reader">แตะบัตร<br><b>●</b></div><div class="gate-post"></div><div class="gate-arm"></div></div><button id="tap" type="button">แตะบัตรเดินทาง</button><p id="gate-result" class="readout">รอแตะบัตร</p><p id="gate-data" class="data-label">ประตูยังไม่ได้อ่านข้อมูล</p></section>
+    <section class="ticket" aria-labelledby="receipt-title"><h2 id="receipt-title"><span>3</span> ใบสรุปการเดินทาง</h2><div class="receipt"><p>ราคาปกติ <strong>30 บาท</strong></p><p>ส่วนลดนักเรียน <strong id="discount">—</strong></p><p class="total">ค่าโดยสารตัวอย่าง <strong id="fare">—</strong></p><small id="fare-note">ราคาและส่วนลดสมมติ ไม่มีการเก็บเงินจริง</small></div><button class="reset" id="reset" type="button">เริ่มใหม่</button></section>
+  </div>
+  <section class="trace" aria-labelledby="trace-title"><h2 id="trace-title">เกิดอะไรขึ้นบ้าง?</h2><p>ลำดับนี้แสดงการตรวจจำลอง ไม่ได้ติดต่อโรงเรียนหรือ MCP จริง</p><ol id="trace"><li>เลือกวิธีตรวจ แล้วแสดงบัตรที่เคาน์เตอร์</li></ol></section>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">การทดลองต้องใช้ JavaScript ตัวอย่างนี้ไม่ได้ใช้ข้อมูลจริง</p></noscript>
+</main><script type="module" src="/ride-lab.js"></script>
+</body></html>

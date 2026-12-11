@@ -19,6 +19,7 @@
     <span class="deck-counter" id="counter">01 / 08</span>
     <button class="deck-btn" id="next" type="button" aria-label="สไลด์ถัดไป">ถัดไป →</button>
     <button class="deck-btn" id="mode" type="button">ดูทุกสไลด์</button>
+    <button class="deck-btn" id="share-slide" type="button">คัดลอกลิงก์สไลด์</button><span class="share-status" role="status" aria-live="polite"></span>
     <a class="deck-btn" href="/otp-dg-deck.pdf">ดาวน์โหลด PDF</a>
     <button class="deck-btn primary" id="print-pdf" type="button">พิมพ์ / บันทึก PDF (16:9)</button>
   </div>
@@ -55,7 +56,7 @@
     </div>
 
     <div class="cover-right">
-      <img class="cover-scene" src="/art/interchange-hero.webp" alt="ดร.นน แตะบัตรที่เครื่องอ่านเพื่อเริ่มการเดินทางตัวอย่าง">
+      <img class="cover-scene" src="/art/manga-interchange.webp" alt="ดร.นน แตะบัตรที่เครื่องอ่านเพื่อเริ่มการเดินทางตัวอย่าง">
       <div class="cover-dg">
         <div class="cover-dg-quote">
           <span>โจทย์จาก ผอ. สนข.</span>
@@ -96,7 +97,7 @@
   </div>
   <footer class="slide-foot">
     <span>ข้อเสนอโดย ดร.นน · เพื่อการพิจารณาของ ผอ. สนข. และคณะทำงานตั๋วร่วม 17–45</span>
-    <span class="meta">01 / 08 · 7 ธ.ค. 2569</span>
+    <span class="meta">01 / 08 · 11 ธ.ค. 2569</span>
   </footer>
 </section>
 
@@ -111,16 +112,21 @@
   </header>
 
   <div class="slide-body">
-    <div class="settlement-route" aria-label="ตัวอย่างการเดินทางและแบ่งรายได้">
-      <p class="route-caption">ตัวอย่างสมมติ · ผู้เดินรถสองรายตกลงร่วมโครงการ</p>
-      <ol class="settlement-stops">
-        <li><b>1 แตะบัตร</b><span>บันทึกการเดินทางสาย A</span></li>
-        <li><b>2 เปลี่ยนสาย</b><span>บันทึกการเดินทางสาย B</span></li>
-        <li><b>3 คิดค่าโดยสาร</b><span>ใช้กติกาค่าโดยสารร่วมที่ตกลง</span></li>
-        <li><b>4 ชำระและแบ่งรายได้</b><span>ส่งส่วนแบ่งให้ A และ B ตามข้อตกลง</span></li>
-      </ol>
-      <p class="route-condition">สิทธิ์ลดราคาเป็นอีกชั้นหนึ่ง ผู้จ่ายส่วนลดและวิธีชดเชยต้องตกลงก่อนนำร่อง</p>
-    </div>
+    <figure class="fare-map" aria-label="เส้นทางผู้โดยสารและเส้นทางเงิน">
+      <figcaption>ตัวอย่างสมมติ · ผู้ให้บริการสองรายรับบัตรและใช้กติกาค่าโดยสารร่วมกัน</figcaption>
+      <div class="fare-network">
+        <div class="fare-journey">
+          <h3>ผู้โดยสาร</h3>
+          <ol role="list"><li>เข้าสาย ก</li><li>ต่อสาย ข</li><li>ถึงปลายทาง</li></ol>
+        </div>
+        <div class="fare-junction"><b>คิดค่าโดยสารรวม</b><span>จับคู่รายการเดินทาง<br>และใช้สิทธิ์ที่ยืนยันแล้ว</span></div>
+        <div class="fare-branches">
+          <div><h3>ส่วนแบ่งรายได้</h3><p>ไปยังผู้ให้บริการสาย ก และสาย ข ตามข้อตกลง</p></div>
+          <div><h3>เงินคืนส่วนต่าง</h3><p>ไปยังผู้โดยสารที่เข้าเงื่อนไข</p></div>
+        </div>
+      </div>
+    </figure>
+    <a class="route-lab no-print" href="/ride-lab.html">ทดลองแตะบัตรและดูค่าโดยสาร →</a>
     <details class="problem-evidence no-print"><summary>ดูแผนผังข้อจำกัดการเชื่อมสิทธิ์เดิม</summary>    <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์">
       <svg style="--minw:1160px" viewBox="0 0 1160 285" role="img" aria-label="แผนผัง 3 จุดขาดตอนของระบบตรวจสิทธิ์ปัจจุบัน">
         <!-- Background zone bands -->
@@ -207,7 +213,7 @@
 
   <footer class="slide-foot">
     <span>ที่มา: คำขอ ผอ. สนข. · พ.ร.บ.การทะเบียนราษฎร ม.15, 17 · PDPA พ.ศ. 2562 ม.22, 26 · เอกสาร 00–02</span>
-    <span class="meta">02 / 08 · 7 ธ.ค. 2569</span>
+    <span class="meta">02 / 08 · 11 ธ.ค. 2569</span>
   </footer>
 </section>
 
@@ -222,6 +228,12 @@
   </header>
 
   <div class="slide-body architecture-body">
+    <div class="verify-timing">
+      <div><h3>เมื่อซื้อหรือต่ออายุ</h3><p>แสดงบัตรนักเรียน → ผู้มีอำนาจยืนยันสถานะ</p></div>
+      <div class="verify-pass"><b>บัตรเดินทาง</b><span>ประเภทสิทธิ์ + วันหมดอายุ</span></div>
+      <div><h3>ทุกครั้งที่แตะ</h3><p>อ่านสิทธิ์ที่ยังใช้ได้ → คิดค่าโดยสารตามกติกา</p></div>
+    </div>
+    <details class="slide-notes no-print"><summary>ดูแผนผังระบบและบทบาทของ MCP</summary>
     <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์">
       <svg style="--minw:1160px" viewBox="0 0 1160 360" role="img" aria-label="เปรียบเทียบบัตรนักเรียนกับระบบตรวจสิทธิ์ที่เสนอ">
         <!-- Top Track: Student Card Benchmark -->
@@ -306,7 +318,13 @@
       </svg><ol class="phone-route" aria-label="ลำดับแผนผัง"><li><b>สมัคร</b><span>ผู้โดยสารแสดงหลักฐานผ่านช่องทางออนไลน์หรือเคาน์เตอร์</span></li><li><b>ตรวจสิทธิ์</b><span>ช่องทางที่ได้รับอนุญาตตรวจอายุหรือหลักฐานทหารผ่านศึก รายการที่ตรวจไม่ได้ส่งเจ้าหน้าที่</span></li><li><b>ผูกสิทธิ์</b><span>ผูกผลกับบัตรที่ระบบตั๋วรองรับ โดยกำหนดวันหมดอายุและทบทวนสถานะ</span></li><li><b>เดินทาง</b><span>ใช้สิทธิ์ในสายที่ร่วมโครงการ ตามกติกาที่ผู้เดินรถตกลง</span></li></ol>
     </div>
 
-    <div class="cols-3">
+    <p>MCP เป็นทางเลือกสำหรับเครื่องมือช่วยเจ้าหน้าที่ การคิดค่าโดยสารใช้ผลที่ได้รับอนุญาตและกติกาที่ทดสอบกับผู้เดินรถ</p>
+    </details>
+    <div class="student-example">
+      <img src="/art/student-proof.webp" alt="ภาพประกอบนักเรียนถือหลักฐาน" width="800" height="600">
+      <div><b>ตัวอย่างบัตรนักเรียน Rabbit สายสีเหลือง</b><p>นักเรียนเต็มเวลาอายุไม่เกิน 23 ปี ต้องแสดงหลักฐานตามกติกา และแสดงบัตรนักเรียนพร้อมบัตรประชาชนเมื่อพนักงานขอตรวจ</p><a href="https://ebm.co.th/en/ticket-rabbit/">เงื่อนไข EBM</a> · <a href="https://www.ebm.co.th/cms-routemap/Warehouse/Condition-Card/FCon.pdf">การตรวจหลักฐาน</a></div>
+    </div>
+    <details class="slide-notes no-print"><summary>รายละเอียดข้อเสนอและการคุ้มครองข้อมูล</summary>    <div class="cols-3">
       <div class="panel subtle">
         <h3><span class="bullet b-60">1</span>แนวคิดการตรวจตอนสมัคร</h3>
         <p>ตรวจความมีสิทธิ์เพียง <b>1 ครั้ง</b> ตอนลงทะเบียนหรือต่ออายุ ไม่ใช่ทุกครั้งที่แตะบัตรเข้าประตู โดยต้องทดสอบความเร็วและความจุจริง</p>
@@ -319,12 +337,12 @@
         <h3><span class="bullet b-pw">3</span>คุ้มครองข้อมูลส่วนบุคคล (PDPA)</h3>
         <p>ธนาคารและผู้เดินรถไม่ต้องเก็บเลข 13 หลักหรือข้อมูลสถานะทหารผ่านศึก เห็นเฉพาะ Token สิทธิ์ที่ สนข. ยืนยันแล้ว (Data Minimization ม.22)</p>
       </div>
-    </div>
+    </div></details>
   </div>
 
   <footer class="slide-foot">
     <span>สถาปัตยกรรม Verify-Once Tokenized ABT · ข้อเสนอที่ต้องยืนยันกับผู้เดินรถและเจ้าของข้อมูล</span>
-    <span class="meta">03 / 08 · 7 ธ.ค. 2569</span>
+    <span class="meta">03 / 08 · 11 ธ.ค. 2569</span>
   </footer>
 </section>
 
@@ -339,6 +357,16 @@
   </header>
 
   <div class="slide-body">
+    <div class="authority-network">
+      <ul role="list">
+        <li><b>อายุ 60+ · กรมการปกครอง</b><span>ตรวจวันเกิดและตัวตน · ขออนุญาตใช้ทะเบียน</span></li>
+        <li><b>ทหารผ่านศึก · อผศ.</b><span>ตรวจชั้นบัตรและสถานะ · ตกลงช่องทางตรวจ</span></li>
+        <li><b>นักเรียน · สถานศึกษา</b><span>รับรองสถานภาพ · ตัวอย่างสายสีเหลือง</span></li>
+        <li><b>พระภิกษุและสามเณร · คณะสงฆ์</b><span>พระอุปัชฌาย์ออกหนังสือสุทธิ · สิทธิ์เดินทางรอกำหนด</span></li>
+      </ul>
+      <div class="authority-result"><h3>สนข. ประสานการตรวจ</h3><p>ผู้มีอำนาจยืนยันหลักฐาน ผู้เดินรถรับผลและวันหมดอายุ</p><p class="authority-hold"><b>รอตรวจ</b> เมื่อข้อมูลไม่ตรงหรือทะเบียนขัดข้อง ส่งเจ้าหน้าที่ทบทวน</p></div>
+    </div>
+    <details class="slide-notes no-print"><summary>ช่องทางทะเบียนและการคุ้มครองข้อมูล</summary>
     <div class="cols-8-4">
       <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์">
         <svg style="--minw:740px" viewBox="0 0 740 236" role="img" aria-label="แผนผัง 2 สายทะเบียนรัฐเชื่อมเข้าสู่ OTP Eligibility Hub">
@@ -386,17 +414,22 @@
         </div>
 
         <div class="panel subtle">
+          <h3>กลุ่มอื่นต้องตกลงเจ้าของหลักฐาน</h3>
+          <p>นักเรียน: สถานศึกษาและผู้ออกบัตร · คนพิการ: พก. และหน่วยออกบัตร · พระสงฆ์: หนังสือสุทธิออกโดยพระอุปัชฌาย์ ช่องทางตรวจและสิทธิ์โดยสารยังต้องยืนยัน</p>
+        </div>
+        <div class="panel subtle">
           <h3>เคสพิเศษที่ระบบต้องรองรับ</h3>
           <p>• <b>กรณีข้อมูลบัตรจับคู่ไม่ได้</b> (เช่น ข้อมูลทหารผ่านศึก): ส่งเข้าคิวเจ้าหน้าที่ สนข. ตรวจเมื่อสมัครและทบทวนตามเงื่อนไข<br>
-             • <b>ไม่เก็บข้อมูลอ่อนไหว:</b> เก็บเพียงรหัส HMAC-SHA256 และสถานะสิทธิ์</p>
+             • <b>จำกัดข้อมูลที่เก็บ:</b> รหัส HMAC-SHA256 และสถานะสิทธิ์ยังต้องคุ้มครองเป็นข้อมูลส่วนบุคคล</p>
         </div>
       </div>
     </div>
+    </details>
   </div>
 
   <footer class="slide-foot">
-    <span>แหล่งอ้างอิง: DOPA Linkage Center · อผศ. (WVO) · DGA GDX Data Catalog</span>
-    <span class="meta">04 / 08 · 7 ธ.ค. 2569</span>
+    <span>แหล่งอ้างอิง: DOPA Linkage Center · อผศ. (WVO) · DGA GDX · <a href="https://ssc.onab.go.th/th/file/get/type/download/file/20240919d41d8cd98f00b204e9800998ecf8427e093514.pdf">คู่มือ พศ. หน้า 7</a></span>
+    <span class="meta">04 / 08 · 11 ธ.ค. 2569</span>
   </footer>
 </section>
 
@@ -411,7 +444,10 @@
   </header>
 
   <div class="slide-body comparison-options">
-    <p class="option-lead">ถ้าลดราคาที่ประตู ต้องยืนยันสิทธิ์ก่อนใช้บัตร</p>
+    <div class="timing-choices">
+      <p><b>จ่ายก่อน คืนทีหลัง</b><span>ตรวจเป็นรอบให้เสร็จก่อนคืนเงิน</span></p>
+      <p><b>ลดราคาที่ประตู</b><span>ยืนยันสิทธิ์ให้เสร็จก่อนเดินทาง</span></p>
+    </div>
     <div class="option-lines">
       <div><b>01 · เจ้าหน้าที่ตรวจ</b><span>เริ่มได้เมื่อมีเอกสารและกติกา</span><small>มีต้นทุนเจ้าหน้าที่และอาจต้องรอคิว</small></div>
       <div class="option-pilot"><b>02 · ตรวจเป็นรอบ + คิวทบทวน</b><span>เหมาะเมื่อรอผลได้หรือยังไม่มี API</span><small>ผู้โดยสารรอผล และข้อมูลใหม่อาจยังไม่เข้าไฟล์</small></div>
@@ -419,6 +455,7 @@
       <div><b>04 · ตรวจสดตอนสมัคร</b><span>ตอบทันทีเมื่อระบบต้นทางพร้อม</span><small>ขึ้นกับสิทธิ์เชื่อมและความพร้อมของทุกแหล่ง</small></div>
     </div>
     <p class="option-answer">เงื่อนไขก่อนเริ่ม · เจ้าของข้อมูลส่งไฟล์ได้ ผู้เดินรถรับผล และมีผู้จ่ายเงินชดเชย</p>
+    <p class="precedent-links">กรณีศึกษา: <a href="https://www.calitp.org/benefits/">California Cal-ITP</a> · <a href="https://omny.info/reduced-fare">New York OMNY</a> · <a href="https://transportnsw.info/tickets-fares/fares/concession-opal-fares">Sydney Opal</a></p>
     <details class="comparison-evidence no-print"><summary>ดูบทเรียนจากตัวอย่างระบบต่างประเทศ</summary>  <div class="slide-body" style="gap:16px;">
     <div class="panel navy" style="display:grid; grid-template-columns: 220px minmax(0, 1fr); gap:20px; align-items:center; padding:14px 20px;">
       <div style="border-right:1px solid #3c4c78; padding-right:16px;">
@@ -484,7 +521,7 @@
   </div>
   <footer class="slide-foot">
     <span>แหล่งอ้างอิง: Cal-ITP Benefits (calitp.org) · MTA OMNY · SimplyGo · HK Transport Dept (JoyYou) · TfL Oyster · Seoul Metropolitan Government</span>
-    <span class="meta">05 / 08 · 7 ธ.ค. 2569</span>
+    <span class="meta">05 / 08 · 11 ธ.ค. 2569</span>
   </footer>
 </section>
 
@@ -493,24 +530,12 @@
   <header class="slide-head">
     <div>
       <p class="slide-kicker"><span class="bullet b-vt">฿</span><span>COST &amp; ROADMAP ·</span><span class="th">ง่ายที่สุด · ดีที่สุด · ประมาณการตามเกณฑ์ สบน.</span></p>
-      <h2 class="slide-title">เริ่มด้วยการตรวจเป็นรอบ</h2>
+      <h2 class="slide-title">งบตรวจสิทธิ์เทียบเพดาน 500,000 บาท</h2>
     </div>
     <div class="slide-num">06 <span>/ 08</span></div>
   </header>
 
   <div class="slide-body" style="gap:16px;">
-    <div class="cols-2">
-      <div class="panel" style="border-top:6px solid #f99d1b;">
-        <h3><span class="bullet b-vt">1</span>วิธีที่ง่ายและเร็วที่สุด · Lot A (Batch + HMAC)</h3>
-        <p><strong class="price-display">110k–173k <small>บาท</small></strong><br><b>ม.รัฐ · สมมติฐาน 2–3 สัปดาห์</b><br>
-           รับลงทะเบียนไว้ก่อน แล้วตรวจสิทธิ์เป็นรอบก่อนคืนเงินรอบแรก ใช้ได้หากตกลงการคืนเงินและช่องทางรับผลแล้ว รายที่ตรวจไม่เสร็จให้พักคืนเงินไว้ (ไม่จ่ายแล้วตามเรียกคืน)</p>
-      </div>
-      <div class="panel" style="border-top:6px solid #005b8d;">
-        <h3><span class="bullet b-60">2</span>วิธีที่ดีที่สุดระยะยาว · Option 3 (Hybrid Verify-Once Hub)</h3>
-        <p><strong class="price-display">269k–453k <small>บาท</small></strong><br><b>ม.รัฐ · สมมติฐาน 5–6 สัปดาห์</b><br>
-           ตรวจผู้สูงอายุ 60+ กับ DOPA แบบทันที + ตรวจทหารผ่านศึกจากดัชนี HMAC ที่ สนข. ถือกุญแจเอง ทั้งสองช่องทางต้องยืนยันแหล่งข้อมูลและสิทธิใช้งาน</p>
-      </div>
-    </div>
 
     <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์" style="padding:14px 18px;">
       <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
@@ -566,11 +591,24 @@
         </div>
       </div>
     </div>
+    <details class="slide-notes no-print"><summary>สมมติฐานและรายละเอียดแต่ละทางเลือก</summary>    <div class="cols-2">
+      <div class="panel" style="border-top:6px solid #f99d1b;">
+        <h3><span class="bullet b-vt">1</span>วิธีที่ง่ายและเร็วที่สุด · Lot A (Batch + HMAC)</h3>
+        <p><strong class="price-display">110k–173k <small>บาท</small></strong><br><b>ม.รัฐ · สมมติฐาน 2–3 สัปดาห์</b><br>
+           รับลงทะเบียนไว้ก่อน แล้วตรวจสิทธิ์เป็นรอบก่อนคืนเงินรอบแรก ใช้ได้หากตกลงการคืนเงินและช่องทางรับผลแล้ว รายที่ตรวจไม่เสร็จให้พักคืนเงินไว้ (ไม่จ่ายแล้วตามเรียกคืน)</p>
+      </div>
+      <div class="panel" style="border-top:6px solid #005b8d;">
+        <h3><span class="bullet b-60">2</span>วิธีที่ดีที่สุดระยะยาว · Option 3 (Hybrid Verify-Once Hub)</h3>
+        <p><strong class="price-display">269k–453k <small>บาท</small></strong><br><b>ม.รัฐ · สมมติฐาน 5–6 สัปดาห์</b><br>
+           ตรวจผู้สูงอายุ 60+ กับ DOPA แบบทันที + ตรวจทหารผ่านศึกจากดัชนี HMAC ที่ สนข. ถือกุญแจเอง ทั้งสองช่องทางต้องยืนยันแหล่งข้อมูลและสิทธิใช้งาน</p>
+      </div>
+    </div>
+</details>
   </div>
 
   <footer class="slide-foot">
     <span>ที่มา: tools/cost_model.py ตัวคูณตาม กค 0910/ว 44 ซึ่ง กค 0902/ว 73 ยืนยันซ้ำ (ปีงบ 2569 เป็นต้นไป) · ประมาณการ ไม่ใช่ใบเสนอราคา · ไม่รวมค่าเชื่อมผู้เดินรถ บัตร เงินอุดหนุน พอร์ทัล โฮสต์ และ Pentest</span>
-    <span class="meta">06 / 08 · 7 ธ.ค. 2569</span>
+    <span class="meta">06 / 08 · 11 ธ.ค. 2569</span>
   </footer>
 </section>
 
@@ -648,7 +686,7 @@
 
   <footer class="slide-foot">
     <span>ที่มา: รายงานฉบับสมบูรณ์ สนข. ตารางที่ 1.2-1 หน้า 1-6 และหน้า 4-1 · ประกาศมาตรการ 17–45 · EMVCo PAR Specification · เอกสาร 04–06</span>
-    <span class="meta">07 / 08 · 7 ธ.ค. 2569</span>
+    <span class="meta">07 / 08 · 11 ธ.ค. 2569</span>
   </footer>
 </section>
 
@@ -657,36 +695,15 @@
   <header class="slide-head">
     <div>
       <p class="slide-kicker"><span class="bullet b-hub">GO</span><span>EXECUTIVE ACTION PLAN ·</span><span class="th">4 ก้าวแรกที่เริ่มได้ทันที</span></p>
-      <h2 class="slide-title">คำตัดสินวันนี้: เลือกขอบเขตนำร่อง</h2>
+      <h2 class="slide-title">ขอเลือกขอบเขตนำร่องวันนี้</h2>
     </div>
     <div class="slide-num">08 <span>/ 08</span></div>
   </header>
 
   <div class="slide-body" style="gap:18px;">
-    <!-- Vignelli Express 4-Stop Horizontal Track -->
-    <div class="map-box" tabindex="0" role="region" aria-label="แผนผังหรือข้อมูลประกอบสไลด์" style="padding:10px 24px;">
-      <svg style="--minw:1120px" viewBox="0 0 1120 76" role="img" aria-label="เส้นทางด่วน 4 ขั้นตอน สัปดาห์ที่ 1 ถึงเดือนที่ 3">
-        <line x1="120" y1="24" x2="1000" y2="24" stroke="#1b2440" stroke-width="10"/>
-        <line x1="120" y1="24" x2="413" y2="24" stroke="#005b8d" stroke-width="6"/>
-        <line x1="413" y1="24" x2="706" y2="24" stroke="#f99d1b" stroke-width="6"/>
-        <line x1="706" y1="24" x2="1000" y2="24" stroke="#1d6b3a" stroke-width="6"/>
-
-        <circle cx="120" cy="24" r="16" fill="#005b8d" stroke="#111111" stroke-width="3"/><text x="120" y="29" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="800">1</text>
-        <text x="120" y="56" text-anchor="middle" fill="#111111" font-family="Anuphan,sans-serif" font-size="13" font-weight="700">ตกลงวิธีรับผลและจ่ายส่วนลด</text>
-        <text x="120" y="72" text-anchor="middle" fill="#565656" font-family="Anuphan,sans-serif" font-size="13">สัปดาห์ที่ 1</text>
-
-        <circle cx="413" cy="24" r="16" fill="#d9381e" stroke="#111111" stroke-width="3"/><text x="413" y="29" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="800">2</text>
-        <text x="413" y="56" text-anchor="middle" fill="#111111" font-family="Anuphan,sans-serif" font-size="13" font-weight="700">ขอเชื่อมข้อมูล DOPA · อผศ.</text>
-        <text x="413" y="72" text-anchor="middle" fill="#565656" font-family="Anuphan,sans-serif" font-size="13">สัปดาห์ที่ 1–2</text>
-
-        <circle cx="706" cy="24" r="16" fill="#f99d1b" stroke="#111111" stroke-width="3"/><text x="706" y="29" text-anchor="middle" fill="#111" font-family="Jost,sans-serif" font-size="13" font-weight="800">3</text>
-        <text x="706" y="56" text-anchor="middle" fill="#111111" font-family="Anuphan,sans-serif" font-size="13" font-weight="700">ตีราคา Lot A</text>
-        <text x="706" y="72" text-anchor="middle" fill="#565656" font-family="Anuphan,sans-serif" font-size="13">สัปดาห์ที่ 2–4</text>
-
-        <circle cx="1000" cy="24" r="16" fill="#1d6b3a" stroke="#111111" stroke-width="3"/><text x="1000" y="29" text-anchor="middle" fill="#fff" font-family="Jost,sans-serif" font-size="13" font-weight="800">4</text>
-        <text x="1000" y="56" text-anchor="middle" fill="#111111" font-family="Anuphan,sans-serif" font-size="13" font-weight="700">ขยายสู่ Verify-Once Hub</text>
-        <text x="1000" y="72" text-anchor="middle" fill="#565656" font-family="Anuphan,sans-serif" font-size="13">เดือนที่ 2–3</text>
-      </svg><ol class="phone-route" aria-label="ลำดับแผนผัง"><li><b>สัปดาห์ที่ 1</b><span>ยืนยันจุดส่งต่อและการจ่ายส่วนลดกับผู้เกี่ยวข้อง</span></li><li><b>สัปดาห์ที่ 1–2</b><span>ขอสิทธิ์เชื่อมข้อมูลและยืนยันวิธีตรวจหลักฐาน</span></li><li><b>สัปดาห์ที่ 2–4</b><span>พิจารณา Lot A และวิธีจัดซื้อเมื่อทราบงบรวม</span></li><li><b>เดือนที่ 2–3</b><span>ขยายแบบผสมเมื่อได้รับอนุญาตและผู้เดินรถตกลง</span></li></ol>
+    <div class="pilot-ask">
+      <b>อนุมัติให้กำหนดขอบเขตนำร่อง</b>
+      <p>เริ่มกับกลุ่มอายุ 60+ และทหารผ่านศึกที่หน่วยงานยืนยันกติกาแล้ว ตรวจเป็นรอบเมื่อให้ส่วนลดด้วยเงินคืนและพักรายการที่ยังตรวจไม่เสร็จได้</p>
     </div>
 
     <div class="stops-grid">
@@ -719,17 +736,12 @@
       </article>
     </div>
 
-    <div class="dg-callout" style="padding:12px 20px;">
-      <div>
-        <p class="dg-role">บทสรุปในประโยคเดียว · ส่งต่อให้ทีมทำงานได้ทันที</p>
-        <p style="font-size:16px; font-weight:600; line-height:1.5;">ข้อเสนอ: เริ่มนำร่องกับเจ้าของข้อมูลและผู้เดินรถที่ตกลงร่วมกัน ยืนยันสิทธิ์ก่อนเดินทาง แล้วทบทวนสิทธิตามอายุหรือการเปลี่ยนสถานะ</p>
-      </div>
-    </div>
+    <p class="pilot-note">กรอบเวลาโดยประมาณ นับเมื่อเจ้าของข้อมูลและผู้เดินรถตอบรับ และตกลงแหล่งเงินชดเชยแล้ว</p>
   </div>
 
   <footer class="slide-foot">
     <span>ข้อเสนอโดย ดร.นน · ดูรายงานฉบับเต็มและระบบทดลอง 16 กรณีได้ที่ otp.nonarkara.org</span>
-    <span class="meta">08 / 08 · 7 ธ.ค. 2569</span>
+    <span class="meta">08 / 08 · 11 ธ.ค. 2569</span>
   </footer>
 </section>
 

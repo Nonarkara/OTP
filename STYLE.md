@@ -17,6 +17,8 @@ Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibil
 - Comic broadsheet framing: framed #1b2440 opening panel inside `.wrap`, `#f99d1b` numbered `.no` badges, speech bubbles for narrator takeaways, and Dr Non’s SD interchange scene + situational illustrations.
 - Selectable Thai HTML text paired beside illustrations (never baked into raster art).
 
+The overview and deck use a dense manga composition. The full interchange scene shows the action at the gate. The facing navy panel holds selectable Thai type, and the route below traces passenger movement into fare calculation, operator settlement and a distinct passenger-refund branch. The student lab uses the real sequence of actions to arrange its counter, gate and fare receipt. Inspiration from the supplied Super League studies is limited to composition, ink and pacing.
+
 ## Layout
 - 12-column grid, max 1200 px content width inside 1248 px `.wrap` (24 px padding), spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 px, 65ch max prose measure.
 - Seven-step type scale: 13 / 16 / 20 / 24 / 32 / 40 / 56 px.
