@@ -192,7 +192,7 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .eligibility-edition .row, .eligibility-edition .cols {
+  .eligibility-edition .grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .eligibility-edition :is([class^="c"], .aside, summary) {
