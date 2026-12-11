@@ -1,29 +1,112 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ลองใช้สิทธินักเรียน · ห้องทดลองตั๋วร่วม</title>
-<link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/ride-lab.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ลองเดินทาง · ตั๋วร่วม</title>
+  <meta name="description" content="หยิบบัตรสมมติ ยื่นที่เคาน์เตอร์ แตะผ่านประตู แล้วดูว่าระบบคิดค่าโดยสารอย่างไร">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/ride-lab.css">
 </head>
 <body>
-<header class="mast"><a href="/#ride-lab">← กลับไปตั๋วร่วม</a><span>ห้องทดลอง · ข้อมูลสมมติ</span></header>
-<main class="lab">
-  <div class="intro"><img src="/art/student-proof.webp" alt="นักเรียนแสดงบัตรให้เจ้าหน้าที่ตรวจ" width="800" height="600"><div><h1>ลองใช้สิทธิ์นักเรียน</h1><p>ยื่นบัตร แล้วลองแตะผ่านประตู</p></div><p class="disclaimer">บัตร ราคา และโรงเรียนในหน้านี้เป็นตัวอย่างสมมติ</p></div>
-  <fieldset class="choices"><legend>เลือกวิธีตรวจสิทธิ์</legend>
-    <label><input type="radio" name="mode" value="once" checked><span><b>ตรวจเมื่อซื้อ / เติมบัตร</b><small>ประตูอ่านสิทธิ์ที่ยังใช้ได้จากบัตรเดินทาง</small></span></label>
-    <label><input type="radio" name="mode" value="gate"><span><b>ตรวจโรงเรียนที่ประตูทุกครั้ง</b><small>ประตูขอผลตรวจผ่าน MCP จำลองทุกเที่ยว</small></span></label>
-  </fieldset>
-  <div class="story">
-    <section class="counter" aria-labelledby="counter-title"><h2 id="counter-title"><span>1</span> เคาน์เตอร์</h2><p>แสดงบัตรนักเรียนสมมติ แล้วผูกสิทธิ์กับบัตรเดินทาง</p>
-      <div class="cards" aria-label="บัตรสมมติสองใบ"><div class="school-card"><b>บัตรนักเรียน</b><span>นักเรียนตัวอย่าง</span><small>ใช้แสดงหลักฐาน</small></div><div class="travel-card"><b>บัตรเดินทาง</b><span id="card-state">ยังไม่ผูกสิทธิ์</span><small>บัตรสมมติ</small></div></div>
-      <label for="school-status">สถานการณ์ใหม่: สถานะโรงเรียนสมมติ</label><select id="school-status"><option value="valid">ยังเป็นนักเรียน</option><option value="pending">รอยืนยันจากโรงเรียน</option><option value="expired">สิทธิ์หมดอายุ</option></select>
-      <button id="bind" type="button">แสดงบัตรและผูกสิทธิ์</button><p id="counter-result" class="readout">ยังไม่ได้แสดงบัตร</p><p id="counter-data" class="data-label">เคาน์เตอร์ยังไม่ได้ตรวจหรือบันทึกสิทธิ์</p>
-    </section>
-    <section class="gate" aria-labelledby="gate-title"><h2 id="gate-title"><span>2</span> ประตูโดยสาร</h2><div class="gate-visual" id="gate-visual" aria-hidden="true"><div class="reader">แตะบัตร<br><b>●</b></div><div class="gate-post"></div><div class="gate-arm"></div></div><button id="tap" type="button">แตะบัตรเดินทาง</button><p id="gate-result" class="readout">รอแตะบัตร</p><p id="gate-data" class="data-label">ประตูยังไม่ได้อ่านข้อมูล</p></section>
-    <section class="ticket" aria-labelledby="receipt-title"><h2 id="receipt-title"><span>3</span> ใบสรุปการเดินทาง</h2><div class="receipt"><p>ราคาปกติ <strong>30 บาท</strong></p><p>ส่วนลดนักเรียน <strong id="discount">—</strong></p><p class="total">ค่าโดยสารตัวอย่าง <strong id="fare">—</strong></p><small id="fare-note">ราคาและส่วนลดสมมติ ไม่มีการเก็บเงินจริง</small></div><button class="reset" id="reset" type="button">เริ่มใหม่</button></section>
+<header class="mast">
+  <a href="/#ride-lab">← ตั๋วร่วม 17–45</a>
+  <nav aria-label="อ่านต่อ">
+    <a href="/eligibility.html">สิทธิ์ส่วนลด</a>
+    <a href="/deck.html#3">สไลด์</a>
+  </nav>
+</header>
+<main class="lab" id="journey">
+  <header class="intro">
+    <div><p class="kicker">ลองเดินทาง</p><h1 id="story-title">ขึ้นรถด้วยสิทธิ์นักเรียน</h1></div>
+    <p class="fiction">บัตร ค่าโดยสาร และการตรวจในหน้านี้เป็นตัวอย่างสมมติ</p>
+  </header>
+
+  <div class="case-nav" aria-label="เลือกผู้โดยสาร">
+    <button type="button" data-persona="student" aria-pressed="true">นักเรียน</button>
+    <button type="button" data-persona="senior" aria-pressed="false">ผู้สูงอายุ</button>
+    <button type="button" data-persona="veteran" aria-pressed="false">ทหารผ่านศึก</button>
   </div>
-  <section class="trace" aria-labelledby="trace-title"><h2 id="trace-title">เกิดอะไรขึ้นบ้าง?</h2><p>ลำดับนี้แสดงการตรวจจำลอง ไม่ได้ติดต่อโรงเรียนหรือ MCP จริง</p><ol id="trace"><li>เลือกวิธีตรวจ แล้วแสดงบัตรที่เคาน์เตอร์</li></ol></section>
-  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-  <noscript><p class="noscript">การทดลองต้องใช้ JavaScript ตัวอย่างนี้ไม่ได้ใช้ข้อมูลจริง</p></noscript>
-</main><script type="module" src="/ride-lab.js"></script>
-</body></html>
+
+  <section class="episode" aria-labelledby="stage-title">
+    <ol class="route" aria-label="เส้นทางของผู้โดยสาร">
+      <li id="stop-id" aria-current="step">หยิบบัตร</li>
+      <li id="stop-counter">เคาน์เตอร์</li>
+      <li id="stop-gate">ประตู</li>
+    </ol>
+    <div class="frame">
+      <figure class="scene" id="scene" data-scene="id">
+        <div class="shot" data-stop="id"><img id="story-image" src="/art/manga-id.webp" alt="" width="460" height="930"></div>
+        <div class="shot" data-stop="counter"><img id="counter-image" src="/art/manga-counter.webp" alt="" width="460" height="930"></div>
+        <div class="shot gate-shot" data-stop="gate">
+          <img id="gate-image" src="/art/manga-gate.webp" alt="" width="460" height="930">
+          <span class="tap-card" aria-hidden="true"></span>
+          <span class="gate-signal" id="gate-signal" aria-hidden="true"></span>
+          <div class="gate-wings" aria-hidden="true"><i></i><i></i></div>
+        </div>
+      </figure>
+      <div class="scene-copy">
+        <p class="scene-kicker" id="scene-kicker">ที่สถานี</p>
+        <h2 id="stage-title">หยิบบัตรนักเรียน</h2>
+        <p id="story-result">ใช้บัตรนักเรียนสมมติเพื่อขอสิทธิ์ที่เคาน์เตอร์</p>
+        <button class="main-action" id="journey-action" type="button">หยิบบัตรนักเรียน <span aria-hidden="true">→</span></button>
+        <div class="receipt" id="receipt" hidden>
+          <p id="receipt-caption">ค่าโดยสารตัวอย่าง</p>
+          <div id="arithmetic"></div>
+          <p id="receipt-note"></p>
+        </div>
+      </div>
+    </div>
+    <dl class="meters" aria-label="สรุปการเดินทาง">
+      <div><dt>เที่ยวที่ผ่าน</dt><dd id="journeys">0</dd></div>
+      <div><dt>ครั้งที่ขอตรวจ</dt><dd id="checks">0</dd></div>
+      <div class="meter-card"><dt>บัตรเดินทาง</dt><dd id="credential">รอรับบัตร</dd></div>
+    </dl>
+  </section>
+
+  <div class="readouts">
+    <details class="inspect" id="inspect">
+      <summary>ดูว่าระบบส่งข้อมูลให้ใคร</summary>
+      <p id="path-description">เคาน์เตอร์ตรวจสถานะ เมื่อมีสิทธิ์ที่ยังใช้ได้ ประตูอ่านผลจากบัตรเดินทาง</p>
+      <ol class="data-path" id="data-path" aria-label="เส้นทางข้อมูลล่าสุด">
+        <li>บัตรหลักฐาน</li><li>ผู้ยืนยัน</li><li>บัตรเดินทาง</li><li>ประตู</li>
+      </ol>
+      <p id="check-explanation"></p>
+      <p class="note">MCP เป็นตัวเลือกหนึ่งสำหรับเชื่อมผู้ตรวจเข้ากับข้อมูลที่ได้รับอนุญาต</p>
+      <h3>ประวัติเที่ยวและการตรวจ</h3>
+      <ol id="trace" class="trace" reversed></ol>
+      <p id="trace-empty">จะเห็นรายการเมื่อเริ่มเดินทาง</p>
+      <a id="technical-demo" href="/demo.html">เปิดตัวอย่างทางเทคนิคของ สนข. ↗</a>
+    </details>
+
+    <details class="inspect" id="settings">
+      <summary>เปลี่ยนวิธีตรวจหรือทดสอบกรณีพิเศษ</summary>
+      <fieldset class="choices">
+        <legend>วิธีตรวจสิทธิ์</legend>
+        <label><input type="radio" name="mode" value="once" checked> ตรวจที่เคาน์เตอร์ตอนออกหรือต่ออายุบัตร</label>
+        <label><input type="radio" name="mode" value="gate"> ตรวจจากเจ้าของข้อมูลทุกครั้งที่แตะ</label>
+      </fieldset>
+      <p class="note">เมื่อเปลี่ยนวิธีตรวจ ระบบเริ่มเที่ยวทดลองใหม่</p>
+      <div class="exceptions" aria-label="เหตุการณ์สมมติ">
+        <button type="button" data-action="PENDING">รอยืนยัน</button>
+        <button type="button" data-action="OUTAGE">ทะเบียนขัดข้อง</button>
+        <button type="button" data-action="RESTORE">ทะเบียนพร้อม</button>
+        <button type="button" data-action="EXPIRE">ให้บัตรหมดอายุ</button>
+        <button type="button" data-action="REVOKE">เพิกถอนบัตร</button>
+        <button type="button" data-action="REQUEST_REVIEW">ขอให้เจ้าหน้าที่ตรวจ</button>
+        <button type="button" data-action="RESOLVE">เจ้าหน้าที่ยืนยันแล้ว</button>
+        <button type="button" data-action="RENEW">ขอต่ออายุ</button>
+      </div>
+      <p id="source-status" class="note"></p>
+    </details>
+  </div>
+  <footer class="lab-foot">
+    <a href="/eligibility.html">ใครยืนยันหลักฐานของผู้โดยสารแต่ละกลุ่ม</a>
+    <button type="button" id="reset">เริ่มใหม่</button>
+  </footer>
+  <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
+  <noscript><p>เปิด JavaScript เพื่อทดลองเดินทาง</p></noscript>
+</main>
+<script type="module" src="/ride-lab.js"></script>
+</body>
+</html>

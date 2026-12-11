@@ -190,8 +190,11 @@ async function init() {
     verify({ scenario: id }, scenario);
   }
   $('chips').onclick = (event) => runScenario(event.target.closest('.chip')?.dataset.scenario);
-  $('run-example').onclick = () => runScenario('senior');
-  $('run-example').disabled = !scenarios.some((scenario) => scenario.id === 'senior');
+  const selectedExample = new URLSearchParams(location.search).get('case') === 'veteran' ? 'veteran' : 'senior';
+  const exampleButton = $('run-example');
+  if (selectedExample === 'veteran') exampleButton.textContent = 'ทดลองตรวจสิทธิ์ทหารผ่านศึก';
+  exampleButton.onclick = () => runScenario(selectedExample);
+  exampleButton.disabled = !scenarios.some((scenario) => scenario.id === selectedExample);
 
   try {
     const saved = JSON.parse(sessionStorage.getItem(runKey));

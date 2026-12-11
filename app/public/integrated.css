@@ -201,3 +201,27 @@
   }
   .eligibility-edition .keep { white-space: normal; }
 }
+
+/* Each map endpoint stays readable. Selection just marks the route being read. */
+.ov-route-controls { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.ov-route-controls[hidden] { display: none; }
+.ov-route-controls button {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--navy);
+  font: 700 13px/1.5 var(--th);
+  cursor: pointer;
+}
+.ov-route-controls button[aria-pressed="true"] { color: white; background: var(--navy); }
+.ov-map[data-flow="rider"] .ov-rider, .ov-map[data-flow="operators"] .ov-operators, .ov-map[data-flow="refund"] .ov-refund {
+  background-color: #e4ecea;
+}
+.ov-flow-summary { margin: 8px 0 0; font-weight: 700; }
+.ov-lab img { object-position: 50% 45%; }
+.ov-opening .ov-scene img { object-position: 49% 53%; }
+@media (max-width: 670px) {
+  .ov-opening .ov-actions { column-gap: 12px; }
+  .ov-opening .ov-scene img { object-position: 48% 63%; }
+}
