@@ -38,3 +38,6 @@ Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibil
 - colour #ae5224: Wada Plate 312 Burnt Sienna for real-time option data series.
 - colour #709390: Wada Plate 312 Artemesia Green for batch option data series.
 - colour #005b8d: Wada Plate 312 Helvetia Blue for hybrid option data series.
+
+## Waivers
+- L1 (boxes fit content) is waived for the numbered `.no` badge, 10 December 2026, by the owner. A 32 px square holding one numeral measures 3.05–3.92× its content width against L1's 2× limit, and no square badge can satisfy the rule as written. The device stays on all eight surfaces. Audit row 5 therefore carries a recorded exception, not a pass.

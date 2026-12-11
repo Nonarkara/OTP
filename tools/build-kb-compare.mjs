@@ -84,8 +84,8 @@ const html = `<!doctype html>
 </header>
 <main>
   <div class="kb-wrap">
-    <header class="kb-opening">
-      <img src="${esc(P.hero)}" alt="${esc(P.heroAlt)}" width="900" height="900">
+    <header class="kb-opening${P.hero ? "" : " kb-opening--text"}">
+      ${P.hero ? `<img src="${esc(P.hero)}" alt="${esc(P.heroAlt)}" width="900" height="900">` : ""}
       <div>
         <p class="kb-kicker">${esc(P.kicker)}</p>
         <h1>${P.h1}</h1>

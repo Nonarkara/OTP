@@ -15,6 +15,10 @@
   align-items: center;
 }
 .kb-opening img { width: 100%; height: auto; display: block; }
+/* No opening art: the text takes the whole panel instead of a 260 px column. The
+   doubled class keeps this above the 1024 px rule, which would otherwise put the
+   text back into a 200 px column. */
+.kb-opening.kb-opening--text { grid-template-columns: minmax(0, 1fr); }
 .kb-opening .kb-kicker {
   margin: 0 0 var(--s3);
   font: 600 13px / 1.5 var(--th);

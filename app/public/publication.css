@@ -39,6 +39,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 44px;
   padding: 0 var(--s2);
   color: var(--ink);
   text-decoration: none;
@@ -242,7 +243,7 @@
 
 @media (max-width: 480px) {
   .publication-mast-inner { gap: var(--s2); }
-  .publication-mast nav { gap: var(--s1); }
+  .publication-mast nav { gap: var(--s2); }
   .publication-mast a { padding: 0 var(--s1); font-size: 13px; }
   .opening .credit { margin: var(--s1) 0; gap: var(--s1) var(--s2); }
   .decision { padding: var(--s2) var(--s3); gap: var(--s1); }
@@ -302,13 +303,26 @@
 .checked-case { margin-bottom: var(--s1); font-weight: 600; }
 #h-result { scroll-margin-block: 4.25rem 1rem; }
 
+@media (max-width: 600px) {
+  /* The long labels return at 481 px, where seven links at the 44 px floor no longer
+     fit beside the wordmark: 18 px of overflow at 481, 21 px on the compare page. The
+     short labels hold from 481 to 600, so they are shown there too. */
+  .publication-mast-inner { flex-wrap: wrap; row-gap: 0; }
+  .publication-mast nav { margin-inline-start: 0; }
+  .publication-mast .nav-long { display: none; }
+  .publication-mast .nav-short { display: inline; }
+}
 @media (max-width: 480px) {
   .publication-mast { position: static; }
   .report .keep { white-space: normal; overflow-wrap: anywhere; }
-  .publication-mast-inner { flex-wrap: wrap; row-gap: 0; }
-  .publication-mast nav { margin-inline-start: 0; flex-wrap: wrap; }
-  .publication-mast .nav-long { display: none; }
-  .publication-mast .nav-short { display: inline; }
+  /* Seven 44 px targets with 8 px gaps need 397 px and only 358 px is available at
+     390, so the nav wraps. A flex row fills greedily and strands the seventh link
+     alone on the second row; four columns give 4 + 3 instead. The four-link
+     masthead still sits on one row. */
+  .publication-mast nav { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--s2); }
+  /* The nav is two rows here, so a centred wordmark floats between them. It belongs
+     level with the first row. */
+  .publication-mast-inner { align-items: start; }
 }
 @media (max-width: 360px) {
   .publication-mast-inner { justify-content: space-between; column-gap: 0; }

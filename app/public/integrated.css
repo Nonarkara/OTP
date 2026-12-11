@@ -11,12 +11,10 @@
 .skip-main { position: absolute; z-index: 20; inset: var(--s2) auto auto var(--s2); padding: var(--s2) var(--s3); background: var(--paper); color: var(--ink); transform: translateY(-150%); }
 .skip-main:focus { transform: none; }
 
-/* L13: a tap target is at least 44x44 CSS px. On this page the masthead carries four
-   links and the shortest, สไลด์, measures 31 px at 320 and 35 px at 390. It is given
-   the minimum width here; the seven-link mastheads on the other surfaces have no
-   slack at 320 (the nav already ends exactly on the content edge), so the same rule
-   cannot be applied to them without shortening their labels. That is the owner's call. */
-.integrated-overview .publication-mast a { min-width: 44px; }
+/* The masthead's 44 px minimum and 8 px gaps are now shared in publication.css, so
+   every surface gets them. This page carried page-scoped copies while the seven-link
+   mastheads had no slack at 320; the short labels were already in place, so the
+   shared rule fits once the nav is allowed to wrap. */
 
 /* ---------- opening: the interchange scene, framed, headline beside it ---------- */
 /* The scene keeps its own frame cropped to 1.7:1 from the top, so the head and the
@@ -84,12 +82,6 @@
 /* L13: inline-block with block padding rather than inline-flex, so the link text keeps
    the baseline of the separators around it while the hit area reaches 44 px. */
 .ov-footer a { display: inline-block; padding-block: 12px; }
-
-/* L13: at phone width the four masthead links are 44 px wide but only 4 px apart, with
-   23 px of the content width unused at 320. Eight is the canon minimum between targets.
-   The seven-link mastheads on the other surfaces have no slack at 320, so this is
-   scoped to this page. */
-@media (max-width: 480px) { .integrated-overview .publication-mast nav { gap: var(--s2); } }
 
 /* The .keep phrases hold at every width from 320 up, but below 280 px (200% browser zoom
    on a 390 px phone) a phrase alone is wider than the column and nowrap pushes it off the
