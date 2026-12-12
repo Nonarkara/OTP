@@ -6,28 +6,42 @@
   <title>ลองแตะบัตร · ตั๋วร่วม</title>
   <meta name="description" content="ลองใช้บัตรเดินทางหรือบัตรธนาคารในเที่ยวเดียวกัน แล้วดูว่าค่าโดยสารไปปรากฏที่ไหน">
   <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/publication.css">
   <link rel="stylesheet" href="/ride-lab.css">
   <link rel="stylesheet" href="/tap.css">
 </head>
 <body>
-<header class="mast tap-mast">
-  <a href="/">← ตั๋วร่วม 17–45</a>
-  <nav aria-label="บทเรียนที่เกี่ยวข้อง">
-    <a href="/ride-lab.html?p=student">ลองใช้สิทธิ์นักเรียน</a>
-    <a href="/tap-guide.pdf">ใบสรุป A4</a>
-  </nav>
+<a class="skip-main" href="#main">ข้ามไปเนื้อหา</a>
+<header class="publication-mast">
+  <div class="publication-mast-inner">
+    <b>ตั๋วร่วม <span class="latin">17–45</span></b>
+    <nav aria-label="หน้าหลักของข้อเสนอ"><a href="/">ภาพรวม</a><a href="/eligibility.html">สิทธิ์ส่วนลด</a><a href="/systems.html">ระบบ สนข.</a><a href="/architecture.html">แผนผัง</a><a href="/studies.html">งานศึกษา</a><a href="/deck.html">สไลด์</a></nav>
+  </div>
 </header>
-<main class="lab tap-lab">
-  <section class="tap-opening" aria-labelledby="tap-title">
-    <figure class="reader-manga">
-      <img src="/art/manga-gate.webp" alt="ผู้โดยสารยื่นบัตรเหนือเครื่องอ่านที่ประตู · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930">
-      <div class="reader-manga-detail" aria-hidden="true"></div>
-    </figure>
+<main id="main" tabindex="-1" class="lab tap-lab">
+  <section class="tap-opening" id="tap-opening" data-scene="entry" aria-labelledby="tap-title">
+    <div class="tap-panels">
+      <figure class="tap-panel tap-panel-entry">
+        <img src="/art/manga-gate-reader.webp" alt="มือผู้โดยสารยื่นบัตรเหนือเครื่องอ่านที่ประตู · ภาพประกอบเป็นบุคคลสมมติ" width="240" height="520">
+      </figure>
+      <figure class="tap-panel tap-panel-transfer">
+        <img src="/art/manga-transfer.webp" alt="เจ้าหน้าที่ชี้ทางให้นักเรียนไปยังประตูรถไฟสายถัดไป · ภาพประกอบเป็นบุคคลสมมติ" width="1080" height="720">
+      </figure>
+      <figure class="tap-panel tap-panel-help">
+        <img src="/art/manga-officer.webp" alt="เจ้าหน้าที่สถานีพูดกับผู้โดยสารที่เคาน์เตอร์ · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930">
+      </figure>
+    </div>
     <div class="tap-console">
       <header>
-        <h1 id="tap-title">แตะแล้ว จ่ายตอนไหน?</h1>
-        <p class="tap-fixture">เที่ยวจำลอง · ภาพและราคาสมมติ</p>
-        <p class="print-only print-route">เข้าสาย ก → ต่อสาย ข → แตะออก</p>
+        <h1 id="tap-title">เปลี่ยนสาย <span>จ่ายแรกเข้าอีกไหม?</span></h1>
+        <p class="tap-fixture">ตัวอย่างสมมติ · ภาพประกอบเป็นบุคคลสมมติ</p>
+        <div class="print-only print-route">
+          <p>เข้าสาย ก → ต่อสาย ข → แตะออก</p>
+          <b>เปลี่ยนสาย ค่าแรกเข้าเพิ่ม 0 บาท</b>
+          <p>ค่าแรกเข้าครั้งเดียว 15 + ค่าเดินทางสาย ก 8 + ค่าเดินทางสาย ข 7</p>
+          <strong class="print-fare">30 บาท</strong>
+        </div>
       </header>
       <form id="tap-controls" hidden>
         <fieldset>
@@ -40,7 +54,7 @@
         </fieldset>
         <ol class="tap-route" aria-label="เส้นทางสมมติ">
           <li aria-current="step">เข้าสาย ก</li>
-          <li>ต่อสาย ข</li>
+          <li class="tap-interchange">ต่อสาย ข <strong id="tap-transfer-zero" hidden></strong></li>
           <li>ถึงปลายทาง</li>
         </ol>
         <div class="tap-display">
@@ -62,6 +76,7 @@
           <button type="button" id="try-unsupported">ลองแตะบัตรที่ระบบไม่รองรับ</button>
         </details>
       </form>
+      <noscript><p class="tap-fixture">เปิด JavaScript เพื่อทดลองแตะบัตร <a href="#compare-payments">อ่านตัวอย่างเที่ยวเดียวกันทั้งสามบัตร</a></p></noscript>
       <p id="tap-announcement" class="sr-only" role="status" aria-atomic="true"></p>
     </div>
   </section>
@@ -69,8 +84,10 @@
   <section class="tap-comparison" aria-labelledby="compare-payments">
     <header>
       <h2 id="compare-payments">เที่ยวเดียวกัน เงินออกจากไหน?</h2>
-      <p id="sample-fare">สาย ก 18 + สาย ข 18 − ส่วนลดต่อสาย 6 = <strong>30 บาท</strong></p>
+      <nav class="tap-resources" aria-label="อ่านบทเรียนต่อ"><a href="#student-payment">ส่วนลดนักเรียน</a><a href="/tap-guide.pdf">ใบสรุป A4</a></nav>
     </header>
+    <p id="sample-fare">ค่าแรกเข้าครั้งเดียว 15 + ค่าเดินทางสาย ก 8 + ค่าเดินทางสาย ข 7 = <strong>30 บาท</strong></p>
+    <p class="static-transfer">เปลี่ยนสาย ค่าแรกเข้าเพิ่ม 0 บาท</p>
     <dl class="payment-paths">
       <div>
         <dt>บัตรเติมเงิน</dt>
@@ -98,16 +115,19 @@
     <img src="/art/manga-counter.webp" alt="นักเรียนยื่นหลักฐานให้เจ้าหน้าที่ · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930" loading="lazy">
     <div>
       <h2 id="student-payment">บัตรนักเรียนใช้ขอส่วนลดที่เคาน์เตอร์</h2>
-      <p>โรงเรียนยืนยันสถานะในตัวอย่างนี้ แล้วเคาน์เตอร์ผูกผลกับบัตรเดินทาง ค่าโดยสารเที่ยวเดิม <strong>30 บาท − ส่วนลดนักเรียน 10 บาท = 20 บาท</strong></p>
+      <p>ยื่นบัตรนักเรียนเป็นหลักฐาน โรงเรียนยืนยันสถานะ แล้วเคาน์เตอร์ผูกสิทธิ์กับบัตรเดินทางที่ใช้แตะ ค่าโดยสารเที่ยวเดิม <strong>30 บาท − ส่วนลดนักเรียน 10 บาท = 20 บาท</strong></p>
       <a href="/ride-lab.html?p=student">ลองยื่นบัตรนักเรียน ↗</a>
     </div>
   </section>
 
-  <footer class="tap-sources">
+  <section class="tap-sources" aria-label="ที่มาของบทเรียน">
     <p class="print-only printed-help">แตะไม่ผ่าน ให้เจ้าหน้าที่สถานีช่วยดูว่าประตูรับบัตรใบนี้หรือแนะนำบัตรเดินทางที่ซื้อด้วยเงินสดได้</p>
     <p>ที่มาและตัวอย่างการใช้งาน <a href="https://otp.nonarkara.org/architecture.html#media">สื่อโดยสารในงานศึกษา สนข.</a> · <a href="https://metro.bemplc.co.th/EMV-Contactless-Terms?lang=en">เงื่อนไขบัตรไร้สัมผัส BEM</a> · <a href="https://transportnsw.info/tickets-fares/fares/how-opal-fares-work">บัตรตามประเภทค่าโดยสารในซิดนีย์</a></p>
     <p class="print-only"><a href="https://otp.nonarkara.org/tap.html">ทดลองแตะบัตรที่ otp.nonarkara.org/tap.html</a></p>
-    <p>ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>
+  </section>
+  <footer class="pub-foot">
+    <p class="pub-foot-voice">ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>
+    <p>อ่านต่อ <a href="/report.html">รายงาน</a> · <a href="/demo.html">ทดลองตรวจสิทธิ์</a> · <a href="/kb.html">ฐานความรู้</a> · <a href="/kb-compare.html">เทียบเอกสาร</a> · <a href="/ride-lab.html">ลองเดินทาง</a></p>
   </footer>
 </main>
 <script type="module" src="/tap.js"></script>

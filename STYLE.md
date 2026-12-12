@@ -14,7 +14,7 @@ Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibil
 - Option identity (Sanzo Wada Plate 312, Palette catalogue): Burnt Sienna #ae5224 (real-time Option 1), Artemesia Green #709390 (nightly batch Option 2), Helvetia Blue #005b8d (hybrid Option 3).
 
 ## Devices
-- Comic broadsheet framing: framed #1b2440 opening panel inside `.wrap`, `#f99d1b` numbered `.no` badges, speech bubbles for narrator takeaways, and Dr Non’s SD interchange scene + situational illustrations.
+- Comic broadsheet framing: framed #1b2440 opening panel inside `.wrap`, `#f99d1b` numbered `.no` badges, speech bubbles for narrator takeaways, and an approved SD narrator of Dr Non in the report and cost sections, and fictional passengers and station staff in the manga interchange and payment lessons.
 - Selectable Thai HTML text paired beside illustrations (never baked into raster art).
 
 The overview and deck use a dense manga composition. The full fictional cast, card and reader share the interchange scene. A separate navy column holds selectable Thai type, and the route below traces passenger movement into fare calculation, operator settlement and a distinct passenger-refund branch. The student lab uses the real sequence of actions to arrange its counter, gate and fare receipt. Inspiration from the supplied Super League studies is limited to composition, ink and pacing.

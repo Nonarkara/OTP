@@ -60,3 +60,21 @@ test('the shareable deck PDF contains the current decision brief', () => {
   assert.match(flat, /สี่วิธี|ตรวจเป็นรอบ/, 'eligibility comparison is missing');
   assert.doesNotMatch(text, /Cabinet approval/);
 });
+
+test('the A4 handout fits one page and carries the shared transfer example', () => {
+  const guide = resolve(HERE, 'public/tap-guide.pdf');
+  assert.ok(existsSync(guide), 'run tools/build-pdf.sh tap');
+  let text;
+  try {
+    text = execFileSync('pdftotext', ['-layout', guide, '-'], { encoding: 'utf8' });
+  } catch (e) {
+    if (e.code === 'ENOENT') return;
+    throw e;
+  }
+  const pages = text.split('\f').filter(page => page.trim());
+  assert.equal(pages.length, 1, 'the fare handout must fit on one A4 sheet');
+  const flat = pages[0].replace(/\s+/g, '');
+  assert.match(flat, /เปลี่ยนสายค่าแรกเข้าเพิ่ม0บาท/);
+  assert.match(flat, /ค่าแรกเข้าครั้งเดียว15\+ค่าเดินทางสายก8\+ค่าเดินทางสายข730บาท/);
+  assert.match(flat, /30บาท−ส่วนลดนักเรียน10บาท=20บาท/);
+});

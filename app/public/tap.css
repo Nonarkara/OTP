@@ -1,18 +1,30 @@
 /* Column grid: the card meets the reader, then the status, amount and action share its exit. */
 .tap-lab { display: grid; gap: 24px; }
 .tap-opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border: 3px solid var(--ink); }
-.reader-manga { position: relative; margin: 0; align-self: stretch; display: grid; grid-template-columns: 7fr 5fr; min-height: 300px; background: var(--ink); gap: 3px; overflow: hidden; }
-.reader-manga img { width: calc((100% - 3px) * 7 / 12); height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 50% 49%; }
-.reader-manga-detail { grid-column: 2; background: url("/art/manga-gate-reader.webp") center 24% / cover; }
+.tap-panels { min-width: 0; background: var(--ink); align-self: stretch; }
+.tap-panel { display: none; position: relative; margin: 0; height: 100%; min-height: 224px; }
+.tap-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tap-panel-entry img { object-position: center 23%; }
+.tap-panel-help img { object-position: center 49%; }
+.tap-opening[data-scene="entry"] .tap-panel-entry,
+.tap-opening[data-scene="transfer"] .tap-panel-transfer,
+.tap-opening[data-scene="receipt"] .tap-panel-transfer,
+.tap-opening[data-scene="help"] .tap-panel-help { display: block; }
+.tap-opening[data-scene="transfer"] { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.tap-opening[data-scene="transfer"] .tap-panel-transfer { min-height: 280px; }
+.tap-panel-transfer img { object-position: 50% 46%; }
+.skip-main { position: absolute; left: 8px; top: 8px; padding: 8px 12px; background: var(--paper); z-index: 100; }
+.skip-main:not(:focus) { transform: translateY(-150%); }
 .tap-console { background: var(--ink); color: white; padding: 16px 24px; }
 .tap-console :focus-visible { outline-color: white; }
-.tap-console h1 { margin: 0; font-size: clamp(24px, 4vw, 40px); line-height: 1.5; }
+.tap-console h1 { margin: 0; font-size: clamp(20px, 4vw, 40px); line-height: 1.5; font-weight: 700; }
+.tap-console h1 span { display: inline-block; max-inline-size: 100%; }
 .tap-fixture { font-size: 13px; margin: 0 0 8px; color: #ffcb76; }
 .tap-console fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
 .tap-console legend { font-weight: 700; }
 .media-choices { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.media-choices label { display: inline-flex; align-items: center; min-height: 44px; gap: 4px; cursor: pointer; border-bottom: 2px solid transparent; }
-.media-choices input { margin: 0; accent-color: var(--yellow); }
+.media-choices label { display: inline-flex; align-items: center; min-height: 44px; gap: 4px; cursor: pointer; color: white; font-size: 1rem; border-bottom: 2px solid transparent; }
+.media-choices input { width: 13px; height: 13px; margin: 0; accent-color: var(--yellow); }
 .media-choices label:has(:checked) { border-color: var(--yellow); font-weight: 700; }
 .media-choices label:has(:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
 .tap-route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 12px 0; padding: 0; font-size: 13px; }
@@ -21,6 +33,9 @@
 .tap-route li::before { content: ""; display: block; margin-top: -12px; width: 10px; height: 10px; border: 2px solid white; border-radius: 50%; background: var(--ink); }
 .tap-route li[aria-current]::before { background: var(--yellow); }
 .tap-route li[aria-current] { font-weight: 700; }
+.tap-route .tap-interchange { border-block-start-color: #ffcb76; }
+.tap-route .tap-interchange::before { box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px #ffcb76; }
+#tap-transfer-zero { display: block; color: #ffcb76; margin-block-start: 2px; }
 .tap-display { border-block-start: 1px solid #9ea9bf; padding-block-start: 8px; }
 .tap-display h2 { margin: 0; font-size: 24px; line-height: 1.5; }
 .tap-display p { margin: 0 0 4px; }
@@ -36,6 +51,9 @@
 .tap-help button { border: 1px solid white; background: transparent; color: white; min-height: 44px; }
 .tap-comparison { border-block-start: 3px solid var(--ink); }
 .tap-comparison header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; margin-block-end: 8px; }
+.tap-resources { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; }
+.tap-resources a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
+.tap-comparison .static-transfer { font-weight: 700; color: var(--amber-ink); }
 .tap-comparison h2, .tap-student h2 { margin: 0; font-size: 24px; line-height: 1.5; }
 .tap-comparison p { margin: 0; }
 .payment-paths { margin: 0; }
@@ -54,8 +72,10 @@
 
 @media (max-width: 700px) {
   .tap-lab { gap: 16px; }
-  .tap-opening { grid-template-columns: minmax(0, 1fr); }
-  .reader-manga { min-height: clamp(104px, 32vw, 196px); }
+  .tap-opening, .tap-opening[data-scene="transfer"] { grid-template-columns: minmax(0, 1fr); }
+  .tap-panel { min-height: clamp(88px, 25vw, 150px); }
+  .tap-opening[data-scene="transfer"] .tap-panel-transfer { min-height: clamp(144px, 51vw, 270px); }
+  .tap-opening[data-scene="receipt"] .tap-panels { display: none; }
   .tap-console { padding: 8px 12px; }
   .tap-display h2 { font-size: 20px; }
   .media-choices { column-gap: 8px; }
@@ -66,21 +86,36 @@
 
 @media screen and (max-width: 340px) {
   .tap-route { margin-block: 8px; }
+  .tap-fixture { margin-block-end: 4px; }
+  .tap-panel { min-height: 76px; }
+  .tap-opening[data-scene="transfer"] .tap-panel-transfer { min-height: 114px; }
+  .tap-console legend { font-size: 13px; }
   .tap-actions { margin-block-start: 4px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tap-interchange[aria-current]::before { animation: mark-transfer 180ms ease-out; }
+}
+@keyframes mark-transfer { from { transform: scale(.8); } to { transform: scale(1); } }
 
 @page { size: A4; margin: 15mm; }
 @media print {
   body { background: white; color: black; }
-  .tap-mast, #tap-controls, .tap-student a { display: none !important; }
-  .tap-lab { display: grid; padding: 0; gap: 7mm; }
-  .tap-opening { grid-template-columns: 5fr 7fr; align-items: stretch; border-color: black; }
-  .reader-manga { min-height: 54mm; }
-  .reader-manga img, .reader-manga-detail, .tap-student img { filter: grayscale(1); }
-  .tap-console { background: white; color: black; padding: 5mm; align-content: center; }
-  .tap-console h1 { font-size: 32px; }
+  .publication-mast, .skip-main, #tap-controls, .tap-student a, .tap-resources, .pub-foot > p + p, .tap-comparison #sample-fare, .static-transfer { display: none !important; }
+  .tap-lab { display: grid; padding: 0; gap: 4mm; }
+  .tap-opening, .tap-opening[data-scene="transfer"] { grid-template-columns: 7fr 5fr; align-items: stretch; border-color: black; }
+  .tap-opening .tap-panels { display: block !important; }
+  .tap-opening .tap-panel { display: none !important; }
+  .tap-opening .tap-panel-transfer { display: block !important; min-height: 57mm !important; }
+  .tap-panel img, .tap-student img { filter: grayscale(1); }
+  .print-fare { font: 700 32px/1.5 Jost, Anuphan, sans-serif; }
+  .tap-console { background: white; color: black; padding: 4mm; align-content: center; }
+  .tap-console h1 { font-size: 24px; }
   .tap-fixture { color: black; }
-  .payment-paths div { grid-template-columns: 4fr 5fr 5fr 4fr; padding-block: 4mm; }
+  .tap-console h1, .tap-comparison h2 { font-weight: 700; }
+  .print-route p { margin: 4px 0; }
+  .pub-foot { padding: 0; margin: 0; }
+  .payment-paths div { grid-template-columns: 4fr 5fr 5fr 4fr; padding-block: 3mm; }
   .payment-paths dt { border-color: black; }
   .tap-student, .payment-paths div { break-inside: avoid; }
   .tap-student { grid-template-columns: 27mm minmax(0, 1fr); }

@@ -691,6 +691,7 @@ table.sched .tag-best {
 .fare-journey ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; margin: 16px 0; list-style: none; }
 .fare-journey li { position: relative; border-top: 6px solid #77c9ff; padding: 14px 8px 0 0; font-size: 20px; }
 .fare-journey li::before { content: ""; position: absolute; top: -10px; left: 0; width: 13px; height: 13px; border: 3px solid #77c9ff; border-radius: 50%; background: var(--navy); }
+.fare-journey li small { display: block; color: #ffd18a; font-size: 16px; line-height: 1.5; }
 .fare-journey li:last-child::after { content: ""; position: absolute; top: -6px; right: -24px; width: 24px; border-top: 6px solid #77c9ff; }
 .fare-junction { background: #fff; color: var(--navy); padding: 14px 16px; }
 .fare-junction b, .fare-junction span { display: block; }

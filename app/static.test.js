@@ -29,7 +29,7 @@ test('every publication page carries the six primary destinations and author cre
   const expectedMasthead = ['/', '/eligibility.html', '/systems.html', '/architecture.html', '/studies.html', '/deck.html'];
   const expectedFooter = ['/report.html', '/demo.html', '/kb.html', '/kb-compare.html', '/ride-lab.html'];
   const credit = 'ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน';
-  const pages = ['index', 'eligibility', 'systems', 'architecture', 'studies', 'report', 'demo', 'kb', 'kb-compare'];
+  const pages = ['index', 'eligibility', 'systems', 'architecture', 'studies', 'report', 'demo', 'kb', 'kb-compare', 'tap'];
   const links = (block) => [...block.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]);
 
   for (const page of pages) {

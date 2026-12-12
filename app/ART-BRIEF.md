@@ -28,6 +28,10 @@ The overview and deck use `manga-cast.webp`, with fictional passengers and stati
 
 The 120 KB limit above applies to flat-colour character slots and phone cover variants. For full-width halftone scenes, the current release uses up to 240 KB for the cast and up to 140 KB for each study cover at its desktop size. Keep a higher-size file only when the actual display crop benefits from it. Inspect both scales before changing compression.
 
+## Payment lesson transfer panel
+
+`manga-transfer.webp` is the fictional student's second scene. She holds the yellow travel card while a station attendant points toward the next train. The crop keeps her face, the pointing hand, the arrow sign and the train door visible on phone, desktop and A4. Display the transfer fare and any station labels in HTML. The asset is 1080 × 720 and 210,468 bytes at the halftone resolution, within the 240 KB budget for a full manga scene. The alt text is “เจ้าหน้าที่ชี้ทางให้นักเรียนไปยังประตูรถไฟสายถัดไป · ภาพประกอบเป็นบุคคลสมมติ”. The existing gate-reader insert opens the journey. The existing counter attendant illustrates help when a card is refused.
+
 ## Slots
 
 | NAME | Page | Ratio | Subject and pose | Thai alt |

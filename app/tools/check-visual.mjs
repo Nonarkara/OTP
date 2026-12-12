@@ -379,18 +379,27 @@ async function main() {
           expression: `(() => {
             document.querySelector('input[value="bank"]').click();
             const action = document.getElementById('tap-action');
-            for (let step = 0; step < 3; step++) action.click();
+            action.click();
+            const visibleAtFold = element => {
+              const box = element.getBoundingClientRect();
+              return box.width > 0 && box.top >= 0 && box.bottom <= innerHeight;
+            };
+            const transfer = document.getElementById('tap-transfer-zero');
+            const transferFits = visibleAtFold(transfer) && visibleAtFold(action)
+              && transfer.textContent.includes('0 บาท');
+            action.click();
+            action.click();
             const amount = document.getElementById('tap-total');
             const bounds = amount.getBoundingClientRect();
             const state = document.getElementById('tap-status').textContent;
             return {
               amount: amount.textContent, state, bottom: Math.round(bounds.bottom),
-              fits: bounds.width > 0 && bounds.bottom <= innerHeight,
+              fits: visibleAtFold(amount) && visibleAtFold(action), transferFits,
             };
           })()`,
           returnByValue: true,
         }, sessionId);
-        if (!result.value?.fits || result.value.amount !== '30 บาท' || !result.value.state.includes('รอเรียกเก็บ')) {
+        if (!result.value?.fits || !result.value.transferFits || result.value.amount !== '30 บาท' || !result.value.state.includes('รอเรียกเก็บ')) {
           const evidence = { surface: surface.id, width: w, pattern: 'B1', severity: 'S0', selector: '#tap-total', evidence: result.value };
           findings.push(evidence);
           console.error('FAIL S0 B1', label, JSON.stringify(evidence));
