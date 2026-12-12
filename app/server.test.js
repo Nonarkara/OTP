@@ -15,8 +15,11 @@ test('public demo isolates review, audit, outage and reset between visitors', as
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   t.after(() => server.kill());
+  // The budget only has to catch a server that never starts. It is not a speed
+  // assertion: under node --test's parallel file runs this spawn measured 6-7.5s
+  // on a loaded machine and tripped a 5s limit, failing a suite that was correct.
   await Promise.race([
-    once(server.stdout, 'data', { signal: AbortSignal.timeout(5000) }),
+    once(server.stdout, 'data', { signal: AbortSignal.timeout(30000) }),
     once(server, 'exit').then(() => { throw new Error('demo server stopped during startup'); }),
   ]);
   const api = async (path, { session, body } = {}) => {

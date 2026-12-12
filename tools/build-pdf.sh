@@ -3,8 +3,7 @@
 # Usage: tools/build-pdf.sh [report|tap]
 #
 # report.pdf is a build output. It is never hand-edited, and it is never left
-# stale: app/pdf.test.js fails when it is older than the report it was made
-# from. Run this after touching app/public/report.html or report.css.
+# stale: app/pdf.test.js compares fingerprints for the print inputs and output.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -34,4 +33,5 @@ done
 "$chrome" --headless --disable-gpu --user-data-dir="$profile" --no-pdf-header-footer --virtual-time-budget=4000 \
   --print-to-pdf="$out" "http://127.0.0.1:$port/$page" >/dev/null 2>&1
 
+node "$root/tools/print-fingerprints.mjs" "${1:-report}"
 echo "wrote $out ($(wc -c <"$out") bytes)"

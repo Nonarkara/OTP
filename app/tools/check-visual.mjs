@@ -533,6 +533,49 @@ async function main() {
           console.log(`REPORT S1 ${f.pattern} ${label} ${JSON.stringify(f.evidence)}`);
         }
       }
+      // 200% text (WCAG 1.4.4). The payment lesson's own review stress-tested this,
+      // but no gate covered the other eleven surfaces. Doubling every computed font
+      // size is the reader's question: does the page still hold, or does it spill?
+      // Landed as a REPORT first so the real baseline could be measured: two surfaces
+      // spilled (overview 112px, ride-lab 24px). Both are fixed, so it now gates.
+      //
+      // The sizes are snapshotted BEFORE any is applied, and that order is load-bearing:
+      // reading computed font-size while mutating makes each child double its own
+      // already-doubled inherited size, compounding to 16x and 32x and reporting
+      // thousands of px of phantom overflow on a page that spills 112px.
+      if (w === 390) {
+        const text200 = await cdp.send('Runtime.evaluate', {
+          expression: `(() => {
+            const sizes = new Map();
+            for (const el of document.querySelectorAll('body *')) {
+              const fs = parseFloat(getComputedStyle(el).fontSize);
+              if (fs > 0) sizes.set(el, fs);
+            }
+            for (const [el, fs] of sizes) el.style.fontSize = (fs * 2) + 'px';
+            void document.documentElement.offsetHeight;
+            return JSON.stringify({
+              overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              doubled: sizes.size,
+            });
+          })()`,
+          returnByValue: true,
+        }, sessionId);
+        const doubled = JSON.parse(text200.result.value);
+        if (doubled.overflow > 0) {
+          const rec = {
+            surface: surface.id,
+            width: w,
+            pattern: 'AX-07',
+            severity: 'S1',
+            selector: 'documentElement',
+            evidence: doubled,
+            fix: 'text at 200% spills past the viewport: let the phrase or the track wrap instead of holding its width',
+          };
+          findings.push(rec);
+          failures++;
+          console.log(`FAIL S1 AX-07 text-200 ${label} overflow ${doubled.overflow}px`);
+        }
+      }
       const census = (r.advisory || []).find((a) => a.pattern === 'CENSUS' && a.viewport === w);
       if (census) console.log(`  census ${label} ${JSON.stringify(census.evidence)}`);
     }

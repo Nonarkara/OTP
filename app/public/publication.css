@@ -308,10 +308,14 @@
 }
 @media (max-width: 480px) {
   .publication-mast { position: static; }
-  .report .keep { white-space: normal; overflow-wrap: anywhere; }
+  .report .keep { overflow-wrap: anywhere; }
   /* Six links in three columns give two full rows (6 % 3 = 0). Four columns would
      leave 4 + 2, a half-empty second row. */
-  .publication-mast nav { display: grid; grid-template-columns: repeat(3, max-content); gap: var(--s2); }
+  /* max-content columns cannot shrink, so at 200% zoom on a phone the third column ran
+     past the viewport. minmax(0,auto) measures identically while the row fits and shares
+     it when it does not. Measured: masthead geometry unchanged at 390/480/600/768/1024/1440. */
+  .publication-mast nav { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: var(--s2); }
+  .publication-mast a { white-space: normal; overflow-wrap: anywhere; }
   /* The nav is two rows here, so a centred wordmark floats between them. It belongs
      level with the first row. */
   .publication-mast-inner { align-items: start; }

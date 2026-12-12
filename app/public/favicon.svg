@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ตั๋วร่วม 17–45">
+  <rect width="64" height="64" rx="14" fill="#1b2440"/>
+  <rect x="9" y="29" width="46" height="6" rx="3" fill="#f99d1b"/>
+  <circle cx="43" cy="32" r="10" fill="#f99d1b"/>
+  <circle cx="43" cy="32" r="4" fill="#1b2440"/>
+</svg>

@@ -26,4 +26,5 @@ done
   "http://127.0.0.1:$PORT/deck.html" 2>/dev/null
 
 BYTES=$(wc -c < "$OUT" | tr -d ' ')
+node "$ROOT/tools/print-fingerprints.mjs" deck
 echo "wrote $OUT ($BYTES bytes)"

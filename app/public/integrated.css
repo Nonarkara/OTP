@@ -107,7 +107,6 @@
 }
 @media (min-width: 671px) and (max-width: 900px) {
   .ov-opening h1 { font-size: 32px; }
-  .ov-opening .keep { white-space: normal; }
 }
 @media (max-width: 670px) {
   .ov-opening { grid-template-columns: minmax(0, 1fr); }
@@ -174,7 +173,6 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  .eligibility-edition .keep { white-space: normal; }
 }
 
 /* Each map endpoint stays readable. Selection just marks the route being read. */
@@ -200,5 +198,3 @@
   .ov-opening h1 { text-wrap: balance; }
   .ov-opening .ov-scene img { object-position: 48% 63%; }
 }
-
-@media (max-width: 280px) { .ov-opening .keep { white-space: normal; } }

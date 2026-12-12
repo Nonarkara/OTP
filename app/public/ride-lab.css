@@ -143,7 +143,11 @@ button:disabled { opacity: .64; cursor: default; }
   .scene-copy { min-height: 0; padding: 10px 12px; }
   .scene-copy h2 { font-size: 20px; }
   .route { padding-inline: 8px; }
-  .meters { padding-inline: 8px; gap: 0 12px; }
+  /* auto auto 1fr let the two count cells take the whole row at 200% text, starving the card
+     cell to 0px so its text spilled 24px past the viewport. minmax(0,auto) keeps the 100% layout
+     (same height, same right edge) and lets all three share the row when it is short. */
+  .meters { grid-template-columns: repeat(3, minmax(0, auto)); padding-inline: 8px; gap: 0 12px; }
+  .meters dt, .meters dd { overflow-wrap: anywhere; }
   #arithmetic { font-size: 24px; }
 }
 @media (max-width: 290px) {

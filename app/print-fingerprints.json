@@ -1,0 +1,31 @@
+{
+  "report": {
+    "app/public/report.html": "46505730b3dc90b4ac299666f5e210ce4e31ec78a1431569ad418b915ebe1aba",
+    "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
+    "app/public/style.css": "54d2e3f70fab767446672b7c6b9cc949ded33f48286088e714d004aec91f7956",
+    "app/public/report.css": "bb1e8f2bce9a619ee5b7ee486023f96d9b3422ce3494a051a9204c2bbbc79c24",
+    "app/public/publication.css": "44239013c05d76cd1bf130b8b1e82ce8289fca9840d3cd94f0b04d457e62be91",
+    "app/public/report.js": "c1d509fa02bd7e081f967e920fea7bd9ffa081b9a48427f391e95775f6808b7c",
+    "app/public/chart.js": "5f7d46efdb35c9d334736e27efcc18dd9da8f5c86677e9593e65e058fe80c966",
+    "app/data/briefing.json": "b309abc310d98d543a6cb06b309416b3e5b35e7fa9409183a23e2434c7914bc9",
+    "report.pdf": "6c95e477ecfe34d1863928e1001a985d55a46e81949c05f2c9bf87160f00384e"
+  },
+  "tap": {
+    "app/public/tap.html": "9138d06dacb8140fbef8d3fbfb2d1b5d035121fe3826f216b51f6e2298a77db0",
+    "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
+    "app/public/style.css": "54d2e3f70fab767446672b7c6b9cc949ded33f48286088e714d004aec91f7956",
+    "app/public/publication.css": "44239013c05d76cd1bf130b8b1e82ce8289fca9840d3cd94f0b04d457e62be91",
+    "app/public/ride-lab.css": "58a0d743dbfbd33f51b9297d64be09b7cf175b042f8e4a301505e608ed81e2a6",
+    "app/public/tap.css": "c1d74ffec712129a1b9cf448b680da4dbabaa149ed465f79f36c48190c27b11e",
+    "app/public/tap.js": "331ce2a1d983c806fa13ccc1c452fcd22492fc09f5fffed6a4c0d9f285ddd41b",
+    "app/public/tap-model.js": "0541a8427d615fe80413c6e5363343d652020a59dbf81269640cde4a28df1884",
+    "app/public/tap-guide.pdf": "571a7c521487e74cc184f71c711a2e5212996b024d80b08d2b8617241477c942"
+  },
+  "deck": {
+    "app/public/deck.html": "4f332ef4b89623b8d3854d19fb281110158d9b1e09956f189066ac1c797f23c8",
+    "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
+    "app/public/deck.css": "ba8e673ed8d94ab247b092c17d96ec27561688887b6137e2d8907bed7b888995",
+    "app/public/deck.js": "7c8aa96d8cc84c4946f5070cb550a67f2759d675154ff77c70d2b0b4900f902d",
+    "otp-dg-deck.pdf": "a1fcf6a118d6606179e8e471805048f2226af9123a00ed37974fc2b603721dd0"
+  }
+}

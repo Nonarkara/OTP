@@ -395,7 +395,6 @@ table.sched .tag-best {
 .stop-owner { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 13px; font-weight: 600; color: var(--navy); }
 
 .num { font-family: var(--lat); font-variant-numeric: tabular-nums; }
-.keep { white-space: nowrap; }
 
 /* ---------- Exact 16:9 Print / PDF Export ---------- */
 @page {

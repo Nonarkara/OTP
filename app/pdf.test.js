@@ -1,26 +1,23 @@
-// report.pdf is a build output, not a document: it must be derived from the
-// report it prints. A stale PDF is a published claim about the wrong bytes,
-// and nothing else in the package would notice.
 import assert from 'node:assert/strict';
-import { readFileSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import test from 'node:test';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const PKG = resolve(HERE, '..');
-const PDF = resolve(PKG, 'report.pdf');
-const SOURCES = ['app/public/report.html', 'app/public/report.css'].map((f) => resolve(PKG, f));
+import { root as PKG, manifestPath, printJobs, printFingerprints } from '../tools/print-fingerprints.mjs';
 
-test('the tracked PDF exists and is newer than the report it prints', () => {
-  assert.ok(existsSync(PDF), 'report.pdf is missing — run tools/build-pdf.sh');
-  const pdfAt = statSync(PDF).mtimeMs;
-  for (const src of SOURCES) {
-    const srcAt = statSync(src).mtimeMs;
-    assert.ok(pdfAt >= srcAt, `${src.replace(PKG + '/', '')} is newer than report.pdf — regenerate it: tools/build-pdf.sh`);
-  }
-});
+const PDF = resolve(PKG, 'report.pdf');
+const recorded = JSON.parse(readFileSync(manifestPath, 'utf8'));
+
+for (const [name, { pdf, build }] of Object.entries(printJobs)) {
+  test(`${pdf} matches its recorded build inputs and output`, () => {
+    const actual = printFingerprints(name);
+    assert.deepEqual(Object.keys(actual), Object.keys(recorded[name] ?? {}), `Run ${build}`);
+    for (const [path, hash] of Object.entries(actual)) {
+      assert.equal(hash, recorded[name][path], `${path} changed — run ${build}`);
+    }
+  });
+}
 
 test('the PDF carries the report\'s own words, not an older draft', () => {
   // The text of the PDF must still contain the headline the page renders.
@@ -62,7 +59,7 @@ test('the shareable deck PDF contains the current decision brief', () => {
 });
 
 test('the A4 handout fits one page and carries the shared transfer example', () => {
-  const guide = resolve(HERE, 'public/tap-guide.pdf');
+  const guide = resolve(PKG, 'app/public/tap-guide.pdf');
   assert.ok(existsSync(guide), 'run tools/build-pdf.sh tap');
   let text;
   try {
