@@ -53,9 +53,6 @@
   text-underline-offset: 6px;
 }
 .publication-mast .latin { font-family: var(--lat); }
-/* The phone masthead has one row for six links. Each link carries its full name
-   and a short one; the short one is shown only where the full set cannot fit. */
-.publication-mast .nav-short { display: none; }
 
 /* Keep wrapping natural for Thai prose without breaking inside short proper nouns */
 .opening, .handoff, .systems-main { overflow-wrap: break-word; }
@@ -304,22 +301,17 @@
 #h-result { scroll-margin-block: 4.25rem 1rem; }
 
 @media (max-width: 600px) {
-  /* The long labels return at 481 px, where seven links at the 44 px floor no longer
-     fit beside the wordmark: 18 px of overflow at 481, 21 px on the compare page. The
-     short labels hold from 481 to 600, so they are shown there too. */
+  /* Six 44 px targets do not fit beside the wordmark here, so the nav takes its own
+     row under it rather than being squeezed. */
   .publication-mast-inner { flex-wrap: wrap; row-gap: 0; }
   .publication-mast nav { margin-inline-start: 0; }
-  .publication-mast .nav-long { display: none; }
-  .publication-mast .nav-short { display: inline; }
 }
 @media (max-width: 480px) {
   .publication-mast { position: static; }
   .report .keep { white-space: normal; overflow-wrap: anywhere; }
-  /* Seven 44 px targets with 8 px gaps need 397 px and only 358 px is available at
-     390, so the nav wraps. A flex row fills greedily and strands the seventh link
-     alone on the second row; four columns give 4 + 3 instead. The four-link
-     masthead still sits on one row. */
-  .publication-mast nav { display: grid; grid-template-columns: repeat(4, max-content); gap: var(--s2); }
+  /* Six links in three columns give two full rows (6 % 3 = 0). Four columns would
+     leave 4 + 2, a half-empty second row. */
+  .publication-mast nav { display: grid; grid-template-columns: repeat(3, max-content); gap: var(--s2); }
   /* The nav is two rows here, so a centred wordmark floats between them. It belongs
      level with the first row. */
   .publication-mast-inner { align-items: start; }
@@ -335,3 +327,18 @@
 .demo-audit summary { width: fit-content; cursor: pointer; }
 .console > section > #h-result { border-bottom: 3px solid var(--navy); }
 .console > section > #h-queue { color: var(--muted); }
+
+/* The network map. Eleven destinations do not fit a phone masthead without pushing the
+   page's own first action below the fold, so the masthead carries the six a reader needs
+   to move between sections and this footer carries the rest. Every destination is
+   reachable from every page, and the owner's line travels with it. */
+.pub-foot { max-width: 1248px; margin: var(--s4) auto 0; padding: var(--s2) var(--wrap-pad); border-top: 1px solid var(--rule); }
+.pub-foot p { margin: var(--s2) 0; font-size: 13px; color: var(--muted); }
+.pub-foot .pub-foot-voice { font-size: 16px; color: var(--ink); }
+.pub-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* The brief requires any person who is not the owner to be labelled as fictional. The
+   alt text carries it for screen readers; this line carries it for everyone. It sits on
+   the navy opening panel, so it is set in a light tone: var(--muted) on #1b2440 measures
+   under 3:1 and is unreadable there. */
+.fiction-note { margin: var(--s1) 0 0; font-size: 13px; color: #b8b2a6; }

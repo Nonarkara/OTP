@@ -24,3 +24,21 @@ test('static briefing hero matches briefing.json', () => {
   assert.equal(Number(bar[1]), Math.round((lo / max) * 1000) / 10);
   assert.equal(Number(bar[2]), Math.round(((hi - lo) / max) * 1000) / 10);
 });
+
+test('every publication page carries the six primary destinations and author credit', () => {
+  const expectedMasthead = ['/', '/eligibility.html', '/systems.html', '/architecture.html', '/studies.html', '/deck.html'];
+  const expectedFooter = ['/report.html', '/demo.html', '/kb.html', '/kb-compare.html', '/ride-lab.html'];
+  const credit = 'ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน';
+  const pages = ['index', 'eligibility', 'systems', 'architecture', 'studies', 'report', 'demo', 'kb', 'kb-compare'];
+  const links = (block) => [...block.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]);
+
+  for (const page of pages) {
+    const source = readFileSync(new URL(`public/${page}.html`, import.meta.url), 'utf8');
+    const masthead = source.match(/<header class="publication-mast[^"]*">([\s\S]*?)<\/header>/);
+    const footer = source.match(/<footer class="pub-foot">([\s\S]*?)<\/footer>/);
+    assert.ok(masthead && footer, `Shared publication chrome on ${page}`);
+    assert.deepEqual(links(masthead[1]), expectedMasthead, `Masthead links on ${page}`);
+    assert.deepEqual(links(footer[1]), expectedFooter, `Footer links on ${page}`);
+    assert.ok(footer[1].includes(credit), `Author credit on ${page}`);
+  }
+});

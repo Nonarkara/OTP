@@ -16,16 +16,17 @@ if [[ ! -x "$chrome" ]]; then
   exit 1
 fi
 
+profile=$(mktemp -d "${TMPDIR:-/tmp}/otp-report-chrome.XXXXXXXX")
 PORT="$port" node "$root/app/server.js" &
 server=$!
-trap 'kill "$server" 2>/dev/null || true' EXIT
+trap 'kill "$server" 2>/dev/null || true; rm -rf -- "$profile"' EXIT
 
 for _ in $(seq 1 40); do
   if curl -sf "http://127.0.0.1:$port/report.html" >/dev/null; then break; fi
   sleep 0.25
 done
 
-"$chrome" --headless --disable-gpu --no-pdf-header-footer --virtual-time-budget=4000 \
+"$chrome" --headless --disable-gpu --user-data-dir="$profile" --no-pdf-header-footer --virtual-time-budget=4000 \
   --print-to-pdf="$out" "http://127.0.0.1:$port/report.html" >/dev/null 2>&1
 
 echo "wrote $out ($(wc -c <"$out") bytes)"

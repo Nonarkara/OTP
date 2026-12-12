@@ -1,13 +1,32 @@
 /* Eligibility: a column grid, with the evidence trail before its exception. */
 .eligibility-intro > p { font-size: 18px; }
-.eligibility-example .case-owner, .eligibility-senior .case-owner { color: #354258; font-size: 15px; }
-.eligibility-example h3, .eligibility-senior h3, .eligibility-monks h3 { font-weight: 700; }
-.case-lab-link { display: inline-flex; align-items: center; min-height: 44px; color: #005b8d; font-weight: 700; }
-.eligibility-example img { width: auto; height: 250px; max-width: 100%; object-fit: contain; object-position: left; }
-.eligibility-senior { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: start; }
-.eligibility-senior img { display: block; width: 120px; height: auto; }
-.eligibility-monks { padding: 16px 0; border-bottom: 1px solid #d6d1c6; }
-.eligibility-monks h3, .eligibility-senior h3 { font-size: 22px; margin-bottom: 8px; }
+.evidence-cases { margin-block: 12px; border-block: 2px solid var(--navy); }
+.evidence-case { padding-block: 9px; }
+.evidence-case + .evidence-case { border-top: 1px solid var(--rule); }
+.evidence-case h3 { margin: 0; font-size: 20px; }
+.evidence-case .case-owner, .evidence-case .case-launch { margin: 0; }
+.case-owner { color: #354258; }
+.case-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+.case-launch { align-self: start; }
+.case-lab-link, .evidence-disclosure summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #005b8d; }
+.evidence-disclosure summary { display: list-item; align-content: center; width: fit-content; padding-inline-end: 8px; cursor: pointer; }
+.evidence-disclosure:not([open]) > :not(summary) { display: none; }
+.case-detail { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 16px; align-items: start; padding-block: 8px; }
+.case-detail--without-art { grid-template-columns: 1fr; }
+.case-detail img { display: block; width: 100%; height: auto; }
+.case-detail :is(ol,p) { margin: 0 0 8px; }
+.case-detail .src a { display: inline-flex; min-height: 44px; align-items: center; }
+@media (min-width: 701px) {
+  .evidence-case { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: start; gap: 0 16px; }
+  .case-actions { grid-column: 2; }
+  .evidence-disclosure { grid-row: 1; }
+  .case-actions:has(.case-launch) { grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; }
+  .case-actions:has(.case-launch) .evidence-disclosure { grid-column: 2; }
+}
+@media (max-width: 480px) {
+  .case-detail { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .case-detail img { width: min(100%, 156px); }
+}
 .evidence-line { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
 .evidence-line li { border-top: 5px solid #005b8d; padding: 12px 24px 0 0; position: relative; min-width: 0; }
 .evidence-line li::before { content: ""; position: absolute; top: -10px; left: 0; width: 14px; height: 14px; border: 3px solid #005b8d; background: #f6f4ef; border-radius: 50%; }
@@ -22,8 +41,6 @@
 .world-examples h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
 .world-examples a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 700px) {
-  .eligibility-senior { grid-template-columns: 80px minmax(0, 1fr); gap: 12px; }
-  .eligibility-senior img { width: 80px; }
   .evidence-line { grid-template-columns: 1fr; gap: 0; margin-left: 7px; }
   .evidence-line li { border-top: 0; border-left: 4px solid #005b8d; padding: 0 0 20px 20px; }
   .evidence-line li::before { top: 3px; left: -9px; }
@@ -36,16 +53,4 @@
   .evidence-line li { padding-bottom: 12px; }
   .evidence-exception { margin-block: 16px; }
   .evidence-exception::before { height: 16px; top: -16px; }
-}
-
-/* Compact story openings. The portrait and issuer share the entry row,
-   with the evidence, action and source returning to the full reading width. */
-@media (max-width: 700px) {
-  .eligibility-example, .eligibility-senior { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 12px; }
-  .eligibility-example > div, .eligibility-senior > div { display: contents; }
-  .eligibility-example img, .eligibility-senior img { width: 64px; height: 100px; grid-row: span 2; object-fit: cover; object-position: center 48%; }
-  .eligibility-example h3, .eligibility-senior h3 { margin: 0; }
-  .eligibility-example > div > :is(p, ol), .eligibility-senior > div > p { grid-column: 1 / -1; }
-  .eligibility-example > div > .case-owner, .eligibility-senior > div > .case-owner { grid-column: 2; margin: 3px 0 0; }
-  .eligibility-example .case-lab-link, .eligibility-senior .case-lab-link { margin-block: -4px; }
 }

@@ -17,7 +17,7 @@ Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibil
 - Comic broadsheet framing: framed #1b2440 opening panel inside `.wrap`, `#f99d1b` numbered `.no` badges, speech bubbles for narrator takeaways, and Dr Non’s SD interchange scene + situational illustrations.
 - Selectable Thai HTML text paired beside illustrations (never baked into raster art).
 
-The overview and deck use a dense manga composition. The full interchange scene shows the action at the gate. The facing navy panel holds selectable Thai type, and the route below traces passenger movement into fare calculation, operator settlement and a distinct passenger-refund branch. The student lab uses the real sequence of actions to arrange its counter, gate and fare receipt. Inspiration from the supplied Super League studies is limited to composition, ink and pacing.
+The overview and deck use a dense manga composition. The full fictional cast, card and reader share the interchange scene. A separate navy column holds selectable Thai type, and the route below traces passenger movement into fare calculation, operator settlement and a distinct passenger-refund branch. The student lab uses the real sequence of actions to arrange its counter, gate and fare receipt. Inspiration from the supplied Super League studies is limited to composition, ink and pacing.
 
 The student fare lab uses three connected manga panels. The active scene, its action, and the resulting receipt share one working frame. The live request count and trip count stay visible beneath it. The optional system view shows the evidence path and event history for the same journey. Student, senior and veteran are simulated cards.
 

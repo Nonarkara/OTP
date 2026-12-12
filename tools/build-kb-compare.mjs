@@ -4,6 +4,7 @@
 // each one answers, leaves out, or answers differently.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { masthead, footer } from './publication-html.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const spec = JSON.parse(readFileSync(join(ROOT, 'tools/kb-compare-spec.json'), 'utf8'));
@@ -76,12 +77,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="/kb.css">
 </head>
 <body class="briefing decision-edition">
-<header class="publication-mast no-print">
-  <div class="publication-mast-inner">
-    <b>ตั๋วร่วม <span class="latin">17–45</span></b>
-    <nav aria-label="หน้าหลักของข้อเสนอ"><a href="/">ภาพรวม</a><a href="/eligibility.html">สิทธิ์ส่วนลด</a><a href="/systems.html"><span class="nav-long">ระบบ สนข.</span><span class="nav-short">ระบบ</span></a><a href="/report.html">รายงาน</a><a href="/demo.html"><span class="nav-long">ทดลองระบบ</span><span class="nav-short">ทดลอง</span></a><a href="/kb.html"><span class="nav-long">ฐานความรู้</span><span class="nav-short">ความรู้</span></a><a href="/kb-compare.html" aria-current="page"><span class="nav-long">เทียบเอกสาร</span><span class="nav-short">เทียบ</span></a></nav>
-  </div>
-</header>
+${masthead}
 <main>
   <div class="kb-wrap">
     <header class="kb-opening${P.hero ? "" : " kb-opening--text"}">
@@ -102,6 +98,7 @@ ${spec.sources.map((s) => `        <li>${esc(s)}</li>`).join('\n')}
     </section>
   </div>
 </main>
+  ${footer}
 </body>
 </html>
 `;

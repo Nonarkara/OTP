@@ -281,7 +281,7 @@ async function main() {
       // sleep measures a half-rendered page — on the live site the report's
       // figures are drawn by script from the data, and a 1.2 s wait caught the
       // page before they existed (14 screens vs 10.6 for the same bytes). So
-      // wait for the document, for every image, for every request to finish,
+      // wait for the document, for each rendered image, for every request to finish,
       // and for the page height to stop moving.
       const deadline = Date.now() + 20000;
       let lastH = -1, stable = 0, settled = false;
@@ -290,7 +290,8 @@ async function main() {
           expression: `(() => {
             const d = document.documentElement;
             const imgs = [...document.images];
-            const imagesDone = imgs.every(i => i.complete);
+            // Collapsed evidence does not render its lazy images until it opens.
+            const imagesDone = imgs.every(i => i.complete || i.getClientRects().length === 0);
             return JSON.stringify({
               ready: document.readyState === 'complete',
               imagesDone,
@@ -343,15 +344,24 @@ async function main() {
             scrollTo(0, 0);
             const selectors = ${JSON.stringify(surface.id === 'overview'
               ? ['.ov-opening h1', '.ov-primary', '.ov-actions a[href="/ride-lab.html"]',
+                 '.ov-actions a[href="/eligibility.html"]',
                  ...(w === 1440 ? ['.ov-operators', '.ov-refund'] : [])]
               : ['.answer h1', '.answer .condition', '.read-on', '.publication-mast a[href="/eligibility.html"]'])};
-            return selectors.flatMap((selector) => {
+            const issues = selectors.flatMap((selector) => {
               const bounds = document.querySelector(selector)?.getBoundingClientRect();
               if (bounds && bounds.width > 0 && bounds.height > 0 &&
                   bounds.top >= 0 && bounds.bottom <= innerHeight &&
                   bounds.left >= 0 && bounds.right <= innerWidth) return [];
               return [{ selector, bottom: bounds ? Math.round(bounds.bottom) : null, viewport: innerHeight }];
             });
+            if (${surface.id === 'overview' && w === 1440}) {
+              const art = document.querySelector('.ov-scene img');
+              const bounds = art?.getBoundingClientRect();
+              const castVisible = bounds && [0.12, 0.54, 0.88].every(fraction =>
+                document.elementFromPoint(bounds.left + bounds.width * fraction, bounds.top + bounds.height * 0.47) === art);
+              if (!castVisible) issues.push({ selector: '.ov-scene img', issue: 'Cast artwork covered by another panel' });
+            }
+            return issues;
           })()`,
           returnByValue: true,
         }, sessionId);

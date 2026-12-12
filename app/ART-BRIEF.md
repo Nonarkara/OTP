@@ -24,7 +24,9 @@ The narrator is **Dr Non Arkaraprasertkul**, drawn from the owner's own SD drawi
 
 ## Interchange scene
 
-The overview and deck use `interchange-hero.webp`. The narrator’s hand, card and station reader share the same illustrated space. The study scene `student-proof.webp` shows fictional people checking student proof at a staffed counter. Labels, fare rules and routes sit in live text.
+The overview and deck use `manga-cast.webp`, with fictional passengers and station staff. Keep the full cast, card and reader in the desktop frame. The overview uses a smaller responsive asset on phones. Study panels show fictional people with an illustrated receipt. Receipts must use plain strokes, with no QR or barcode patterns. Render labels, fare rules and routes in live text.
+
+The 120 KB limit above applies to flat-colour character slots and phone cover variants. For full-width halftone scenes, the current release uses up to 240 KB for the cast and up to 140 KB for each study cover at its desktop size. Keep a higher-size file only when the actual display crop benefits from it. Inspect both scales before changing compression.
 
 ## Slots
 

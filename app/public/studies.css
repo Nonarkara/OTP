@@ -17,8 +17,8 @@
 .study-cover p { margin: 8px 0 0; }
 .study-cover img { display: block; width: 100%; min-height: 100%; max-height: 320px; object-fit: cover; object-position: center 45%; }
 .study-cover > div .study-kicker { color: #ffca77; font-size: 13px; font-weight: 700; margin-block: 0 4px; }
-.study-cover nav, .study-links, .study-foot { display: flex; flex-wrap: wrap; gap: 0 16px; }
-.study-cover a, .study-section a, .study-foot a {
+.study-cover nav, .study-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.study-cover a, .study-section a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -50,7 +50,6 @@
 .study-section-head { display: flex; align-items: center; gap: 16px; }
 .study-section-head img { width: 92px; height: 86px; object-fit: cover; object-position: center 44%; flex: none; }
 .study-section-head p { margin: 3px 0 0; }
-.study-foot { padding-top: 8px; border-top: 2px solid var(--navy); }
 
 .study-cost { border-block: 2px solid var(--navy); }
 .study-cost > div {

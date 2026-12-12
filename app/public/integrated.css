@@ -26,32 +26,15 @@
   margin-top: var(--s3);
   isolation: isolate;
 }
-.ov-scene { display: grid; grid-area: 1 / 1 / 2 / 10; margin: 0; min-width: 0; }
-.ov-scene img { display: block; width: 100%; height: 100%; min-height: 0; aspect-ratio: 1.75; object-fit: cover; object-position: 50% 12%; }
+.ov-scene { display: grid; grid-area: 1 / 1 / 2 / 8; margin: 0; min-width: 0; align-content: center; }
+.ov-scene img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
 .ov-copy {
   position: relative;
   z-index: 1;
   grid-area: 1 / 8 / 2 / 13;
   align-content: center;
-  padding: var(--s4) var(--s5) var(--s4) var(--s7);
+  padding: var(--s4) var(--s5);
   color: #fff;
-}
-.ov-copy::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--navy);
-  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
-}
-.ov-kicker {
-  width: fit-content;
-  margin: 0 0 var(--s2);
-  padding: 0 var(--s2);
-  background: var(--hot);
-  color: var(--navy);
-  font-weight: 700;
-  transform: skewX(-8deg);
 }
 .ov-opening h1 { margin: 0; font: 700 56px/1.35 var(--th); color: white; }
 .ov-lede { margin: var(--s2) 0 0; font-size: 20px; color: #e2e8f5; }
@@ -117,21 +100,20 @@
 .ov-lab img { display: block; width: 100%; height: 100%; max-height: 260px; object-fit: cover; object-position: center 46%; }
 .ov-lab-copy { align-self: center; padding: var(--s4) var(--s5); }
 .ov-lab-copy p { margin-block: var(--s2); }
-.ov-footer { margin-top: var(--s5); border-top: 1px solid var(--rule); padding-block: var(--s3); }
-.ov-footer p { margin: var(--s2) 0; font-size: 13px; color: var(--muted); }
-.ov-footer p:first-child { font-size: 16px; color: var(--ink); }
-.ov-footer a { display: inline-block; padding-block: 12px; }
 
-@media (max-width: 940px) {
+@media (max-width: 1120px) {
   .ov-opening h1 { font-size: 40px; }
   .ov-copy { padding-left: var(--s5); }
+}
+@media (min-width: 671px) and (max-width: 900px) {
+  .ov-opening h1 { font-size: 32px; }
+  .ov-opening .keep { white-space: normal; }
 }
 @media (max-width: 670px) {
   .ov-opening { grid-template-columns: minmax(0, 1fr); }
   .ov-scene, .ov-copy { grid-area: auto; }
-  .ov-scene img { aspect-ratio: 1.7; }
+  .ov-scene img { aspect-ratio: 1.7; object-fit: cover; }
   .ov-copy { padding: var(--s3); }
-  .ov-copy::before { display: none; }
   .ov-opening h1 { font-size: 32px; }
   .ov-opening h1 br { display: none; }
   .ov-opening h1 br::after { content: " "; }
@@ -156,21 +138,14 @@
 /* ---------- eligibility chapter ---------- */
 .eligibility-edition .eligibility-answer { font-size: 20px; font-weight: 700; margin: 10px 0; }
 .eligibility-answer br { display: none; }
-.eligibility-examples { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-block: 16px; }
-.eligibility-example { min-width: 0; border-top: 3px solid #005b8d; padding-top: 10px; }
-.eligibility-example + .eligibility-example { border-color: #946000; }
-.eligibility-example img { display: block; width: 100%; height: auto; max-height: 250px; object-fit: contain; }
-.eligibility-example h3 { font-size: 24px; margin: 8px 0; }
 .eligibility-path { padding-inline-start: 24px; }
 .eligibility-path li { padding: 4px 0 4px 4px; border-bottom: 1px solid #d6d1c6; }
-.eligibility-senior { border-block: 1px solid #d6d1c6; padding-block: 10px; }
 .eligibility-options dl > div { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; border-top: 1px solid #d6d1c6; padding-block: 10px; }
 .eligibility-options dt { font-weight: 700; font-size: 20px; }
 .eligibility-options dd { margin: 0; }
 @media (max-width: 650px) {
-  .eligibility-examples, .eligibility-options dl > div { grid-template-columns: minmax(0,1fr); }
+  .eligibility-options dl > div { grid-template-columns: minmax(0,1fr); }
   .eligibility-options dl > div { gap: 2px; }
-  .eligibility-example img { max-height: 184px; }
 }
 .eligibility-decision { background: #1b2440; color: #fff; font-weight: 700; font-size: clamp(19px,2.4vw,26px); padding: 12px 16px; max-width: none; }
 .eligibility-options .verification-choices > div { grid-template-columns: minmax(0,1fr) repeat(2,minmax(0,1.3fr)); }
@@ -220,8 +195,10 @@
 }
 .ov-flow-summary { margin: 8px 0 0; font-weight: 700; }
 .ov-lab img { object-position: 50% 45%; }
-.ov-opening .ov-scene img { object-position: 49% 53%; }
 @media (max-width: 670px) {
   .ov-opening .ov-actions { column-gap: 12px; }
+  .ov-opening h1 { text-wrap: balance; }
   .ov-opening .ov-scene img { object-position: 48% 63%; }
 }
+
+@media (max-width: 280px) { .ov-opening .keep { white-space: normal; } }
