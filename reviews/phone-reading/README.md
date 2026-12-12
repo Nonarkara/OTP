@@ -31,3 +31,9 @@ python3 tools/cost_model.py --check
 ```
 
 The initial clean checkout rejected a current tap PDF because Git assigned a later mtime to its HTML. The print scripts now record fingerprints from the page, its linked styles and scripts, declared render inputs, and the output. The archived baseline and revised reports each contain six pages, the deck eight, and the tap guide one.
+
+## Published revisions
+
+- Baseline `d0b3020` was verified against 25 public responses. The 195 px reflow repair followed in release B. [Baseline hashes](baseline-public.json)
+- Release B `3077425` matched 26 responses on staging, the origin and the public site. The linked source document also matched the repository copy. Two independent demo sessions passed on each release. [Public hashes](public-results.json)
+- The final run passed all 43 unit and integration tests and reported zero visual gate failures. The two height observations were inside their recorded budgets. The cost model and the Non-Slop scan passed. [Visual gate results](visual-gate.json)

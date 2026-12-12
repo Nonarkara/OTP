@@ -1,0 +1,24 @@
+{
+  "base": "http://127.0.0.1:4918",
+  "findings": [],
+  "reported": [
+    {
+      "surface": "report",
+      "width": 390,
+      "pattern": "SP-02",
+      "evidence": {
+        "viewportHeights": 12
+      },
+      "budget": 13
+    },
+    {
+      "surface": "kb",
+      "width": 390,
+      "pattern": "SP-02",
+      "evidence": {
+        "viewportHeights": 14.5
+      },
+      "budget": 20
+    }
+  ]
+}
