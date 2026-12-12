@@ -17,7 +17,7 @@ const decisions = {
 };
 const issuedStages = new Set(['ready_to_tap', 'needs_card', 'travelled']);
 const requestedPersona = new URLSearchParams(location.search).get('p');
-const firstPersona = Object.hasOwn(PERSONAS, requestedPersona) ? requestedPersona : 'student';
+const firstPersona = Object.hasOwn(PERSONAS, requestedPersona) ? requestedPersona : 'senior';
 let state = createJourney(firstPersona);
 let visualTimer;
 let lastScene;

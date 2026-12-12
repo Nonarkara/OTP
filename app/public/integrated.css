@@ -124,7 +124,8 @@
   .ov-rider li { padding: 0 0 var(--s2); }
   .ov-rider li::before { position: absolute; left: -24px; top: 0; }
   .ov-rider::before { inset: 12px auto calc(var(--s2) * -1) 6px; border-top: 0; border-left: 5px solid #005b8d; }
-  .ov-junction::before { top: -7px; left: 1px; }
+  .ov-junction { padding-inline-start: var(--s5); }
+  .ov-junction::before { top: 13px; left: -4px; }
   .ov-payouts::before { top: calc(-1 * var(--s2)); left: 0; height: calc(0.8em + var(--s2)); width: 0; border-top: 0; border-left: 5px solid #7a4a00; /* non-slop-allow: accent-border-card -- continuous fare branch into the two payment endpoints */ }
   .ov-lab img { max-height: 170px; }
   .ov-lab-copy { padding: var(--s3); }

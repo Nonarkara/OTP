@@ -22,14 +22,14 @@
 </header>
 <main class="lab" id="journey">
   <header class="intro">
-    <div><p class="kicker">ลองเดินทาง</p><h1 id="story-title">ขึ้นรถด้วยสิทธิ์นักเรียน</h1></div>
+    <div><p class="kicker">ลองเดินทาง</p><h1 id="story-title">ขึ้นรถด้วยสิทธิ์ผู้สูงอายุ</h1></div>
     <p class="fiction">บัตร ค่าโดยสาร และการตรวจในหน้านี้เป็นตัวอย่างสมมติ · ภาพประกอบเป็นบุคคลสมมติ</p>
   </header>
 
   <div class="case-nav" aria-label="เลือกผู้โดยสาร">
-    <button type="button" data-persona="student" aria-pressed="true">นักเรียน</button>
-    <button type="button" data-persona="senior" aria-pressed="false">ผู้สูงอายุ</button>
+    <button type="button" data-persona="senior" aria-pressed="true">ผู้สูงอายุ</button>
     <button type="button" data-persona="veteran" aria-pressed="false">ทหารผ่านศึก</button>
+    <button type="button" data-persona="student" aria-pressed="false">นักเรียน · ตัวอย่างนอกคำขอ</button>
   </div>
 
   <section class="episode" aria-labelledby="stage-title">
@@ -40,7 +40,7 @@
     </ol>
     <div class="frame">
       <figure class="scene" id="scene" data-scene="id">
-        <div class="shot" data-stop="id"><img id="story-image" src="/art/manga-id.webp" alt="นักเรียนถือบัตรใบหนึ่งในโรงเรียน · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930"></div>
+        <div class="shot" data-stop="id"><img id="story-image" src="/art/manga-senior.webp" alt="ผู้สูงอายุยื่นบัตรประจำตัวที่เคาน์เตอร์ · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930"></div>
         <div class="shot" data-stop="counter"><img id="counter-image" src="/art/manga-counter.webp" alt="นักเรียนยื่นบัตรให้เจ้าหน้าที่ที่เคาน์เตอร์ · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930"></div>
         <div class="shot gate-shot" data-stop="gate">
           <img id="gate-image" src="/art/manga-gate.webp" alt="นักเรียนแตะบัตรที่ประตูอัตโนมัติ · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930">
@@ -51,9 +51,9 @@
       </figure>
       <div class="scene-copy">
         <p class="scene-kicker" id="scene-kicker">ที่สถานี</p>
-        <h2 id="stage-title">หยิบบัตรนักเรียน</h2>
-        <p id="story-result">ใช้บัตรนักเรียนสมมติเพื่อขอสิทธิ์ที่เคาน์เตอร์</p>
-        <button class="main-action" id="journey-action" type="button">หยิบบัตรนักเรียน <span aria-hidden="true">→</span></button>
+        <h2 id="stage-title">หยิบบัตรประชาชน</h2>
+        <p id="story-result">ใช้บัตรประชาชนสมมติเพื่อขอสิทธิ์ที่เคาน์เตอร์</p>
+        <button class="main-action" id="journey-action" type="button">หยิบบัตรประชาชน <span aria-hidden="true">→</span></button>
         <div class="receipt" id="receipt" hidden>
           <p id="receipt-caption">ค่าโดยสารตัวอย่าง</p>
           <div id="arithmetic"></div>
