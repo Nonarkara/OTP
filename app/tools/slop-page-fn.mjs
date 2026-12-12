@@ -47,7 +47,15 @@ const PAGE_FN = function (opts) {
     const b2 = el.getBoundingClientRect();
     const rs = el.getClientRects(); const r0 = rs.length ? rs[0] : b2;
     const cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
-    if (cy < 0 || cy > vh || cx < 0 || cx > vw) continue; if (!hit(el, cx, cy)) { F.push({ pattern: 'SP-13', severity: 'S0', selector: sel(el), evidence: { centre: [Math.round(cx), Math.round(cy)], top: sel(document.elementsFromPoint(cx, cy)[0]) }, fix: 'pointer-events:none on decoration; wire or remove; RB-02' }); continue; } const probes = [[cx - 21, cy], [cx + 21, cy], [cx, cy - 21], [cx, cy + 21]]; const hitOk = probes.every(([x, y]) => x < 0 || y < 0 || x > vw || y > vh || hit(el, x, y)); const inlineText = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && !!el.closest('p,li,figcaption,blockquote,td,dd');
+    if (cy < 0 || cy > vh || cx < 0 || cx > vw) continue; if (!hit(el, cx, cy)) { F.push({ pattern: 'SP-13', severity: 'S0', selector: sel(el), evidence: { centre: [Math.round(cx), Math.round(cy)], top: sel(document.elementsFromPoint(cx, cy)[0]) }, fix: 'pointer-events:none on decoration; wire or remove; RB-02' }); continue; }
+    // A native toggle also activates through its associated label.
+    const labelHit = el.matches('input[type="radio"],input[type="checkbox"]') && [...el.labels].some(label => {
+      const box = label.getBoundingClientRect();
+      return box.width >= 44 && box.height >= 44 && hit(el, box.x + box.width / 2, box.y + box.height / 2);
+    });
+    const probes = [[cx - 21, cy], [cx + 21, cy], [cx, cy - 21], [cx, cy + 21]];
+    const hitOk = labelHit || probes.every(([x, y]) => x < 0 || y < 0 || x > vw || y > vh || hit(el, x, y));
+    const inlineText = el.tagName === 'A' && getComputedStyle(el).display === 'inline' && !!el.closest('p,li,figcaption,blockquote,td,dd');
   if ((b.width < 24 || b.height < 24) && !hitOk && !inlineText) F.push({ pattern: 'AX-02', severity: 'S1', selector: sel(el), evidence: { w: Math.round(b.width), h: Math.round(b.height), hit44: hitOk }, fix: 'extend hit area invisibly (O16); ≥44 primary touch' }); else if (b.width < 24 || b.height < 24) A.push({ pattern: 'AX-02', evidence: { sel: sel(el), w: Math.round(b.width), h: Math.round(b.height), hit44: hitOk, note: 'small visual, hit≥44 — auditor judges (O16)' } }); }
   scrollTo(0, a9StartY); doc.style.scrollBehavior = a9PrevSB;
   // CH-01 / MP-02 chrome union

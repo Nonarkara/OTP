@@ -29,5 +29,7 @@ if (flowControls && fareFlow && flowSummary) {
   flowControls.hidden = false;
   flowSummary.hidden = false;
   flowButtons.forEach(button => button.addEventListener('click', () => showFlow(button.dataset.flow)));
-  showFlow('rider');
+  const showFromLink = () => showFlow(location.hash === '#fare-money' ? 'operators' : 'rider');
+  window.addEventListener('hashchange', showFromLink);
+  showFromLink();
 }

@@ -1,0 +1,91 @@
+/* Column grid: the card meets the reader, then the status, amount and action share its exit. */
+.tap-lab { display: grid; gap: 24px; }
+.tap-opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border: 3px solid var(--ink); }
+.reader-manga { position: relative; margin: 0; align-self: stretch; display: grid; grid-template-columns: 7fr 5fr; min-height: 300px; background: var(--ink); gap: 3px; overflow: hidden; }
+.reader-manga img { width: calc((100% - 3px) * 7 / 12); height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: 50% 49%; }
+.reader-manga-detail { grid-column: 2; background: url("/art/manga-gate-reader.webp") center 24% / cover; }
+.tap-console { background: var(--ink); color: white; padding: 16px 24px; }
+.tap-console :focus-visible { outline-color: white; }
+.tap-console h1 { margin: 0; font-size: clamp(24px, 4vw, 40px); line-height: 1.5; }
+.tap-fixture { font-size: 13px; margin: 0 0 8px; color: #ffcb76; }
+.tap-console fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+.tap-console legend { font-weight: 700; }
+.media-choices { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.media-choices label { display: inline-flex; align-items: center; min-height: 44px; gap: 4px; cursor: pointer; border-bottom: 2px solid transparent; }
+.media-choices input { margin: 0; accent-color: var(--yellow); }
+.media-choices label:has(:checked) { border-color: var(--yellow); font-weight: 700; }
+.media-choices label:has(:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
+.tap-route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 12px 0; padding: 0; font-size: 13px; }
+.tap-route li { border-block-start: 3px solid #9ea9bf; padding: 4px 4px 0 0; }
+.tap-route li:last-child { border-block-start-color: transparent; }
+.tap-route li::before { content: ""; display: block; margin-top: -12px; width: 10px; height: 10px; border: 2px solid white; border-radius: 50%; background: var(--ink); }
+.tap-route li[aria-current]::before { background: var(--yellow); }
+.tap-route li[aria-current] { font-weight: 700; }
+.tap-display { border-block-start: 1px solid #9ea9bf; padding-block-start: 8px; }
+.tap-display h2 { margin: 0; font-size: 24px; line-height: 1.5; }
+.tap-display p { margin: 0 0 4px; }
+.tap-receipt { border-top: 1px dashed #eaddbc; max-width: 42ch; margin: 8px 0; padding-top: 4px; }
+.tap-receipt p { font-size: 13px; }
+.tap-receipt .tap-total { font: 700 40px/1.5 Jost, Anuphan, sans-serif; color: #ffcb76; margin: 0; }
+.tap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 8px 0 0; }
+.tap-actions a, .tap-student a { display: inline-flex; align-items: center; min-height: 44px; }
+.tap-help { font-size: 13px; }
+.tap-help summary { cursor: pointer; align-content: center; min-height: 44px; font-weight: 700; }
+.tap-help:not([open]) > :not(summary) { display: none; }
+.tap-help p { margin: 0 0 4px; max-width: 60ch; }
+.tap-help button { border: 1px solid white; background: transparent; color: white; min-height: 44px; }
+.tap-comparison { border-block-start: 3px solid var(--ink); }
+.tap-comparison header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; margin-block-end: 8px; }
+.tap-comparison h2, .tap-student h2 { margin: 0; font-size: 24px; line-height: 1.5; }
+.tap-comparison p { margin: 0; }
+.payment-paths { margin: 0; }
+.payment-paths div { display: grid; grid-template-columns: 4fr 5fr 5fr 4fr; gap: 0 12px; align-items: baseline; border-block-end: 1px solid var(--rule); padding: 8px 0; }
+.payment-paths dt, .payment-paths dd:last-child { font-weight: 700; }
+.payment-paths dt { border-inline-start: 3px solid var(--blue); padding-inline-start: 8px; }
+.payment-paths div:last-child dt { border-inline-start-style: dashed; }
+.payment-paths dd { margin: 0; }
+.tap-comparison .tap-note { margin-block-start: 8px; max-width: 65ch; }
+.tap-student { border-block: 1px solid var(--rule); display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; padding-block: 8px; align-items: center; }
+.tap-student img { width: 100%; height: 136px; object-fit: cover; object-position: center 56%; }
+.tap-student p, .tap-sources p { margin: 0; }
+.tap-sources { font-size: 13px; }
+.print-only { display: none; }
+.tap-sources a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 700px) {
+  .tap-lab { gap: 16px; }
+  .tap-opening { grid-template-columns: minmax(0, 1fr); }
+  .reader-manga { min-height: clamp(104px, 32vw, 196px); }
+  .tap-console { padding: 8px 12px; }
+  .tap-display h2 { font-size: 20px; }
+  .media-choices { column-gap: 8px; }
+  .payment-paths div { grid-template-columns: 1fr; padding-inline-start: 8px; }
+  .payment-paths dt { margin-inline-start: -8px; }
+  .tap-student { grid-template-columns: 80px minmax(0, 1fr); gap: 8px; }
+}
+
+@media screen and (max-width: 340px) {
+  .tap-route { margin-block: 8px; }
+  .tap-actions { margin-block-start: 4px; }
+}
+
+@page { size: A4; margin: 15mm; }
+@media print {
+  body { background: white; color: black; }
+  .tap-mast, #tap-controls, .tap-student a { display: none !important; }
+  .tap-lab { display: grid; padding: 0; gap: 7mm; }
+  .tap-opening { grid-template-columns: 5fr 7fr; align-items: stretch; border-color: black; }
+  .reader-manga { min-height: 54mm; }
+  .reader-manga img, .reader-manga-detail, .tap-student img { filter: grayscale(1); }
+  .tap-console { background: white; color: black; padding: 5mm; align-content: center; }
+  .tap-console h1 { font-size: 32px; }
+  .tap-fixture { color: black; }
+  .payment-paths div { grid-template-columns: 4fr 5fr 5fr 4fr; padding-block: 4mm; }
+  .payment-paths dt { border-color: black; }
+  .tap-student, .payment-paths div { break-inside: avoid; }
+  .tap-student { grid-template-columns: 27mm minmax(0, 1fr); }
+  .tap-student img { height: 32mm; }
+  .tap-sources a { display: inline; min-height: 0; }
+  .print-only { display: block; }
+  .print-route, .tap-sources .printed-help { margin-bottom: 3mm; }
+}

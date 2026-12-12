@@ -55,6 +55,7 @@ const SURFACES = [
   { id: 'compare', path: '/kb-compare.html' },
   { id: 'deck', path: '/deck.html' },
   { id: 'ride-lab', path: '/ride-lab.html' },
+  { id: 'tap', path: '/tap.html' },
 ];
 const WIDTHS = [
   { w: 390, h: 844 },
@@ -243,7 +244,7 @@ async function main() {
   let failures = 0;
 
   for (const surface of SURFACES) {
-    const widths = surface.id === 'overview' ? [{ w: 320, h: 568 }, ...WIDTHS] : WIDTHS;
+    const widths = ['overview', 'tap'].includes(surface.id) ? [{ w: 320, h: 568 }, ...WIDTHS] : WIDTHS;
     for (const { w, h } of widths) {
       await cdp.send('Emulation.setDeviceMetricsOverride',
         { width: w, height: h, deviceScaleFactor: 1, mobile: false }, sessionId);
@@ -338,15 +339,16 @@ async function main() {
       const label = `${surface.id}@${w}`;
 
       // The decision, condition, next action and first handoff share the initial view.
-      if (['overview', 'briefing'].includes(surface.id)) {
+      if (['overview', 'briefing', 'tap'].includes(surface.id)) {
         const decision = await cdp.send('Runtime.evaluate', {
           expression: `(() => {
             scrollTo(0, 0);
             const selectors = ${JSON.stringify(surface.id === 'overview'
-              ? ['.ov-opening h1', '.ov-primary', '.ov-actions a[href="/ride-lab.html"]',
+              ? ['.ov-opening h1', '.ov-primary', '.ov-actions a[href="/tap.html"]',
                  '.ov-actions a[href="/eligibility.html"]',
                  ...(w === 1440 ? ['.ov-operators', '.ov-refund'] : [])]
-              : ['.answer h1', '.answer .condition', '.read-on', '.publication-mast a[href="/eligibility.html"]'])};
+              : surface.id === 'tap' ? ['#tap-title', '#tap-action']
+                : ['.answer h1', '.answer .condition', '.read-on', '.publication-mast a[href="/eligibility.html"]'])};
             const issues = selectors.flatMap((selector) => {
               const bounds = document.querySelector(selector)?.getBoundingClientRect();
               if (bounds && bounds.width > 0 && bounds.height > 0 &&
@@ -370,6 +372,33 @@ async function main() {
           console.error('FAIL S0 B1', label, JSON.stringify(evidence));
           failures++;
         }
+      }
+
+      if (surface.id === 'tap') {
+        const { result } = await cdp.send('Runtime.evaluate', {
+          expression: `(() => {
+            document.querySelector('input[value="bank"]').click();
+            const action = document.getElementById('tap-action');
+            for (let step = 0; step < 3; step++) action.click();
+            const amount = document.getElementById('tap-total');
+            const bounds = amount.getBoundingClientRect();
+            const state = document.getElementById('tap-status').textContent;
+            return {
+              amount: amount.textContent, state, bottom: Math.round(bounds.bottom),
+              fits: bounds.width > 0 && bounds.bottom <= innerHeight,
+            };
+          })()`,
+          returnByValue: true,
+        }, sessionId);
+        if (!result.value?.fits || result.value.amount !== '30 บาท' || !result.value.state.includes('รอเรียกเก็บ')) {
+          const evidence = { surface: surface.id, width: w, pattern: 'B1', severity: 'S0', selector: '#tap-total', evidence: result.value };
+          findings.push(evidence);
+          console.error('FAIL S0 B1', label, JSON.stringify(evidence));
+          failures++;
+        }
+        await cdp.send('Runtime.evaluate', {
+          expression: `document.querySelector('input[value="stored"]').click()`,
+        }, sessionId);
       }
 
       // FM-02 (oversized radio/checkbox controls) & SP-15 (crushed Thai/UI boxes + masthead container drift)

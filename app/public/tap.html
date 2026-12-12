@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ลองแตะบัตร · ตั๋วร่วม</title>
+  <meta name="description" content="ลองใช้บัตรเดินทางหรือบัตรธนาคารในเที่ยวเดียวกัน แล้วดูว่าค่าโดยสารไปปรากฏที่ไหน">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/ride-lab.css">
+  <link rel="stylesheet" href="/tap.css">
+</head>
+<body>
+<header class="mast tap-mast">
+  <a href="/">← ตั๋วร่วม 17–45</a>
+  <nav aria-label="บทเรียนที่เกี่ยวข้อง">
+    <a href="/ride-lab.html?p=student">ลองใช้สิทธิ์นักเรียน</a>
+    <a href="/tap-guide.pdf">ใบสรุป A4</a>
+  </nav>
+</header>
+<main class="lab tap-lab">
+  <section class="tap-opening" aria-labelledby="tap-title">
+    <figure class="reader-manga">
+      <img src="/art/manga-gate.webp" alt="ผู้โดยสารยื่นบัตรเหนือเครื่องอ่านที่ประตู · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930">
+      <div class="reader-manga-detail" aria-hidden="true"></div>
+    </figure>
+    <div class="tap-console">
+      <header>
+        <h1 id="tap-title">แตะแล้ว จ่ายตอนไหน?</h1>
+        <p class="tap-fixture">เที่ยวจำลอง · ภาพและราคาสมมติ</p>
+        <p class="print-only print-route">เข้าสาย ก → ต่อสาย ข → แตะออก</p>
+      </header>
+      <form id="tap-controls" hidden>
+        <fieldset>
+          <legend>เลือกบัตรสำหรับเที่ยวนี้</legend>
+          <div class="media-choices">
+            <label><input type="radio" name="medium" value="stored" checked>เติมเงิน</label>
+            <label><input type="radio" name="medium" value="account">บัญชีเดินทาง</label>
+            <label><input type="radio" name="medium" value="bank">ธนาคาร</label>
+          </div>
+        </fieldset>
+        <ol class="tap-route" aria-label="เส้นทางสมมติ">
+          <li aria-current="step">เข้าสาย ก</li>
+          <li>ต่อสาย ข</li>
+          <li>ถึงปลายทาง</li>
+        </ol>
+        <div class="tap-display">
+          <h2 id="tap-status">พร้อมแตะเข้าสาย ก</h2>
+          <p id="tap-message"></p>
+          <div class="tap-receipt" id="tap-receipt" hidden>
+            <p class="tap-total" id="tap-total"></p>
+            <p id="tap-breakdown"></p>
+            <p id="tap-posting"></p>
+          </div>
+          <div class="tap-actions">
+            <button class="main-action" id="tap-action" type="submit">ลองแตะบัตร</button>
+            <a id="tap-money" href="/#fare-money" hidden>ดูว่าเงินไปไหน ↗</a>
+          </div>
+        </div>
+        <details class="tap-help">
+          <summary>ถ้าแตะไม่ผ่าน ขอให้ใครช่วย?</summary>
+          <p>บอกเจ้าหน้าที่สถานีว่าใช้บัตรชนิดใด เจ้าหน้าที่ช่วยตรวจว่าประตูรับบัตรใบนี้หรือแนะนำบัตรเดินทางที่ซื้อด้วยเงินสดได้</p>
+          <button type="button" id="try-unsupported">ลองแตะบัตรที่ระบบไม่รองรับ</button>
+        </details>
+      </form>
+      <p id="tap-announcement" class="sr-only" role="status" aria-atomic="true"></p>
+    </div>
+  </section>
+
+  <section class="tap-comparison" aria-labelledby="compare-payments">
+    <header>
+      <h2 id="compare-payments">เที่ยวเดียวกัน เงินออกจากไหน?</h2>
+      <p id="sample-fare">สาย ก 18 + สาย ข 18 − ส่วนลดต่อสาย 6 = <strong>30 บาท</strong></p>
+    </header>
+    <dl class="payment-paths">
+      <div>
+        <dt>บัตรเติมเงิน</dt>
+        <dd>ที่เคาน์เตอร์ เติมด้วยเงินสดได้</dd>
+        <dd>ที่ปลายทาง ตัดยอดบนบัตร</dd>
+        <dd>100 → 70 บาท</dd>
+      </div>
+      <div>
+        <dt>บัตรบัญชีเดินทาง</dt>
+        <dd>ที่ประตู อ่านรหัสบัญชี</dd>
+        <dd>ที่ปลายทาง ตัดยอดในบัญชีเดินทาง</dd>
+        <dd>100 → 70 บาท</dd>
+      </div>
+      <div>
+        <dt>บัตรธนาคาร <span lang="en">(Open loop)</span></dt>
+        <dd>ที่ประตู ใช้บัตรไร้สัมผัสที่ระบบรองรับ</dd>
+        <dd>ที่ปลายทาง คิดยอดแล้วรอเรียกเก็บ</dd>
+        <dd>รอเรียกเก็บ → ยอด 30 บาทในบัญชีบัตร</dd>
+      </div>
+    </dl>
+    <p class="tap-note">แถวแรกเก็บยอดบนบัตร แถวสองเก็บยอดในบัญชีเดินทาง ทั้งสองใช้บัตรที่ระบบขนส่งออกให้ แถวสามรับบัตรจากเครือข่ายชำระเงินที่รองรับ</p>
+  </section>
+
+  <section class="tap-student" aria-labelledby="student-payment">
+    <img src="/art/manga-counter.webp" alt="นักเรียนยื่นหลักฐานให้เจ้าหน้าที่ · ภาพประกอบเป็นบุคคลสมมติ" width="460" height="930" loading="lazy">
+    <div>
+      <h2 id="student-payment">บัตรนักเรียนใช้ขอส่วนลดที่เคาน์เตอร์</h2>
+      <p>โรงเรียนยืนยันสถานะในตัวอย่างนี้ แล้วเคาน์เตอร์ผูกผลกับบัตรเดินทาง ค่าโดยสารเที่ยวเดิม <strong>30 บาท − ส่วนลดนักเรียน 10 บาท = 20 บาท</strong></p>
+      <a href="/ride-lab.html?p=student">ลองยื่นบัตรนักเรียน ↗</a>
+    </div>
+  </section>
+
+  <footer class="tap-sources">
+    <p class="print-only printed-help">แตะไม่ผ่าน ให้เจ้าหน้าที่สถานีช่วยดูว่าประตูรับบัตรใบนี้หรือแนะนำบัตรเดินทางที่ซื้อด้วยเงินสดได้</p>
+    <p>ที่มาและตัวอย่างการใช้งาน <a href="https://otp.nonarkara.org/architecture.html#media">สื่อโดยสารในงานศึกษา สนข.</a> · <a href="https://metro.bemplc.co.th/EMV-Contactless-Terms?lang=en">เงื่อนไขบัตรไร้สัมผัส BEM</a> · <a href="https://transportnsw.info/tickets-fares/fares/how-opal-fares-work">บัตรตามประเภทค่าโดยสารในซิดนีย์</a></p>
+    <p class="print-only"><a href="https://otp.nonarkara.org/tap.html">ทดลองแตะบัตรที่ otp.nonarkara.org/tap.html</a></p>
+    <p>ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>
+  </footer>
+</main>
+<script type="module" src="/tap.js"></script>
+</body>
+</html>
