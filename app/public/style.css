@@ -340,6 +340,7 @@ h1 { line-height: 1.4; }
 /* an empty queue gives its height to the log instead of reserving a void */
 @media (min-width: 1200px) { .console ol.cases:empty { flex: 0 0 auto; min-height: 0; } }
 .nw { overflow-wrap: anywhere; }
+figcaption .nw { white-space: nowrap; }
 
 /* Proposed workflows. Radio labels carry the same option colours as the chart. */
 .system-model { margin-bottom: var(--s3); }

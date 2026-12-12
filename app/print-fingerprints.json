@@ -1,31 +1,31 @@
 {
   "report": {
-    "app/public/report.html": "857b7c28ee9e6d3029fd761e36d2a340aa4bfef09ff6b70e2dc5cb90cb5d1208",
+    "app/public/report.html": "adc852737e58cae04df42a8c54e9523e03ed0bde6f0366985838c6a57d9c9953",
     "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
-    "app/public/style.css": "54d2e3f70fab767446672b7c6b9cc949ded33f48286088e714d004aec91f7956",
+    "app/public/style.css": "63359aa8a4d9991c6a0cc427606c832937ce5660cf65ee4761ac6aa79b6837d6",
     "app/public/report.css": "29717c47b43debd951917ef99218ef1be89e10b632d5291b12934391f4fee7e8",
     "app/public/publication.css": "44239013c05d76cd1bf130b8b1e82ce8289fca9840d3cd94f0b04d457e62be91",
     "app/public/report.js": "c1d509fa02bd7e081f967e920fea7bd9ffa081b9a48427f391e95775f6808b7c",
     "app/public/chart.js": "5f7d46efdb35c9d334736e27efcc18dd9da8f5c86677e9593e65e058fe80c966",
     "app/data/briefing.json": "8042132a3140660e5df809336dd12424425a306efa5a84d42b0ec5daea1f0af1",
-    "report.pdf": "e5831027ef1ca04c92a5eb0caaeb262ff0ad419cd2398b1fbb65162a38ae053d"
+    "report.pdf": "1763a502ed82685debf5d21aff465c1c6d9471fd822e6cd7f60ab03b0be5c6de"
   },
   "tap": {
     "app/public/tap.html": "9138d06dacb8140fbef8d3fbfb2d1b5d035121fe3826f216b51f6e2298a77db0",
     "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
-    "app/public/style.css": "54d2e3f70fab767446672b7c6b9cc949ded33f48286088e714d004aec91f7956",
+    "app/public/style.css": "63359aa8a4d9991c6a0cc427606c832937ce5660cf65ee4761ac6aa79b6837d6",
     "app/public/publication.css": "44239013c05d76cd1bf130b8b1e82ce8289fca9840d3cd94f0b04d457e62be91",
     "app/public/ride-lab.css": "58a0d743dbfbd33f51b9297d64be09b7cf175b042f8e4a301505e608ed81e2a6",
     "app/public/tap.css": "c1d74ffec712129a1b9cf448b680da4dbabaa149ed465f79f36c48190c27b11e",
     "app/public/tap.js": "331ce2a1d983c806fa13ccc1c452fcd22492fc09f5fffed6a4c0d9f285ddd41b",
     "app/public/tap-model.js": "0541a8427d615fe80413c6e5363343d652020a59dbf81269640cde4a28df1884",
-    "app/public/tap-guide.pdf": "571a7c521487e74cc184f71c711a2e5212996b024d80b08d2b8617241477c942"
+    "app/public/tap-guide.pdf": "d16c3d81735939d94d011394b274fd7a08d389a5fe59415ecb030b99bbeecc88"
   },
   "deck": {
-    "app/public/deck.html": "d342a30aeab20d202ae074ac297e53d259d7ed43c0d3075572e329352163db78",
+    "app/public/deck.html": "ae43ce1d23dccd5e2fae09d3e343388292a61040eb1aaeb22e296dce5afb2357",
     "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
     "app/public/deck.css": "ba8e673ed8d94ab247b092c17d96ec27561688887b6137e2d8907bed7b888995",
     "app/public/deck.js": "7c8aa96d8cc84c4946f5070cb550a67f2759d675154ff77c70d2b0b4900f902d",
-    "otp-dg-deck.pdf": "4fea91c1138535954ddd8bbc162725a7d84713da9f76cb247b12ab327314b523"
+    "otp-dg-deck.pdf": "aab5aea30f108b07e39ff6fd1df1c1bc2d20384702346818eecf65dc665722f8"
   }
 }
