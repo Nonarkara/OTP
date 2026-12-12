@@ -1,0 +1,28 @@
+{"chromium": "159.0.8154.59"}
+{"case": "report-195-default", "overflow": 0, "height": 18417, "masthead": 648, "actionTop": 586, "readingSpan": 1660, "tracks": "163px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-195-expanded", "overflow": 0, "height": 21658, "masthead": 648, "actionTop": 586, "readingSpan": 1660, "tracks": "163px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "old-grid-restored", "overflow": 104}
+{"case": "report-320-default", "overflow": 0, "height": 11525, "masthead": 472, "actionTop": 430, "readingSpan": 1018, "tracks": "288px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-320-expanded", "overflow": 0, "height": 13592, "masthead": 472, "actionTop": 430, "readingSpan": 1018, "tracks": "288px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-390-default", "overflow": 0, "height": 10099, "masthead": 440, "actionTop": 398, "readingSpan": 972, "tracks": "358px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-390-expanded", "overflow": 0, "height": 11702, "masthead": 440, "actionTop": 398, "readingSpan": 972, "tracks": "358px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-390-text-200", "overflow": 0, "height": 29793, "masthead": 1019, "actionTop": 987, "readingSpan": 2522, "tracks": "358px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-768-default", "overflow": 0, "height": 7705, "masthead": 435, "actionTop": 397, "readingSpan": 830, "tracks": "736px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-768-expanded", "overflow": 0, "height": 8785, "masthead": 435, "actionTop": 397, "readingSpan": 830, "tracks": "736px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-1024-default", "overflow": 0, "height": 6750, "masthead": 288, "actionTop": 253, "readingSpan": 604, "tracks": "59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-1024-expanded", "overflow": 0, "height": 7683, "masthead": 288, "actionTop": 253, "readingSpan": 604, "tracks": "59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px 59.3281px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-1440-default", "overflow": 0, "height": 5546, "masthead": 274, "actionTop": 244, "readingSpan": 604, "tracks": "78px 78px 78px 78px 78px 78px 78px 78px 78px 78px 78px 78px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "report-1440-expanded", "overflow": 0, "height": 6479, "masthead": 274, "actionTop": 244, "readingSpan": 604, "tracks": "78px 78px 78px 78px 78px 78px 78px 78px 78px 78px 78px 78px", "codes": 0, "questions": 9, "sources": 9}
+{"case": "kb-195-default", "overflow": 0, "height": 18991, "masthead": 1014, "actionTop": 1130, "readingSpan": 7736, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-195-expanded", "overflow": 0, "height": 21369, "masthead": 1014, "actionTop": 1130, "readingSpan": 10115, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-320-default", "overflow": 0, "height": 13332, "masthead": 864, "actionTop": 961, "readingSpan": 5082, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-320-expanded", "overflow": 0, "height": 15153, "masthead": 864, "actionTop": 961, "readingSpan": 6904, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-390-default", "overflow": 0, "height": 12216, "masthead": 844, "actionTop": 941, "readingSpan": 4756, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-390-expanded", "overflow": 0, "height": 13916, "masthead": 844, "actionTop": 941, "readingSpan": 6455, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-390-text-200", "overflow": 0, "height": 35596, "masthead": 1730, "actionTop": 1901, "readingSpan": 16901, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-768-default", "overflow": 0, "height": 9692, "masthead": 610, "actionTop": 659, "readingSpan": 4299, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-768-expanded", "overflow": 0, "height": 9692, "masthead": 610, "actionTop": 659, "readingSpan": 4299, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-1024-default", "overflow": 0, "height": 8345, "masthead": 435, "actionTop": 484, "readingSpan": 3542, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-1024-expanded", "overflow": 0, "height": 8345, "masthead": 435, "actionTop": 484, "readingSpan": 3542, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-1440-default", "overflow": 0, "height": 8200, "masthead": 508, "actionTop": 557, "readingSpan": 3451, "tracks": null, "codes": 15, "questions": 6, "sources": 0}
+{"case": "kb-1440-expanded", "overflow": 0, "height": 8200, "masthead": 508, "actionTop": 557, "readingSpan": 3451, "tracks": null, "codes": 15, "questions": 6, "sources": 0}

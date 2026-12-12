@@ -208,6 +208,7 @@
         <span class="kc-no">03</span>
         <h2>กลไก ส่วนลดต้องตรวจสิทธิ์อย่างไร</h2>
         <p class="kc-lead">คำถามของผู้อำนวยการ สนข. ถ้าจะให้ส่วนลดแก่ทหารผ่านศึก ผู้สูงอายุ และนักเรียน ต้องสร้างอะไร</p>
+        <a class="kc-lookup-jump" href="#verification-codes">ไปที่ตารางรหัสตรวจสิทธิ์</a>
       </header>
 
       <div class="kc-block">
@@ -311,90 +312,93 @@
           <li class="review"><b>4</b>ส่งเจ้าหน้าที่ตรวจ</li>
         </ul>
         <p class="kc-legend">รหัสขึ้นต้นด้วย <span class="kc-code">PASS</span> ผ่าน · <span class="kc-code">FAIL</span> ไม่ผ่าน · <span class="kc-code">REVIEW</span> ส่งเจ้าหน้าที่ตรวจ</p>
-        <table class="kc-table kc-codes">
+        <details class="kc-lookup" id="verification-codes" open>
+          <summary>ตารางรหัสตรวจสิทธิ์ 15 กรณี</summary>
+          <table class="kc-table kc-codes" role="table">
           <!-- the outcome column takes a fixed measure, not a percentage: its longest label
                is 113 px and a percentage cannot hold it at every width -->
           <colgroup><col style="width:26%"><col><col style="width:132px"></colgroup>
           <thead><tr><th scope="col">รหัส</th><th scope="col">กรณีที่เจอ</th><th scope="col">ผล</th></tr></thead>
-          <tbody>
-              <tr class="pass">
-                <th scope="row"><span class="kc-code">PASS_SENIOR_60</span></th>
-                <td>ผู้สูงอายุครบ 60 ปีบริบูรณ์ สัญชาติไทย มีชีวิต</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ผ่าน</td>
+          <tbody role="rowgroup">
+              <tr class="pass" id="PASS_SENIOR_60" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">PASS_SENIOR_60</span></th>
+                <td role="cell">ผู้สูงอายุครบ 60 ปีบริบูรณ์ สัญชาติไทย มีชีวิต</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ผ่าน</td>
               </tr>
-              <tr class="pass">
-                <th scope="row"><span class="kc-code">PASS_VETERAN</span></th>
-                <td>ทหารผ่านศึกชั้น 1–4 บัตรยังใช้งานได้ อายุไม่ครบ 60 ปี</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ผ่าน</td>
+              <tr class="pass" id="PASS_VETERAN" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">PASS_VETERAN</span></th>
+                <td role="cell">ทหารผ่านศึกชั้น 1–4 บัตรยังใช้งานได้ อายุไม่ครบ 60 ปี</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ผ่าน</td>
               </tr>
-              <tr class="pass">
-                <th scope="row"><span class="kc-code">PASS_DUAL_ELIGIBLE</span></th>
-                <td>ครบ 60 ปี และเป็นทหารผ่านศึกพร้อมกัน ได้สิทธิ์เดียว ไม่ซ้อนทับ</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ผ่าน</td>
+              <tr class="pass" id="PASS_DUAL_ELIGIBLE" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">PASS_DUAL_ELIGIBLE</span></th>
+                <td role="cell">ครบ 60 ปี และเป็นทหารผ่านศึกพร้อมกัน ได้สิทธิ์เดียว ไม่ซ้อนทับ</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ผ่าน</td>
               </tr>
-              <tr class="fail">
-                <th scope="row"><span class="kc-code">FAIL_INVALID_CID_FORMAT</span></th>
-                <td>เลข 13 หลักไม่ผ่านการตรวจ Modulo-11 ปฏิเสธทันทีโดยไม่ถามกรมการปกครอง</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ไม่ผ่าน</td>
+              <tr class="fail" id="FAIL_INVALID_CID_FORMAT" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">FAIL_INVALID_CID_FORMAT</span></th>
+                <td role="cell">เลข 13 หลักไม่ผ่านการตรวจ Modulo-11 ปฏิเสธทันทีโดยไม่ถามกรมการปกครอง</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ไม่ผ่าน</td>
               </tr>
-              <tr class="fail">
-                <th scope="row"><span class="kc-code">FAIL_DOPA_NOT_FOUND</span></th>
-                <td>เลขผ่านการตรวจ แต่ไม่พบในทะเบียนราษฎร</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ไม่ผ่าน</td>
+              <tr class="fail" id="FAIL_DOPA_NOT_FOUND" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">FAIL_DOPA_NOT_FOUND</span></th>
+                <td role="cell">เลขผ่านการตรวจ แต่ไม่พบในทะเบียนราษฎร</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ไม่ผ่าน</td>
               </tr>
-              <tr class="fail">
-                <th scope="row"><span class="kc-code">FAIL_DECEASED</span></th>
-                <td>ทะเบียนระบุสถานะบุคคลถึงแก่กรรม</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ไม่ผ่าน</td>
+              <tr class="fail" id="FAIL_DECEASED" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">FAIL_DECEASED</span></th>
+                <td role="cell">ทะเบียนระบุสถานะบุคคลถึงแก่กรรม</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ไม่ผ่าน</td>
               </tr>
-              <tr class="fail">
-                <th scope="row"><span class="kc-code">FAIL_NON_THAI_NATIONAL</span></th>
-                <td>รหัสสัญชาติในทะเบียนไม่ใช่ไทย</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ไม่ผ่าน</td>
+              <tr class="fail" id="FAIL_NON_THAI_NATIONAL" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">FAIL_NON_THAI_NATIONAL</span></th>
+                <td role="cell">รหัสสัญชาติในทะเบียนไม่ใช่ไทย</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ไม่ผ่าน</td>
               </tr>
-              <tr class="fail">
-                <th scope="row"><span class="kc-code">FAIL_UNDER_60_NOT_VETERAN</span></th>
-                <td>อายุยังไม่ครบ 60 ปี และไม่พบสถานะทหารผ่านศึก</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ไม่ผ่าน</td>
+              <tr class="fail" id="FAIL_UNDER_60_NOT_VETERAN" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">FAIL_UNDER_60_NOT_VETERAN</span></th>
+                <td role="cell">อายุยังไม่ครบ 60 ปี และไม่พบสถานะทหารผ่านศึก</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ไม่ผ่าน</td>
               </tr>
-              <tr class="fail">
-                <th scope="row"><span class="kc-code">FAIL_VETERAN_INACTIVE_OR_EXPIRED</span></th>
-                <td>พบประวัติทหารผ่านศึก แต่บัตรหมดอายุหรือถูกระงับ</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ไม่ผ่าน</td>
+              <tr class="fail" id="FAIL_VETERAN_INACTIVE_OR_EXPIRED" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">FAIL_VETERAN_INACTIVE_OR_EXPIRED</span></th>
+                <td role="cell">พบประวัติทหารผ่านศึก แต่บัตรหมดอายุหรือถูกระงับ</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ไม่ผ่าน</td>
               </tr>
-              <tr class="fail">
-                <th scope="row"><span class="kc-code">FAIL_VETERAN_CLASS_EXCLUDED</span></th>
-                <td>ถือบัตรครอบครัวทหารผ่านศึกชั้น 1 ขณะที่ระบบตั้งค่าไม่ให้รวม</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ไม่ผ่าน</td>
+              <tr class="fail" id="FAIL_VETERAN_CLASS_EXCLUDED" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">FAIL_VETERAN_CLASS_EXCLUDED</span></th>
+                <td role="cell">ถือบัตรครอบครัวทหารผ่านศึกชั้น 1 ขณะที่ระบบตั้งค่าไม่ให้รวม</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ไม่ผ่าน</td>
               </tr>
-              <tr class="fail">
-                <th scope="row"><span class="kc-code">FAIL_DUPLICATE_ACTIVE</span></th>
-                <td>คนเดิมขอลงทะเบียนใหม่ ทั้งที่มีสิทธิ์ที่ยังใช้งานอยู่</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ไม่ผ่าน</td>
+              <tr class="fail" id="FAIL_DUPLICATE_ACTIVE" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">FAIL_DUPLICATE_ACTIVE</span></th>
+                <td role="cell">คนเดิมขอลงทะเบียนใหม่ ทั้งที่มีสิทธิ์ที่ยังใช้งานอยู่</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ไม่ผ่าน</td>
               </tr>
-              <tr class="review">
-                <th scope="row"><span class="kc-code">REVIEW_IDENTITY_NAME_MISMATCH</span></th>
-                <td>เลขตรงกับทะเบียน แต่ชื่อหรือวันเดือนปีเกิดต่างจากปัจจุบัน</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ส่งเจ้าหน้าที่ตรวจ</td>
+              <tr class="review" id="REVIEW_IDENTITY_NAME_MISMATCH" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">REVIEW_IDENTITY_NAME_MISMATCH</span></th>
+                <td role="cell">เลขตรงกับทะเบียน แต่ชื่อหรือวันเดือนปีเกิดต่างจากปัจจุบัน</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ส่งเจ้าหน้าที่ตรวจ</td>
               </tr>
-              <tr class="review">
-                <th scope="row"><span class="kc-code">REVIEW_PARTIAL_DOB_BOUNDARY</span></th>
-                <td>วันหรือเดือนเกิดในทะเบียนเป็น 00 และอยู่ในปีรอยต่อที่จะครบ 60 ปี</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ส่งเจ้าหน้าที่ตรวจ</td>
+              <tr class="review" id="REVIEW_PARTIAL_DOB_BOUNDARY" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">REVIEW_PARTIAL_DOB_BOUNDARY</span></th>
+                <td role="cell">วันหรือเดือนเกิดในทะเบียนเป็น 00 และอยู่ในปีรอยต่อที่จะครบ 60 ปี</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ส่งเจ้าหน้าที่ตรวจ</td>
               </tr>
-              <tr class="review">
-                <th scope="row"><span class="kc-code">REVIEW_LEGACY_VETERAN_NO_CID</span></th>
-                <td>อ้างอิงบัตรทหารผ่านศึกรุ่นเก่าที่ไม่มีเลข 13 หลักในฐานข้อมูลของ อผศ.</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ส่งเจ้าหน้าที่ตรวจ</td>
+              <tr class="review" id="REVIEW_LEGACY_VETERAN_NO_CID" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">REVIEW_LEGACY_VETERAN_NO_CID</span></th>
+                <td role="cell">อ้างอิงบัตรทหารผ่านศึกรุ่นเก่าที่ไม่มีเลข 13 หลักในฐานข้อมูลของ อผศ.</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ส่งเจ้าหน้าที่ตรวจ</td>
               </tr>
-              <tr class="review">
-                <th scope="row"><span class="kc-code">REVIEW_UPSTREAM_UNAVAILABLE</span></th>
-                <td>ระบบต้นทางใช้งานไม่ได้ชั่วคราว</td>
-                <td class="kc-out"><i aria-hidden="true"></i>ส่งเจ้าหน้าที่ตรวจ</td>
+              <tr class="review" id="REVIEW_UPSTREAM_UNAVAILABLE" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">REVIEW_UPSTREAM_UNAVAILABLE</span></th>
+                <td role="cell">ระบบต้นทางใช้งานไม่ได้ชั่วคราว</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>ส่งเจ้าหน้าที่ตรวจ</td>
               </tr>
           </tbody>
-        </table>
-        <p class="kc-src">04-rfp-scope-th.md ภาคผนวก ก กรณี TC-01 ถึง TC-15</p>
+          </table>
+          <p class="kc-src"><a href="/docs/04-rfp-scope-th.md">04-rfp-scope-th.md ภาคผนวก ก กรณี TC-01 ถึง TC-15</a></p>
+        </details>
       </div>
 
       <div class="kc-block">
@@ -564,5 +568,6 @@
     <p class="pub-foot-voice">ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>
     <p>อ่านต่อ <a href="/report.html">รายงาน</a> · <a href="/demo.html">ทดลองตรวจสิทธิ์</a> · <a href="/kb.html">ฐานความรู้</a> · <a href="/kb-compare.html">เทียบเอกสาร</a> · <a href="/ride-lab.html">ลองเดินทาง</a></p>
   </footer>
+<script type="module" src="/kb-codes.js"></script>
 </body>
 </html>

@@ -101,19 +101,23 @@ const codes = (b) => `
 ${b.counts.map((c) => `          <li class="${c.k === 'ผ่าน' ? 'pass' : c.k === 'ไม่ผ่าน' ? 'fail' : 'review'}"><b>${esc(c.v)}</b>${esc(c.k)}</li>`).join('\n')}
         </ul>
         <p class="kc-legend">รหัสขึ้นต้นด้วย <span class="kc-code">PASS</span> ผ่าน · <span class="kc-code">FAIL</span> ไม่ผ่าน · <span class="kc-code">REVIEW</span> ส่งเจ้าหน้าที่ตรวจ</p>
-        <table class="kc-table kc-codes">
+        <details class="kc-lookup" id="verification-codes" open>
+          <summary>ตารางรหัสตรวจสิทธิ์ 15 กรณี</summary>
+          <table class="kc-table kc-codes" role="table">
           <!-- the outcome column takes a fixed measure, not a percentage: its longest label
                is 113 px and a percentage cannot hold it at every width -->
           <colgroup><col style="width:26%"><col><col style="width:132px"></colgroup>
           <thead><tr><th scope="col">รหัส</th><th scope="col">กรณีที่เจอ</th><th scope="col">ผล</th></tr></thead>
-          <tbody>
-${b.rows.map(([code, kase, out]) => `              <tr class="${out}">
-                <th scope="row"><span class="kc-code">${esc(code)}</span></th>
-                <td>${esc(kase)}</td>
-                <td class="kc-out"><i aria-hidden="true"></i>${esc(OUTCOME[out])}</td>
+          <tbody role="rowgroup">
+${b.rows.map(([code, kase, out]) => `              <tr class="${out}" id="${esc(code)}" role="row">
+                <th scope="row" role="rowheader"><span class="kc-code">${esc(code)}</span></th>
+                <td role="cell">${esc(kase)}</td>
+                <td class="kc-out" role="cell"><i aria-hidden="true"></i>${esc(OUTCOME[out])}</td>
               </tr>`).join('\n')}
           </tbody>
-        </table>${src(b.src)}
+          </table>
+          <p class="kc-src"><a href="/docs/04-rfp-scope-th.md">${esc(b.src)}</a></p>
+        </details>
       </div>`;
 
 const RENDER = { table, matrix, strip, note, pairs, findings, codes };
@@ -125,7 +129,8 @@ const sections = spec.sections.map((s) => `
       <header class="kc-sec-head">
         <span class="kc-no">${esc(s.no)}</span>
         <h2>${esc(s.title)}</h2>
-        <p class="kc-lead">${esc(s.lead)}</p>
+        <p class="kc-lead">${esc(s.lead)}</p>${s.blocks.some((b) => b.type === 'codes') ? `
+        <a class="kc-lookup-jump" href="#verification-codes">ไปที่ตารางรหัสตรวจสิทธิ์</a>` : ''}
       </header>
 ${s.blocks.map((b) => RENDER[b.type](b)).join('\n')}
     </section>`).join('\n');
@@ -210,6 +215,7 @@ ${spec.sources.map((s) => `        <li>${esc(s)}</li>`).join('\n')}
   </div>
 </main>
   ${footer}
+<script type="module" src="/kb-codes.js"></script>
 </body>
 </html>
 `;

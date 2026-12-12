@@ -95,9 +95,15 @@ ol.refs a { word-break: break-all; color: var(--muted); }
 table.team { table-layout: fixed; width: 100%; }
 table.team td, table.team th { overflow-wrap: anywhere; }
 
+@media screen and (max-width: 860px) {
+  /* Stacked sections use one track. Empty tracks still incur eleven gaps. */
+  .masthead .grid, .rs { grid-template-columns: minmax(0, 1fr); }
+  .masthead .grid > *, .rs > * { grid-column: 1 / -1; min-width: 0; }
+  .rs.even .rs-body, .rs.even .rs-side { grid-column: 1 / -1; }
+}
+
 @media (max-width: 860px) {
   .rs.s1 ol.points { grid-template-columns: minmax(0, 1fr); } .keyfacts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rs.s9 ul.plain { columns: 1; }
-  .rs-body, .rs-side { grid-column: 1 / -1; }
   .rs { padding-top: var(--s6); }
   .keyfacts dd { font-size: 16px; }
   .masthead h1 { font-size: 32px; } .masthead .grid { padding: var(--s5) var(--s4); } .masthead .say { grid-template-columns: 72px minmax(0, 1fr); }

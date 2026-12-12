@@ -1,0 +1,206 @@
+{
+  "release": "d0b30209f3830a48e86d460465660ca5f2c0c7d3",
+  "verifiedAt": "2026-12-13T00:58:00+07:00",
+  "results": [
+    {
+      "url": "https://otp.nonarkara.org/",
+      "status": 200,
+      "expected": "083e5199fb1643d0510910a47d0d713f3615e07921bf773117452906cd2e58cb",
+      "actual": "083e5199fb1643d0510910a47d0d713f3615e07921bf773117452906cd2e58cb",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/architecture.html",
+      "status": 200,
+      "expected": "d6102637c22b3efbc94759c100c52ce0d44b8a761f0eed900e6719bf98dacf87",
+      "actual": "d6102637c22b3efbc94759c100c52ce0d44b8a761f0eed900e6719bf98dacf87",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/deck.html",
+      "status": 200,
+      "expected": "4f332ef4b89623b8d3854d19fb281110158d9b1e09956f189066ac1c797f23c8",
+      "actual": "4f332ef4b89623b8d3854d19fb281110158d9b1e09956f189066ac1c797f23c8",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/demo.html",
+      "status": 200,
+      "expected": "6027564b6b10d2165331d370e726afbc40f593392815070c89a3b4adae163c3b",
+      "actual": "6027564b6b10d2165331d370e726afbc40f593392815070c89a3b4adae163c3b",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/eligibility.html",
+      "status": 200,
+      "expected": "94d0c3dbb6675edd37256fd64497e0082286b25aa23df42ead74e167abe3f2e0",
+      "actual": "94d0c3dbb6675edd37256fd64497e0082286b25aa23df42ead74e167abe3f2e0",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/kb-compare.html",
+      "status": 200,
+      "expected": "7ab3ee8249e552a814a94eaef23a732ddb4f426eabb3d3a5d3710556c6e22b02",
+      "actual": "7ab3ee8249e552a814a94eaef23a732ddb4f426eabb3d3a5d3710556c6e22b02",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/kb.html",
+      "status": 200,
+      "expected": "59fbd19a24fc4ddf67d4a35a53360ef4631b0e13b0c2c1b05078ba0cf5460dcf",
+      "actual": "59fbd19a24fc4ddf67d4a35a53360ef4631b0e13b0c2c1b05078ba0cf5460dcf",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/report.html",
+      "status": 200,
+      "expected": "46505730b3dc90b4ac299666f5e210ce4e31ec78a1431569ad418b915ebe1aba",
+      "actual": "46505730b3dc90b4ac299666f5e210ce4e31ec78a1431569ad418b915ebe1aba",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/ride-lab.html",
+      "status": 200,
+      "expected": "e82beefc0bd085c668e208e0c3be2e43bd2648da1aad447663f7eaf4dfeeb599",
+      "actual": "e82beefc0bd085c668e208e0c3be2e43bd2648da1aad447663f7eaf4dfeeb599",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/studies.html",
+      "status": 200,
+      "expected": "f099d87dde59e74db37013de8697bfa98f773d6a5c6eb539b148f49039cf12cf",
+      "actual": "f099d87dde59e74db37013de8697bfa98f773d6a5c6eb539b148f49039cf12cf",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/systems.html",
+      "status": 200,
+      "expected": "7da486d2644a73909897464c465265c93500843734279454e504ce0caae2a007",
+      "actual": "7da486d2644a73909897464c465265c93500843734279454e504ce0caae2a007",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/tap.html",
+      "status": 200,
+      "expected": "9138d06dacb8140fbef8d3fbfb2d1b5d035121fe3826f216b51f6e2298a77db0",
+      "actual": "9138d06dacb8140fbef8d3fbfb2d1b5d035121fe3826f216b51f6e2298a77db0",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/deck.css",
+      "status": 200,
+      "expected": "ba8e673ed8d94ab247b092c17d96ec27561688887b6137e2d8907bed7b888995",
+      "actual": "ba8e673ed8d94ab247b092c17d96ec27561688887b6137e2d8907bed7b888995",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/integrated.css",
+      "status": 200,
+      "expected": "864d94950ccd959471ff2b6646551cf8f750768e81c6375d2d0c3d7594777f5f",
+      "actual": "864d94950ccd959471ff2b6646551cf8f750768e81c6375d2d0c3d7594777f5f",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/kb-card.css",
+      "status": 200,
+      "expected": "f7e728ed944a40cc66d45a08061731d8ad21fdeacd9becfc72d4a211328574e9",
+      "actual": "f7e728ed944a40cc66d45a08061731d8ad21fdeacd9becfc72d4a211328574e9",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/publication.css",
+      "status": 200,
+      "expected": "44239013c05d76cd1bf130b8b1e82ce8289fca9840d3cd94f0b04d457e62be91",
+      "actual": "44239013c05d76cd1bf130b8b1e82ce8289fca9840d3cd94f0b04d457e62be91",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/report.css",
+      "status": 200,
+      "expected": "bb1e8f2bce9a619ee5b7ee486023f96d9b3422ce3494a051a9204c2bbbc79c24",
+      "actual": "bb1e8f2bce9a619ee5b7ee486023f96d9b3422ce3494a051a9204c2bbbc79c24",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/style.css",
+      "status": 200,
+      "expected": "54d2e3f70fab767446672b7c6b9cc949ded33f48286088e714d004aec91f7956",
+      "actual": "54d2e3f70fab767446672b7c6b9cc949ded33f48286088e714d004aec91f7956",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/ride-lab.css",
+      "status": 200,
+      "expected": "58a0d743dbfbd33f51b9297d64be09b7cf175b042f8e4a301505e608ed81e2a6",
+      "actual": "58a0d743dbfbd33f51b9297d64be09b7cf175b042f8e4a301505e608ed81e2a6",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/favicon.svg",
+      "status": 200,
+      "expected": "1f740e3505d087274d79eeb18bfad53a892efdb4ef84e1ea9fb90dceb70e58bb",
+      "actual": "1f740e3505d087274d79eeb18bfad53a892efdb4ef84e1ea9fb90dceb70e58bb",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/favicon-32.png",
+      "status": 200,
+      "expected": "d6f3a16941127f66ef7c6aa791d40d9095713c663934c53f0a03d561f890703d",
+      "actual": "d6f3a16941127f66ef7c6aa791d40d9095713c663934c53f0a03d561f890703d",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/apple-touch-icon.png",
+      "status": 200,
+      "expected": "d3f34f4cf714e2b29b8d8894b0bf9fcd5482d5b8690bd1999fb543126872f0c9",
+      "actual": "d3f34f4cf714e2b29b8d8894b0bf9fcd5482d5b8690bd1999fb543126872f0c9",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/report.pdf",
+      "status": 200,
+      "expected": "6c95e477ecfe34d1863928e1001a985d55a46e81949c05f2c9bf87160f00384e",
+      "actual": "6c95e477ecfe34d1863928e1001a985d55a46e81949c05f2c9bf87160f00384e",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/otp-dg-deck.pdf",
+      "status": 200,
+      "expected": "a1fcf6a118d6606179e8e471805048f2226af9123a00ed37974fc2b603721dd0",
+      "actual": "a1fcf6a118d6606179e8e471805048f2226af9123a00ed37974fc2b603721dd0",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/tap-guide.pdf",
+      "status": 200,
+      "expected": "571a7c521487e74cc184f71c711a2e5212996b024d80b08d2b8617241477c942",
+      "actual": "571a7c521487e74cc184f71c711a2e5212996b024d80b08d2b8617241477c942",
+      "matches": true,
+      "error": null
+    }
+  ]
+}
