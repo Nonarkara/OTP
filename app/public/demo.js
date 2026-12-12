@@ -73,10 +73,10 @@ async function refresh() {
   $('reviews').innerHTML = rev.length ? rev.map((c) => `<li>
       <p class="case-head"><span class="code">${esc(c.case_id)}</span><span class="code">${esc(c.cid_masked)}</span><b class="st-${esc(c.status)}">${esc(c.status)}</b>${c.final_reason ? `<span class="code">${esc(c.final_reason)}</span>` : ''}</p>
       <p class="code">${esc(c.reason_code)}${c.registry_finding ? ` <span class="muted">· ทะเบียน: ${esc(c.registry_finding)}</span>` : ''}</p>
-      ${c.status === 'OPEN' ? `<div class="actions tight">
-        ${c.approve_as ? `<button class="btn sm ghost" data-case="${esc(c.case_id)}" data-d="APPROVE" data-code="${esc(c.approve_as)}">อนุมัติเป็น ${c.approve_as === 'PASS_VETERAN' ? 'ทหารผ่านศึก' : '60+'}</button>` : ''}
+      ${c.status === 'OPEN' ? `<div class="actions">
+        ${c.approve_as ? `<button class="btn sm" data-case="${esc(c.case_id)}" data-d="APPROVE" data-code="${esc(c.approve_as)}">อนุมัติเป็น ${c.approve_as === 'PASS_VETERAN' ? 'ทหารผ่านศึก' : '60+'}</button>` : ''}
         <select aria-label="เหตุผลที่ไม่อนุมัติ" data-for="${esc(c.case_id)}" class="sm"><option value=""${c.registry_finding ? '' : ' selected'}>เลือกเหตุผลที่ไม่อนุมัติ</option>${fails.map((f) => `<option${f === c.registry_finding ? ' selected' : ''}>${f}</option>`).join('')}</select>
-        <button class="btn sm ghost" data-case="${esc(c.case_id)}" data-d="REJECT">ไม่อนุมัติ</button></div>` : ''}</li>`).join('')
+        <button class="btn sm" data-case="${esc(c.case_id)}" data-d="REJECT">ไม่อนุมัติ</button></div>` : ''}</li>`).join('')
     : '';
   const chain = aud.chain.ok ? 'สาย hash ถูกต้อง' : `สาย hash ขาดที่รายการ ${aud.chain.brokenAt}`;
   $('n-log').textContent = aud.chain.length ? `ล่าสุด ${aud.tail.length} จาก ${aud.chain.length} รายการ · ${chain}` : '';

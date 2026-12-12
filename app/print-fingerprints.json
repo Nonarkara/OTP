@@ -1,31 +1,21 @@
 {
   "report": {
-    "app/public/report.html": "318a0769a88fcd54e37e98329b8b8f89ed92cdbb9b3f2897ebd77505c73e4563",
+    "app/public/report.html": "1b7a0e3fa940565357c98ab5d0d7cea92ef76ac7a2e9b9a973b50205f3dc1cdd",
     "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
-    "app/public/style.css": "63359aa8a4d9991c6a0cc427606c832937ce5660cf65ee4761ac6aa79b6837d6",
-    "app/public/report.css": "29717c47b43debd951917ef99218ef1be89e10b632d5291b12934391f4fee7e8",
-    "app/public/publication.css": "44239013c05d76cd1bf130b8b1e82ce8289fca9840d3cd94f0b04d457e62be91",
-    "app/public/report.js": "c1d509fa02bd7e081f967e920fea7bd9ffa081b9a48427f391e95775f6808b7c",
+    "app/public/base.css": "00bc3a02f44d11b44b7bea50130727b1f6ce393c7eaac7d813321674d062780e",
+    "app/public/report.css": "eb204ecf0ad4d6813f125b8f81746541316894f1ffad90ad70528dbf8d11c526",
+    "app/public/moved.js": "27f8e0b7eb54ba0d9bd3d9be4596618dcde3fbf31769dc4ae4670941f530fe49",
+    "app/public/report.js": "414dc50cd2c4fd5ba3375c35764453ad78a029aa5a1a32b721d6119aec772df6",
     "app/public/chart.js": "5f7d46efdb35c9d334736e27efcc18dd9da8f5c86677e9593e65e058fe80c966",
-    "app/data/briefing.json": "8042132a3140660e5df809336dd12424425a306efa5a84d42b0ec5daea1f0af1",
-    "report.pdf": "a9af901ef9f007c05c189369d53969961f21f518d09c2d3208b4fe0826e316a3"
-  },
-  "tap": {
-    "app/public/tap.html": "9138d06dacb8140fbef8d3fbfb2d1b5d035121fe3826f216b51f6e2298a77db0",
-    "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
-    "app/public/style.css": "63359aa8a4d9991c6a0cc427606c832937ce5660cf65ee4761ac6aa79b6837d6",
-    "app/public/publication.css": "44239013c05d76cd1bf130b8b1e82ce8289fca9840d3cd94f0b04d457e62be91",
-    "app/public/ride-lab.css": "58a0d743dbfbd33f51b9297d64be09b7cf175b042f8e4a301505e608ed81e2a6",
-    "app/public/tap.css": "c1d74ffec712129a1b9cf448b680da4dbabaa149ed465f79f36c48190c27b11e",
-    "app/public/tap.js": "331ce2a1d983c806fa13ccc1c452fcd22492fc09f5fffed6a4c0d9f285ddd41b",
-    "app/public/tap-model.js": "0541a8427d615fe80413c6e5363343d652020a59dbf81269640cde4a28df1884",
-    "app/public/tap-guide.pdf": "d16c3d81735939d94d011394b274fd7a08d389a5fe59415ecb030b99bbeecc88"
+    "app/data/briefing.json": "d405fabb69419d6db5d5624ceaeffc2ccaba4195f5a1d4254266fa593c357542",
+    "report.pdf": "8621aadbdc8e3b6d02a45332205c620af749860c7102124ae476aa527ac4fc37"
   },
   "deck": {
-    "app/public/deck.html": "ae43ce1d23dccd5e2fae09d3e343388292a61040eb1aaeb22e296dce5afb2357",
+    "app/public/deck.html": "c4c75ec1e05bd44a6df3bc07b02da03b94537a50afff2766c2c73e57252b8207",
     "app/public/fonts/fonts.css": "a7184f559f7c613cd18f5b529d2bce235d747a2668711ee9bd0b35e49110d5ee",
-    "app/public/deck.css": "ba8e673ed8d94ab247b092c17d96ec27561688887b6137e2d8907bed7b888995",
-    "app/public/deck.js": "7c8aa96d8cc84c4946f5070cb550a67f2759d675154ff77c70d2b0b4900f902d",
-    "otp-dg-deck.pdf": "aab5aea30f108b07e39ff6fd1df1c1bc2d20384702346818eecf65dc665722f8"
+    "app/public/base.css": "00bc3a02f44d11b44b7bea50130727b1f6ce393c7eaac7d813321674d062780e",
+    "app/public/deck.css": "33499e5ed50c272135afd7e6e459f11d828b9e7aaa1cc3dded5085b9c0b8ca49",
+    "app/public/deck.js": "e5b0c64c9182139155b66b82c1c6919f9a9c8ce7cc783b38abb78c241df8b36f",
+    "otp-dg-deck.pdf": "52a896a90ac08d453cdc0a36f6951e6c28f443ec905a5602fe50e31abe1647b9"
   }
 }

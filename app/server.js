@@ -12,6 +12,13 @@ const PKG = join(HERE, '..');
 const PORT = Number(process.env.PORT || 4517);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
 
+// Retired pages answer at the page that took their content. A browser keeps the #fragment across the redirect; moved.js resolves it.
+const MOVED = {
+  '/index.html': '/', '/eligibility.html': '/',
+  '/kb.html': '/report.html', '/kb-compare.html': '/report.html', '/studies.html': '/report.html', '/systems.html': '/report.html', '/architecture.html': '/report.html',
+  '/tap.html': '/ride.html', '/ride-lab.html': '/ride.html',
+};
+
 const publicHosts = String(process.env.PUBLIC_HOST || '').split(',').map((host) => host.trim()).filter(Boolean);
 const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`, ...publicHosts]);
 // The public origin serves only fixtures, including when reached on loopback through the tunnel.
@@ -155,7 +162,13 @@ http.createServer({ requestTimeout: 15_000, headersTimeout: 10_000, connectionsC
   try {
     const path = new URL(req.url, 'http://x').pathname;
     if (path.startsWith('/api/')) return await api(req, res, path);
-    if (req.method === 'GET' || req.method === 'HEAD') return await staticFile(res, path);
+    if (req.method === 'GET' || req.method === 'HEAD') {
+      if (Object.hasOwn(MOVED, path)) {
+        res.writeHead(301, { location: MOVED[path] + new URL(req.url, 'http://x').search, 'cache-control': 'no-store' });
+        return res.end();
+      }
+      return await staticFile(res, path);
+    }
     return send(res, 405, { error: 'method not allowed' });
   } catch (e) {
     // Only input errors carry their message to the caller; anything else is logged, not echoed.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Render the 8-slide 16:9 executive deck (/deck.html) into otp-dg-deck.pdf via Chrome headless.
+# Render the five-slide 16:9 executive deck (/deck.html) into otp-dg-deck.pdf via Chrome headless.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PORT=${PORT:-4529}

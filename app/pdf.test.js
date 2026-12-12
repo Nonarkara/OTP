@@ -53,14 +53,15 @@ test('the shareable deck PDF contains the current decision brief', () => {
     throw e;
   }
   const flat = text.replace(/\s+/g, '');
-  assert.match(flat, /ตั๋วร่วมทำงานอย่างไร/, 'regenerate the deck PDF from the current source');
-  assert.match(flat, /สี่วิธี|ตรวจเป็นรอบ/, 'eligibility comparison is missing');
+  assert.match(flat, /109,792–173,472/, 'regenerate the deck PDF from the current source');
+  assert.match(flat, /ขอให้สนข\.ตัดสินใจสามเรื่อง/, 'the three decisions are missing');
+  assert.equal(text.split('\f').filter((page) => page.trim()).length, 5, 'the deck is five slides');
   assert.doesNotMatch(text, /Cabinet approval/);
 });
 
 test('the A4 handout fits one page and carries the shared transfer example', () => {
   const guide = resolve(PKG, 'app/public/tap-guide.pdf');
-  assert.ok(existsSync(guide), 'run tools/build-pdf.sh tap');
+  assert.ok(existsSync(guide), 'the handout is a kept file; its source page is in studies/archive/site-2026-12-13');
   let text;
   try {
     text = execFileSync('pdftotext', ['-layout', guide, '-'], { encoding: 'utf8' });

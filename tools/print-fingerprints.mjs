@@ -9,8 +9,6 @@ export const printJobs = {
   report: { pdf: 'report.pdf', build: 'tools/build-pdf.sh',
     extra: ['app/public/chart.js', 'app/data/briefing.json'] },
   deck: { pdf: 'otp-dg-deck.pdf', build: 'tools/build-deck-pdf.sh', extra: [] },
-  tap: { pdf: 'app/public/tap-guide.pdf', build: 'tools/build-pdf.sh tap',
-    extra: ['app/public/tap-model.js'] },
 };
 
 export function printFingerprints(name) {

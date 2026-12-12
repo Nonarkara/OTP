@@ -1,6 +1,6 @@
 #!/bin/bash
 # Render a tracked A4 PDF from its HTML.
-# Usage: tools/build-pdf.sh [report|tap]
+# Usage: tools/build-pdf.sh [report]
 #
 # report.pdf is a build output. It is never hand-edited, and it is never left
 # stale: app/pdf.test.js compares fingerprints for the print inputs and output.
@@ -11,8 +11,7 @@ chrome="${CHROME_PATH:-/Applications/Google Chrome.app/Contents/MacOS/Google Chr
 port="${OTP_PDF_PORT:-4521}"
 case "${1:-report}" in
   report) page=report.html; out="$root/report.pdf" ;;
-  tap) page=tap.html; out="$root/app/public/tap-guide.pdf" ;;
-  *) echo "Usage: $0 [report|tap]" >&2; exit 2 ;;
+  *) echo "Usage: $0 [report]" >&2; exit 2 ;;
 esac
 
 if [[ ! -x "$chrome" ]]; then

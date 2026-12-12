@@ -69,6 +69,9 @@ test('public demo isolates review, audit, outage and reset between visitors', as
   assert.equal((await api('/api/session', { body: {} })).status, 201);
   assert.equal((await api('/api/state', { session })).status, 410);
   assert.equal((await api('/api/state', { session: other })).status, 200);
+  const moved = await fetch(`http://127.0.0.1:${port}/ride-lab.html?p=veteran`, { redirect: 'manual' });
+  assert.deepEqual([moved.status, moved.headers.get('location')], [301, '/ride.html?p=veteran']);
+  assert.equal((await fetch(`http://127.0.0.1:${port}/kb.html`)).url, `http://127.0.0.1:${port}/report.html`);
   const pdf = await fetch(`http://127.0.0.1:${port}/otp-dg-deck.pdf`);
   assert.equal(pdf.status, 200);
   assert.match(pdf.headers.get('content-type'), /^application\/pdf/);

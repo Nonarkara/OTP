@@ -18,13 +18,11 @@
 //     MSH-02 (too many boxes on the first screen), SP-01 (horizontal
 //     overflow), AX-06 (zoom locked), LG-01 (boxed logo), FM-01 (unzoomed
 //     field), CH-01 (chrome cost)
-//   * REPORT without failing: SP-02 (page height), with the number printed for
-//     every surface and width. Every surface has a budget: the briefing at
-//     390 px must be <= 10 screens, the demo <= 3, and the evidence page <= 7, and the report <= 13 —
-//     the report's budget is the owner's decision of 4 December 2026, made
-//     together with moving the report's two reference blocks behind one click
-//     on screen. A budget that only exists for some surfaces is a hole, so
-//     the budgets are recorded here.
+//   * FAIL on page height at 390 px past the budget below: the homepage, the
+//     ride and the demo in 3 screens, the report in 13 (the owner's numbers,
+//     4 December 2026 and the one-answer plan of 13 December 2026).
+//   * FAIL when the homepage's answer, either price or the three decisions leave
+//     the first phone screen, or when a full ride does not add up.
 //
 // usage: node tools/check-visual.mjs [--url http://127.0.0.1:4599] [--json out.json]
 import { spawn } from 'node:child_process';
@@ -45,18 +43,17 @@ const CHROME = arg('chrome', process.env.CHROME_PATH || '');
 
 const SURFACES = [
   { id: 'overview', path: '/' },
-  { id: 'briefing', path: '/eligibility.html' },
-  { id: 'systems', path: '/systems.html' },
-  { id: 'studies', path: '/studies.html' },
-  { id: 'architecture', path: '/architecture.html' },
+  { id: 'ride', path: '/ride.html' },
   { id: 'report', path: '/report.html' },
   { id: 'demo', path: '/demo.html' },
-  { id: 'kb', path: '/kb.html' },
-  { id: 'compare', path: '/kb-compare.html' },
   { id: 'deck', path: '/deck.html' },
-  { id: 'ride-lab', path: '/ride-lab.html' },
-  { id: 'tap', path: '/tap.html' },
 ];
+// What must be on the first screen of a 390 x 844 phone and every wider size. 320 px checks the first one only.
+const FIRST_SCREEN = {
+  overview: ['.say h1', '.prices div:first-child', '.prices div:last-child', '.decide h2'],
+  ride: ['#ride-title', '#go'],
+  demo: ['.demo-title', '#run-example'],
+};
 const WIDTHS = [
   { w: 390, h: 844 },
   { w: 768, h: 1024 },
@@ -68,28 +65,8 @@ const WIDTHS = [
 const GATED_S1 = new Set([
   'TH-02', 'SP-12', 'SP-03', 'MSH-02', 'SP-01', 'AX-02', 'AX-06', 'LG-01', 'FM-01', 'CH-01',
 ]);
-// SP-02 budgets, in screens, per surface (null = published, not gated).
-//
-// The report's budget was the OWNER'S decision on 4 December 2026: the report
-// gets a phone budget, and its two reference blocks — the questions table and
-// the source list — move behind one click on screen. Measured 12.2 screens
-// collapsed, 14.2 with both blocks opened; the cap is 13 on the collapsed
-// reading, and the print still carries everything (08-audit-record.md §5).
-// The report's budget was the OWNER'S decision on 4 December 2026 (see above).
-// kb and compare were set by the owner on 7 December 2026.
-//
-// SP-02 only emits a finding above 10 screens (slop-page-fn.mjs:117), and above
-// 20 it is an S0 failure that no budget can soften. So a budget is only ever
-// consulted inside the 10-20 band:
-//   compare 10 — live. compare@390 measures 8.9; the moment it passes 10 the
-//                finding appears and the budget turns it from a report into a FAIL.
-//   kb 20      — inert. kb@390 measured 15.9 on 10 Dec 2026, after the page was
-//                rebuilt as the common-ticket card page (it measured 19.5 as the
-//                manga page). Any growth past 20 is already an S0 failure, so
-//                this budget can never fire on its own. It records the owner's
-//                number; it does not add a guard. The number is the owner's to
-//                change, not the builder's.
-const SP02_BUDGET = { briefing: 10, systems: 7, report: 13, demo: 3, kb: 20, compare: 10 };
+// Page height at 390 px, in screens.
+const SCREENS = { overview: 3, ride: 3, report: 13, demo: 3, deck: 3 };
 
 function findChrome() {
   if (CHROME && existsSync(CHROME)) return CHROME;
@@ -244,7 +221,7 @@ async function main() {
   let failures = 0;
 
   for (const surface of SURFACES) {
-    const widths = ['overview', 'tap'].includes(surface.id) ? [{ w: 320, h: 568 }, ...WIDTHS] : WIDTHS;
+    const widths = [{ w: 320, h: 568 }, ...WIDTHS];
     for (const { w, h } of widths) {
       await cdp.send('Emulation.setDeviceMetricsOverride',
         { width: w, height: h, deviceScaleFactor: 1, mobile: false }, sessionId);
@@ -338,76 +315,40 @@ async function main() {
       }
       const label = `${surface.id}@${w}`;
 
-      // The decision, condition, next action and first handoff share the initial view.
-      if (['overview', 'briefing', 'tap'].includes(surface.id)) {
-        const decision = await cdp.send('Runtime.evaluate', {
-          expression: `(() => {
-            scrollTo(0, 0);
-            const selectors = ${JSON.stringify(surface.id === 'overview'
-              ? ['.ov-opening h1', '.ov-primary', '.ov-actions a[href="/tap.html"]',
-                 '.ov-actions a[href="/eligibility.html"]',
-                 ...(w === 1440 ? ['.ov-operators', '.ov-refund'] : [])]
-              : surface.id === 'tap' ? ['#tap-title', '#tap-action']
-                : ['.answer h1', '.answer .condition', '.read-on', '.publication-mast a[href="/eligibility.html"]'])};
-            const issues = selectors.flatMap((selector) => {
-              const bounds = document.querySelector(selector)?.getBoundingClientRect();
-              if (bounds && bounds.width > 0 && bounds.height > 0 &&
-                  bounds.top >= 0 && bounds.bottom <= innerHeight &&
-                  bounds.left >= 0 && bounds.right <= innerWidth) return [];
-              return [{ selector, bottom: bounds ? Math.round(bounds.bottom) : null, viewport: innerHeight }];
-            });
-            if (${surface.id === 'overview' && w === 1440}) {
-              const art = document.querySelector('.ov-scene img');
-              const bounds = art?.getBoundingClientRect();
-              const castVisible = bounds && [0.12, 0.54, 0.88].every(fraction =>
-                document.elementFromPoint(bounds.left + bounds.width * fraction, bounds.top + bounds.height * 0.47) === art);
-              if (!castVisible) issues.push({ selector: '.ov-scene img', issue: 'Cast artwork covered by another panel' });
-            }
-            return issues;
-          })()`,
-          returnByValue: true,
-        }, sessionId);
-        for (const evidence of decision.result.value) {
-          findings.push({ surface: surface.id, width: w, pattern: 'B1', severity: 'S0', ...evidence });
-          console.error('FAIL S0 B1', label, JSON.stringify(evidence));
-          failures++;
-        }
-      }
+      const fail = (pattern, evidence) => {
+        findings.push({ surface: surface.id, width: w, pattern, severity: 'S0', ...evidence });
+        console.error(`FAIL S0 ${pattern}`, label, JSON.stringify(evidence));
+        failures++;
+      };
+      const ask = async (expression) => (await cdp.send('Runtime.evaluate', { expression, returnByValue: true }, sessionId)).result.value;
 
-      if (surface.id === 'tap') {
-        const { result } = await cdp.send('Runtime.evaluate', {
-          expression: `(() => {
-            document.querySelector('input[value="bank"]').click();
-            const action = document.getElementById('tap-action');
-            action.click();
-            const visibleAtFold = element => {
-              const box = element.getBoundingClientRect();
-              return box.width > 0 && box.top >= 0 && box.bottom <= innerHeight;
-            };
-            const transfer = document.getElementById('tap-transfer-zero');
-            const transferFits = visibleAtFold(transfer) && visibleAtFold(action)
-              && transfer.textContent.includes('0 บาท');
-            action.click();
-            action.click();
-            const amount = document.getElementById('tap-total');
-            const bounds = amount.getBoundingClientRect();
-            const state = document.getElementById('tap-status').textContent;
-            return {
-              amount: amount.textContent, state, bottom: Math.round(bounds.bottom),
-              fits: visibleAtFold(amount) && visibleAtFold(action), transferFits,
-            };
-          })()`,
-          returnByValue: true,
-        }, sessionId);
-        if (!result.value?.fits || !result.value.transferFits || result.value.amount !== '30 บาท' || !result.value.state.includes('รอเรียกเก็บ')) {
-          const evidence = { surface: surface.id, width: w, pattern: 'B1', severity: 'S0', selector: '#tap-total', evidence: result.value };
-          findings.push(evidence);
-          console.error('FAIL S0 B1', label, JSON.stringify(evidence));
-          failures++;
-        }
-        await cdp.send('Runtime.evaluate', {
-          expression: `document.querySelector('input[value="stored"]').click()`,
-        }, sessionId);
+      const must = (FIRST_SCREEN[surface.id] || []).slice(0, w < 390 ? 1 : undefined);
+      for (const evidence of await ask(`(() => {
+        scrollTo(0, 0);
+        return ${JSON.stringify(must)}.flatMap((selector) => {
+          const r = document.querySelector(selector)?.getBoundingClientRect();
+          if (r && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth) return [];
+          return [{ selector, bottom: r ? Math.round(r.bottom) : null, viewport: innerHeight }];
+        });
+      })()`)) fail('B1', evidence);
+
+      if (w === 390 && lastH / h > SCREENS[surface.id]) fail('SP-02', { screens: +(lastH / h).toFixed(1), budget: SCREENS[surface.id] });
+
+      // One whole ride: full fare at the gate, refund after the check, and the button stays under the finger.
+      if (surface.id === 'ride') {
+        const ride = await ask(`(() => {
+          const t = (id) => document.getElementById(id).textContent;
+          const go = document.getElementById('go');
+          const y = [go.getBoundingClientRect().top];
+          const step = () => { go.click(); y.push(go.getBoundingClientRect().top); };
+          step(); step(); step();
+          const gate = [t('paid'), t('back'), t('net')].join();
+          step();
+          const end = [t('paid'), t('back'), t('net')].join();
+          step();
+          return { gate, end, moved: Math.round(Math.max(...y) - Math.min(...y)) };
+        })()`);
+        if (ride.gate !== '30,0,30' || ride.end !== '30,15,15' || (w >= 390 && ride.moved > 2)) fail('RIDE', ride);
       }
 
       // FM-02 (oversized radio/checkbox controls) & SP-15 (crushed Thai/UI boxes + masthead container drift)
@@ -461,7 +402,7 @@ async function main() {
             }
           }
           if (innerWidth >= 1024) {
-            const mast = document.querySelector('.publication-mast-inner');
+            const mast = document.querySelector('.mast .wrap');
             const wrap = document.querySelector('main .wrap, main.wrap');
             if (mast && wrap) {
               const mr = mast.getBoundingClientRect();
@@ -517,24 +458,13 @@ async function main() {
           findings.push(rec);
           failures++;
           console.log(`FAIL S1 ${f.pattern} ${label} ${f.selector} ${JSON.stringify(f.evidence)}`);
-        } else if (f.pattern === 'SP-02') {
-          const budget = SP02_BUDGET[surface.id];
-          const screens = f.evidence.viewportHeights;
-          if (budget !== null && screens > budget) {
-            findings.push(rec);
-            failures++;
-            console.log(`FAIL S1 SP-02 ${label} ${screens} screens > budget ${budget}`);
-          } else {
-            reported.push({ surface: surface.id, width: w, pattern: 'SP-02', evidence: f.evidence, budget });
-            console.log(`REPORT SP-02 ${label} ${screens} screens${budget === null ? ' (published, not gated)' : ''}`);
-          }
         } else {
           reported.push({ surface: surface.id, width: w, pattern: f.pattern, evidence: f.evidence });
           console.log(`REPORT S1 ${f.pattern} ${label} ${JSON.stringify(f.evidence)}`);
         }
       }
       // 200% text (WCAG 1.4.4). The payment lesson's own review stress-tested this,
-      // but no gate covered the other eleven surfaces. Doubling every computed font
+      // but no gate covered the other surfaces. Doubling every computed font
       // size is the reader's question: does the page still hold, or does it spill?
       // Landed as a REPORT first so the real baseline could be measured: two surfaces
       // spilled (overview 112px, ride-lab 24px). Both are fixed, so it now gates.

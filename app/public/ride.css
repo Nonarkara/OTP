@@ -1,0 +1,55 @@
+/* Ride: the scene on the left follows the trip; the trip itself reads top to bottom beside it. */
+.trip { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s4); border: 3px solid var(--navy); background: #fff; }
+#scene { display: block; width: 100%; height: 0; min-height: 100%; object-fit: cover; object-position: 50% 30%; background: var(--navy); }
+#scene[data-scene="manga-transfer"] { object-position: 62% 50%; }
+#scene[data-scene="manga-tap"] { object-position: 50% 100%; }
+.panel { padding: var(--s4) var(--s5); }
+.panel h1 { font-size: 32px; font-weight: 700; color: var(--navy); }
+.pick { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin: var(--s2) 0 0; padding: 0; border: 0; }
+.pick label { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; }
+#route { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: var(--s3) 0; padding: 0; list-style: none; font-size: 13px; }
+#route li { position: relative; padding-top: 24px; color: var(--muted); }
+#route li::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; width: 18px; height: 18px; border: 3px solid var(--navy); background: #fff; }
+#route li:not(:last-child)::after { content: ""; position: absolute; top: 6px; left: 18px; right: 0; border-top: 6px solid var(--rule); }
+#route .done::before { background: var(--navy); }
+#route li.done::after { border-color: var(--hybrid) !important; }
+#route [aria-current] { color: var(--ink); font-weight: 700; }
+#route [aria-current]::before { background: var(--hot); }
+.now { min-height: 10.5rem; padding: var(--s3) var(--s4); background: var(--navy); color: #fff; }
+.now h2 { color: #fff; }
+.now p { margin: var(--s1) 0 var(--s3); }
+.sum { display: flex; align-items: baseline; gap: var(--s5); margin: 0; padding-top: var(--s2); border-top: 1px solid rgb(255 255 255 / .35); }
+.sum div { display: flex; align-items: baseline; gap: var(--s2); }
+.sum dd { font-size: 20px; }
+.sum .net { margin-left: auto; }
+.sum .net b { font-size: 32px; line-height: 1.2; color: var(--hot); }
+.sum .net dd { font-size: 16px; }
+.trip .actions { max-width: none; margin-bottom: 0; }
+#go { min-width: 11rem; justify-content: center; }
+.case { display: inline-flex; min-width: 0; max-width: 100%; flex-wrap: wrap; align-items: center; gap: 0 var(--s2); font-size: 13px; color: var(--muted); }
+select { min-height: 44px; max-width: 100%; padding: 0 var(--s2); border: 1px solid var(--muted); border-radius: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 var(--th); }
+.half { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s2) var(--s6); margin-top: var(--s6); padding-top: var(--s4); border-top: 3px solid var(--navy); }
+.rows { margin: 0; }
+.rows div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 var(--s4); padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); }
+.rows div:first-child { padding-top: 0; }
+.rows dt { font-weight: 600; }
+.half table.t { font-size: 14px; }
+
+@media (max-width: 1100px) { .now { min-height: 12rem; } }
+@media (max-width: 860px) {
+  .trip, .half { grid-template-columns: minmax(0, 1fr); }
+  #scene { height: 150px; min-height: 0; object-position: 50% 42%; }
+  #scene[data-scene="manga-tap"] { object-position: 50% 72%; }
+  #scene[data-scene="manga-transfer"] { object-position: 50% 30%; }
+  .panel { padding: var(--s3); }
+  .panel h1 { font-size: 24px; }
+}
+@media (max-width: 480px) {
+  .trip { margin-top: var(--s2); }
+  .pick { justify-content: space-between; gap: 0 var(--s2); margin-top: 0; }
+  .pick label { gap: var(--s1); font-size: 14px; }
+  #route { margin: var(--s2) 0; }
+  .now { min-height: 11.5rem; padding: var(--s3); }
+  .sum { gap: var(--s3); }
+  .rows div { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผู้โดยสารเจออะไร จ่ายเต็มที่ประตู แล้วรับเงินคืน · ตั๋วร่วม 17–45</title>
+<meta name="description" content="ลองเดินทางหนึ่งเที่ยวสองสาย ดูว่าจ่ายเท่าไร ได้คืนเมื่อไร และเกิดอะไรขึ้นเมื่อตรวจสิทธิ์ไม่ผ่าน">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/ride.css">
+<script src="/moved.js" defer></script>
+<script src="/ride.js" type="module"></script>
+</head>
+<body>
+<a class="skip-main" href="#main">ข้ามไปเนื้อหา</a>
+<header class="mast"><div class="wrap">
+  <a class="home" href="/">ตั๋วร่วม 17–45</a>
+  <nav aria-label="หน้าหลัก"><a href="/ride.html" aria-current="page">เดินทาง</a><a href="/report.html">รายงาน</a><a href="/demo.html">ลองตรวจ</a><a href="/deck.html">สไลด์</a></nav>
+</div></header>
+
+<main id="main" tabindex="-1" class="wrap">
+  <form class="trip" id="ride" aria-labelledby="ride-title">
+    <img id="scene" data-scene="manga-senior" src="/art/manga-senior.webp" width="460" height="930" alt="">
+    <div class="panel">
+      <h1 id="ride-title">จ่ายเต็มที่ประตู <span class="keep">แล้วรับส่วนลดคืน</span></h1>
+      <fieldset class="pick">
+        <legend class="sr-only">ผู้โดยสาร</legend>
+        <label><input type="radio" name="who" value="senior" checked>อายุ 60 ปีขึ้นไป</label>
+        <label><input type="radio" name="who" value="veteran">ทหารผ่านศึก</label>
+        <label><input type="radio" name="who" value="student">นักเรียน</label>
+      </fieldset>
+      <ol id="route" aria-label="ขั้นตอนของเที่ยวนี้">
+        <li aria-current="step">สมัคร</li><li>สาย ก</li><li>สาย ข</li><li>ออก</li><li>คืนเงิน</li>
+      </ol>
+      <div class="now" role="status" aria-atomic="true">
+        <h2 id="now">สมัครในเป๋าตัง เลือกบัตรหนึ่งใบ</h2>
+        <p id="why">สนข. ส่งคำขอไปตรวจกับกรมการปกครอง ระหว่างรอผล เดินทางได้ตามปกติ</p>
+        <dl class="sum">
+          <div><dt>จ่าย</dt><dd class="num" id="paid">0</dd></div>
+          <div><dt>ได้คืน</dt><dd class="num" id="back">0</dd></div>
+          <div class="net"><dt>จ่ายจริง</dt><dd><b class="num" id="net">0</b> บาท</dd></div>
+        </dl>
+      </div>
+      <p class="actions"><button class="btn hot" id="go" type="submit" disabled>แตะเข้าสาย ก</button>
+        <label class="case">ถ้าเกิดกรณีนี้ <select name="status">
+          <option value="pass">ตรวจผ่าน</option><option value="review">ข้อมูลไม่ตรง ต้องให้เจ้าหน้าที่ดู</option>
+          <option value="fail">ตรวจไม่ผ่าน</option><option value="unsupported">ประตูไม่รับบัตร</option>
+        </select></label></p>
+      <p class="src" id="outside" hidden>นักเรียนไม่อยู่ในคำขอของ สนข. ส่วนลด 10 บาทเป็นตัวเลขสมมติ</p>
+      <noscript><p class="src">เที่ยวตัวอย่าง: จ่ายที่ประตู 30 บาท ตรวจผ่านแล้วได้คืน 15 บาท จ่ายจริง 15 บาท</p></noscript>
+    </div>
+  </form>
+  <p class="src">ค่าโดยสาร ส่วนลด และชื่อสายเป็นตัวอย่างสมมติ สูตรลด 50% ยังรอ สนข. ตัดสิน ภาพประกอบเป็นบุคคลสมมติ</p>
+
+  <section class="half" aria-labelledby="fare-money">
+    <h2 id="fare-money">เงิน 30 บาทไปไหน</h2>
+    <dl class="rows">
+      <div><dt>ผู้โดยสาร</dt><dd>จ่าย 30 บาทตอนแตะออก แล้วได้คืน 15 บาทเมื่อตรวจสิทธิ์ผ่าน</dd></div>
+      <div><dt>ผู้เดินรถสาย ก และสาย ข</dt><dd>แบ่ง 30 บาทตามข้อตกลงระหว่างกัน รายงานศึกษากำหนดวิธีแยกค่าแรกเข้า แต่ไม่ได้กำหนดสัดส่วน</dd></div>
+      <div><dt>ผู้จ่ายส่วนลด 15 บาท</dt><dd>ยังไม่มีข้อตกลงว่าใครจ่าย <a href="/report.html#settle">ดูเรื่องการแบ่งเงิน</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="half" aria-labelledby="compare-payments">
+    <h2 id="compare-payments">บัตรต่างกัน เงินออกคนละที่</h2>
+    <div>
+      <div class="scroll-x"><table class="t" id="sample-fare">
+        <thead><tr><th scope="col">บัตร</th><th scope="col">ที่ประตู</th><th scope="col">ที่ปลายทาง เที่ยว 30 บาท</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">บัตรธนาคาร</th><td>แตะบัตรไร้สัมผัสที่ระบบรองรับ ใช้ใบเดิมตลอดเที่ยว</td><td>รอเรียกเก็บ แล้วยอด 30 บาทขึ้นในบัญชีบัตร</td></tr>
+          <tr><th scope="row">บัตรเติมเงิน</th><td>เติมเงินสดที่เคาน์เตอร์ได้</td><td>ตัดยอดบนบัตร 100 เหลือ 70 บาท</td></tr>
+          <tr><th scope="row">บัตรบัญชีเดินทาง</th><td>ประตูอ่านรหัสบัญชี</td><td>ตัดยอดในบัญชีของผู้เดินรถ 100 เหลือ 70 บาท</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">มาตรการ 17–45 ผูกสิทธิ์กับบัตร EMV หนึ่งใบ อีกสองแบบมีไว้เทียบ ที่มา: <a href="https://metro.bemplc.co.th/EMV-Contactless-Terms?lang=en">เงื่อนไขบัตรไร้สัมผัส BEM</a> และ<a href="/report.html#media">สื่อโดยสารในงานศึกษา สนข.</a> <a href="/tap-guide.pdf">ใบสรุป A4 (PDF)</a></p>
+    </div>
+  </section>
+
+  <section class="half" aria-labelledby="student-payment">
+    <h2 id="student-payment">ถ้าต้องยื่นหลักฐานที่เคาน์เตอร์</h2>
+    <div>
+      <p>ผู้โดยสารยื่นหลักฐาน เจ้าของทะเบียนยืนยันสถานะ แล้วเคาน์เตอร์ผูกสิทธิ์กับบัตรที่ใช้แตะ เช่น นักเรียนยื่นบัตรนักเรียนและโรงเรียนเป็นผู้ยืนยัน ซิดนีย์ให้ผู้ถือบัตรส่วนลดบางประเภทพกหลักฐานไว้แสดงด้วย</p>
+      <p class="src">ที่มา: <a href="https://transportnsw.info/tickets-fares/fares/how-opal-fares-work">Transport for NSW</a> · <a href="/report.html#evidence-route-title">ใครรับรองหลักฐานของแต่ละกลุ่ม</a></p>
+    </div>
+  </section>
+</main>
+<footer class="foot wrap">
+  <p class="credit">ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>
+</footer>
+</body>
+</html>

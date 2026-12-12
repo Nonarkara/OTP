@@ -56,8 +56,8 @@
     {
       "k_th": "กลุ่มที่ต้องตรวจ",
       "k_en": "Groups to verify",
-      "v": "ผู้สูงอายุ 60+ และทหารผ่านศึกนอกประจำการ (ลด 50%)",
-      "v_en": "60+ and off-duty veterans (50% reduction)"
+      "v": "ผู้มีอายุ 60 ปีขึ้นไป (ลด 50%) และทหารผ่านศึกนอกประจำการ (ลด 50% ตามคำขอของ ผอ. ยังไม่พบประกาศสาธารณะ)",
+      "v_en": "60+ (50% reduction) and off-duty veterans (50% per the DG's request; no public announcement found)"
     }
   ],
   "scheme_src": "เอกสาร 00 ตารางฐาน ข้อ 1 (Thai PBS 573299 และสรุปกฎหมายของ กสม.; ประกาศ otp.go.th/post/view/13799 เปิดไม่ได้ขณะตรวจทาน)",
