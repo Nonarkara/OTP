@@ -49,17 +49,17 @@
           <option value="pass">ตรวจผ่าน</option><option value="review">ข้อมูลไม่ตรง ต้องให้เจ้าหน้าที่ดู</option>
           <option value="fail">ตรวจไม่ผ่าน</option><option value="unsupported">ประตูไม่รับบัตร</option>
         </select></label></p>
-      <p class="src" id="outside" hidden>นักเรียนไม่อยู่ในคำขอของ สนข. ส่วนลด 10 บาทเป็นตัวเลขสมมติ</p>
+      <p class="src" id="outside" hidden></p>
       <noscript><p class="src">เที่ยวตัวอย่าง: จ่ายที่ประตู 30 บาท ตรวจผ่านแล้วได้คืน 15 บาท จ่ายจริง 15 บาท</p></noscript>
     </div>
   </form>
-  <p class="src">ค่าโดยสาร ส่วนลด และชื่อสายเป็นตัวอย่างสมมติ สูตรลด 50% ยังรอ สนข. ตัดสิน ภาพประกอบเป็นบุคคลสมมติ</p>
+  <p class="src">ค่าโดยสาร ส่วนลด และชื่อสายเป็นตัวอย่างสมมติ การจ่ายเต็มแล้วคืนเงินเป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน ทั้งวิธีจ่ายและสูตรลด 50% ภาพประกอบเป็นบุคคลสมมติ</p>
 
   <section class="half" aria-labelledby="fare-money">
     <h2 id="fare-money">เงิน 30 บาทไปไหน</h2>
     <dl class="rows">
       <div><dt>ผู้โดยสาร</dt><dd>จ่าย 30 บาทตอนแตะออก แล้วได้คืน 15 บาทเมื่อตรวจสิทธิ์ผ่าน</dd></div>
-      <div><dt>ผู้เดินรถสาย ก และสาย ข</dt><dd>แบ่ง 30 บาทตามข้อตกลงระหว่างกัน รายงานศึกษากำหนดวิธีแยกค่าแรกเข้า แต่ไม่ได้กำหนดสัดส่วน</dd></div>
+      <div><dt>ผู้เดินรถสาย ก และสาย ข</dt><dd>แบ่ง 30 บาทตามข้อตกลงระหว่างกัน รายงานศึกษามีฟังก์ชันคำนวณค่าแรกเข้าเมื่อข้ามระบบ แต่ไม่ได้กำหนดกติกาหรือสัดส่วน</dd></div>
       <div><dt>ผู้จ่ายส่วนลด 15 บาท</dt><dd>ยังไม่มีข้อตกลงว่าใครจ่าย <a href="/report.html#settle">ดูเรื่องการแบ่งเงิน</a></dd></div>
     </dl>
   </section>
@@ -68,14 +68,14 @@
     <h2 id="compare-payments">บัตรต่างกัน เงินออกคนละที่</h2>
     <div>
       <div class="scroll-x"><table class="t" id="sample-fare">
-        <thead><tr><th scope="col">บัตร</th><th scope="col">ที่ประตู</th><th scope="col">ที่ปลายทาง เที่ยว 30 บาท</th></tr></thead>
+        <thead><tr><th scope="col">บัตร</th><th scope="col">ก่อนเดินทางและที่ประตู</th><th scope="col">ที่ปลายทาง เที่ยว 30 บาท</th></tr></thead>
         <tbody>
           <tr><th scope="row">บัตรธนาคาร</th><td>แตะบัตรไร้สัมผัสที่ระบบรองรับ ใช้ใบเดิมตลอดเที่ยว</td><td>รอเรียกเก็บ แล้วยอด 30 บาทขึ้นในบัญชีบัตร</td></tr>
           <tr><th scope="row">บัตรเติมเงิน</th><td>เติมเงินสดที่เคาน์เตอร์ได้</td><td>ตัดยอดบนบัตร 100 เหลือ 70 บาท</td></tr>
           <tr><th scope="row">บัตรบัญชีเดินทาง</th><td>ประตูอ่านรหัสบัญชี</td><td>ตัดยอดในบัญชีของผู้เดินรถ 100 เหลือ 70 บาท</td></tr>
         </tbody>
       </table></div>
-      <p class="src">มาตรการ 17–45 ผูกสิทธิ์กับบัตร EMV หนึ่งใบ อีกสองแบบมีไว้เทียบ ที่มา: <a href="https://metro.bemplc.co.th/EMV-Contactless-Terms?lang=en">เงื่อนไขบัตรไร้สัมผัส BEM</a> และ<a href="/report.html#media">สื่อโดยสารในงานศึกษา สนข.</a> <a href="/tap-guide.pdf">ใบสรุป A4 (PDF)</a></p>
+      <p class="src">มาตรการ 17–45 ผูกสิทธิ์กับบัตรธนาคารแบบแตะจ่าย (EMV) หนึ่งใบ อีกสองแบบมีไว้เทียบ ที่มา: <a href="https://metro.bemplc.co.th/EMV-Contactless-Terms?lang=en">เงื่อนไขบัตรไร้สัมผัส BEM</a> และ<a href="/report.html#media">สื่อโดยสารในงานศึกษา สนข.</a></p>
     </div>
   </section>
 

@@ -185,6 +185,7 @@ ol.flow b.pass { color: var(--pass); }
   ol.flow b { display: inline-block; margin: 0 0 0 12px; overflow-wrap: normal; }
   #docs { columns: 2; column-gap: 8mm; }
   .foot { display: none; }
+  .appx .t :is(th, td), .appx .facts > div, .appx ul.plain li { padding-block: 3px; }
   .rc-axis, .rc-row { grid-template-columns: 8.5rem minmax(0, 1fr) 13rem; min-height: 0; }
   .s9 ul.plain { columns: auto; }
   p, li { orphans: 2; widows: 2; }

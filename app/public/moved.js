@@ -9,11 +9,12 @@ const ALIAS = {
 for (const id of ['h-opt', 'h-audit', 'h-docs', 'evidence-route-title', 'world-title', 'eligibility-mcp-title']) ALIAS[id] = `/report.html#${id}`;
 
 function follow() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
   if (!id) return;
   const target = document.getElementById(id);
   if (!target) {
-    if (ALIAS[id]) location.replace(ALIAS[id]);
+    if (Object.hasOwn(ALIAS, id)) location.replace(ALIAS[id]);
     return;
   }
   const box = target.closest('details') || target.querySelector(':scope > details');

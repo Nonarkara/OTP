@@ -39,6 +39,8 @@ select { min-height: 44px; max-width: 100%; padding: 0 var(--s2); border: 1px so
 @media (max-width: 860px) {
   .trip, .half { grid-template-columns: minmax(0, 1fr); }
   #scene { height: 150px; min-height: 0; object-position: 50% 42%; }
+  .now { min-height: 10rem; }
+  @media (min-width: 600px) { #scene { height: 260px; } }
   #scene[data-scene="manga-tap"] { object-position: 50% 72%; }
   #scene[data-scene="manga-transfer"] { object-position: 50% 30%; }
   .panel { padding: var(--s3); }

@@ -9,6 +9,7 @@
     idx = (n + slides.length) % slides.length;
     slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
     if (updateAddress) history.replaceState(null, '', `#${idx + 1}`);
+    if (!document.body.classList.contains('single-mode')) slides[idx].scrollIntoView();
     $('counter').textContent = `${idx + 1} / ${slides.length}`;
   }
   // Links to the old eight-slide deck (#6 to #8) open the last slide.

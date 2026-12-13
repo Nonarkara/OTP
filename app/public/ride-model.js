@@ -3,8 +3,8 @@ export const TRIP = Object.freeze({ entryFee: 15, lineA: 8, lineB: 7 });
 export const FARE = TRIP.entryFee + TRIP.lineA + TRIP.lineB;
 export const PEOPLE = Object.freeze({
   senior: { name: 'ผู้มีอายุ 60 ปีขึ้นไป', registry: 'กรมการปกครอง', refund: 15, failed: 'ทะเบียนราษฎรแสดงว่ายังไม่ครบ 60 ปีหรือไม่มีสัญชาติไทย' },
-  veteran: { name: 'ทหารผ่านศึก', registry: 'อผศ.', refund: 15, failed: 'บัตรทหารผ่านศึกหมดอายุ ต่อบัตรกับ อผศ. แล้วยื่นใหม่ได้' },
-  student: { name: 'นักเรียน', registry: 'สถานศึกษา', refund: 10, failed: 'สถานศึกษาแจ้งว่าพ้นสถานภาพนักเรียนแล้ว' },
+  veteran: { name: 'ทหารผ่านศึก', registry: 'องค์การสงเคราะห์ทหารผ่านศึก (อผศ.)', refund: 15, failed: 'บัตรทหารผ่านศึกหมดอายุหรือถูกระงับ', note: 'ยังไม่พบประกาศสาธารณะที่ให้ทหารผ่านศึกลด 50%' },
+  student: { name: 'นักเรียน', registry: 'สถานศึกษา', refund: 10, failed: 'สถานศึกษาแจ้งว่าพ้นสถานภาพนักเรียนแล้ว', note: 'นักเรียนไม่อยู่ในคำขอของ สนข. ส่วนลด 10 บาทเป็นตัวเลขสมมติ' },
 });
 export const CASES = Object.freeze(['pass', 'review', 'fail', 'unsupported']);
 const ORDER = ['apply', 'entry', 'transfer', 'exit', 'settled'];

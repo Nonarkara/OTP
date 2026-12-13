@@ -65,8 +65,7 @@ Every fact or function that existed only on a retired page, and where it lives n
 | tap | เปลี่ยนสายเพิ่ม 0 บาท | ride.js | ค่าแรกเข้าเพิ่ม 0 บาท |
 | tap | บัตรสามแบบ เงินออกคนละที่ | ride.html | ตัดยอดในบัญชีของผู้เดินรถ 100 เหลือ 70 บาท |
 | tap | ประตูไม่รับบัตร ขอเจ้าหน้าที่ | ride.js | บัตรเดินทางที่ซื้อด้วยเงินสด |
-| tap | ส่วนลดนักเรียน 10 บาทเป็นตัวอย่าง | ride.html | ส่วนลด 10 บาทเป็นตัวเลขสมมติ |
-| tap | ใบสรุป A4 | ride.html | ใบสรุป A4 (PDF) |
+| tap | ส่วนลดนักเรียน 10 บาทเป็นตัวอย่าง | ride-model.js | ส่วนลด 10 บาทเป็นตัวเลขสมมติ |
 | ride-lab | สามผู้โดยสาร | ride-model.js | student |
 | ride-lab | รอตรวจ เจ้าหน้าที่ยืนยัน แล้วคืนเงิน | ride.js | รอเจ้าหน้าที่ตรวจ |
 | ride-lab | หมดอายุหรือเพิกถอนต้องตรวจใหม่ | report.html | เมื่อสิทธิ์หมดอายุหรือถูกเพิกถอนต้องตรวจใหม่ |
@@ -74,7 +73,10 @@ Every fact or function that existed only on a retired page, and where it lives n
 | deck | ฮ่องกง ลอนดอน โซล | report.html | ฮ่องกง JoyYou |
 | deck | สามการทดลองก่อนขยาย | report.html | สามเรื่องที่ควรทดลองก่อนขยาย |
 | deck | งานของผู้เดินรถ เครือข่ายบัตร และเจ้าของทะเบียน | report.html | EMVCo PAR |
-| deck | ราคาระบบเต็ม | deck.html | 421,999–728,770 |
+| deck | ราคาระบบเต็ม | deck.html | 570,000–1,202,000 |
+| kb | โหมดเชื่อมต่อระหว่างเซิร์ฟเวอร์ สี่ขั้น | report.html | อบรมผู้พัฒนาโปรแกรม |
+| kb | บัตรครอบครัวทหารผ่านศึกชั้น 1 ยังไม่ตัดสิน | report.html | ได้สิทธิ์ด้วยหรือไม่ ยังรอ สนข. ตอบ |
+| studies | ค่าใช้จ่ายที่ไม่รวม | report.html | เงินอุดหนุนค่าโดยสาร |
 | deck | หกบทบาท | deck.html | ทีมหกบทบาท |
 
 ## Removed on purpose
@@ -85,4 +87,10 @@ Every fact or function that existed only on a retired page, and where it lives n
 | ride-lab | Event log and check counter | The demo shows the real engine's log. |
 | tap | Choosing among three card types inside the simulator | The scheme ties a right to one EMV card. The table on the ride page keeps the three-way comparison. |
 | index, systems, architecture | Second and third drawings of the same three-party flow | The homepage has one, with the data path in report figure 1. |
+| deck | Four-step plan with owners and weeks | The dates are on slide 3 and the owner of each question is in report section 8. |
+| deck, systems | Named list of line operators | No fact on the new pages depends on which company runs a line. |
+| deck | Tokyo, in one closing sentence | Named without a source. The seven cited cities are in report appendix จ. |
+| eligibility | Buttons that switch between the three methods, with a "when it fits" line each | Report section 3 shows all three in one table and says when batch or live checking cannot work. |
+| systems | Handoff simulator and its reconciliation checks | The demo runs the real engine. The three pre-launch trials are in report appendix จ. |
+| tap | A4 handout (`tap-guide.pdf`) | It shows the student discount taken at the counter, which is not the recommendation, and prints a retired address. |
 | deck | Monks and disability panels | Outside the request. The evidence facts are in report appendix ก. |

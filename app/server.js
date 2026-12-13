@@ -16,7 +16,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=
 const MOVED = {
   '/index.html': '/', '/eligibility.html': '/',
   '/kb.html': '/report.html', '/kb-compare.html': '/report.html', '/studies.html': '/report.html', '/systems.html': '/report.html', '/architecture.html': '/report.html',
-  '/tap.html': '/ride.html', '/ride-lab.html': '/ride.html',
+  '/tap.html': '/ride.html', '/tap-guide.pdf': '/ride.html', '/ride-lab.html': '/ride.html',
 };
 
 const publicHosts = String(process.env.PUBLIC_HOST || '').split(',').map((host) => host.trim()).filter(Boolean);

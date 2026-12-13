@@ -26,13 +26,13 @@ test('homepage and deck figures match briefing.json', () => {
   const lotA = row('lot_a');
   for (const p of ['index', 'deck']) for (const r of [lotA.A, lotA.C]) assert.ok(plain(page[p]).includes(range(r)), `${p} ${range(r)}`);
   for (const r of [lotA.A, lotA.C]) assert.ok(plain(page.index).includes(`เหลือ ${n(b.ceiling - r[1])}`), 'headroom');
-  for (const r of [row('option3').A, row('option3').B]) assert.ok(plain(page.deck).includes(range(r)), `deck ${range(r)}`);
+  for (const r of [row('option3').A, row('option3').C]) assert.ok(plain(page.deck).includes(range(r)), `deck ${range(r)}`);
   const bars = (html) => [...html.matchAll(/<b style="left:([\d.]+)%;width:([\d.]+)%"/g)].map((m) => [Number(m[1]), Number(m[2])]);
   const near = (got, want, max) => want.forEach(([lo, hi], i) => {
     assert.ok(Math.abs(got[i][0] - (lo / max) * 100) < 0.2 && Math.abs(got[i][1] - ((hi - lo) / max) * 100) < 0.2, `bar ${i}: ${got[i]}`);
   });
   near(bars(page.index), [lotA.A, lotA.C], b.ceiling);
-  near(bars(page.deck), [lotA.A, lotA.C, row('option3').A, row('option3').B], 1_000_000);
+  near(bars(page.deck), [lotA.A, lotA.C, row('option3').A, row('option3').C], 1_250_000);
 });
 
 test('the homepage stays an answer and the stylesheets stay small', () => {
@@ -95,4 +95,16 @@ test('published anchors of retired pages still land', () => {
       if (listed) assert.ok(has('report', id), `${path}#${id}`);
     }
   }
+});
+
+test('what is undecided or assumed still says so', () => {
+  const SAY = {
+    index: ['ขอให้ สนข. ตัดสินใจสามเรื่อง', 'ราคาตลาด (สมมติฐาน)', 'ยังไม่พบเอกสารสาธารณะ', 'ราคาเป็นประมาณการ'],
+    ride: ['เป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน', 'ตัวอย่างสมมติ', 'ยังไม่มีข้อตกลงว่าใครจ่าย'],
+    deck: ['เป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน', 'ราคาตลาด (สมมติฐาน)', 'ยังไม่พบประกาศสาธารณะที่ให้ลด 50%', 'ไม่ใช่ใบเสนอราคา', 'ถ้าเข้าถึงข้อมูลได้แล้ว'],
+    report: ['ไม่ใช่ใบเสนอราคา', 'ยังไม่พบเอกสารสาธารณะ', 'ยังไม่ได้ติดต่อ สนข.'],
+    demo: ['ข้อมูลทั้งหมดในหน้านี้เป็นข้อมูลสมมติ'],
+  };
+  for (const [p, phrases] of Object.entries(SAY)) for (const t of phrases) assert.ok(plain(page[p]).includes(t), `${p} lost "${t}"`);
+  assert.match(read('public/ride-model.js'), /veteran:.*ยังไม่พบประกาศสาธารณะ/);
 });

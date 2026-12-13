@@ -24,7 +24,7 @@
 .rail li:not(:last-child)::after { content: ""; position: absolute; border: 0 solid var(--hybrid); }
 .yes { background: var(--navy); color: #fff; }
 .yes h3 { color: var(--hot); }
-.bars i { position: relative; display: block; height: 24px; background: linear-gradient(90deg, transparent 49.8%, var(--hot) 49.8% 50.4%, transparent 50.4%) var(--rule-2); }
+.bars i { position: relative; display: block; height: 24px; background: linear-gradient(90deg, transparent 39.8%, var(--hot) 39.8% 40.4%, transparent 40.4%) var(--rule-2); }
 .bars i b { position: absolute; inset-block: 4px; background: var(--navy); }
 .bars em { font-style: normal; white-space: nowrap; font-weight: 600; }
 .team li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); }
@@ -61,7 +61,7 @@
   .s4 { grid-template: auto 1fr auto / 8fr 4fr; gap: 24px 48px; }
   .s4 h2, .s4 .cite { grid-column: 1 / -1; }
   .bars, .team ul { display: grid; align-content: space-between; }
-  .bars > div { display: grid; grid-template-columns: 160px 1fr 210px; gap: 16px; align-items: center; }
+  .bars > div { display: grid; grid-template-columns: 225px 1fr 230px; gap: 16px; align-items: center; }
   .bars i { height: 40px; }
   .team { display: grid; grid-template-rows: auto 1fr; }
   .team li { padding: 12px 0; font-size: 22px; }
