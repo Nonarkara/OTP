@@ -65,7 +65,7 @@ It is not the art this package shipped up to 7 December 2026. `narrator-hero`,
 moustache in a dark floral shirt — a different drawing language, a different
 palette, and not the author whose name the alt text carries. Restyling is not a
 coat of paint over those files; they were replaced by new drawings. The
-replacement set is held uncommitted — see [ART-BRIEF.md](ART-BRIEF.md).
+replacement set is held uncommitted — see [the archived brief](../studies/archive/site-2026-12-13/ART-BRIEF.md).
 
 ## What the render showed about the old set
 

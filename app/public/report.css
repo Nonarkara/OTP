@@ -172,14 +172,19 @@ ol.flow b.pass { color: var(--pass); }
   .masthead .bubble { padding: 0; }
   .src, .rs-side, ol.flow li, ol.cats, ol.refs, table.t, ul.plain, .facts, .keyfacts dt, .rc-key, .rc-axis, .rc-row { font-size: 8pt; }
   table.t td.q { font-size: 9pt; }
-  p, ol.points li, .fig figcaption, .app-body { max-width: none; }
+  p, ol li, ul li, .fig figcaption, .app-body { max-width: none !important; }
   .rs { display: block; columns: 2; column-gap: 8mm; padding-top: 6mm; }
   .rs-wide { columns: auto; }
   .rs-side { margin-top: 3mm; }
   h2, h3, figcaption { break-after: avoid; break-inside: avoid; }
   svg.diagram, tr, .keyfacts, .facts > div, .rc-group, .src, ol.flow li, table.team, .journey-summary { break-inside: avoid; }
   .rs-side.fig:has(svg) { break-inside: avoid; }
-  .rs-side.fig:has(ol.flow:not(.path)) { column-span: all; }
+  .rs-side.fig:has(ol.flow:not(.path)) { column-span: all; break-inside: avoid; padding-left: 12px; }
+  .span-all, #h-opt { column-span: all; }
+  ol.flow li { padding-bottom: 4px; }
+  ol.flow b { display: inline-block; margin: 0 0 0 12px; overflow-wrap: normal; }
+  #docs { columns: 2; column-gap: 8mm; }
+  .foot { display: none; }
   .rc-axis, .rc-row { grid-template-columns: 8.5rem minmax(0, 1fr) 13rem; min-height: 0; }
   .s9 ul.plain { columns: auto; }
   p, li { orphans: 2; widows: 2; }
@@ -189,7 +194,11 @@ ol.flow b.pass { color: var(--pass); }
   details.ref::details-content { content-visibility: visible !important; }
   details.ref { border: 0; }
   details.app > summary::before { display: none; }
-  .appx { columns: auto; break-before: page; }
+  details.ref:not(.app) > summary { list-style: none; }
+  #s8 ~ details.ref > summary, #s10 ~ details.ref > summary { display: none; }
+  .appx { columns: auto; }
+  .rs-wide ol.refs { columns: 2; column-gap: 8mm; }
+  ol.refs a { min-height: 0; padding: 0; }
   table.docs6 { min-width: 0; }
   .facts > div { grid-template-columns: 38mm minmax(0, 1fr); }
   .rs-side .facts > div { grid-template-columns: 24mm minmax(0, 1fr); }

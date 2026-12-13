@@ -44,24 +44,34 @@ Each fact class used to be restated across several documents with no owner, so t
 
 ---
 
-## Briefing site and demo engine (`app/`)
+## The site (`app/`)
 
-The [systems and evidence reading](app/public/systems.html) traces OTP’s public information systems, common-ticket clearing and eligibility proposal. Its Namtang table counts refer to the GTFS feed version 20261203. The evidence route links to the agency sources and public feed. Case transitions on that page use examples that run entirely in the browser.
+Five pages, each answering one question:
+
+| Page | Question |
+|---|---|
+| `/` | What should สนข. do, what does it cost, and what must it decide? |
+| `/ride.html` | What happens to a passenger? |
+| `/report.html` | What is the evidence? Five appendices hold the source detail. Also `report.pdf`. |
+| `/demo.html` | Does the check work? The engine runs on 16 made-up requests. |
+| `/deck.html` | The same answer in five slides. Also `otp-dg-deck.pdf`. |
+
+Until 13 December 2026 there were twelve. The old pages are in `studies/archive/site-2026-12-13/`, their addresses redirect, and `reviews/one-answer/fact-ledger.md` says where each fact went. Design rules: `STYLE.md`.
 
 Node 26, no dependencies. Live at **https://otp.nonarkara.org** (a Cloudflare tunnel to this Mac; draft package, not sent to สนข.).
 
 Public deployment: launchd agent `org.nonarkara.otp` runs `server.js` with `PORT=4518 PUBLIC_HOST=otp.nonarkara.org`, and `com.cloudflare.tunnel.otp` runs the locally managed tunnel `otp` (`~/.cloudflared/otp.yml`). Public visitors choose synthetic scenarios. Each tab has its own temporary case queue, audit trail and reset. Editable fixtures run on loopback. See [the release procedure](tools/RELEASE.md).
 
 ```bash
-cd app && npm start        # http://localhost:4517  (briefing at /, report at /report.html, demo at /demo.html)
-cd app && npm test         # engine, audit-chain, and briefing drift tests
+cd app && npm start        # http://localhost:4517  
+cd app && npm test         # engine, audit chain, ledger, redirects, prices, PDFs
 python3 tools/cost_model.py --check   # 06 §2/§4.1 cell by cell, verdicts vs margins, every range in 00/06 §6/07/report tied to its option; fails on drift
 ```
 
-- `app/public/report.html`: the two-column report (Thai) with four figures; prints to A4. `report.pdf` at the repo root is its headless-Chrome export, regenerate after edits. Design rules: `app/STYLE.md`.
+- `app/public/report.html`: the two-column report (Thai) with four figures; prints to A4. `report.pdf` at the repo root is its headless-Chrome export, rebuilt with `tools/build-pdf.sh`.
 - `app/engine.js`: Option 3 hybrid decision engine producing all 15 reason codes. Stores `cid_hmac` only; hash-chained audit log.
   - Implemented: FR-01 (required fields, checksum, Gregorian Bangkok registration date), FR-02 (identity matched before any status is revealed), FR-03 (age, BE dates, Feb 29, partial `00` DOBs), FR-04 (HMAC index, card class, expiry), FR-05 duplicate check and payload-bound idempotency, FR-06 outcomes and codes, 01 §4 review queue with masked CID.
   - Not implemented: FR-07 periodic re-verification, the FR-05 revoke/re-bind endpoint, 01 §4 auto-retry before human review (outages go straight to the queue), reviewer maker–checker, document upload and purge.
-  - Demo limits: the hash chain proves internal consistency only (nothing anchors its head, and `/api/reset` replaces it); `simulate_dopa_down` is accepted only because the demo world enables `allowSimulation`; the two families (Prompt, Jost) are self-hosted under `/fonts` on this origin, so no visitor request reaches Google.
+  - Demo limits: the hash chain proves internal consistency only (nothing anchors its head, and `/api/reset` replaces it); `simulate_dopa_down` is accepted only because the demo world enables `allowSimulation`; the two families (Anuphan, Jost) are self-hosted under `/fonts` on this origin, so no visitor request reaches Google.
 - `app/synthetic.js`: synthetic DOPA/WVO world (checksum-valid generated IDs, 200,000 HMAC veteran rows). No real data. HMAC key from `OTP_HMAC_KEY` or random per run.
 - `app/data/briefing.json`: every figure carries its source doc; the drift test fails if a cost band disagrees with 06.

@@ -1,48 +1,64 @@
-# STYLE.md: deliberate choices. Do not strip.
+# STYLE.md: the rules in force
 
-Owner: Dr Non Arkaraprasertkul. Last checked: 2026-12-04.
+Owner: Dr Non Arkaraprasertkul. Written 13 December 2026. Earlier rulings and their reasons: `reviews/style-history.md`. How to draw the people: `app/ART-STYLE.md`.
 
-Everything here was chosen on purpose for the OTP 17–45 common-ticket eligibility briefing, systems analysis, printed proposal report, and synthetic verification demo. Full typography, colour, spacing, and broadsheet tokens live in [app/STYLE.md](app/STYLE.md).
+## The one rule
 
-## Type
-- Display: Anuphan (Thai, non-looped, weights 500–700) paired with Jost (Latin headings and tabular numerals).
-- Body: Anuphan (16 px, line-height 1.6 Thai) and Jost (tabular-nums for Baht figures, CIDs, and HMAC hashes). No monospace family.
+One question per page, one page per question, each fact stated once. A new page ships only if it replaces one. Retiring content means a row in `reviews/one-answer/fact-ledger.md` and a redirect, and `app/site.test.js` checks both.
 
-## Colour
-- Ground #f6f4ef (warm paper), ink #161616, muted #565656, rules #d6d1c6 / #ebe7de.
-- Framing & emphasis: Navy #1b2440 (framed opening and section rules) + Wada Yellow Orange #f99d1b (headline emphasis, section badges `.no`, and the 500,000 THB procurement ceiling) with dark amber #7a4a00 on hairlines.
-- Option identity (Sanzo Wada Plate 312, Palette catalogue): Burnt Sienna #ae5224 (real-time Option 1), Artemesia Green #709390 (nightly batch Option 2), Helvetia Blue #005b8d (hybrid Option 3).
-
-## Devices
-- Comic broadsheet framing: framed #1b2440 opening panel inside `.wrap`, `#f99d1b` numbered `.no` badges, speech bubbles for narrator takeaways, and an approved SD narrator of Dr Non in the report and cost sections, and fictional passengers and station staff in the manga interchange and payment lessons.
-- Selectable Thai HTML text paired beside illustrations (never baked into raster art).
-
-The overview and deck use a dense manga composition. The full fictional cast, card and reader share the interchange scene. A separate navy column holds selectable Thai type, and the route below traces passenger movement into fare calculation, operator settlement and a distinct passenger-refund branch. The student lab uses the real sequence of actions to arrange its counter, gate and fare receipt. Inspiration from the supplied Super League studies is limited to composition, ink and pacing.
-
-The student fare lab uses three connected manga panels. The active scene, its action, and the resulting receipt share one working frame. The live request count and trip count stay visible beneath it. The optional system view shows the evidence path and event history for the same journey. Student, senior and veteran are simulated cards.
+| Page | Question | Enters on | Ends on |
+|---|---|---|---|
+| `/` | What should สนข. do, for how much? | The cast, then the headline | The three decisions, in amber |
+| `/ride.html` | What happens to a passenger? | The scene | The amount paid, then the button |
+| `/report.html` | How do you know? | The title panel | The appendices, closed until opened |
+| `/demo.html` | Does it work? | The request | The result, then the staff queue |
+| `/deck.html` | The same answer in five slides | The cast | The three decisions, in amber |
 
 ## Layout
-- 12-column grid, max 1200 px content width inside 1248 px `.wrap` (24 px padding), spacing scale 4 / 8 / 12 / 16 / 24 / 32 / 48 px, 65ch max prose measure.
-- Seven-step type scale: 13 / 16 / 20 / 24 / 32 / 40 / 56 px.
+
+- 1248 px wrap, 24 px side padding (16 on phones). Spacing 4 8 12 16 24 32 48.
+- The homepage and the ride open on one framed panel. Below it, each section has its heading on the left and its content on the right, under a 3 px navy rule.
+- Reading order, tab order and source order are the same at every width.
+- First phone screen (390 x 844): the homepage shows the headline, both prices and the decisions. The ride shows its button. `app/tools/check-visual.mjs` measures this.
+- Prose stops at 65ch. Isolated primary actions are 44 px high, dense controls 32 px. One amber button per screen.
+
+## Type
+
+Anuphan for Thai, Jost for figures and Latin, both served from this site. Web sizes 13 16 20 24 32 40; table text may be 14. The slides have their own canvas and scale: 13 18 22 28 36 44 56. Line height is at least 1.5 for Thai body text.
+
+## Colour
+
+Paper #f6f4ef, ink #161616, navy #1b2440 for frames and fields, amber #f99d1b for the one thing to act on and the 500,000 baht line. Sienna, green and blue belong to the three methods in the report's cost chart; blue also draws route lines. Pass and fail are green and red, always with the word.
+
+## Shape and motion
+
+Square corners, no shadows, no motion beyond what a press causes. Nothing plays by itself.
+
+## Pictures
+
+Illustrated people are fictional and the page says so, except the approved narrator drawing of Dr Non in the report. Never draw a real official. Thai text is never baked into a picture.
+
+## Files
+
+`base.css` holds what every page shares. Each page adds one file of its own. All stylesheets together stay under 1,200 lines.
 
 ## Voice
-- TH: Direct, plain Institutional Thai explaining what is agreed, what awaits agency confirmation, and how synthetic data differs from live registries (`ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน`).
+
+Plain Thai that says what is proposed, what is still undecided and who decides it. Names of agencies in full at first use.
 
 ## Protected voice
-- phrase "ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน": owner byline naming Dr Non Arkaraprasertkul as author and OTP + the public as readers.
-- marker "Sanzo Wada": intentional palette attribution from the Palette Wada plate 312 series.
+- phrase "ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน": the owner's byline.
+- marker "Sanzo Wada": palette attribution, plate 312.
 
 ## Allow
-- font "Anuphan": non-looped Thai primary UI and editorial face.
-- font "Jost": geometric Latin and tabular-numeral companion face.
-- colour #f6f4ef: warm broadsheet paper ground.
-- colour #1b2440: navy framing panel and structural rule colour.
-- colour #f99d1b: Wada Yellow Orange ceiling and highlight colour.
-- colour #ae5224: Wada Plate 312 Burnt Sienna for real-time option data series.
-- colour #709390: Wada Plate 312 Artemesia Green for batch option data series.
-- colour #005b8d: Wada Plate 312 Helvetia Blue for hybrid option data series.
-- colour #fff4df: key-row highlight in the knowledge-base matrices — a lighter warm tint of the house paper, not a second ground.
-- colour #d9381e: bottleneck and unconfirmed markers in the deck diagrams — a semantic status colour, always paired with a label, never the only signal.
+- font "Anuphan": non-looped Thai face.
+- font "Jost": Latin and tabular figures.
+- colour #f6f4ef: paper.
+- colour #1b2440: navy frame and field.
+- colour #f99d1b: amber, action and ceiling.
+- colour #ae5224: real-time method.
+- colour #709390: batch method.
+- colour #005b8d: hybrid method and route lines.
 
 ## Waivers
-- L1 (boxes fit content) is waived for the numbered `.no` badge, 10 December 2026, by the owner. A 32 px square holding one numeral measures 3.05–3.92× its content width against L1's 2× limit, and no square badge can satisfy the rule as written. The device stays on all eight surfaces. Audit row 5 therefore carries a recorded exception, not a pass.
+- Boxes fit their content: waived for the square numbered badge, by the owner, 10 December 2026. A 32 px square around one numeral cannot meet the ratio.
