@@ -37,7 +37,12 @@
   color: #fff;
 }
 .ov-opening h1 { margin: 0; font: 700 56px/1.35 var(--th); color: white; }
+.ov-kicker { margin: 0 0 var(--s2); font-size: 13px; font-weight: 700; color: #ffca77; }
 .ov-lede { margin: var(--s2) 0 0; font-size: 20px; color: #e2e8f5; }
+.ov-facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s3) 0 0; padding-top: var(--s3); border-top: 1px solid rgb(255 255 255 / 0.25); }
+.ov-facts > div { min-width: 0; }
+.ov-facts dt { font-size: 13px; color: #dde3f1; line-height: 1.5; }
+.ov-facts dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: #ffca77; line-height: 1.5; }
 .ov-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s3); }
 .ov-actions a, .ov-primary {
   display: inline-flex;
@@ -81,8 +86,8 @@
 .ov-rider li { position: relative; padding-right: var(--s2); }
 .ov-rider li::before { content: ""; display: block; width: 13px; height: 13px; margin: 7px 0 var(--s1); border: 3px solid #005b8d; border-radius: 50%; background: var(--paper); }
 .ov-rider b, .ov-rider span { display: block; }
-.ov-junction { position: relative; grid-column: 2; grid-row: 2; padding: var(--s2) var(--s3); background: var(--navy); color: white; }
-.ov-junction::before { content: ""; position: absolute; top: 4px; left: -12px; width: 18px; height: 18px; border: 4px double var(--navy); border-radius: 50%; background: white; }
+.ov-junction { position: relative; grid-column: 2; grid-row: 2; padding: var(--s3) var(--s3) var(--s3) var(--s5); background: var(--navy); color: white; }
+.ov-junction::before { content: ""; position: absolute; top: 14px; left: -10px; width: 18px; height: 18px; border: 4px double var(--navy); border-radius: 50%; background: white; }
 .ov-junction h3, .ov-payouts h4 { margin: 0; font-size: 20px; line-height: 1.4; }
 .ov-junction p, .ov-payouts p { margin: var(--s1) 0 0; }
 .ov-junction a { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; color: var(--hot); }
@@ -111,12 +116,16 @@
 @media (max-width: 670px) {
   .ov-opening { grid-template-columns: minmax(0, 1fr); }
   .ov-scene, .ov-copy { grid-area: auto; }
-  .ov-scene img { aspect-ratio: 1.7; object-fit: cover; }
-  .ov-copy { padding: var(--s3); }
+  .ov-scene img { aspect-ratio: 1.85; object-fit: cover; }
+  .ov-copy { display: flex; flex-direction: column; padding: var(--s3); }
+  .ov-copy > * { margin-top: 0; }
   .ov-opening h1 { font-size: 32px; }
   .ov-opening h1 br { display: none; }
   .ov-opening h1 br::after { content: " "; }
   .ov-lede, .ov-rider b, .ov-junction h3, .ov-payouts h4 { font-size: 16px; }
+  .ov-actions { order: 3; margin-top: var(--s2); }
+  .ov-facts { order: 4; margin-top: var(--s2); padding-top: var(--s2); gap: var(--s1) var(--s4); }
+  .fiction-note { order: 5; margin-top: var(--s1); }
   .ov-route h2, .ov-lab h2 { font-size: 24px; }
   .ov-map, .ov-lab { grid-template-columns: minmax(0, 1fr); }
   .ov-rail-label, .ov-rider, .ov-junction, .ov-payouts { grid-area: auto; }
@@ -148,11 +157,31 @@
   .eligibility-options dl > div { gap: 2px; }
 }
 .eligibility-decision { background: #1b2440; color: #fff; font-weight: 700; font-size: clamp(19px,2.4vw,26px); padding: 12px 16px; max-width: none; }
-.eligibility-options .verification-choices > div { grid-template-columns: minmax(0,1fr) repeat(2,minmax(0,1.3fr)); }
+.eligibility-options .verification-choices > div { grid-template-columns: minmax(0,1fr) repeat(2,minmax(0,1.3fr)); padding: 10px 12px; }
+.eligibility-options .verification-choices > .choices-head {
+  padding-block: 6px;
+  border-top: 2px solid var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.eligibility-options .verification-choices > .choices-head dt { font-size: 13px; }
+.eligibility-options .verification-choices > .is-pilot { background: #edf4f7; border-top: 2px solid #005b8d; }
 .verification-choices small, .verification-choices dd b { display: block; }
+@media (min-width: 651px) {
+  .verification-choices dd b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .verification-choices small { font-size: 13px; color: #005b8d; }
 @media (max-width: 650px) {
-  .eligibility-options .verification-choices > div { grid-template-columns: 1fr; gap: 4px; }
+  .eligibility-options .verification-choices > div { grid-template-columns: 1fr; gap: 4px; padding-inline: 8px; }
+  .eligibility-options .verification-choices > .choices-head { display: none; }
   .verification-choices dd b { display: inline; }
 }
 

@@ -64,8 +64,10 @@
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--s5);
   align-items: start;
-  margin-top: var(--s5);
+  margin-top: var(--s4);
+  padding-top: var(--s4);
   padding-bottom: var(--s5);
+  border-top: 4px solid var(--navy);
   border-bottom: 3px solid var(--navy);
 }
 .systems-lead .analysis-byline { margin: 0 0 var(--s1); color: var(--navy); font-size: 13px; font-weight: 600; }
@@ -84,16 +86,23 @@
 
 .trace-example {
   margin: 0;
-  padding: var(--s4);
+  padding: 0;
   background: #fff;
   border: 3px solid var(--navy);
 }
-.trace-example figcaption { margin-bottom: var(--s3); color: var(--navy); font-size: 16px; font-weight: 700; }
-.trace-example ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.trace-example figcaption {
+  margin: 0;
+  padding: var(--s2) var(--s4);
+  background: var(--navy);
+  color: #ffca77;
+  font-size: 16px;
+  font-weight: 700;
+}
+.trace-example ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin: 0; padding: var(--s3) var(--s4); list-style: none; }
 .trace-example li { border-top: 1px solid var(--rule); padding-top: var(--s2); }
-.trace-example li:first-child { border-top: 2px solid var(--hybrid); }
+.trace-example li:first-child { border-top: 0; padding-top: 0; }
 .trace-example small { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
-.trace-example .src { margin: var(--s3) 0 0; }
+.trace-example .src { margin: 0; padding: var(--s2) var(--s4) var(--s3); border-top: 1px solid var(--rule); background: var(--paper); }
 
 .systems-section { padding-top: var(--s6); }
 .systems-section > h2 {
