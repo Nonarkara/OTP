@@ -63,3 +63,5 @@ Radius 0. No shadows, gradients, glass or blur. Frames 3 px navy; hairlines 1 px
 ## Controls
 
 Isolated primary actions 44 px high, sized to their label. Dense controls (scenario chips, review buttons, selects) 32 px, per the MSH ruling.
+
+Slop-kill & MSH refinement pass (4 Dec): restored first-screen hero CTA fit across 390 px and 1024 px without navy seams on wrapped `.band` highlights, replaced the `.chip` active `box-shadow` with a column-aligned 3 px left rule, tightened report masthead tag order and narrator/action proximity (with freshly rebuilt `report.pdf`), replaced the fixed-height demo shell and stacked note with a `h1` > `h2` > `h3` hierarchy and collapsible `<details>` wrappers for limitations and manual entry, scoped high-contrast white `:focus-visible` outlines strictly to dark-navy containers (preserving `--ink` on `.hero-strip`), and verified `Verdict: PASS` from an independent MSH auditor alongside 29/29 passing tests and 0 `check-visual.mjs` failures.

@@ -139,6 +139,7 @@ async function init() {
     await refresh();
   }
   $('manual-fields').hidden = scenarioOnly;
+  if ($('manual-wrap')) $('manual-wrap').hidden = scenarioOnly;
   $('dopa-down').disabled = $('reset').disabled = false;
   $('n-chips').textContent = `${scenarios.length} กรณี`;
   $('chips').innerHTML = scenarios.map((s, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="false" title="${esc(s.en)} → ${esc(s.expect)}">${esc(s.th)}</button>`).join('');
