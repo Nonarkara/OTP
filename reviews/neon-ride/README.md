@@ -25,3 +25,15 @@ cd app && npm test -- --test-concurrency=1
 ## Publication
 
 The public host matched all 24 responses for release `d97deaa`. Both synthetic visitor sessions operated independently, and the retired knowledge-base route and linked source document resolved as expected. The public tunnel is on the Mac Studio. The first local switch was rolled back after the public edge kept serving `97595aa`. Staging and promotion on the Studio passed, and `97595aa` remains the verified rollback revision. [Public response hashes](public-results.json)
+
+## Cross-browser follow-up
+
+The same 12 ride outcomes and five viewport sizes passed in Chromium and WebKit. At 320 and 390 CSS px with doubled text the ride reflowed without horizontal overflow, and the focused action still advanced by keyboard. Both engines resolved the retired eligibility link and exposed the three verification steps in reading order at 195 CSS px. A second run on the public site in WebKit confirmed the 12 outcomes, the report flow at four widths and the link from slide 2. The two local runs below used the same browser files as the published revision.
+
+The cached Firefox automation binaries timed out at launch on this Mac. A retry with the newer binary showed a graphics compositor startup failure before a page loaded. WebKit results come from Playwright. The native Safari and VoiceOver session and the three-reader Thai trial are still pending.
+
+```sh
+python3 tools/review-neon-ride.py http://127.0.0.1:4918 --engine webkit
+```
+
+[Chromium results](chromium-follow-up.jsonl) · [WebKit results](webkit-follow-up.jsonl) · [Thai reader and VoiceOver session sheet](reader-trial.md)

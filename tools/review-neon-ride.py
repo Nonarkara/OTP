@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check rendered ride outcomes and reading geometry using local Chromium."""
+"""Check rendered ride outcomes and reading geometry with Playwright."""
 import argparse
 import json
 from pathlib import Path
@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('base', help='URL of a running OTP origin')
+parser.add_argument('--engine', choices=('chromium', 'webkit', 'firefox'), default='chromium')
 parser.add_argument('--chrome', default='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 parser.add_argument('--captures', type=Path)
 parser.add_argument('--restore-old-copy', action='store_true')
@@ -35,8 +36,10 @@ def explanation(page, paid, refund, net):
 
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=args.chrome)
-    print(json.dumps({'chrome': browser.version, 'base': base}))
+    engine = getattr(playwright, args.engine)
+    options = {'executable_path': args.chrome} if args.engine == 'chromium' else {}
+    browser = engine.launch(**options)
+    print(json.dumps({'engine': args.engine, 'version': browser.version, 'base': base}))
     page = browser.new_page(viewport={'width': 390, 'height': 844})
     for persona, refund in [('student', 10), ('senior', 15), ('veteran', 15)]:
         for case in ('pass', 'review', 'fail', 'unsupported'):
@@ -88,11 +91,28 @@ with sync_playwright() as playwright:
             print(json.dumps({'width': width, 'height': height, 'persona': persona, 'buttonBottom': bottom}))
         if args.captures:
             page.screenshot(path=args.captures / f'ride-{width}.png')
+        if width in (320, 390):
+            page.evaluate("""() => {
+                const sizes = Array.from(document.body.querySelectorAll('*'),
+                  el => [el, parseFloat(getComputedStyle(el).fontSize)]);
+                for (const [el, size] of sizes) el.style.fontSize = size * 2 + 'px';
+            }""")
+            assert page.evaluate('document.documentElement.scrollWidth === innerWidth'), (width, '200% text')
+            prev = page.locator('#now').inner_text()
+            press(page)
+            assert page.locator('#now').inner_text() != prev
+            assert page.locator('#go').evaluate('el => document.activeElement === el')
+            print(json.dumps({'width': width, 'textSize': '200%', 'overflow': 0, 'keyboard': 'passed'}))
         page.close()
 
     page = browser.new_page(viewport={'width': 195, 'height': 844})
-    for address in ('/report.html', '/eligibility.html#eligibility-mcp-title', '/report.html#verification-flow'):
-        page.goto(base + address)
+    for address, landing in [
+        ('/report.html', '/report.html'),
+        ('/eligibility.html#eligibility-mcp-title', '/report.html#eligibility-mcp-title'),
+        ('/report.html#verification-flow', '/report.html#verification-flow'),
+    ]:
+        page.goto(base + address, wait_until='commit')
+        page.wait_for_url(base + landing, wait_until='domcontentloaded')
         page.evaluate('document.fonts.ready')
         assert page.evaluate('document.documentElement.scrollWidth === innerWidth'), address
     flow = page.locator('#verification-flow')
