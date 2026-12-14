@@ -2,6 +2,8 @@
 
 The server runs on loopback behind the OTP tunnel. Set the public host in the launch agent environment. This turns on scenario-only requests on the origin, including over loopback. For editable synthetic examples, run a separate development origin without a public host.
 
+The public tunnel ran on the Mac Studio at the 14 December 2026 release. Confirm that `com.cloudflare.tunnel.otp` and `org.nonarkara.otp` are active on the publication host before switching revisions. The Studio stores releases under `$HOME/Library/Application Support/OTP/releases`. A development checkout can prepare the archive and transfer it to the Studio for manifest verification and staging.
+
 1. Run the Node tests and the Python cost check. Review the site and regenerate the tracked A4 PDF from the rendered report when it changes.
 2. Run `tools/prepare-release.sh SHA /absolute/releases-directory`. Use the revision directory the command prints. Inside it, run `shasum -a 256 -c SHA256SUMS`.
 3. Launch that directory’s `app/server.js` on a spare loopback port with the public host configured. Check all five pages, one old address such as `/kb.html`, the documents, the PDF and the two-visitor demo flow. Compare the response bytes with the manifest.

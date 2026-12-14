@@ -21,3 +21,7 @@ cd app && npm test -- --test-concurrency=1
 [Student fare breakdown](ride-money-320.webp) · [Ride on a phone](ride-first-390.webp) · [Phone verification flow](flow-390.webp) · [Wide verification flow](flow-1440.webp)
 
 [Independent reader walkthrough](independent-review.md) · [Exported slide 2](deck-pdf-2.webp)
+
+## Publication
+
+The public host matched all 24 responses for release `d97deaa`. Both synthetic visitor sessions operated independently, and the retired knowledge-base route and linked source document resolved as expected. The public tunnel is on the Mac Studio. The first local switch was rolled back after the public edge kept serving `97595aa`. Staging and promotion on the Studio passed, and `97595aa` remains the verified rollback revision. [Public response hashes](public-results.json)
