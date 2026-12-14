@@ -17,7 +17,7 @@ Every fact or function that existed only on a retired page, and where it lives n
 | eligibility | เงื่อนไขนักเรียนสายสีเหลือง ไม่เกิน 23 ปี | report.html | อายุไม่เกิน 23 ปี |
 | eligibility | หนังสือสุทธิ ข้อ 7–8 | report.html | ระเบียบมหาเถรสมาคม ข้อ 7–8 |
 | eligibility | ตัวอย่างนิวยอร์ก ซิดนีย์ สิงคโปร์ | report.html | Reduced-Fare OMNY |
-| eligibility | MCP ไม่ใช่ข้อกำหนดและไม่ตัดสินสิทธิ์ | report.html | ไม่ตัดสินสิทธิ์และไม่ใช่ข้อกำหนดของระบบ |
+| eligibility | MCP ไม่ใช่ข้อกำหนดและไม่ตัดสินสิทธิ์ | report.html | เจ้าหน้าที่ตรวจและตัดสินได้ด้วยคู่มือเดิม |
 | eligibility | สถานะการตรวจทาน เปิด แก้แล้ว ถอน | briefing.json | "audit" |
 | eligibility | เอกสาร 00–07 | briefing.json | 07-draft-reply-to-dg-th.md |
 | index | เส้นทางเงิน 30 บาท | ride.html | เงิน 30 บาทไปไหน |
@@ -61,7 +61,7 @@ Every fact or function that existed only on a retired page, and where it lives n
 | architecture | ข้อมูลชุดไหนไปถึงใคร | report.html | ข้อมูลชุดไหนไปถึงใคร |
 | architecture | ตรวจหนึ่งครั้งต่อหนึ่งบัตร | report.html | ตรวจหนึ่งครั้งต่อหนึ่งบัตร |
 | architecture | ส่งคำขอซ้ำ REQ-018 | report.html | REQ-018 |
-| tap | ค่าแรกเข้าครั้งเดียว 15 + 8 + 7 | ride.js | แรกเข้า 15 + สาย ก 8 + สาย ข 7 |
+| tap | ค่าแรกเข้าครั้งเดียว 15 + 8 + 7 | ride-model.js | entryFee: 15, lineA: 8, lineB: 7 |
 | tap | เปลี่ยนสายเพิ่ม 0 บาท | ride.js | ค่าแรกเข้าเพิ่ม 0 บาท |
 | tap | บัตรสามแบบ เงินออกคนละที่ | ride.html | ตัดยอดในบัญชีของผู้เดินรถ 100 เหลือ 70 บาท |
 | tap | ประตูไม่รับบัตร ขอเจ้าหน้าที่ | ride.js | บัตรเดินทางที่ซื้อด้วยเงินสด |

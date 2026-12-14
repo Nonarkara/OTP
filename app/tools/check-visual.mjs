@@ -48,7 +48,7 @@ const SURFACES = [
   { id: 'demo', path: '/demo.html' },
   { id: 'deck', path: '/deck.html' },
 ];
-// What must be on the first screen of a 390 x 844 phone and every wider size. 320 px checks the first one only.
+// First-screen checks at 390 px and above. At 320 px the ride still needs its first action.
 const FIRST_SCREEN = {
   overview: ['.say h1', '.prices div:first-child', '.prices div:last-child', '.decide h2'],
   ride: ['#ride-title', '#go'],
@@ -322,7 +322,7 @@ async function main() {
       };
       const ask = async (expression) => (await cdp.send('Runtime.evaluate', { expression, returnByValue: true }, sessionId)).result.value;
 
-      const must = (FIRST_SCREEN[surface.id] || []).slice(0, w < 390 ? 1 : undefined);
+      const must = (FIRST_SCREEN[surface.id] || []).slice(0, w < 390 && surface.id !== 'ride' ? 1 : undefined);
       for (const evidence of await ask(`(() => {
         scrollTo(0, 0);
         return ${JSON.stringify(must)}.flatMap((selector) => {

@@ -1,0 +1,54 @@
+{
+  "release": "97595aa02c25ffd977ea3772662730363951097d",
+  "verifiedAt": "2026-12-14T20:43:17+07:00",
+  "results": [
+    {
+      "url": "https://otp.nonarkara.org/",
+      "status": 200,
+      "expected": "81b4c6f2fcebe89d71c47576f5190e27c41eb6071b151e8e101d2ace4d46c00c",
+      "actual": "81b4c6f2fcebe89d71c47576f5190e27c41eb6071b151e8e101d2ace4d46c00c",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/ride.html",
+      "status": 200,
+      "expected": "1a3dbc87516611d35f991a6dd5a597b7b9167475dda7db0b9cc94141ee59b9ee",
+      "actual": "1a3dbc87516611d35f991a6dd5a597b7b9167475dda7db0b9cc94141ee59b9ee",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/report.html",
+      "status": 200,
+      "expected": "b02a86671cf2c6a486218dcd47aa18904db1afc3ecbd86abc2a47c3af9d9869d",
+      "actual": "b02a86671cf2c6a486218dcd47aa18904db1afc3ecbd86abc2a47c3af9d9869d",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/deck.html",
+      "status": 200,
+      "expected": "4d9c30172a7527d35e802e4f791e51d0eeb43e55fd1aec28d174f53681e43173",
+      "actual": "4d9c30172a7527d35e802e4f791e51d0eeb43e55fd1aec28d174f53681e43173",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/report.pdf",
+      "status": 200,
+      "expected": "ab4679c4be0d332fe28cf9c4254b650a832ca3e7afa78f39a0e659ae87e281b7",
+      "actual": "ab4679c4be0d332fe28cf9c4254b650a832ca3e7afa78f39a0e659ae87e281b7",
+      "matches": true,
+      "error": null
+    },
+    {
+      "url": "https://otp.nonarkara.org/otp-dg-deck.pdf",
+      "status": 200,
+      "expected": "b6b07d97e7f51e8b01779e2f9c647092ecccfd7696f7cf25606faef8ea2279ae",
+      "actual": "b6b07d97e7f51e8b01779e2f9c647092ecccfd7696f7cf25606faef8ea2279ae",
+      "matches": true,
+      "error": null
+    }
+  ]
+}

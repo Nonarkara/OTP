@@ -25,7 +25,7 @@
   <form class="trip" id="ride" aria-labelledby="ride-title">
     <img id="scene" data-scene="manga-senior" src="/art/manga-senior.webp" width="460" height="930" alt="">
     <div class="panel">
-      <h1 id="ride-title">จ่ายเต็มที่ประตู <span class="keep">แล้วรับส่วนลดคืน</span></h1>
+      <h1 id="ride-title">แตะบัตร แล้วรับเงินคืน</h1>
       <fieldset class="pick">
         <legend class="sr-only">ผู้โดยสาร</legend>
         <label><input type="radio" name="who" value="senior" checked>อายุ 60 ปีขึ้นไป</label>
@@ -35,9 +35,10 @@
       <ol id="route" aria-label="ขั้นตอนของเที่ยวนี้">
         <li aria-current="step">สมัคร</li><li>สาย ก</li><li>สาย ข</li><li>ออก</li><li>คืนเงิน</li>
       </ol>
+      <p class="src scenario-note" id="outside" hidden></p>
       <div class="now" role="status" aria-atomic="true">
-        <h2 id="now">สมัครในเป๋าตัง เลือกบัตรหนึ่งใบ</h2>
-        <p id="why">สนข. ส่งคำขอไปตรวจกับกรมการปกครอง ระหว่างรอผล เดินทางได้ตามปกติ</p>
+        <h2 id="now">สมัครในเป๋าตัง</h2>
+        <p id="why">เลือกบัตรหนึ่งใบ สนข. ขอให้กรมการปกครองตรวจสิทธิ์</p>
         <dl class="sum">
           <div><dt>จ่าย</dt><dd class="num" id="paid">0</dd></div>
           <div><dt>ได้คืน</dt><dd class="num" id="back">0</dd></div>
@@ -49,8 +50,7 @@
           <option value="pass">ตรวจผ่าน</option><option value="review">ข้อมูลไม่ตรง ต้องให้เจ้าหน้าที่ดู</option>
           <option value="fail">ตรวจไม่ผ่าน</option><option value="unsupported">ประตูไม่รับบัตร</option>
         </select></label></p>
-      <p class="src" id="outside" hidden></p>
-      <noscript><p class="src">เที่ยวตัวอย่าง: จ่ายที่ประตู 30 บาท ตรวจผ่านแล้วได้คืน 15 บาท จ่ายจริง 15 บาท</p></noscript>
+      <noscript><p class="src">ตัวอย่างผู้มีอายุ 60 ปีขึ้นไปที่ตรวจผ่าน จ่าย 30 บาท ได้คืน 15 บาท จ่ายจริง 15 บาท</p></noscript>
     </div>
   </form>
   <p class="src">ค่าโดยสาร ส่วนลด และชื่อสายเป็นตัวอย่างสมมติ การจ่ายเต็มแล้วคืนเงินเป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน ทั้งวิธีจ่ายและสูตรลด 50% ภาพประกอบเป็นบุคคลสมมติ</p>
@@ -58,9 +58,9 @@
   <section class="half" aria-labelledby="fare-money">
     <h2 id="fare-money">เงิน 30 บาทไปไหน</h2>
     <dl class="rows">
-      <div><dt>ผู้โดยสาร</dt><dd>จ่าย 30 บาทตอนแตะออก แล้วได้คืน 15 บาทเมื่อตรวจสิทธิ์ผ่าน</dd></div>
-      <div><dt>ผู้เดินรถสาย ก และสาย ข</dt><dd>แบ่ง 30 บาทตามข้อตกลงระหว่างกัน รายงานศึกษามีฟังก์ชันคำนวณค่าแรกเข้าเมื่อข้ามระบบ แต่ไม่ได้กำหนดกติกาหรือสัดส่วน</dd></div>
-      <div><dt>ผู้จ่ายส่วนลด 15 บาท</dt><dd>ยังไม่มีข้อตกลงว่าใครจ่าย <a href="/report.html#settle">ดูเรื่องการแบ่งเงิน</a></dd></div>
+      <div><dt>ผู้โดยสาร</dt><dd id="passenger-money">ผู้มีอายุ 60 ปีขึ้นไปจะจ่าย 30 บาทตอนแตะออก ถ้าตรวจผ่านจะได้คืน 15 บาท</dd></div>
+      <div><dt>ผู้เดินรถสาย ก และสาย ข</dt><dd><span id="operator-money">เมื่อจบเที่ยว ค่าโดยสารเต็ม 30 บาทเข้าระบบแบ่งรายได้</span> ผู้เดินรถแบ่งรายได้ตามข้อตกลงระหว่างกัน โดยยังต้องกำหนดกติกาและสัดส่วน รายงานศึกษา สนข. ระบุฟังก์ชันคำนวณค่าแรกเข้าเมื่อข้ามระบบ</dd></div>
+      <div><dt>ผู้รับภาระส่วนลด</dt><dd><span id="funding-money">กรณีตรวจผ่านมีเงินคืน 15 บาทในตัวอย่างนี้</span> ยังไม่มีข้อตกลงว่าใครจ่าย <a href="/report.html#settle">ดูเรื่องการแบ่งเงิน</a></dd></div>
     </dl>
   </section>
 
@@ -83,7 +83,7 @@
     <h2 id="student-payment">ถ้าต้องยื่นหลักฐานที่เคาน์เตอร์</h2>
     <div>
       <p>ผู้โดยสารยื่นหลักฐาน เจ้าของทะเบียนยืนยันสถานะ แล้วเคาน์เตอร์ผูกสิทธิ์กับบัตรที่ใช้แตะ เช่น นักเรียนยื่นบัตรนักเรียนและโรงเรียนเป็นผู้ยืนยัน ซิดนีย์ให้ผู้ถือบัตรส่วนลดบางประเภทพกหลักฐานไว้แสดงด้วย</p>
-      <p class="src">ที่มา: <a href="https://transportnsw.info/tickets-fares/fares/how-opal-fares-work">Transport for NSW</a> · <a href="/report.html#evidence-route-title">ใครรับรองหลักฐานของแต่ละกลุ่ม</a></p>
+      <p class="src"><a href="https://transportnsw.info/tickets-fares/fares/how-opal-fares-work">Transport for NSW</a> · <a href="/report.html#verification-flow">ดูเส้นทางตรวจสิทธิ์และผู้ตัดสิน</a> · <a href="/report.html#evidence-route-title">ผู้รับรองหลักฐานของแต่ละกลุ่ม</a></p>
     </div>
   </section>
 </main>

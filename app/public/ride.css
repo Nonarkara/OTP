@@ -34,6 +34,7 @@ select { min-height: 44px; max-width: 100%; padding: 0 var(--s2); border: 1px so
 .rows div:first-child { padding-top: 0; }
 .rows dt { font-weight: 600; }
 .half table.t { font-size: 14px; }
+.scenario-note { margin: 0 0 var(--s2); }
 
 @media (max-width: 1100px) { .now { min-height: 12rem; } }
 @media (max-width: 860px) {
@@ -54,4 +55,19 @@ select { min-height: 44px; max-width: 100%; padding: 0 var(--s2); border: 1px so
   .now { min-height: 11.5rem; padding: var(--s3); }
   .sum { gap: var(--s3); }
   .rows div { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 359px) {
+  .mast .wrap { column-gap: 0; }
+  .mast a { padding-inline: var(--s1); }
+  .mast .home { padding-left: 0; }
+  #scene { height: 92px; }
+  .pick { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); column-gap: var(--s2); }
+  .pick label { overflow-wrap: anywhere; }
+  .pick input { flex-shrink: 0; }
+  .now { min-height: 0; padding: var(--s2); }
+  .now p { margin-bottom: var(--s2); }
+  .sum { flex-wrap: wrap; gap: var(--s2); }
+  .trip .actions { margin-top: var(--s2); }
+  #go { min-width: 0; }
 }

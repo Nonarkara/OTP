@@ -1,0 +1,29 @@
+{"chrome": "159.0.8154.59", "base": "http://127.0.0.1:4918"}
+{"persona": "student", "outcome": "pass", "restart": "passed"}
+{"persona": "student", "outcome": "review", "restart": "passed"}
+{"persona": "student", "outcome": "fail", "restart": "passed"}
+{"persona": "student", "outcome": "unsupported", "restart": "passed"}
+{"persona": "senior", "outcome": "pass", "restart": "passed"}
+{"persona": "senior", "outcome": "review", "restart": "passed"}
+{"persona": "senior", "outcome": "fail", "restart": "passed"}
+{"persona": "senior", "outcome": "unsupported", "restart": "passed"}
+{"persona": "veteran", "outcome": "pass", "restart": "passed"}
+{"persona": "veteran", "outcome": "review", "restart": "passed"}
+{"persona": "veteran", "outcome": "fail", "restart": "passed"}
+{"persona": "veteran", "outcome": "unsupported", "restart": "passed"}
+{"width": 320, "height": 568, "persona": "student", "buttonBottom": 556.4}
+{"width": 320, "height": 568, "persona": "senior", "buttonBottom": 509.4}
+{"width": 320, "height": 568, "persona": "veteran", "buttonBottom": 556.4}
+{"width": 390, "height": 844, "persona": "student", "buttonBottom": 647.4}
+{"width": 390, "height": 844, "persona": "senior", "buttonBottom": 600.4}
+{"width": 390, "height": 844, "persona": "veteran", "buttonBottom": 627.9}
+{"width": 768, "height": 1024, "persona": "student", "buttonBottom": 737.9}
+{"width": 768, "height": 1024, "persona": "senior", "buttonBottom": 710.4}
+{"width": 768, "height": 1024, "persona": "veteran", "buttonBottom": 737.9}
+{"width": 1024, "height": 768, "persona": "student", "buttonBottom": 525.1}
+{"width": 1024, "height": 768, "persona": "senior", "buttonBottom": 497.6}
+{"width": 1024, "height": 768, "persona": "veteran", "buttonBottom": 525.1}
+{"width": 1440, "height": 900, "persona": "student", "buttonBottom": 501.1}
+{"width": 1440, "height": 900, "persona": "senior", "buttonBottom": 473.6}
+{"width": 1440, "height": 900, "persona": "veteran", "buttonBottom": 501.1}
+{"report195": "passed", "accessibilityTreeOrder": "passed"}
