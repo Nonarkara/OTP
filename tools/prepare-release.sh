@@ -25,7 +25,22 @@ git -C "$root" archive "$revision" | tar -xf - -C "$temporary"
 (
   cd "$temporary"
   find app/public app/data -type f -print | LC_ALL=C sort
-  printf '%s\n' 0[0-7]-*.md README.md report.pdf otp-dg-deck.pdf app/server.js app/engine.js app/synthetic.js
+  if [[ ! -s app/public-documents.txt ]]; then
+    echo 'No public document list. For a historical revision, use its own prepare-release.sh.' >&2
+    exit 1
+  fi
+  while IFS= read -r document || [[ -n $document ]]; do
+    if [[ $document != README.md && ! $document =~ ^[0-9][0-9]-[a-zA-Z0-9_-]+\.md$ ]]; then
+      printf 'Invalid public document name: %s\n' "$document" >&2
+      exit 1
+    fi
+    if [[ ! -f $document || -L $document ]]; then
+      printf 'Missing or invalid public document: %s\n' "$document" >&2
+      exit 1
+    fi
+    printf '%s\n' "$document"
+  done < app/public-documents.txt
+  printf '%s\n' report.pdf otp-dg-deck.pdf app/server.js app/engine.js app/synthetic.js app/public-documents.txt
 ) | (cd "$temporary"; while IFS= read -r file; do shasum -a 256 "$file"; done) > "$temporary/SHA256SUMS"
 printf '%s\n' "$revision" > "$temporary/REVISION"
 mv -- "$temporary" "$destination"

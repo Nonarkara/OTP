@@ -58,9 +58,9 @@ Five pages, each answering one question:
 
 Until 13 December 2026 there were twelve. The old pages are in `studies/archive/site-2026-12-13/`, their addresses redirect, and `reviews/one-answer/fact-ledger.md` says where each fact went. Design rules: `STYLE.md`.
 
-Node 26, no dependencies. Live at **https://otp.nonarkara.org** (a Cloudflare tunnel to this Mac; draft package, not sent to สนข.).
+Node 26, no dependencies. The Mac Studio serves the [public draft](https://otp.nonarkara.org), which has yet to be sent to สนข.
 
-Public deployment: launchd agent `org.nonarkara.otp` runs `server.js` with `PORT=4518 PUBLIC_HOST=otp.nonarkara.org`, and `com.cloudflare.tunnel.otp` runs the locally managed tunnel `otp` (`~/.cloudflared/otp.yml`). Public visitors choose synthetic scenarios. Each tab has its own temporary case queue, audit trail and reset. Editable fixtures run on loopback. See [the release procedure](tools/RELEASE.md).
+Use `https://otp.nonarkara.org` as the public API base. The demo makes same-origin requests under `/api/`. On the Studio, `org.nonarkara.otp` serves the pinned release on `127.0.0.1:4518` with `PUBLIC_HOST=otp.nonarkara.org`. The `com.cloudflare.tunnel.otp` agent reads `~/Library/Application Support/OTP/tunnel/otp.yml`. Start local development and editable fixtures on port 4517. Public visitors use synthetic scenarios with a temporary case queue, audit trail and reset for each tab. See [the release procedure](tools/RELEASE.md).
 
 ```bash
 cd app && npm start        # http://localhost:4517  
