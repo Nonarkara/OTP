@@ -10,6 +10,7 @@ import { REASONS } from './engine.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PKG = join(HERE, '..');
 const PORT = Number(process.env.PORT || 4517);
+const publicDocuments = new Set((await readFile(join(HERE, 'public-documents.txt'), 'utf8')).trimEnd().split('\n'));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
 
 // Retired pages answer at the page that took their content. A browser keeps the #fragment across the redirect; moved.js resolves it.
@@ -140,10 +141,10 @@ async function api(req, res, path) {
 async function staticFile(res, path) {
   if (path === '/report.pdf') return send(res, 200, await readFile(join(PKG, 'report.pdf')), 'application/pdf');
   if (path === '/otp-dg-deck.pdf') return send(res, 200, await readFile(join(PKG, 'otp-dg-deck.pdf')), 'application/pdf');
-  // Package docs, read-only: only 00–07 and README from the package root.
-  const doc = /^\/docs\/((?:\d\d-[\w-]+|README)\.md)$/.exec(path);
-  if (doc) {
-    try { return send(res, 200, await readFile(join(PKG, doc[1])), TYPES['.md']); }
+  if (path.startsWith('/docs/')) {
+    const name = path.slice('/docs/'.length);
+    if (!publicDocuments.has(name)) return send(res, 404, 'not found', 'text/plain');
+    try { return send(res, 200, await readFile(join(PKG, name)), TYPES['.md']); }
     catch (e) { if (e.code !== 'ENOENT') throw e; return send(res, 404, 'not found', TYPES['.md']); }
   }
   const rel = path === '/' ? '/index.html' : path;

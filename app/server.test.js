@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
 import net from 'node:net';
 import test from 'node:test';
 
@@ -72,9 +73,15 @@ test('public demo isolates review, audit, outage and reset between visitors', as
   const moved = await fetch(`http://127.0.0.1:${port}/ride-lab.html?p=veteran`, { redirect: 'manual' });
   assert.deepEqual([moved.status, moved.headers.get('location')], [301, '/ride.html?p=veteran']);
   assert.equal((await fetch(`http://127.0.0.1:${port}/kb.html`)).url, `http://127.0.0.1:${port}/report.html`);
-  const pdf = await fetch(`http://127.0.0.1:${port}/otp-dg-deck.pdf`);
-  assert.equal(pdf.status, 200);
-  assert.match(pdf.headers.get('content-type'), /^application\/pdf/);
+  for (const name of ['report.pdf', 'otp-dg-deck.pdf', 'README.md', '08-audit-record.md']) {
+    const pdf = name.endsWith('.pdf');
+    const route = pdf ? `/${name}` : `/docs/${name}`;
+    const response = await fetch(`http://127.0.0.1:${port}${route}`);
+    assert.equal(response.status, 200, route);
+    assert.match(response.headers.get('content-type'), pdf ? /^application\/pdf/ : /^text\/plain/);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(new URL(`../${name}`, import.meta.url)));
+  }
+  assert.equal((await fetch(`http://127.0.0.1:${port}/docs/09-private-placeholder.md`)).status, 404);
   const headers = (await fetch(`http://127.0.0.1:${port}/`)).headers;
   assert.match(headers.get('strict-transport-security'), /max-age=/);
   assert.match(headers.get('permissions-policy'), /camera=\(\)/);
