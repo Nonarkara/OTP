@@ -20,6 +20,33 @@ catalogue.open = matchMedia('(min-width: 861px)').matches;
 let reasons = {};
 let lastRun = null;
 const runKey = 'otp-last-run';
+const language = () => document.documentElement.lang;
+const say = (th, en, ja) => ({th, en, ja})[language()] || th;
+const caseJapanese = {
+  senior: '69歳の利用者', veteran: '51歳の退役軍人', dual: '66歳の退役軍人',
+  naturalised: '帰化したタイ国民', badcid: '住民番号の形式が不正', notfound: '登録情報がない',
+  deceased: '死亡の記録がある', foreign: '外国籍の70歳', young: '45歳で退役軍人ではない',
+  expired: '退役軍人証の期限切れ', family: '退役軍人の家族証', duplicate: 'すでに登録済み',
+  mismatch: '姓が記録と一致しない', partial: '生年月日の一部が不明', legacy: '旧式の退役軍人証',
+  outage: '照会できない',
+};
+const reasonJapanese = {
+  PASS_SENIOR_60: '60歳以上のタイ国民と確認できました。',
+  PASS_VETERAN: '有効な退役軍人の資格を確認できました。',
+  PASS_DUAL_ELIGIBLE: '両方の基準を満たします。割引は1人につき1件です。',
+  FAIL_INVALID_CID_FORMAT: '13桁の住民番号を確認できません。',
+  FAIL_DOPA_NOT_FOUND: '住民登録に該当する番号がありません。',
+  FAIL_DECEASED: '住民登録に死亡の記録があります。',
+  FAIL_NON_THAI_NATIONAL: '対象となるタイ国籍を確認できません。',
+  FAIL_UNDER_60_NOT_VETERAN: '60歳未満で、退役軍人の資格も確認できません。',
+  FAIL_VETERAN_INACTIVE_OR_EXPIRED: '退役軍人証が失効しています。',
+  FAIL_VETERAN_CLASS_EXCLUDED: 'この種類の証明書は対象外です。',
+  FAIL_DUPLICATE_ACTIVE: 'すでに有効な登録があります。',
+  REVIEW_IDENTITY_NAME_MISMATCH: '名前または生年月日が住民登録と一致しません。',
+  REVIEW_PARTIAL_DOB_BOUNDARY: '60歳になる年ですが、生年月日の一部が不明です。',
+  REVIEW_LEGACY_VETERAN_NO_CID: '古い退役軍人記録に住民番号がありません。',
+  REVIEW_UPSTREAM_UNAVAILABLE: '照会先が応答できません。再照会が必要です。',
+};
 
 function selectLastRun(run) {
   lastRun = run;
@@ -54,6 +81,20 @@ function fill(req) {
 }
 
 function show(r, expected, labelText) {
+  if (language() !== 'th') {
+    const labels = {
+      PASS: say('', 'Approved', '承認'),
+      FAIL: say('', 'Ineligible', '対象外'),
+      MANUAL_REVIEW: say('', 'Staff review', '担当者が確認'),
+    };
+    const caption = language() === 'ja' ? caseJapanese[lastRun?.scenario] : reasons[r.reason_code]?.[2];
+    const reason = language() === 'ja' ? reasonJapanese[r.reason_code] : r.reason_en;
+    $('outcome').innerHTML = `<p class="checked-case">${esc(caption || say('', 'Sample request', 'サンプルの申請'))}</p><div class="big ${r.outcome}">${labels[r.outcome]}</div>
+      <div class="code">${esc(r.reason_code)}${r.idempotent_replay ? say('', ' · Previous result', '・前回の結果') : ''}</div>
+      <p>${esc(reason)}</p>${r.case_id ? `<p class="code">${esc(r.case_id)}</p>` : ''}`;
+    $('trace').innerHTML = r.trace.map(t => `<li lang="en">${esc(t.step)} <span class="t">${t.at_ms.toFixed(2)} ms</span></li>`).join('');
+    return;
+  }
   const label = { PASS: 'ผ่าน', FAIL: 'ไม่ผ่าน', MANUAL_REVIEW: 'ส่งเจ้าหน้าที่ตรวจ' }[r.outcome];
   $('outcome').innerHTML = `<p class="checked-case">${esc(labelText)}</p><div class="big ${r.outcome}">${label}</div>
     <div class="code">${esc(r.reason_code)}${r.idempotent_replay ? ' · ผลเดิม (request_id ซ้ำ)' : ''}</div>
@@ -106,6 +147,10 @@ async function act(operation) {
 }
 
 function focusResult() {
+  if (document.body.classList.contains('edition-ready')) {
+    document.dispatchEvent(new Event('otp-demo-result'));
+    return;
+  }
   $('h-result').focus({ preventScroll: true });
   $('h-result').scrollIntoView({ block: 'start' });
 }
@@ -175,8 +220,19 @@ async function init() {
   $('manual-fields').hidden = scenarioOnly;
   $('manual-wrap').hidden = scenarioOnly;
   $('dopa-down').disabled = $('reset').disabled = false;
-  $('n-chips').textContent = scenarios.length + ' กรณี';
-  $('chips').innerHTML = scenarios.map((scenario) => `<button type="button" class="chip" data-scenario="${esc(scenario.id)}" aria-pressed="false">${esc(scenario.th)}</button>`).join('');
+  const picker = $('demo-cases');
+  function localizeCases() {
+    const label = item => say(item.th, item.en, caseJapanese[item.id]);
+    const savedChoice = picker.value;
+    picker.replaceChildren(...scenarios.map(item => new Option(label(item), item.id)));
+    if (savedChoice) picker.value = savedChoice;
+    $('n-chips').textContent = say(`${scenarios.length} กรณี`, `${scenarios.length} cases`, `${scenarios.length}件`);
+    $('chips').innerHTML = scenarios.map((scenario) => `<button type="button" class="chip" data-scenario="${esc(scenario.id)}" aria-pressed="${String(lastRun?.scenario === scenario.id)}">${esc(label(scenario))}</button>`).join('');
+    if (lastRun) show(lastRun.response, lastRun.expected, lastRun.label);
+  }
+  localizeCases();
+  picker.parentElement.hidden = false;
+  document.addEventListener('otp-language-change', localizeCases);
 
   function runScenario(id) {
     if (busy || !id) return;
@@ -190,6 +246,7 @@ async function init() {
     verify({ scenario: id }, scenario);
   }
   $('chips').onclick = (event) => runScenario(event.target.closest('.chip')?.dataset.scenario);
+  $('demo-case-go').onclick = () => runScenario(picker.value);
   const selectedExample = new URLSearchParams(location.search).get('case') === 'veteran' ? 'veteran' : 'senior';
   const exampleButton = $('run-example');
   if (selectedExample === 'veteran') exampleButton.textContent = 'ทดลองตรวจสิทธิ์ทหารผ่านศึก';

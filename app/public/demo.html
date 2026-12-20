@@ -10,21 +10,27 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/base.css">
 <link rel="stylesheet" href="/demo.css">
+<link rel="stylesheet" href="/edition.css">
+<script type="module" src="/edition.js"></script>
 </head>
 <body>
 <a class="skip-main" href="#main">ข้ามไปเนื้อหา</a>
 <header class="mast"><div class="wrap">
   <a class="home" href="/">ตั๋วร่วม 17–45</a>
-  <nav aria-label="หน้าหลัก"><a href="/ride.html">เดินทาง</a><a href="/report.html">รายงาน</a><a href="/demo.html" aria-current="page">ลองตรวจ</a><a href="/deck.html">สไลด์</a></nav>
+  <nav aria-label="หน้าหลัก"><a href="/ride.html"><span lang="th" data-language="th">เดินทาง</span><span lang="en" data-language="en">Ride</span><span lang="ja" data-language="ja">乗ってみる</span></a><a href="/report.html"><span lang="th" data-language="th">รายงาน</span><span lang="en" data-language="en">Report</span><span lang="ja" data-language="ja">報告書</span></a><a href="/demo.html" aria-current="page"><span lang="th" data-language="th">ลองตรวจ</span><span lang="en" data-language="en">Try a check</span><span lang="ja" data-language="ja">確認を試す</span></a><a href="/deck.html"><span lang="th" data-language="th">สไลด์</span><span lang="en" data-language="en">Slides</span><span lang="ja" data-language="ja">スライド</span></a></nav>
+  <div class="edition-tools">
+    <button id="edition-menu" type="button" aria-expanded="false" hidden><span lang="th" data-language="th">เมนู</span><span lang="en" data-language="en">Menu</span><span lang="ja" data-language="ja">メニュー</span></button>
+    <select id="edition-language" aria-label="ภาษา" hidden><option value="th" lang="th">ไทย</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select>
+  </div>
 </div></header>
 <main id="main" tabindex="-1" class="wrap">
   <div class="demo-head">
     <div>
-      <h1 class="demo-title">ลองตรวจสิทธิ์จากคำขอสมมติ</h1>
-      <p class="demo-sub muted">ลองยื่นคำขอ แล้วดูผล เหตุผล และงานที่ส่งให้เจ้าหน้าที่ ข้อมูลทั้งหมดในหน้านี้เป็นข้อมูลสมมติ</p>
+      <h1 class="demo-title"><span lang="th" data-language="th">ลองตรวจสิทธิ์จากคำขอสมมติ</span><span lang="en" data-language="en">Check a sample request</span><span lang="ja" data-language="ja">サンプルの申請を確認</span></h1>
+      <p class="demo-sub muted"><span lang="th" data-language="th">ลองยื่นคำขอ แล้วดูผล เหตุผล และงานที่ส่งให้เจ้าหน้าที่ ข้อมูลทั้งหมดในหน้านี้เป็นข้อมูลสมมติ</span><span lang="en" data-language="en">Choose a fictional request and see the result and staff handoff.</span><span lang="ja" data-language="ja">架空の申請を選び、判定結果や担当者に引き継がれる流れを見ます。</span></p>
     </div>
     <details class="demo-limits">
-      <summary>ข้อมูลทดลองและข้อจำกัด</summary>
+      <summary><span lang="th" data-language="th">ข้อมูลทดลองและข้อจำกัด</span><span lang="en" data-language="en">What this demo covers</span><span lang="ja" data-language="ja">デモの範囲</span></summary>
       <p class="note">บัญชีทหารผ่านศึกทดลองมี <span class="num" id="rows">–</span> แถว</p>
       <p class="note">ยังไม่ได้จำลอง: FR-07 การตรวจสอบสิทธิ์ซ้ำตามรอบเวลา · FR-05 การยกเลิกสิทธิ์และผูกบัตรใหม่ · การลองซ้ำอัตโนมัติก่อนส่งเข้าคิวตรวจสอบของเจ้าหน้าที่ · ผู้ตรวจสอบสองคน (Maker–Checker) · การอัปโหลดและลบเอกสารแนบ</p>
     </details>
@@ -34,11 +40,17 @@
 
   <div class="console">
     <section aria-labelledby="h-form">
-      <h2 id="h-form"><span class="no">1</span>เลือกคำขอ</h2>
-      <p class="demo-prompt"><b>ผู้โดยสารอายุ 69 ปี</b> ทะเบียนสมมติระบุว่าอายุครบและยืนยันตัวตนได้</p>
-      <button class="btn hot" id="run-example" type="button" disabled>ตรวจคำขอนี้</button>
+      <h2 id="h-form"><span class="no">1</span><span lang="th" data-language="th">เลือกคำขอ</span><span lang="en" data-language="en">Choose a request</span><span lang="ja" data-language="ja">申請を選ぶ</span></h2>
+      <p class="demo-prompt"><b><span lang="th" data-language="th">ผู้โดยสารอายุ 69 ปี</span><span lang="en" data-language="en">Passenger aged 69</span><span lang="ja" data-language="ja">69歳の利用者</span></b> <span lang="th" data-language="th">ทะเบียนสมมติระบุว่าอายุครบและยืนยันตัวตนได้</span><span lang="en" data-language="en">The fictional record confirms their age and identity.</span><span lang="ja" data-language="ja">架空の登録情報で年齢と本人を確認できます。</span></p>
+      <button class="btn hot" id="run-example" type="button" disabled><span lang="th" data-language="th">ตรวจคำขอนี้</span><span lang="en" data-language="en">Check this request</span><span lang="ja" data-language="ja">この申請を確認</span></button>
+      <details class="demo-finite" hidden>
+        <summary><span lang="th" data-language="th">เลือกจาก 16 กรณี</span><span lang="en" data-language="en">Choose from 16 cases</span><span lang="ja" data-language="ja">16件のケースから選ぶ</span></summary>
+        <label for="demo-cases"><span lang="th" data-language="th">เลือกอีกกรณี</span><span lang="en" data-language="en">Choose another case</span><span lang="ja" data-language="ja">別のケースを選ぶ</span></label>
+        <select id="demo-cases"></select>
+        <button class="btn" id="demo-case-go" type="button"><span lang="th" data-language="th">ตรวจ</span><span lang="en" data-language="en">Check</span><span lang="ja" data-language="ja">確認する</span></button>
+      </details>
       <details class="demo-catalogue">
-        <summary>เลือกจากทุกกรณี <span class="count" id="n-chips"></span></summary>
+        <summary><span lang="th" data-language="th">เลือกจากทุกกรณี</span><span lang="en" data-language="en">Browse the cases</span><span lang="ja" data-language="ja">ケース一覧</span> <span class="count" id="n-chips"></span></summary>
         <div class="chips" id="chips"></div>
       </details>
       <form class="reg" id="form">
@@ -61,30 +73,31 @@
           </div>
         </details>
         <div class="actions">
-          <label class="switch"><input type="checkbox" id="dopa-down" disabled> จำลองทะเบียนขัดข้อง</label>
-          <button class="btn sm" id="reset" type="button" disabled>ล้างข้อมูลทดลอง</button>
+          <label class="switch"><input type="checkbox" id="dopa-down" disabled> <span lang="th" data-language="th">จำลองทะเบียนขัดข้อง</span><span lang="en" data-language="en">Simulate registry outage</span><span lang="ja" data-language="ja">照会の障害を試す</span></label>
+          <button class="btn sm" id="reset" type="button" disabled><span lang="th" data-language="th">ล้างข้อมูลทดลอง</span><span lang="en" data-language="en">Reset demo</span><span lang="ja" data-language="ja">デモをリセット</span></button>
         </div>
       </form>
       <p id="demo-status" role="status"></p>
     </section>
 
     <section aria-labelledby="h-result">
-      <h2 id="h-result" tabindex="-1"><span class="no">2</span>ผลการตรวจ</h2>
-      <div class="outcome" id="outcome" aria-live="polite"><p class="empty">ผลและเหตุผลจะแสดงหลังจากเลือกคำขอ</p></div>
+      <h2 id="h-result" tabindex="-1"><span class="no">2</span><span lang="th" data-language="th">ผลการตรวจ</span><span lang="en" data-language="en">Result</span><span lang="ja" data-language="ja">確認結果</span></h2>
+      <div class="outcome" id="outcome" aria-live="polite"><p class="empty"><span lang="th" data-language="th">ผลและเหตุผลจะแสดงหลังจากเลือกคำขอ</span><span lang="en" data-language="en">Choose a request to see its result.</span><span lang="ja" data-language="ja">申請を選ぶと結果が表示されます。</span></p></div>
       <ol class="trace" id="trace"></ol>
     </section>
 
     <section aria-labelledby="h-queue">
-      <h2 class="gap" id="h-queue"><span class="no">3</span>คิวเจ้าหน้าที่ตรวจ <span class="count" id="n-cases"></span></h2>
-      <div class="review-intro"><img src="/art/officer-demo.webp" alt="เจ้าหน้าที่รอผลตรวจ" width="112" height="112"><p>เมื่อข้อมูลไม่ตรงหรือทะเบียนขัดข้อง เจ้าหน้าที่ตรวจหลักฐานหรือส่งตรวจซ้ำก่อนตัดสินใจ</p></div>
+      <h2 class="gap" id="h-queue"><span class="no">3</span><span lang="th" data-language="th">คิวเจ้าหน้าที่ตรวจ</span><span lang="en" data-language="en">Staff review queue</span><span lang="ja" data-language="ja">担当者の確認待ち</span> <span class="count" id="n-cases"></span></h2>
+      <div class="review-intro"><img src="/art/officer-demo.webp" alt="เจ้าหน้าที่รอผลตรวจ" width="112" height="112"><p><span lang="th" data-language="th">เมื่อข้อมูลไม่ตรงหรือทะเบียนขัดข้อง เจ้าหน้าที่ตรวจหลักฐานหรือส่งตรวจซ้ำก่อนตัดสินใจ</span><span lang="en" data-language="en">Staff check the evidence or retry when a record differs or the registry is unavailable.</span><span lang="ja" data-language="ja">情報が一致しない、または登録情報を照会できない場合、担当者が証明書を確認するか、もう一度照会します。</span></p></div>
       <ol class="cases" id="reviews"></ol>
 
       <details class="demo-audit">
-        <summary id="h-log">บันทึกตรวจสอบ <span class="count" id="n-log"></span></summary>
+        <summary id="h-log"><span lang="th" data-language="th">บันทึกตรวจสอบ</span><span lang="en" data-language="en">Audit log</span><span lang="ja" data-language="ja">処理記録</span> <span class="count" id="n-log"></span></summary>
         <div class="scroll-x log-wrap"><table class="t log" id="audit"></table></div>
       </details>
     </section>
   </div>
+<nav class="edition-contents" aria-label="หัวข้อ" hidden><a href="#h-form"><span lang="th" data-language="th">คำขอ</span><span lang="en" data-language="en">Request</span><span lang="ja" data-language="ja">申請</span></a><a href="#h-result"><span lang="th" data-language="th">ผล</span><span lang="en" data-language="en">Result</span><span lang="ja" data-language="ja">結果</span></a><a href="#h-queue"><span lang="th" data-language="th">คิวตรวจ</span><span lang="en" data-language="en">Queue</span><span lang="ja" data-language="ja">確認待ち</span></a><a href="#h-log"><span lang="th" data-language="th">บันทึก</span><span lang="en" data-language="en">Log</span><span lang="ja" data-language="ja">記録</span></a></nav>
 </main>
 <footer class="foot wrap">
   <p class="credit">ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>

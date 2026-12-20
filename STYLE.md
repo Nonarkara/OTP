@@ -4,11 +4,12 @@ Owner: Dr Non Arkaraprasertkul. Written 13 December 2026. Earlier rulings and th
 
 ## The one rule
 
-One question per page, one page per question, each fact stated once. A new page ships only if it replaces one. Retiring content means a row in `reviews/one-answer/fact-ledger.md` and a redirect, and `app/site.test.js` checks both.
+One question per reading screen, one screen per question, each fact stated once in each language. Five public HTML routes. Distinguish the dates of the Thai policy materials from newer rider guidance. Retiring content means a row in `reviews/one-answer/fact-ledger.md` and a redirect, and `app/site.test.js` checks both.
 
 | Page | Question | Enters on | Ends on |
 |---|---|---|---|
-| `/` | What should สนข. do, for how much? | The cast, then the headline | The three decisions, in amber |
+| `/` | How does a ticket get you through a gate? | A passenger at the reader | A next action and direct entries to the world, history and briefing |
+| `/#answer` | What should สนข. do, for how much? | The dated proposal | The three decisions, in amber |
 | `/ride.html` | What happens to a passenger? | The scene | The amount paid, then the button |
 | `/report.html` | How do you know? | The title panel | The appendices, closed until opened |
 | `/demo.html` | Does it work? | The request | The result, then the staff queue |
@@ -17,9 +18,9 @@ One question per page, one page per question, each fact stated once. A new page 
 ## Layout
 
 - 1248 px wrap, 24 px side padding (16 on phones). Spacing 4 8 12 16 24 32 48.
-- The homepage and the ride open on one framed panel. Below it, each section has its heading on the left and its content on the right, under a 3 px navy rule.
+- The guide and the ride open on one framed panel. Each selectable screen contains one working question. Use the column grid for diagrams, timelines, comparisons and receipts.
 - Reading order, tab order and source order are the same at every width.
-- First phone screen (390 x 844): the homepage shows the headline, both prices and the decisions. The ride shows its button. `app/tools/check-visual.mjs` measures this.
+- At normal type, each declared primary screen fits its viewport. On the briefing screen both prices and all three decisions belong together. Preserve natural reflow at enlarged type and zoom.
 - Prose stops at 65ch. Isolated primary actions are 44 px high, dense controls 32 px. One amber button per screen.
 
 ## Type
@@ -32,7 +33,7 @@ Paper #f6f4ef, ink #161616, navy #1b2440 for frames and fields, amber #f99d1b fo
 
 ## Shape and motion
 
-Square corners, no shadows, no motion beyond what a press causes. Nothing plays by itself.
+Square corners, no shadows, no motion beyond what a press causes. Animate a specific change shown by the lesson after the reader presses the control. Step text remains available with reduced motion.
 
 ## Pictures
 
@@ -44,7 +45,7 @@ Illustrated people are fictional and the page says so, except the approved narra
 
 ## Voice
 
-Plain Thai that says what is proposed, what is still undecided and who decides it. Names of agencies in full at first use.
+Plain Thai, English and Japanese for the guide and navigation. Say what is proposed, what is still undecided and who decides it. Names of agencies in full at first use. Identify underlying Thai sources with their original language.
 
 ## Protected voice
 - phrase "ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน": the owner's byline.

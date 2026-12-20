@@ -25,7 +25,7 @@ test('homepage and deck figures match briefing.json', () => {
   const range = ([lo, hi]) => `${n(lo)}–${n(hi)}`;
   const lotA = row('lot_a');
   for (const p of ['index', 'deck']) for (const r of [lotA.A, lotA.C]) assert.ok(plain(page[p]).includes(range(r)), `${p} ${range(r)}`);
-  for (const r of [lotA.A, lotA.C]) assert.ok(plain(page.index).includes(`เหลือ ${n(b.ceiling - r[1])}`), 'headroom');
+  for (const r of [lotA.A, lotA.C]) assert.ok(plain(thaiOnly(page.index)).includes(`เหลือ ${n(b.ceiling - r[1])}`), 'headroom');
   for (const r of [row('option3').A, row('option3').C]) assert.ok(plain(page.deck).includes(range(r)), `deck ${range(r)}`);
   const bars = (html) => [...html.matchAll(/<b style="left:([\d.]+)%;width:([\d.]+)%"/g)].map((m) => [Number(m[1]), Number(m[2])]);
   const near = (got, want, max) => want.forEach(([lo, hi], i) => {
@@ -35,10 +35,18 @@ test('homepage and deck figures match briefing.json', () => {
   near(bars(page.deck), [lotA.A, lotA.C, row('option3').A, row('option3').C], 1_250_000);
 });
 
-test('the homepage stays an answer and the stylesheets stay small', () => {
-  const body = plain(page.index.slice(page.index.indexOf('<body')));
-  assert.ok(body.length <= 1500, `${body.length} characters`);
-  const total = PAGES.reduce((sum, p) => sum + plain(page[p].slice(page[p].indexOf('<body')).replace(/<details class="ref app"[\s\S]*?<\/details>/g, '')).length, 0);
+const thaiOnly = html => html.replace(/<span lang="(?:en|ja)" data-language="(?:en|ja)">[^<]*<\/span>/g, '');
+const reportBody = page.report.replace(/<!-- edition:start -->[\s\S]*?<!-- edition:end -->/, '');
+
+test('the Thai homepage stays compact and the stylesheets stay small', () => {
+  for (const panel of page.index.matchAll(/<section\b[\s\S]*?<\/section>/g)) {
+    const body = plain(thaiOnly(panel[0]));
+    assert.ok(body.length <= 1500, `${body.length} characters in one question`);
+  }
+  const total = PAGES.reduce((sum, p) => {
+    const html = p === 'report' ? reportBody : page[p];
+    return sum + plain(thaiOnly(html.slice(html.indexOf('<body'))).replace(/<details class="ref app"[\s\S]*?<\/details>/g, '')).length;
+  }, 0);
   assert.ok(total <= 30000, `${total} characters outside the appendices`);
   const css = readdirSync(new URL('public', import.meta.url)).filter((f) => f.endsWith('.css'));
   const lines = css.reduce((sum, f) => sum + read(`public/${f}`).split('\n').length, 0);
@@ -100,7 +108,7 @@ test('published anchors of retired pages still land', () => {
 test('what is undecided or assumed still says so', () => {
   const SAY = {
     index: ['ขอให้ สนข. ตัดสินใจสามเรื่อง', 'ราคาตลาด (สมมติฐาน)', 'ยังไม่พบเอกสารสาธารณะ', 'ราคาเป็นประมาณการ'],
-    ride: ['เป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน', 'ตัวอย่างสมมติ', 'ยังไม่มีข้อตกลงว่าใครจ่าย'],
+    ride: ['เที่ยวทดลองจากข้อเสนอ 13 ธ.ค.', 'ค่าโดยสารและผู้โดยสารสมมติ', 'ยังไม่มีข้อตกลงว่าใครจ่าย'],
     deck: ['เป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน', 'ราคาตลาด (สมมติฐาน)', 'ยังไม่พบประกาศสาธารณะที่ให้ลด 50%', 'ไม่ใช่ใบเสนอราคา', 'ถ้าเข้าถึงข้อมูลได้แล้ว'],
     report: ['ไม่ใช่ใบเสนอราคา', 'ยังไม่พบเอกสารสาธารณะ', 'ยังไม่ได้ติดต่อ สนข.'],
     demo: ['ข้อมูลทั้งหมดในหน้านี้เป็นข้อมูลสมมติ'],

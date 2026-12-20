@@ -31,7 +31,8 @@ test('the PDF carries the report\'s own words, not an older draft', () => {
     throw e;
   }
   const html = readFileSync(resolve(PKG, 'app/public/report.html'), 'utf8');
-  const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1]
+  const cover = html.split('<!-- edition:end -->')[1];
+  const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(cover)?.[1]
     ?.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   assert.ok(heading, 'the report has no h1 to check against');
   // The PDF breaks the headline across lines, so compare without whitespace.
