@@ -12,15 +12,26 @@
 <link rel="stylesheet" href="/deck.css">
 <script src="/deck.js" defer></script>
 <noscript><style>.deck-bar { display: none; }</style></noscript>
+<link rel="stylesheet" href="/edition.css">
+<script type="module" src="/edition.js"></script>
 </head>
 <body class="deck">
 <header class="mast"><div class="wrap">
   <a class="home" href="/">ตั๋วร่วม 17–45</a>
-  <nav aria-label="หน้าหลัก"><a href="/ride.html">เดินทาง</a><a href="/report.html">รายงาน</a><a href="/demo.html">ลองตรวจ</a><a href="/deck.html" aria-current="page">สไลด์</a></nav>
+  <nav aria-label="หน้าหลัก"><a href="/ride.html"><span lang="th" data-language="th">เดินทาง</span><span lang="en" data-language="en">Ride</span><span lang="ja" data-language="ja">乗ってみる</span></a><a href="/report.html"><span lang="th" data-language="th">รายงาน</span><span lang="en" data-language="en">Report</span><span lang="ja" data-language="ja">報告書</span></a><a href="/demo.html"><span lang="th" data-language="th">ลองตรวจ</span><span lang="en" data-language="en">Try a check</span><span lang="ja" data-language="ja">確認を試す</span></a><a href="/deck.html" aria-current="page"><span lang="th" data-language="th">สไลด์</span><span lang="en" data-language="en">Slides</span><span lang="ja" data-language="ja">スライド</span></a></nav>
+  <div class="edition-tools">
+    <button id="edition-menu" type="button" aria-expanded="false" hidden><span lang="th" data-language="th">เมนู</span><span lang="en" data-language="en">Menu</span><span lang="ja" data-language="ja">メニュー</span></button>
+    <select id="edition-language" aria-label="ภาษา" hidden><option value="th" lang="th">ไทย</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select>
+  </div>
 </div></header>
 
 <main id="deck">
-<section class="slide s1" aria-label="หน้า 1 คำตอบ">
+<section class="slide s1" aria-label="หน้า 1 คำตอบ"><!-- slide-summary:start --><article class="edition-slide-summary">
+    <picture class="edition-picture"><source media="(max-width: 620px)" srcset="/art/edition-tap-phone.webp"><img src="/art/edition-tap.webp" width="1200" height="400" loading="lazy" alt=""></picture>
+    <h2 tabindex="-1"><span lang="th" data-language="th">ตรวจสิทธิ์ก่อนคืนเงิน</span><span lang="en" data-language="en">Verify before refunding</span><span lang="ja" data-language="ja">確認してから返金</span></h2><p><span lang="th" data-language="th">ข้อเสนอ 13 ธ.ค. สำหรับผู้สูงอายุและทหารผ่านศึก รับลงทะเบียนก่อน แล้วตรวจสิทธิ์ก่อนคืนเงิน</span><span lang="en" data-language="en">13 December proposal for seniors and veterans. Accept registrations and verify eligibility before releasing the refund.</span><span lang="ja" data-language="ja">高齢者と退役軍人を対象とする12月13日付の提案。まず登録を受け付け、対象者であることを確認してから返金します。</span></p>
+    <ul><li><span lang="th" data-language="th">มหาวิทยาลัยรัฐ ฿109,792–173,472</span><span lang="en" data-language="en">Public university ฿109,792–173,472</span><span lang="ja" data-language="ja">公的な大学 ฿109,792–173,472</span></li><li><span lang="th" data-language="th">ราคาตลาดประมาณ ฿231,000–461,000</span><span lang="en" data-language="en">Market estimate ฿231,000–461,000</span><span lang="ja" data-language="ja">市場価格の試算 ฿231,000–461,000</span></li></ul>
+    <div class="edition-actions"><a href="/#answer"><span lang="th" data-language="th">ข้อเสนอถึง สนข.</span><span lang="en" data-language="en">Proposal for OTP</span><span lang="ja" data-language="ja">タイのOTPへの提案</span></a><a href="/report.html#thai-public"><span lang="th" data-language="th">ประกาศ 14 ธ.ค.</span><span lang="en" data-language="en">14 December guidance</span><span lang="ja" data-language="ja">12月14日の政府発表</span></a></div>
+  </article><!-- slide-summary:end -->
   <img src="/art/manga-cast.webp" width="1200" height="800" alt="ชายแตะบัตรที่ประตูรถไฟฟ้า มีผู้สูงอายุ นักเรียน ทหารผ่านศึก และเจ้าหน้าที่อยู่ด้วย ภาพประกอบเป็นบุคคลสมมติ">
   <div>
     <h1>รับลงทะเบียนก่อน <span class="keep">แล้วตรวจสิทธิ์ให้เสร็จ</span> <span class="keep">ก่อนคืนเงิน</span></h1>
@@ -33,7 +44,12 @@
   </div>
 </section>
 
-<section class="slide s2" aria-label="หน้า 2 ผู้โดยสาร">
+<section class="slide s2" aria-label="หน้า 2 ผู้โดยสาร"><!-- slide-summary:start --><article class="edition-slide-summary">
+
+    <h2 tabindex="-1"><span lang="th" data-language="th">เที่ยวหนึ่ง จ่ายแล้วรอผล</span><span lang="en" data-language="en">One trip, then the refund</span><span lang="ja" data-language="ja">1回乗って、あとで返金</span></h2><p><span lang="th" data-language="th">จ่าย ฿30 ตอนจบเที่ยว หากตรวจผ่าน ผู้สูงอายุได้คืน ฿15 จ่ายจริง ฿15 ตัวเลขนี้ใช้สาธิต</span><span lang="en" data-language="en">Pay ฿30 at the end of the trip. An eligible senior then gets ฿15 back and pays ฿15 net in this example.</span><span lang="ja" data-language="ja">この例では出場時に30バーツを払い、対象の高齢者には15バーツを返金します。実質負担は15バーツです。</span></p>
+    <ul><li><span lang="th" data-language="th">ผู้เดินรถแบ่งรายได้ตามข้อตกลง</span><span lang="en" data-language="en">Operators share revenue as agreed</span><span lang="ja" data-language="ja">事業者間の配分は合意に従う</span></li><li><span lang="th" data-language="th">ยังต้องตกลงว่าใครชดเชยส่วนลด</span><span lang="en" data-language="en">Agree who funds the discount</span><span lang="ja" data-language="ja">割引分の負担者を決める</span></li></ul>
+    <div class="edition-actions"><a href="/#answer"><span lang="th" data-language="th">ข้อเสนอถึง สนข.</span><span lang="en" data-language="en">Proposal for OTP</span><span lang="ja" data-language="ja">タイのOTPへの提案</span></a><a href="/report.html#thai-public"><span lang="th" data-language="th">ประกาศ 14 ธ.ค.</span><span lang="en" data-language="en">14 December guidance</span><span lang="ja" data-language="ja">12月14日の政府発表</span></a></div>
+  </article><!-- slide-summary:end -->
   <h2>ผู้โดยสารจ่ายเต็มก่อน แล้วรับเงินคืน</h2>
   <ol class="rail">
     <li><b>สมัคร</b> เลือกบัตรหนึ่งใบในเป๋าตัง</li>
@@ -49,7 +65,12 @@
   <p class="cite">เที่ยวสมมติของผู้มีอายุ 60 ปีขึ้นไปที่ตรวจผ่าน การคืนเงินเป็นข้อเสนอ สนข. ยังไม่ได้ตัดสินวิธีจ่ายและสูตรลด 50% <a href="https://otp.nonarkara.org/report.html#verification-flow">ดูเส้นทางตรวจสิทธิ์</a></p>
 </section>
 
-<section class="slide s3" aria-label="หน้า 3 วิธีและเวลา">
+<section class="slide s3" aria-label="หน้า 3 วิธีและเวลา"><!-- slide-summary:start --><article class="edition-slide-summary">
+
+    <h2 tabindex="-1"><span lang="th" data-language="th">ตรวจให้ทันรอบคืนเงิน</span><span lang="en" data-language="en">Finish checks by the refund run</span><span lang="ja" data-language="ja">返金処理までに確認を終える</span></h2><p><span lang="th" data-language="th">เริ่มตรวจเป็นรอบ หากตกลงให้คืนเงิน รายที่ยังไม่ชัดให้เจ้าหน้าที่ตรวจ ส่วนลดที่ประตูต้องมีผลสิทธิ์พร้อมใช้</span><span lang="en" data-language="en">Start with batch checks if the scheme uses refunds. Send unclear cases to staff. A discount at the gate needs an eligibility result at the time of travel.</span><span lang="ja" data-language="ja">返金方式なら一括確認から始め、判断できない申請は担当者へ。改札で割り引くには、乗るときに使える確認結果が必要です。</span></p>
+    <ul><li><span lang="th" data-language="th">ระยะแรก 2–3 สัปดาห์หลังลงนาม</span><span lang="en" data-language="en">First stage 2–3 weeks after signing</span><span lang="ja" data-language="ja">初期段階は契約後2〜3週間</span></li><li><span lang="th" data-language="th">เมื่อเชื่อมทะเบียนได้แล้ว ค่อยใช้แบบผสม</span><span lang="en" data-language="en">Move to a hybrid once registry access is available</span><span lang="ja" data-language="ja">登録情報を照会できるようになってから併用方式へ</span></li></ul>
+    <div class="edition-actions"><a href="/#answer"><span lang="th" data-language="th">ข้อเสนอถึง สนข.</span><span lang="en" data-language="en">Proposal for OTP</span><span lang="ja" data-language="ja">タイのOTPへの提案</span></a><a href="/report.html#thai-public"><span lang="th" data-language="th">ประกาศ 14 ธ.ค.</span><span lang="en" data-language="en">14 December guidance</span><span lang="ja" data-language="ja">12月14日の政府発表</span></a></div>
+  </article><!-- slide-summary:end -->
   <h2>จ่ายเป็นเงินคืน จึงเริ่มตรวจเป็นรอบได้</h2>
   <div class="either">
     <div class="yes"><h3>จ่ายเป็นเงินคืน</h3><p>ตรวจเป็นรอบทุกคืน รายที่ไม่ชัดส่งเจ้าหน้าที่ รายที่ยังไม่เสร็จพักเงินไว้ เริ่มได้โดยไม่ต้องรอระบบเชื่อมทันที</p></div>
@@ -64,7 +85,12 @@
   <p class="cite">กรมการปกครองไม่เผยแพร่ว่าใช้เวลาอนุมัติสิทธิ์เชื่อมนานเท่าไร ที่มา: รายงานหมวด 4</p>
 </section>
 
-<section class="slide s4" aria-label="หน้า 4 ราคาและทีม">
+<section class="slide s4" aria-label="หน้า 4 ราคาและทีม"><!-- slide-summary:start --><article class="edition-slide-summary">
+
+    <h2 tabindex="-1"><span lang="th" data-language="th">งบ ฿500,000 ครอบคลุมอะไร</span><span lang="en" data-language="en">What fits within ฿500,000?</span><span lang="ja" data-language="ja">50万バーツで何ができる？</span></h2><p><span lang="th" data-language="th">เทียบงบระยะแรกและระบบแบบผสม ค่าทดสอบเจาะระบบ ฿80,000–200,000 ยังไม่รวมในช่วงราคา</span><span lang="en" data-language="en">Compare the first stage and the full hybrid system. These estimates exclude ฿80,000–200,000 for security testing.</span><span lang="ja" data-language="ja">初期段階と併用方式の本格導入を比較します。セキュリティテスト費用8万〜20万バーツは別です。</span></p>
+    <ul><li><span lang="th" data-language="th">ระยะแรก ฿109,792–173,472 / ฿231,000–461,000</span><span lang="en" data-language="en">First stage ฿109,792–173,472 / ฿231,000–461,000</span><span lang="ja" data-language="ja">初期段階 ฿109,792–173,472 / ฿231,000–461,000</span></li><li><span lang="th" data-language="th">เต็มระบบ ฿269,178–452,651 / ฿570,000–1,202,000</span><span lang="en" data-language="en">Full hybrid ฿269,178–452,651 / ฿570,000–1,202,000</span><span lang="ja" data-language="ja">本格導入 ฿269,178–452,651 / ฿570,000–1,202,000</span></li></ul>
+    <div class="edition-actions"><a href="/#answer"><span lang="th" data-language="th">ข้อเสนอถึง สนข.</span><span lang="en" data-language="en">Proposal for OTP</span><span lang="ja" data-language="ja">タイのOTPへの提案</span></a><a href="/report.html#thai-public"><span lang="th" data-language="th">ประกาศ 14 ธ.ค.</span><span lang="en" data-language="en">14 December guidance</span><span lang="ja" data-language="ja">12月14日の政府発表</span></a></div>
+  </article><!-- slide-summary:end -->
   <h2>ระยะแรกอยู่ในวงเงิน 500,000 บาท</h2>
   <div class="bars">
     <p><b>ระยะแรก</b> ตรวจเป็นรอบ 2–3 สัปดาห์</p>
@@ -81,7 +107,12 @@
   <p class="cite">เส้นสีส้มคือ 500,000 บาท ราคามหาวิทยาลัยคิดตามเกณฑ์ สบน. ราคาตลาดเป็นสมมติฐาน ไม่ใช่ใบเสนอราคา ไม่รวมค่าทดสอบเจาะระบบ 80,000–200,000 บาท</p>
 </section>
 
-<section class="slide s5" aria-label="หน้า 5 เรื่องที่ขอให้ตัดสินใจ">
+<section class="slide s5" aria-label="หน้า 5 เรื่องที่ขอให้ตัดสินใจ"><!-- slide-summary:start --><article class="edition-slide-summary">
+
+    <h2 tabindex="-1"><span lang="th" data-language="th">สามเรื่องที่รอข้อยุติในร่าง</span><span lang="en" data-language="en">Three questions in the draft</span><span lang="ja" data-language="ja">提案に残る3つの課題</span></h2><p><span lang="th" data-language="th">ร่างวันที่ 13 ธ.ค. ขอให้ สนข. ตัดสินใจก่อนเดินหน้า</span><span lang="en" data-language="en">The 13 December draft asks OTP for these decisions.</span><span lang="ja" data-language="ja">12月13日付の提案がOTPに求めた判断です。</span></p>
+    <ul><li><span lang="th" data-language="th">จ่ายคืนหรือลดที่ประตู</span><span lang="en" data-language="en">Refund later or discount at the gate?</span><span lang="ja" data-language="ja">あとで返金するか、改札で割り引くか</span></li><li><span lang="th" data-language="th">กรุงไทยส่งรายชื่ออย่างไร และใครขอใช้ทะเบียน</span><span lang="en" data-language="en">How will Krungthai send cases, and who requests registry access?</span><span lang="ja" data-language="ja">クルンタイ銀行は確認対象をどう送り、誰が登録情報へのアクセスを申請するか</span></li></ul>
+    <div class="edition-actions"><a href="/#answer"><span lang="th" data-language="th">ข้อเสนอถึง สนข.</span><span lang="en" data-language="en">Proposal for OTP</span><span lang="ja" data-language="ja">タイのOTPへの提案</span></a><a href="/report.html#thai-public"><span lang="th" data-language="th">ประกาศ 14 ธ.ค.</span><span lang="en" data-language="en">14 December guidance</span><span lang="ja" data-language="ja">12月14日の政府発表</span></a></div>
+  </article><!-- slide-summary:end -->
   <h2>ขอให้ สนข. ตัดสินใจสามเรื่อง</h2>
   <ol>
     <li><h3>จ่ายส่วนลดเป็นเงินคืน หรือลดที่ประตู</h3><p><b>เสนอ: เงินคืน</b> ถ้าลดที่ประตู ระบบไม่พร้อมวันที่ 1 ม.ค. 2570</p></li>
@@ -93,12 +124,13 @@
 </main>
 
 <div class="deck-bar" role="toolbar" aria-label="ตัวควบคุมสไลด์">
-  <button class="btn sm" id="prev" type="button">← ก่อนหน้า</button>
-  <span class="num" id="counter">1 / 5</span>
-  <button class="btn sm" id="next" type="button">ถัดไป →</button>
+  <button class="btn sm" id="prev" type="button"><span lang="th" data-language="th">← ก่อน</span><span lang="en" data-language="en">← Back</span><span lang="ja" data-language="ja">← 前へ</span></button>
+  <span class="num" id="counter" aria-hidden="true">1 / 5</span>
+  <select id="slide-number" aria-label="Slide"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  <button class="btn sm" id="next" type="button"><span lang="th" data-language="th">ถัดไป →</span><span lang="en" data-language="en">Next →</span><span lang="ja" data-language="ja">次へ →</span></button>
   <button class="btn sm" id="mode" type="button">ดูทุกหน้า</button>
   <button class="btn sm" id="share-slide" type="button">คัดลอกลิงก์</button><span class="share-status" role="status"></span>
-  <a class="btn sm" href="/otp-dg-deck.pdf">ดาวน์โหลด PDF</a>
+  <a class="btn sm" href="/otp-dg-deck.pdf"><span lang="th" data-language="th">PDF</span><span lang="en" data-language="en">Thai PDF</span><span lang="ja" data-language="ja">PDF（タイ語）</span></a>
 </div>
 </body>
 </html>

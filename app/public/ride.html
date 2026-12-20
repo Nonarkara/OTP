@@ -13,47 +13,53 @@
 <link rel="stylesheet" href="/ride.css">
 <script src="/moved.js" defer></script>
 <script src="/ride.js" type="module"></script>
+<link rel="stylesheet" href="/edition.css">
+<script type="module" src="/edition.js"></script>
 </head>
 <body>
 <a class="skip-main" href="#main">ข้ามไปเนื้อหา</a>
 <header class="mast"><div class="wrap">
   <a class="home" href="/">ตั๋วร่วม 17–45</a>
-  <nav aria-label="หน้าหลัก"><a href="/ride.html" aria-current="page">เดินทาง</a><a href="/report.html">รายงาน</a><a href="/demo.html">ลองตรวจ</a><a href="/deck.html">สไลด์</a></nav>
+  <nav aria-label="หน้าหลัก"><a href="/ride.html" aria-current="page"><span lang="th" data-language="th">เดินทาง</span><span lang="en" data-language="en">Ride</span><span lang="ja" data-language="ja">乗ってみる</span></a><a href="/report.html"><span lang="th" data-language="th">รายงาน</span><span lang="en" data-language="en">Report</span><span lang="ja" data-language="ja">報告書</span></a><a href="/demo.html"><span lang="th" data-language="th">ลองตรวจ</span><span lang="en" data-language="en">Try a check</span><span lang="ja" data-language="ja">確認を試す</span></a><a href="/deck.html"><span lang="th" data-language="th">สไลด์</span><span lang="en" data-language="en">Slides</span><span lang="ja" data-language="ja">スライド</span></a></nav>
+  <div class="edition-tools">
+    <button id="edition-menu" type="button" aria-expanded="false" hidden><span lang="th" data-language="th">เมนู</span><span lang="en" data-language="en">Menu</span><span lang="ja" data-language="ja">メニュー</span></button>
+    <select id="edition-language" aria-label="ภาษา" hidden><option value="th" lang="th">ไทย</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select>
+  </div>
 </div></header>
 
 <main id="main" tabindex="-1" class="wrap">
   <form class="trip" id="ride" aria-labelledby="ride-title">
     <img id="scene" data-scene="manga-senior" src="/art/manga-senior.webp" width="460" height="930" alt="">
     <div class="panel">
-      <h1 id="ride-title">แตะบัตร แล้วรับเงินคืน</h1>
+      <h1 id="ride-title"><span lang="th" data-language="th">แตะบัตร แล้วรับเงินคืน</span><span lang="en" data-language="en">Tap and follow a refund</span><span lang="ja" data-language="ja">タッチから返金まで</span></h1>
       <fieldset class="pick">
         <legend class="sr-only">ผู้โดยสาร</legend>
-        <label><input type="radio" name="who" value="senior" checked>อายุ 60 ปีขึ้นไป</label>
-        <label><input type="radio" name="who" value="veteran">ทหารผ่านศึก</label>
-        <label><input type="radio" name="who" value="student">นักเรียน</label>
+        <label><input type="radio" name="who" value="senior" checked><span lang="th" data-language="th">อายุ 60 ปีขึ้นไป</span><span lang="en" data-language="en">Age 60+</span><span lang="ja" data-language="ja">60歳以上</span></label>
+        <label><input type="radio" name="who" value="veteran"><span lang="th" data-language="th">ทหารผ่านศึก</span><span lang="en" data-language="en">Veteran</span><span lang="ja" data-language="ja">退役軍人</span></label>
+        <label><input type="radio" name="who" value="student"><span lang="th" data-language="th">นักเรียน</span><span lang="en" data-language="en">Student</span><span lang="ja" data-language="ja">学生</span></label>
       </fieldset>
       <ol id="route" aria-label="ขั้นตอนของเที่ยวนี้">
-        <li aria-current="step">สมัคร</li><li>สาย ก</li><li>สาย ข</li><li>ออก</li><li>คืนเงิน</li>
+        <li aria-current="step"><span lang="th" data-language="th">สมัคร</span><span lang="en" data-language="en">Apply</span><span lang="ja" data-language="ja">申請</span></li><li><span lang="th" data-language="th">สาย ก</span><span lang="en" data-language="en">Line A</span><span lang="ja" data-language="ja">A線</span></li><li><span lang="th" data-language="th">สาย ข</span><span lang="en" data-language="en">Line B</span><span lang="ja" data-language="ja">B線</span></li><li><span lang="th" data-language="th">ออก</span><span lang="en" data-language="en">Exit</span><span lang="ja" data-language="ja">出場</span></li><li><span lang="th" data-language="th">คืนเงิน</span><span lang="en" data-language="en">Refund</span><span lang="ja" data-language="ja">返金</span></li>
       </ol>
       <p class="src scenario-note" id="outside" hidden></p>
       <div class="now" role="status" aria-atomic="true">
-        <h2 id="now">สมัครในเป๋าตัง</h2>
-        <p id="why">เลือกบัตรหนึ่งใบ สนข. ขอให้กรมการปกครองตรวจสิทธิ์</p>
+        <h2 id="now" lang="th">สมัครในเป๋าตัง</h2>
+        <p id="why" lang="th">เลือกบัตรหนึ่งใบ สนข. ขอให้กรมการปกครองตรวจสิทธิ์</p>
         <dl class="sum">
-          <div><dt>จ่าย</dt><dd class="num" id="paid">0</dd></div>
-          <div><dt>ได้คืน</dt><dd class="num" id="back">0</dd></div>
-          <div class="net"><dt>จ่ายจริง</dt><dd><b class="num" id="net">0</b> บาท</dd></div>
+          <div><dt><span lang="th" data-language="th">จ่าย</span><span lang="en" data-language="en">Paid</span><span lang="ja" data-language="ja">支払い</span></dt><dd class="num" id="paid">0</dd></div>
+          <div><dt><span lang="th" data-language="th">ได้คืน</span><span lang="en" data-language="en">Refunded</span><span lang="ja" data-language="ja">返金</span></dt><dd class="num" id="back">0</dd></div>
+          <div class="net"><dt><span lang="th" data-language="th">จ่ายจริง</span><span lang="en" data-language="en">Net</span><span lang="ja" data-language="ja">実質負担</span></dt><dd><b class="num" id="net">0</b> <span lang="th" data-language="th">บาท</span><span lang="en" data-language="en">baht</span><span lang="ja" data-language="ja">バーツ</span></dd></div>
         </dl>
       </div>
       <p class="actions"><button class="btn hot" id="go" type="submit" disabled>แตะเข้าสาย ก</button>
-        <label class="case">ถ้าเกิดกรณีนี้ <select name="status">
-          <option value="pass">ตรวจผ่าน</option><option value="review">ข้อมูลไม่ตรง ต้องให้เจ้าหน้าที่ดู</option>
-          <option value="fail">ตรวจไม่ผ่าน</option><option value="unsupported">ประตูไม่รับบัตร</option>
+        <label class="case"><span lang="th" data-language="th">ถ้าเกิดกรณีนี้ </span><span lang="en" data-language="en">Scenario </span><span lang="ja" data-language="ja">ケース </span><select name="status">
+          <option value="pass" data-en="Approved" data-ja="承認" data-th="ตรวจผ่าน">ตรวจผ่าน</option><option value="review" data-en="Staff review" data-ja="担当者が確認" data-th="ข้อมูลไม่ตรง ต้องให้เจ้าหน้าที่ดู">ข้อมูลไม่ตรง ต้องให้เจ้าหน้าที่ดู</option>
+          <option value="fail" data-en="Ineligible" data-ja="対象外" data-th="ตรวจไม่ผ่าน">ตรวจไม่ผ่าน</option><option value="unsupported" data-en="Card refused" data-ja="カード非対応" data-th="ประตูไม่รับบัตร">ประตูไม่รับบัตร</option>
         </select></label></p>
       <noscript><p class="src">ตัวอย่างผู้มีอายุ 60 ปีขึ้นไปที่ตรวจผ่าน จ่าย 30 บาท ได้คืน 15 บาท จ่ายจริง 15 บาท</p></noscript>
     </div>
   </form>
-  <p class="src">ค่าโดยสาร ส่วนลด และชื่อสายเป็นตัวอย่างสมมติ การจ่ายเต็มแล้วคืนเงินเป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน ทั้งวิธีจ่ายและสูตรลด 50% ภาพประกอบเป็นบุคคลสมมติ</p>
+  <p class="src"><span lang="th" data-language="th">เที่ยวทดลองจากข้อเสนอ 13 ธ.ค. ค่าโดยสารและผู้โดยสารสมมติ</span><span lang="en" data-language="en">Example from the 13 December draft.</span><span lang="ja" data-language="ja">12月13日案の架空の乗車例。</span> · <a href="/report.html#thai-public"><span lang="th" data-language="th">ประกาศสำหรับผู้เดินทาง</span><span lang="en" data-language="en">Public rider guidance</span><span lang="ja" data-language="ja">利用案内</span></a></p>
 
   <section class="half" aria-labelledby="fare-money">
     <h2 id="fare-money">เงิน 30 บาทไปไหน</h2>
@@ -86,6 +92,7 @@
       <p class="src"><a href="https://transportnsw.info/tickets-fares/fares/how-opal-fares-work">Transport for NSW</a> · <a href="/report.html#verification-flow">ดูเส้นทางตรวจสิทธิ์และผู้ตัดสิน</a> · <a href="/report.html#evidence-route-title">ผู้รับรองหลักฐานของแต่ละกลุ่ม</a></p>
     </div>
   </section>
+<nav class="edition-contents" aria-label="หัวข้อ" hidden><a href="#ride"><span lang="th" data-language="th">เดินทาง</span><span lang="en" data-language="en">Ride</span><span lang="ja" data-language="ja">乗車</span></a><a href="#fare-money"><span lang="th" data-language="th">แบ่งเงิน</span><span lang="en" data-language="en">Fare split</span><span lang="ja" data-language="ja">運賃配分</span></a><a href="#compare-payments"><span lang="th" data-language="th">เทียบบัตร</span><span lang="en" data-language="en">Compare</span><span lang="ja" data-language="ja">比較</span></a><a href="#student-payment"><span lang="th" data-language="th">เคาน์เตอร์</span><span lang="en" data-language="en">Counter</span><span lang="ja" data-language="ja">窓口</span></a></nav>
 </main>
 <footer class="foot wrap">
   <p class="credit">ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>

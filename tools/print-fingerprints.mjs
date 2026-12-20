@@ -7,7 +7,7 @@ export const root = fileURLToPath(new URL('../', import.meta.url));
 export const manifestPath = resolve(root, 'app/print-fingerprints.json');
 export const printJobs = {
   report: { pdf: 'report.pdf', build: 'tools/build-pdf.sh',
-    extra: ['app/public/chart.js', 'app/data/briefing.json'] },
+    extra: ['app/public/chart.js', 'app/public/edition-evidence.js', 'app/data/briefing.json'] },
   deck: { pdf: 'otp-dg-deck.pdf', build: 'tools/build-deck-pdf.sh', extra: [] },
 };
 

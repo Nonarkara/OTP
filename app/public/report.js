@@ -24,6 +24,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
   $('fixed-n').textContent = b.audit.fixed.length;
   $('docs').innerHTML = b.docs.map(([f, th]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a>${f.startsWith('07-') ? ' (ร่าง ยังไม่ได้ส่ง)' : ''}</li>`).join('');
   $('print').onclick = () => window.print();
+  document.dispatchEvent(new Event('otp-report-ready'));
 })().catch(() => {
   // the page's numbers all come from briefing.json and 07; if either fails, say so at the top and in every slot still waiting
   document.querySelector('main').insertAdjacentHTML('afterbegin', '<p class="load-err wrap" role="alert">โหลดข้อมูลบางส่วนไม่สำเร็จ ตัวเลขในหน้านี้อาจไม่ครบ <a class="btn sm ghost" href="">ลองใหม่</a></p>');

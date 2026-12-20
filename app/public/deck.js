@@ -8,9 +8,10 @@
   function show(n, updateAddress = false) {
     idx = (n + slides.length) % slides.length;
     slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-    if (updateAddress) history.replaceState(null, '', `#${idx + 1}`);
+    if (updateAddress && location.hash !== `#${idx + 1}`) history.pushState(null, '', `#${idx + 1}`);
     if (!document.body.classList.contains('single-mode')) slides[idx].scrollIntoView();
     $('counter').textContent = `${idx + 1} / ${slides.length}`;
+    $('slide-number').value = String(idx + 1);
   }
   // Links to the old eight-slide deck (#6 to #8) open the last slide.
   function syncFromHash() {
@@ -25,6 +26,7 @@
 
   $('prev').onclick = () => show(idx - 1, true);
   $('next').onclick = () => show(idx + 1, true);
+  $('slide-number').onchange = () => show(Number($('slide-number').value) - 1, true);
   $('mode').onclick = () => {
     const all = !document.body.classList.toggle('single-mode');
     $('mode').textContent = all ? 'ดูทีละหน้า' : 'ดูทุกหน้า';

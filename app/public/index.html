@@ -12,70 +12,97 @@
 <link rel="stylesheet" href="/base.css">
 <link rel="stylesheet" href="/home.css">
 <script src="/moved.js" defer></script>
+<link rel="stylesheet" href="/edition.css">
+<script type="module" src="/edition.js"></script>
 </head>
 <body>
 <a class="skip-main" href="#main">ข้ามไปเนื้อหา</a>
 <header class="mast"><div class="wrap">
   <a class="home" href="/" aria-current="page">ตั๋วร่วม 17–45</a>
-  <nav aria-label="หน้าหลัก"><a href="/ride.html">เดินทาง</a><a href="/report.html">รายงาน</a><a href="/demo.html">ลองตรวจ</a><a href="/deck.html">สไลด์</a></nav>
+  <nav aria-label="หน้าหลัก"><a href="/ride.html"><span lang="th" data-language="th">เดินทาง</span><span lang="en" data-language="en">Ride</span><span lang="ja" data-language="ja">乗ってみる</span></a><a href="/report.html"><span lang="th" data-language="th">รายงาน</span><span lang="en" data-language="en">Report</span><span lang="ja" data-language="ja">報告書</span></a><a href="/demo.html"><span lang="th" data-language="th">ลองตรวจ</span><span lang="en" data-language="en">Try a check</span><span lang="ja" data-language="ja">確認を試す</span></a><a href="/deck.html"><span lang="th" data-language="th">สไลด์</span><span lang="en" data-language="en">Slides</span><span lang="ja" data-language="ja">スライド</span></a></nav>
+  <div class="edition-tools">
+    <button id="edition-menu" type="button" aria-expanded="false" hidden><span lang="th" data-language="th">เมนู</span><span lang="en" data-language="en">Menu</span><span lang="ja" data-language="ja">メニュー</span></button>
+    <select id="edition-language" aria-label="ภาษา" hidden><option value="th" lang="th">ไทย</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option></select>
+  </div>
 </div></header>
 
 <main id="main" tabindex="-1" class="wrap">
+  <!-- edition:start -->
+<section class="edition-leaf edition-spread edition-opening" id="start" data-edition-panel><picture class="edition-picture"><source media="(max-width: 620px)" srcset="/art/edition-tap-phone.webp"><img src="/art/edition-tap.webp" width="1200" height="400" fetchpriority="high" alt="หลานแตะบัตรสีเหลืองที่ประตูรถไฟฟ้า มียายอยู่ข้าง ๆ" data-alt-th="หลานแตะบัตรสีเหลืองที่ประตูรถไฟฟ้า มียายอยู่ข้าง ๆ" data-alt-en="A girl taps a yellow card at the station gate, with Grandma beside her." data-alt-ja="おばあちゃんの隣で、女の子が黄色いカードを改札機にかざしています。"></picture><div class="edition-copy">
+    <h1 tabindex="-1"><span lang="th" data-language="th">แตะแล้วประตูเปิด เงินถูกหักตอนไหน?</span><span lang="en" data-language="en">The gate opens. When do you pay?</span><span lang="ja" data-language="ja">改札が開いた。運賃はいつ引かれる？</span></h1><p><span lang="th" data-language="th">หลานแตะบัตรธนาคารแล้วเดินผ่าน ในตัวอย่างนี้ ค่าโดยสารขึ้นในบัญชีหลังจบเที่ยว</span><span lang="en" data-language="en">She taps a bank card and walks through. This fare appears on the statement later.</span><span lang="ja" data-language="ja">女の子が銀行カードで入場します。この例では、乗ったあとに運賃が明細に出ます。</span></p>
+    <div class="edition-actions"><a class="btn hot" href="/report.html#media"><span lang="th" data-language="th">ดูข้างในบัตร</span><span lang="en" data-language="en">Look inside the card</span><span lang="ja" data-language="ja">カードの中を見る</span></a></div>
+    <div class="edition-actions edition-start-links"><a href="/report.html#comparisons"><span lang="th" data-language="th">ตั๋วทั่วโลก</span><span lang="en" data-language="en">Tickets around the world</span><span lang="ja" data-language="ja">世界の乗車券</span></a><a href="/report.html#ticket-history"><span lang="th" data-language="th">ประวัติตั๋ว</span><span lang="en" data-language="en">Ticket history</span><span lang="ja" data-language="ja">乗車券の歴史</span></a><a href="/#answer"><span lang="th" data-language="th">ข้อเสนอถึง สนข.</span><span lang="en" data-language="en">Proposal for OTP</span><span lang="ja" data-language="ja">タイのOTPへの提案</span></a><a href="/report.html#thai-public"><span lang="th" data-language="th">วิธีใช้ 17–45</span><span lang="en" data-language="en">Ride with 17–45</span><span lang="ja" data-language="ja">「17–45」で乗る</span></a></div>
+    <p class="edition-caption"><span lang="th" data-language="th">ภาพประกอบเป็นบุคคลสมมติ</span><span lang="en" data-language="en">The illustrated passengers are fictional.</span><span lang="ja" data-language="ja">イラストの人物は架空です。</span></p>
+  </div></section>
+<!-- edition:end -->
   <section class="answer" id="answer" aria-labelledby="answer-title">
     <img class="scene" src="/art/manga-cast.webp" srcset="/art/manga-cast-mobile.webp 720w, /art/manga-cast.webp 1200w" sizes="(max-width: 860px) calc(100vw - 38px), 640px" width="1200" height="800" alt="ชายแตะบัตรที่ประตูรถไฟฟ้า มีผู้สูงอายุ นักเรียน ทหารผ่านศึก และเจ้าหน้าที่อยู่ด้วย ภาพประกอบเป็นบุคคลสมมติ">
     <div class="say">
-      <h1 id="answer-title">รับลงทะเบียนก่อน <span class="keep">แล้วตรวจสิทธิ์ให้เสร็จ</span> <span class="keep">ก่อนคืนเงิน</span></h1>
-      <p>ผู้มีอายุ 60 ปีขึ้นไปตรวจกับกรมการปกครอง ทหารผ่านศึกตรวจกับองค์การสงเคราะห์ทหารผ่านศึก (อผศ.)</p>
+      <h1 id="answer-title"><span lang="th" data-language="th">รับลงทะเบียนก่อน แล้วตรวจสิทธิ์ให้เสร็จ ก่อนคืนเงิน</span><span lang="en" data-language="en">Register first. Verify before refunding.</span><span lang="ja" data-language="ja">先に登録を受け付け、確認してから返金</span></h1>
+      <p class="brief-authority"><span lang="th" data-language="th">ผู้มีอายุ 60 ปีขึ้นไปตรวจกับกรมการปกครอง ทหารผ่านศึกตรวจกับองค์การสงเคราะห์ทหารผ่านศึก (อผศ.)</span><span lang="en" data-language="en">The civil registry checks age 60+. The War Veterans Organization verifies veteran status.</span><span lang="ja" data-language="ja">60歳以上は住民登録機関、退役軍人は退役軍人援護機関が確認します。</span></p>
       <dl class="prices">
-        <div><dt>มหาวิทยาลัยรัฐ</dt><dd><b class="num">109,792–173,472</b> บาท</dd></div>
-        <div><dt>ราคาตลาด (สมมติฐาน)</dt><dd><b class="num">231,000–461,000</b> บาท</dd></div>
+        <div><dt><span lang="th" data-language="th"><span lang="th" data-language="th">มหาวิทยาลัยรัฐ</span><span lang="en" data-language="en">Public university</span><span lang="ja" data-language="ja">公的な大学</span></span><span lang="en" data-language="en">Public university</span><span lang="ja" data-language="ja">公的な大学</span></dt><dd><b class="num">109,792–173,472</b> <span lang="th" data-language="th">บาท</span><span lang="en" data-language="en">baht</span><span lang="ja" data-language="ja">バーツ</span></dd></div>
+        <div><dt><span lang="th" data-language="th">ราคาตลาด (สมมติฐาน)</span><span lang="en" data-language="en">Market estimate</span><span lang="ja" data-language="ja">市場価格の試算</span></dt><dd><b class="num">231,000–461,000</b> <span lang="th" data-language="th">บาท</span><span lang="en" data-language="en">baht</span><span lang="ja" data-language="ja">バーツ</span></dd></div>
       </dl>
-      <p class="who">ทีมหกบทบาท ส่วนใหญ่ไม่เต็มเวลา ใช้ 2–3 สัปดาห์หลังลงนาม รอบคืนเงินแรกจึงต้องมีเจ้าหน้าที่ตรวจสำรอง</p>
+      <p class="who"><span lang="th" data-language="th">ทีมหกบทบาท ส่วนใหญ่ไม่เต็มเวลา ใช้ 2–3 สัปดาห์หลังลงนาม รอบคืนเงินแรกจึงต้องมีเจ้าหน้าที่ตรวจสำรอง</span><span lang="en" data-language="en">Six roles, mostly part-time. Allow 2–3 weeks after signing and staff the first refund run.</span><span lang="ja" data-language="ja">6つの役割を主に兼務で担当。契約後2〜3週間を見込み、初回返金に備えて確認担当者を置きます。</span></p>
     </div>
     <div class="decide" id="h-ask">
-      <h2>ขอให้ สนข. ตัดสินใจสามเรื่อง</h2>
+      <h2><span lang="th" data-language="th">ขอให้ สนข. ตัดสินใจสามเรื่อง</span><span lang="en" data-language="en">Three decisions in the 13 Dec draft</span><span lang="ja" data-language="ja">12月13日案の3つの判断</span></h2>
       <ol>
-        <li>จ่ายส่วนลดเป็นเงินคืน หรือลดที่ประตู</li>
-        <li>กรุงไทยส่งรายชื่อให้ตรวจอย่างไร</li>
-        <li>ใครยื่นขอใช้ทะเบียนกับกรมการปกครองและ อผศ.</li>
+        <li><span lang="th" data-language="th">จ่ายส่วนลดเป็นเงินคืน หรือลดที่ประตู</span><span lang="en" data-language="en">Refund later or discount at the gate?</span><span lang="ja" data-language="ja">あとで返金するか、改札で割り引くか</span></li>
+        <li><span lang="th" data-language="th">กรุงไทยส่งรายชื่อให้ตรวจอย่างไร</span><span lang="en" data-language="en">How will Krungthai send cases?</span><span lang="ja" data-language="ja">クルンタイ銀行は確認対象をどう送るか</span></li>
+        <li><span lang="th" data-language="th">ใครยื่นขอใช้ทะเบียนกับกรมการปกครองและ อผศ.</span><span lang="en" data-language="en">Who requests access to the registries?</span><span lang="ja" data-language="ja">行政機関の登録情報へのアクセスを誰が申請するか</span></li>
       </ol>
     </div>
+    <a class="brief-update" href="/report.html#thai-public"><span lang="th" data-language="th">ดูประกาศสำหรับผู้เดินทาง 14 ธ.ค.</span><span lang="en" data-language="en">See 14 December public guidance</span><span lang="ja" data-language="ja">12月14日の利用者向け発表を見る</span></a>
   </section>
 
   <section class="cost" id="h-cost" aria-labelledby="cost-title">
-    <h2 id="cost-title">งบระยะแรกอยู่ในวงเงิน 500,000 บาท</h2>
+    <h2 id="cost-title"><span lang="th" data-language="th">งบระยะแรกอยู่ในวงเงิน 500,000 บาท</span><span lang="en" data-language="en">First-stage estimate within the ฿500,000 ceiling</span><span lang="ja" data-language="ja">初期段階の試算は上限50万バーツ以内</span></h2>
     <figure>
-      <div class="bar" role="img" aria-label="มหาวิทยาลัยรัฐ ช่วงบนเหลือ 326,528 บาทจากวงเงิน 500,000 บาท"><span>มหาวิทยาลัยรัฐ</span><i><b style="left:22%;width:12.7%"></b></i><em>เหลือ <span class="num">326,528</span></em></div>
-      <div class="bar" role="img" aria-label="ราคาตลาดตามสมมติฐาน ช่วงบนเหลือ 39,000 บาทจากวงเงิน 500,000 บาท"><span>ราคาตลาด</span><i><b style="left:46.2%;width:46%"></b></i><em>เหลือ <span class="num">39,000</span></em></div>
-      <figcaption>เส้นสีส้มคือวงเงินจัดซื้อวิธีเฉพาะเจาะจง ถ้ารวมค่าทดสอบเจาะระบบ 80,000–200,000 บาทในสัญญาเดียวกัน ราคาตลาดช่วงบนจะเกิน <a href="/report.html#s5">ดูราคาทุกแบบ</a></figcaption>
+      <div class="bar" aria-label="มหาวิทยาลัยรัฐ ช่วงบนเหลือ 326,528 บาทจากวงเงิน 500,000 บาท"><span>มหาวิทยาลัยรัฐ</span><i><b style="left:22%;width:12.7%"></b></i><em><span lang="th" data-language="th">เหลือ </span><span lang="en" data-language="en">Room </span><span lang="ja" data-language="ja">残り </span><span class="num">326,528</span></em></div>
+      <div class="bar" aria-label="ราคาตลาดตามสมมติฐาน ช่วงบนเหลือ 39,000 บาทจากวงเงิน 500,000 บาท"><span><span lang="th" data-language="th">ราคาตลาด</span><span lang="en" data-language="en">Market estimate</span><span lang="ja" data-language="ja">市場価格の試算</span></span><i><b style="left:46.2%;width:46%"></b></i><em><span lang="th" data-language="th">เหลือ </span><span lang="en" data-language="en">Room </span><span lang="ja" data-language="ja">残り </span><span class="num">39,000</span></em></div>
+      <figcaption><span lang="th" data-language="th">เส้นสีส้มคือวงเงินจัดซื้อวิธีเฉพาะเจาะจง ถ้ารวมค่าทดสอบเจาะระบบ 80,000–200,000 บาทในสัญญาเดียวกัน ราคาตลาดช่วงบนจะเกิน </span><span lang="en" data-language="en">The amber line marks the specific-selection ceiling. Adding ฿80,000–200,000 for security testing to the same contract can take the high market estimate above it. </span><span lang="ja" data-language="ja">橙色の線は特定選定方式の上限です。セキュリティテスト8万〜20万バーツを同じ契約に加えると、市場価格の上限側では超える場合があります。</span><a href="/report.html#s5"><span lang="th" data-language="th">ดูราคาทุกแบบ</span><span lang="en" data-language="en">All estimates</span><span lang="ja" data-language="ja">試算をすべて見る</span></a></figcaption>
     </figure>
   </section>
 
   <section class="steps" id="h-path" aria-labelledby="steps-title">
-    <h2 id="steps-title">คำขอหนึ่งรายการผ่านสามมือ</h2>
+    <h2 id="steps-title"><span lang="th" data-language="th">คำขอหนึ่งรายการผ่านสามมือ</span><span lang="en" data-language="en">One request, three handoffs</span><span lang="ja" data-language="ja">1件の申請を3者でつなぐ</span></h2>
     <ol>
-      <li><b>กรุงไทย</b> ส่งคำขอจากแอปเป๋าตัง</li>
-      <li><b>สนข.</b> ตรวจอายุหรือสถานะ รายที่ไม่ชัดให้<span class="nw">เจ้าหน้าที่ดู</span></li>
-      <li><b>กรุงไทย</b> คืนเงินเข้า G-Wallet รายที่ยังตรวจไม่เสร็จพักไว้ก่อน</li>
+      <li><b><span lang="th" data-language="th">กรุงไทย</span><span lang="en" data-language="en">Krungthai</span><span lang="ja" data-language="ja">クルンタイ銀行</span></b><span lang="th" data-language="th"> ส่งคำขอจากแอปเป๋าตัง</span><span lang="en" data-language="en"> sends the request from Paotang.</span><span lang="ja" data-language="ja">がPaotangから申請を送ります。</span></li>
+      <li><b><span lang="th" data-language="th">สนข.</span><span lang="en" data-language="en">OTP</span><span lang="ja" data-language="ja">OTP</span></b><span lang="th" data-language="th"> ตรวจอายุหรือสถานะ รายที่ไม่ชัดให้เจ้าหน้าที่ดู</span><span lang="en" data-language="en"> verifies age or status. Staff handle unclear cases.</span><span lang="ja" data-language="ja">が年齢や資格を確認し、判断できない場合は担当者が対応します。</span></li>
+      <li><b><span lang="th" data-language="th">กรุงไทย</span><span lang="en" data-language="en">Krungthai</span><span lang="ja" data-language="ja">クルンタイ銀行</span></b><span lang="th" data-language="th"> คืนเงินเข้า G-Wallet รายที่ยังตรวจไม่เสร็จพักไว้ก่อน</span><span lang="en" data-language="en"> refunds to G-Wallet. Wait when a check is incomplete.</span><span lang="ja" data-language="ja">がG-Walletに返金します。確認が済むまでは保留します。</span></li>
     </ol>
-    <p class="actions"><a class="btn hot" href="/demo.html">ลองตรวจ 16 กรณี</a><a href="/ride.html">ดูว่าผู้โดยสารเจออะไร</a></p>
+    <p class="actions"><a class="btn hot" href="/demo.html"><span lang="th" data-language="th">ลองตรวจ 16 กรณี</span><span lang="en" data-language="en">Check 16 examples</span><span lang="ja" data-language="ja">16件を試す</span></a><a href="/ride.html"><span lang="th" data-language="th">ดูว่าผู้โดยสารเจออะไร</span><span lang="en" data-language="en">Follow a trip</span><span lang="ja" data-language="ja">乗車例を見る</span></a></p>
   </section>
 
   <section class="open" id="h-q" aria-labelledby="open-title">
-    <h2 id="open-title">เรื่องที่ยังไม่มีคำตอบ</h2>
+    <h2 id="open-title"><span lang="th" data-language="th">คำถามในร่างวันที่ 13 ธ.ค.</span><span lang="en" data-language="en">Questions in the 13 December draft</span><span lang="ja" data-language="ja">12月13日付の提案で残った課題</span></h2>
     <table class="t">
-      <thead><tr><th scope="col">คำถาม</th><th scope="col">ใครตอบ</th></tr></thead>
+      <thead><tr><th scope="col"><span lang="th" data-language="th">คำถาม</span><span lang="en" data-language="en">Question</span><span lang="ja" data-language="ja">質問</span></th><th scope="col"><span lang="th" data-language="th">ใครตอบ</span><span lang="en" data-language="en">Who answers</span><span lang="ja" data-language="ja">担当</span></th></tr></thead>
       <tbody>
-        <tr><td>ประกาศฉบับใดให้ทหารผ่านศึกลด 50% (ยังไม่พบเอกสารสาธารณะ)</td><td>สนข.</td></tr>
-        <tr><td>ลด 50% ก่อนหรือหลังคิดเพดาน 45 บาท</td><td>สนข.</td></tr>
-        <tr><td>นับอายุครบ 60 ปี ณ วันใด</td><td>สนข.</td></tr>
-        <tr><td>จัดซื้อด้วยวิธีใด และใช้ตัวคูณราคาฉบับใด</td><td>พัสดุ สนข.</td></tr>
-        <tr><td>เป๋าตังส่งผลยืนยันอายุและสัญชาติให้ได้ไหม</td><td>กรุงไทย</td></tr>
-        <tr><td>รายชื่อทหารผ่านศึกมีเลข 13 หลักครบไหม</td><td>อผศ.</td></tr>
+        <tr><td><span lang="th" data-language="th">ประกาศฉบับใดให้ทหารผ่านศึกลด 50% (ยังไม่พบเอกสารสาธารณะ)</span><span lang="en" data-language="en">Which published instrument establishes the 50% veteran fare?</span><span lang="ja" data-language="ja">退役軍人の5割引の根拠となる公表文書は？</span></td><td><span lang="th" data-language="th">สนข.</span><span lang="en" data-language="en">OTP</span><span lang="ja" data-language="ja">OTP</span></td></tr>
+        <tr><td><span lang="th" data-language="th">ลด 50% ก่อนหรือหลังคิดเพดาน 45 บาท</span><span lang="en" data-language="en">How do half fare and the ฿45 cap interact?</span><span lang="ja" data-language="ja">半額と45バーツの上限をどの順で適用するか</span></td><td><span lang="th" data-language="th">สนข.</span><span lang="en" data-language="en">OTP</span><span lang="ja" data-language="ja">OTP</span></td></tr>
+        <tr><td><span lang="th" data-language="th">นับอายุครบ 60 ปี ณ วันใด</span><span lang="en" data-language="en">When is age 60 measured?</span><span lang="ja" data-language="ja">60歳の判定日はいつか</span></td><td><span lang="th" data-language="th">สนข.</span><span lang="en" data-language="en">OTP</span><span lang="ja" data-language="ja">OTP</span></td></tr>
+
       </tbody>
     </table>
-    <p class="src"><a href="/report.html#s8">คำถามทั้งเก้าข้อ ที่มา และผลต่อราคา</a></p>
+    <p class="src"><a href="#h-q-operations"><span lang="th" data-language="th">คำถามเรื่องดำเนินงาน</span><span lang="en" data-language="en">Operations questions</span><span lang="ja" data-language="ja">実施に関する課題</span></a> · <a href="/report.html#thai-public"><span lang="th" data-language="th">ประกาศ 14 ธ.ค.</span><span lang="en" data-language="en">14 December guidance</span><span lang="ja" data-language="ja">12月14日の政府発表</span></a></p>
   </section>
+  <section class="open" id="h-q-operations" aria-labelledby="operations-title">
+    <h2 id="operations-title"><span lang="th" data-language="th">คำถามเรื่องดำเนินงาน</span><span lang="en" data-language="en">Implementation questions</span><span lang="ja" data-language="ja">実施に関する課題</span></h2>
+    <table class="t">
+      <thead><tr><th scope="col"><span lang="th" data-language="th">คำถาม</span><span lang="en" data-language="en">Question</span><span lang="ja" data-language="ja">質問</span></th><th scope="col"><span lang="th" data-language="th">ใครตอบ</span><span lang="en" data-language="en">Who answers</span><span lang="ja" data-language="ja">担当</span></th></tr></thead>
+      <tbody>
+
+        <tr><td><span lang="th" data-language="th">จัดซื้อด้วยวิธีใด และใช้ตัวคูณราคาฉบับใด</span><span lang="en" data-language="en">Which procurement method and rate factors?</span><span lang="ja" data-language="ja">調達方式と単価の係数はどれか</span></td><td><span lang="th" data-language="th">พัสดุ สนข.</span><span lang="en" data-language="en">OTP procurement</span><span lang="ja" data-language="ja">OTP調達</span></td></tr>
+        <tr><td><span lang="th" data-language="th">เป๋าตังส่งผลยืนยันอายุและสัญชาติให้ได้ไหม</span><span lang="en" data-language="en">Can Paotang confirm age and nationality?</span><span lang="ja" data-language="ja">Paotangから年齢と国籍の確認結果を送れるか</span></td><td><span lang="th" data-language="th">กรุงไทย</span><span lang="en" data-language="en">Krungthai</span><span lang="ja" data-language="ja">クルンタイ銀行</span></td></tr>
+        <tr><td><span lang="th" data-language="th">รายชื่อทหารผ่านศึกมีเลข 13 หลักครบไหม</span><span lang="en" data-language="en">Do all veteran records carry a citizen number?</span><span lang="ja" data-language="ja">退役軍人記録に住民番号がそろっているか</span></td><td><span lang="th" data-language="th">อผศ.</span><span lang="en" data-language="en">WVO</span><span lang="ja" data-language="ja">退役軍人援護機関</span></td></tr>
+      </tbody>
+    </table>
+    <p class="src"><a href="/report.html#s8"><span lang="th" data-language="th">คำถามทั้งเก้าข้อ ที่มา และผลต่อราคา</span><span lang="en" data-language="en">All nine questions and their costs</span><span lang="ja" data-language="ja">9つの課題と費用への影響</span></a> · <a href="/report.html#thai-public"><span lang="th" data-language="th">ประกาศ 14 ธ.ค.</span><span lang="en" data-language="en">14 December guidance</span><span lang="ja" data-language="ja">12月14日の政府発表</span></a></p>
+  </section>
+<nav class="edition-contents" aria-label="หัวข้อ" hidden><a href="#start"><span lang="th" data-language="th">หน้าแรก</span><span lang="en" data-language="en">Home</span><span lang="ja" data-language="ja">ホーム</span></a><a href="#answer"><span lang="th" data-language="th">ข้อเสนอ</span><span lang="en" data-language="en">Proposal</span><span lang="ja" data-language="ja">提案</span></a><a href="#h-cost"><span lang="th" data-language="th">งบ</span><span lang="en" data-language="en">Costs</span><span lang="ja" data-language="ja">費用</span></a><a href="#h-path"><span lang="th" data-language="th">ขั้นตอน</span><span lang="en" data-language="en">Steps</span><span lang="ja" data-language="ja">手順</span></a><a href="#h-q"><span lang="th" data-language="th">คำถาม</span><span lang="en" data-language="en">Questions</span><span lang="ja" data-language="ja">未決事項</span></a></nav>
 </main>
 <footer class="foot wrap">
   <p class="credit">ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>
