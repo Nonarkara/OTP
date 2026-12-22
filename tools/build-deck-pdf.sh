@@ -11,9 +11,9 @@ if [[ ! -x "$CHROME" ]]; then
   exit 1
 fi
 
-PORT="$PORT" node "$ROOT/app/server.js" >/tmp/otp-deck-pdf.log 2>&1 &
-PID=$!
 PROFILE=$(mktemp -d "${TMPDIR:-/tmp}/otp-deck-chrome.XXXXXXXX")
+PORT="$PORT" node "$ROOT/app/server.js" >"$PROFILE/server.log" 2>&1 &
+PID=$!
 trap 'kill "$PID" 2>/dev/null || true; rm -rf -- "$PROFILE"' EXIT
 
 for _ in $(seq 1 30); do

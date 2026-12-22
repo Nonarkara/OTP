@@ -19,8 +19,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
     <tbody>${b.options.criteria.map((r) => `<tr><th scope="row">${esc(r.k)}</th><td>${esc(r.o1)}</td><td>${esc(r.o2)}</td><td>${esc(r.o3)}</td></tr>`).join('')}</tbody>`;
   $('compare-src').textContent = `ที่มา: ${b.options.src}`;
   // Open and withdrawn findings are separate states, so a withdrawn one stays visible.
-  const list = (title, rows) => rows.length ? `<p><b>${title} ${rows.length} ข้อ</b></p><ul class="plain">${rows.map(([id, , t, th]) => `<li><b class="num">${esc(id)}</b> ${esc(th || t)}</li>`).join('')}</ul>` : '';
-  $('audit-state').innerHTML = list('ยังเปิดอยู่', b.audit.open.filter(([, p]) => p !== '—')) + list('ถอนแล้ว', b.audit.open.filter(([, p]) => p === '—'));
+  const list = (id, title, rows) => rows.length ? `<p id="${id}" data-evidence-heading data-evidence-break><b>${title} ${rows.length} ข้อ</b></p><ul class="plain">${rows.map(([finding, , original, th]) => `<li id="audit-${esc(finding)}"><b class="num">${esc(finding)}</b> ${esc(th || original)}</li>`).join('')}</ul>` : '';
+  $('audit-state').innerHTML = list('audit-open', 'ยังเปิดอยู่', b.audit.open.filter(([, p]) => p !== '—'))
+    + list('audit-withdrawn', 'ถอนแล้ว', b.audit.open.filter(([, p]) => p === '—'));
   $('fixed-n').textContent = b.audit.fixed.length;
   $('docs').innerHTML = b.docs.map(([f, th]) => `<li><a href="/docs/${encodeURIComponent(f)}">${esc(th)}</a>${f.startsWith('07-') ? ' (ร่าง ยังไม่ได้ส่ง)' : ''}</li>`).join('');
   $('print').onclick = () => window.print();
