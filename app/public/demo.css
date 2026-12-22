@@ -37,6 +37,7 @@ select.sm { width: auto; height: 32px; padding: 0 var(--s2); font-size: 13px; }
 .empty { color: var(--muted); }
 ol.trace { margin: var(--s3) 0 0; padding: 0 0 0 var(--s5); font-size: 13px; }
 ol.trace li { padding: var(--s1) 0; }
+ol.trace:not(:empty) + .trace-empty { display: none; }
 ol.trace .t { color: var(--muted); font-family: var(--lat); }
 .review-intro { display: flex; gap: var(--s3); align-items: center; }
 .review-intro img { flex: none; width: 72px; height: 72px; object-fit: contain; }
@@ -49,7 +50,14 @@ ol.cases .actions { margin: 0; }
 .st-MANUAL_REVIEW, .st-OPEN { font-weight: 500; }
 .demo-audit { margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--rule); }
 table.log .code { white-space: nowrap; }
-@media (min-width: 861px) { ol.cases, ol.trace { max-height: 20rem; overflow-y: auto; } .log-wrap { max-height: 24rem; overflow-y: auto; } }
+@media (min-width: 861px) { ol.cases { max-height: 20rem; overflow-y: auto; } .log-wrap { max-height: 24rem; overflow-y: auto; } }
 @media (min-width: 1200px) { .console { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); } }
 @media (max-width: 860px) { .console { grid-template-columns: minmax(0, 1fr); } .demo-title { font-size: 24px; } .outcome .big { font-size: 32px; } }
 @media (max-width: 360px) { .row2 { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 480px) and (max-height: 680px) {
+  .edition-ready .console section[aria-labelledby="h-result"] h2 { margin-bottom: 4px; }
+  .edition-ready .console section[aria-labelledby="h-result"] .outcome { padding-bottom: 6px; }
+  .edition-ready #trace { margin-top: 4px; }
+  .edition-ready #trace li { padding-block: 1px; }
+}

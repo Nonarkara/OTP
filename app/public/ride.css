@@ -28,6 +28,13 @@
 #go { min-width: 11rem; justify-content: center; }
 .case { display: inline-flex; min-width: 0; max-width: 100%; flex-wrap: wrap; align-items: center; gap: 0 var(--s2); font-size: 13px; color: var(--muted); }
 select { min-height: 44px; max-width: 100%; padding: 0 var(--s2); border: 1px solid var(--muted); border-radius: 0; background: #fff; color: var(--ink); font: 400 16px/1.5 var(--th); }
+/* WebKit's themed popup can paint a shorter control than its CSS minimum. */
+.edition-ready .trip .case { position: relative; }
+.edition-ready .trip .case select { appearance: none; min-height: 44px; padding-inline-end: 22px; }
+.edition-ready .trip .case::after {
+  content: ""; position: absolute; inset-inline-end: 8px; bottom: 19px; width: 7px; height: 7px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none;
+}
 .half { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s2) var(--s6); margin-top: var(--s6); padding-top: var(--s4); border-top: 3px solid var(--navy); }
 .rows { margin: 0; }
 .rows div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 var(--s4); padding: var(--s2) 0; border-bottom: 1px solid var(--rule-2); }

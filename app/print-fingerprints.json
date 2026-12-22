@@ -5,13 +5,13 @@
     "app/public/base.css": "00bc3a02f44d11b44b7bea50130727b1f6ce393c7eaac7d813321674d062780e",
     "app/public/report.css": "b52d42bd32b4351138d3429ad778d1ae51775b3e1f069e300fb332a6b757e4c0",
     "app/public/moved.js": "7a1ac3c40b7c80ab3fc8c5ddfa176523f898b47f456bcfe088b595191182b177",
-    "app/public/edition.css": "ac7d020f620b7cdb2d68a73a35cfd59b65087eec047d9b44bea4421cf24cb187",
+    "app/public/edition.css": "f4134e72297cf5aaac1e19d91dd9c520b400ce7058bd686586b7e809ecc474e4",
     "app/public/edition.js": "5c897dbbacbfcc851e558d983f73f7f16c2aa7c76fcbcd93679c031b187caaa4",
     "app/public/report.js": "4fa0bb6f4ab3ca29afcc75c3ad7f7185059aeb3738d675b028e819442d0e4658",
     "app/public/chart.js": "5f7d46efdb35c9d334736e27efcc18dd9da8f5c86677e9593e65e058fe80c966",
     "app/public/edition-evidence.js": "628885b8b433196a5d67d3cf154fba14dac862ce956189b0a8b4fbf23af385a9",
     "app/data/briefing.json": "beabbbde2f65e850167e2a4fc083bc910fe33dc55d50303d5fe1e3e69b7df05d",
-    "report.pdf": "3fc133261dbbc82fa89bf01b909064f7e069d655f5a82c8dc50a55c0df0209aa"
+    "report.pdf": "e02eae3c672854af51c9b7cbed024969613085057ca34835c8177e7fe8e1857e"
   },
   "deck": {
     "app/public/deck.html": "3f8bde9d8783c4dee822fc95f290384d962496addf9ebda12d619dae5fa5a70a",
@@ -19,8 +19,8 @@
     "app/public/base.css": "00bc3a02f44d11b44b7bea50130727b1f6ce393c7eaac7d813321674d062780e",
     "app/public/deck.css": "3f81aa6187cf2b5c8765c9412e8175506241b15fc7bc709a6ade0cfd47ebfdb3",
     "app/public/deck.js": "010ae1cdb5b453d85dd249366d66a2f803c5059c67c931f20d0385799209caf6",
-    "app/public/edition.css": "ac7d020f620b7cdb2d68a73a35cfd59b65087eec047d9b44bea4421cf24cb187",
+    "app/public/edition.css": "f4134e72297cf5aaac1e19d91dd9c520b400ce7058bd686586b7e809ecc474e4",
     "app/public/edition.js": "5c897dbbacbfcc851e558d983f73f7f16c2aa7c76fcbcd93679c031b187caaa4",
-    "otp-dg-deck.pdf": "02ac1b20fe50398abef40079cd81b92afafc30e9181c5ec3c11a5d7b8c002d4d"
+    "otp-dg-deck.pdf": "00b1ab1c94c721f2066e7cc55ec73fa45dbfd19c28ef0fe7281cdb186854a7b1"
   }
 }
