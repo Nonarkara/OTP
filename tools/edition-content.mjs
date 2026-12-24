@@ -1,9 +1,9 @@
 // Parallel, independently worded copy in Thai, English and Japanese.
 export const languages = ['th', 'en', 'ja'];
 export const opening = {
-  title: ['แตะแล้วประตูเปิด เงินถูกหักตอนไหน?', 'The gate opens. When do you pay?', '改札が開いた。運賃はいつ引かれる？'],
-  text: ['หลานแตะบัตรธนาคารแล้วเดินผ่าน ในตัวอย่างนี้ ค่าโดยสารขึ้นในบัญชีหลังจบเที่ยว', 'She taps a bank card and walks through. This fare appears on the statement later.', '女の子が銀行カードで入場します。この例では、乗ったあとに運賃が明細に出ます。'],
-  alt: ['หลานแตะบัตรสีเหลืองที่ประตูรถไฟฟ้า มียายอยู่ข้าง ๆ', 'A girl taps a yellow card at the station gate, with Grandma beside her.', 'おばあちゃんの隣で、女の子が黄色いカードを改札機にかざしています。'],
+  title: ['บัตรเดียว ไปได้ไกลแค่ไหน?', 'How far can one ticket take you?', '1枚のきっぷでどこまで行ける？'],
+  text: ['“ต่อรถเมล์ต้องจ่ายอีกไหมคะ?” อธิบดีชี้ที่จุดเปลี่ยนสาย “ลองตามเส้นนี้ไปด้วยกัน”', '“Do I pay again on the bus?” The Director-General points to the interchange. “Let’s follow that line.”', '「バスに乗り換えたら、また払うの？」局長が乗換駅を指さします。「この線をたどってみよう」'],
+  alt: ['เด็กหญิงถือบัตร อธิบดีชี้จุดต่อรถไฟกับรถเมล์บนแผนที่ คุณยายมองดู', 'A girl holds her card as the Director-General traces the rail-to-bus connection on a map with Grandma.', '女の子がカードを手に、おばあちゃんと一緒に局長が指さす乗換駅を見ています。'],
 };
 
 // Each row owns one question, a rider-facing answer, and its primary evidence.

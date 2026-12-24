@@ -1,3 +1,4 @@
+import { stops } from './guide.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { languages, opening, lessons, places, milestones, thaiChapters, publicSteps } from './edition-content.mjs';
 import { slides } from './edition-slides.mjs';
@@ -154,11 +155,11 @@ const report = [
   makeList('thai-public', publicIndex, publicSteps.map(([id, , , title]) => [id, title])),
   ...publicSteps.map((step, i) => makeLesson(step, i, publicSteps, 'thai-public', publicIndex)),
 ].join('\n');
-const home = panel('start', `${illustration('tap', opening.alt)}<div class="edition-copy">
+const home = panel('start', `${illustration('interchange', opening.alt)}<div class="edition-copy">
     <h1 tabindex="-1">${words(opening.title)}</h1><p>${words(opening.text)}</p>
-    ${controls(link('/report.html#media', ['ดูข้างในบัตร', 'Look inside the card', 'カードの中を見る'], true))}
-    <div class="edition-actions edition-start-links">${link('/report.html#comparisons', worldIndex)}${link('/report.html#ticket-history', historyIndex)}${link('/#answer', briefing)}${link('/report.html#thai-public', ['วิธีใช้ 17–45', 'Ride with 17–45', '「17–45」で乗る'])}</div>
-    <p class="edition-caption">${label('ภาพประกอบเป็นบุคคลสมมติ', 'The illustrated passengers are fictional.', 'イラストの人物は架空です。')}</p>
+    ${controls(link('#why-ticket', ['เริ่มเดินทาง','Start the journey','旅を始める'], true))}
+    <div class="edition-actions edition-start-links">${link('/report.html#comparisons', ['รอบโลก','World tickets','世界のきっぷ'])}${link('/report.html#ticket-history', historyIndex)}${link('/#answer', briefing)}${link('/report.html#thai-public', ['วิธีใช้ 17–45', 'Ride with 17–45', '「17–45」で乗る'])}</div>
+    <p class="edition-caption">${label('ตัวละครในภาพเป็นบุคคลสมมติ', 'Fictional characters.', '局長と乗客は架空の人物です。')}</p>
   </div>`, 'edition-spread edition-opening');
 
 function install(name, html) {
@@ -168,7 +169,26 @@ function install(name, html) {
   if (!file.includes(start) || !file.includes(end)) throw Error('Missing edition markers in ' + name);
   write(name, file.slice(0, file.indexOf(start) + start.length) + '\n' + html + '\n' + file.slice(file.indexOf(end)));
 }
-install('index.html', home);
+const diagrams = [
+  [label('เที่ยวเดียว', 'Single', '片道'), '/', label('ตั๋ววัน', 'Day pass', '一日券')],
+  ['Luxembourg', '→', '€0'],
+  ['Suica', '⇄', 'ICOCA'],
+  ['EMV', '→', label('เครื่องอ่าน', 'Reader', '読取機')],
+  ['฿10', '+', '฿20'],
+];
+const tour = stops.map(([id, title, body, note, url], i) => {
+  const next = stops[i + 1];
+  const previous = stops[i - 1];
+  const footer = controls(link(previous ? '#' + previous[0] : '#start', ['ย้อนกลับ', 'Back', '戻る']),
+    next ? link('#' + next[0], next[1], true) : link('/report.html#media', ticketIndex, true),
+    url ? source(url) : '');
+  const activity = id === 'shared-fare'
+    ? `<label class="fare-switch"><input type="checkbox"> ${label('ลดค่าเปลี่ยนสาย','Transfer discount','乗継割引')} <strong>฿30</strong><strong>฿25</strong></label>`
+    : `<details><summary>${label('ดูคำตอบ','Reveal the answer','答えを見る')}</summary><p>${words(note)}</p></details>`;
+  return panel(id, `<div class="tour-line" aria-hidden="true">${stops.map((_, n) => `<i class="${n <= i ? 'visited' : ''}"></i>`).join('')}</div>
+    <div class="edition-copy"><b>${i+1} / ${stops.length}</b>${heading(title)}<div class="ticket-pair" aria-hidden="true">${diagrams[i].map((item,k) => k === 1 ? `<b>${item}</b>` : `<div>${item}</div>`).join('')}</div><p>${words(body)}</p>${activity}${footer}</div>`, 'tour-stop');
+});
+install('index.html', [home, ...tour].join('\n'));
 install('report.html', report);
 let slideIndex = 0;
 const deck = read('deck.html').replace(/<!-- slide-summary:start -->[\s\S]*?<!-- slide-summary:end -->/g, '');

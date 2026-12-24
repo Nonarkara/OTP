@@ -64,3 +64,35 @@ figcaption { margin-top: var(--s2); max-width: 65ch; font-size: 13px; color: var
   .steps li:not(:last-child)::after { top: 28px; bottom: 0; left: 11px; right: auto; border-top: 0; border-left: 6px solid var(--hybrid); }
   .open table.t { font-size: 14px; }
 }
+@media screen {
+  main #start { gap: 0; align-items: center; }
+  main #start .edition-picture img { height: auto; aspect-ratio: auto; }
+  main .tour-stop:not(.answer) { display: block; max-width: 62ch; margin: 16px auto; padding: 0; border: 0; }
+  .tour-line { display: flex; justify-content: space-between; border-top: 5px solid var(--hybrid); margin: 24px 9px 12px; }
+  .tour-line i { width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 3px solid var(--navy); margin-top: -12px; }
+  .tour-line .visited { background: var(--hot); }
+  .tour-stop summary, .fare-switch { display: flex; align-items: center; min-height: 44px; color: var(--hybrid); cursor: pointer; gap: 8px; font-weight: 700; }
+  .tour-stop summary::before { content: '+'; }
+  .tour-stop details[open] summary::before { content: '−'; }
+  .fare-switch input { width: 22px; height: 22px; accent-color: var(--hybrid); }
+  .fare-switch strong { margin-left: auto; font-size: 24px; color: var(--navy); }
+  .fare-switch input:checked ~ strong:first-of-type, .fare-switch input:not(:checked) ~ strong:last-of-type { display: none; }
+  main:has(.tour-stop[data-active]) .edition-contents { display: none; }
+  .tour-stop .edition-actions { margin-top: 12px; }
+  @media(max-width: 620px) { main #start h1 { font-size: 22px; } .tour-stop .edition-actions a { font-size: 14px; } }
+}
+
+@media screen { main #start a.btn { min-height: 44px; } }
+@media screen {
+  .ticket-pair { display: flex; align-items: center; gap: 12px; margin-block: 16px; font-size: 20px; }
+  .ticket-pair div { flex: 1; padding: 12px 4px; border-block: 2px solid var(--navy); text-align: center; font-weight: 700; background: var(--hot); color: var(--navy); }
+  .ticket-pair div:last-child { background: var(--navy); color: var(--paper); }
+  @media (max-height: 660px) {
+    .ticket-pair { margin-block: 4px; font-size: 16px; }
+    .ticket-pair div { padding: 4px; }
+    main:has(#start[data-active]) + .foot .credit { padding-top: 0; }
+    main .tour-stop:not(.answer) { margin: 6px auto; }
+    .tour-line { margin-block: 14px 2px; }
+    .tour-stop .edition-actions { margin-top: 2px; }
+  }
+}
