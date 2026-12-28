@@ -89,7 +89,10 @@ async function api(req, res, path) {
   const now = Date.now();
   if (path === '/api/session') {
     for (const [id, entry] of sessions) if (entry.expires <= now) sessions.delete(id);
-    if (sessions.size >= maxSessions) sessions.delete(sessions.keys().next().value);
+    if (sessions.size >= maxSessions) {
+      res.setHeader('Retry-After', '60');
+      return send(res, 429, { error: 'ระบบทดลองเต็ม กรุณาลองใหม่ใน 1 นาที / Demo full. Try again in one minute. / 混雑しています。1分後に再試行してください。' });
+    }
     const session = randomUUID();
     sessions.set(session, { engine: newEngine(), expires: now + sessionLifetime });
     return send(res, 201, { session });
@@ -175,7 +178,7 @@ http.createServer({ requestTimeout: 15_000, headersTimeout: 10_000, connectionsC
     // Only input errors carry their message to the caller; anything else is logged, not echoed.
     if (e.status) return send(res, e.status, { error: e.message });
     if (req.destroyed && !res.writable) return;
-    console.error(e);
+    console.error('OTP request failed', e.code || e.name);
     return send(res, 500, { error: 'internal error' });
   }
 }).listen(PORT, '127.0.0.1', () => console.log(`OTP 17-45 demo on http://localhost:${PORT}`));

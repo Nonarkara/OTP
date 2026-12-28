@@ -64,11 +64,11 @@ test('public demo isolates review, audit, outage and reset between visitors', as
     assert.equal(result.status, 200, id);
     assert.equal(result.data.reason_code, expect, id);
   }
-  // A full server drops the least recently used visitor instead of refusing new ones.
+  // A burst of new visitors must preserve active sessions.
   for (let i = 0; i < 126; i++) assert.equal((await api('/api/session', { body: {} })).status, 201);
-  await api('/api/state', { session: other }); // other stays alive even though it was created earlier
-  assert.equal((await api('/api/session', { body: {} })).status, 201);
-  assert.equal((await api('/api/state', { session })).status, 410);
+  const burst = await Promise.all(Array.from({ length: 8 }, () => api('/api/session', { body: {} })));
+  assert.ok(burst.every(response => response.status === 429));
+  assert.equal((await api('/api/state', { session })).status, 200);
   assert.equal((await api('/api/state', { session: other })).status, 200);
   const moved = await fetch(`http://127.0.0.1:${port}/ride-lab.html?p=veteran`, { redirect: 'manual' });
   assert.deepEqual([moved.status, moved.headers.get('location')], [301, '/ride.html?p=veteran']);

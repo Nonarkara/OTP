@@ -96,3 +96,32 @@ figcaption { margin-top: var(--s2); max-width: 65ch; font-size: 13px; color: var
     .tour-stop .edition-actions { margin-top: 2px; }
   }
 }
+
+@media screen and (max-width: 480px) {
+  main #start .edition-start-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 8px;
+  }
+}
+@media screen and (min-width: 1000px) and (min-height: 760px) {
+  main #start {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: clamp(16px, 4vh, 48px);
+  }
+  main #start .edition-picture img { max-height: 44vh; object-fit: contain; }
+  main #start .edition-copy {
+    padding: 20px clamp(24px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 24px;
+  }
+  main #start .edition-copy > :not(.edition-actions) { grid-column: 1; }
+  main #start .edition-actions { grid-column: 2; grid-row: 1; }
+  main #start .edition-start-links { grid-row: 2 / span 2; }
+}
+
+@media screen {
+  .skip-main:focus { display: inline-flex; align-items: center; min-height: 44px; }
+}
