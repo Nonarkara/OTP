@@ -3,29 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>รับลงทะเบียนก่อน แล้วตรวจสิทธิ์ก่อนคืนเงิน · ตั๋วร่วม 17–45</title>
-<meta name="description" content="ข้อเสนอถึง สนข. เรื่องตรวจสิทธิ์ผู้มีอายุ 60 ปีขึ้นไปและทหารผ่านศึก ทำอย่างไร ราคาเท่าไร ใครทำ และต้องตัดสินใจอะไร">
+<title>แผนที่รถไฟฟ้า 8 สาย และข้อเสนอตรวจสิทธิ์ · ตั๋วร่วม 17–45</title>
+<meta name="description" content="แผนที่รถไฟฟ้า 8 สายของมาตรการ 17–45 พร้อมจุดเปลี่ยนสายและข้อมูลต่อรถโดยสารกับเรือจากตารางเดินรถของ สนข. และข้อเสนอตรวจสิทธิ์ผู้มีอายุ 60 ปีขึ้นไปและทหารผ่านศึก">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/base.css">
 <link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/map.css">
 <script src="/moved.js" defer></script>
+<script src="/map.js" type="module"></script>
 </head>
-<body>
-<a class="skip-main" href="#main">ข้ามไปเนื้อหา</a>
+<body class="map-home">
+<a class="skip-main" href="#map">ข้ามไปแผนที่</a>
 <header class="mast"><div class="wrap">
   <a class="home" href="/" aria-current="page">ตั๋วร่วม 17–45</a>
   <nav aria-label="หน้าหลัก"><a href="/ride.html">เดินทาง</a><a href="/report.html">รายงาน</a><a href="/demo.html">ลองตรวจ</a><a href="/deck.html">สไลด์</a></nav>
 </div></header>
 
-<main id="main" tabindex="-1" class="wrap">
+<section class="map-hero" id="map-hero" aria-labelledby="map-title">
+  <h1 id="map-title">แผนที่ 8 สาย</h1>
+  <svg id="map" role="img" aria-label="แผนที่สถานีรถไฟฟ้า 8 สาย"></svg>
+  <div class="filters" id="line-filters" role="toolbar" aria-label="กรองสาย"></div>
+  <div class="zoom">
+    <button type="button" id="zoom-in" aria-label="ขยายแผนที่">+</button>
+    <button type="button" id="zoom-out" aria-label="ย่อแผนที่">−</button>
+  </div>
+  <aside id="station-panel" hidden></aside>
+  <div class="map-foot">
+    <label class="pick-station">สถานี
+      <select id="station-pick"><option value="">เลือกสถานี</option></select>
+    </label>
+    <p id="map-status">เลือกสถานี</p>
+    <p><span id="map-count"></span></p>
+  </div>
+</section>
+<p class="src wrap" id="map-src"></p>
+
+<main id="main" tabindex="-1" class="wrap brief">
   <section class="answer" id="answer" aria-labelledby="answer-title">
     <img class="scene" src="/art/manga-cast.webp" srcset="/art/manga-cast-mobile.webp 720w, /art/manga-cast.webp 1200w" sizes="(max-width: 860px) calc(100vw - 38px), 640px" width="1200" height="800" alt="ชายแตะบัตรที่ประตูรถไฟฟ้า มีผู้สูงอายุ นักเรียน ทหารผ่านศึก และเจ้าหน้าที่อยู่ด้วย ภาพประกอบเป็นบุคคลสมมติ">
     <div class="say">
       <h1 id="answer-title">รับลงทะเบียนก่อน <span class="keep">แล้วตรวจสิทธิ์ให้เสร็จ</span> <span class="keep">ก่อนคืนเงิน</span></h1>
-      <p>ผู้มีอายุ 60 ปีขึ้นไปตรวจกับกรมการปกครอง ทหารผ่านศึกตรวจกับองค์การสงเคราะห์ทหารผ่านศึก (อผศ.)</p>
+      <p>มาตรการให้คนไทยลงทะเบียนบนเป๋าตัง ผูกบัตร EMV หนึ่งใบ แล้วจ่ายค่าโดยสารปกติก่อน ส่วนต่างคืนเข้า G-Wallet ผู้มีอายุ 60 ปีขึ้นไปและทหารผ่านศึกนอกประจำการใช้หลักเกณฑ์ผู้สูงอายุ จึงต้องตรวจสิทธิ์ก่อนคืนส่วนลด</p>
       <dl class="prices">
         <div><dt>มหาวิทยาลัยรัฐ</dt><dd><b class="num">109,792–173,472</b> บาท</dd></div>
         <div><dt>ราคาตลาด (สมมติฐาน)</dt><dd><b class="num">231,000–461,000</b> บาท</dd></div>
@@ -58,7 +79,7 @@
       <li><b>สนข.</b> ตรวจอายุหรือสถานะ รายที่ไม่ชัดให้<span class="nw">เจ้าหน้าที่ดู</span></li>
       <li><b>กรุงไทย</b> คืนเงินเข้า G-Wallet รายที่ยังตรวจไม่เสร็จพักไว้ก่อน</li>
     </ol>
-    <p class="actions"><a class="btn hot" href="/demo.html">ลองตรวจ 16 กรณี</a><a href="/ride.html">ดูว่าผู้โดยสารเจออะไร</a></p>
+    <p class="actions"><a class="btn hot" href="/demo.html">ลองตรวจ 16 กรณี</a><a href="/ride.html">ดูว่าผู้โดยสารเจออะไร</a> · <a href="/docs/09-measure-background.md">ที่มาและกติกาของมาตรการ</a></p>
   </section>
 
   <section class="open" id="h-q" aria-labelledby="open-title">
@@ -66,8 +87,7 @@
     <table class="t">
       <thead><tr><th scope="col">คำถาม</th><th scope="col">ใครตอบ</th></tr></thead>
       <tbody>
-        <tr><td>ประกาศฉบับใดให้ทหารผ่านศึกลด 50% (ยังไม่พบเอกสารสาธารณะ)</td><td>สนข.</td></tr>
-        <tr><td>ลด 50% ก่อนหรือหลังคิดเพดาน 45 บาท</td><td>สนข.</td></tr>
+        <tr><td>ลด 50% ก่อนหรือหลังคิดเพดาน 45 บาท — คำชี้แจง 14 ธ.ค. บอกว่าคิดจากอัตราปกติก่อน</td><td>สนข.</td></tr>
         <tr><td>นับอายุครบ 60 ปี ณ วันใด</td><td>สนข.</td></tr>
         <tr><td>จัดซื้อด้วยวิธีใด และใช้ตัวคูณราคาฉบับใด</td><td>พัสดุ สนข.</td></tr>
         <tr><td>เป๋าตังส่งผลยืนยันอายุและสัญชาติให้ได้ไหม</td><td>กรุงไทย</td></tr>
@@ -79,7 +99,7 @@
 </main>
 <footer class="foot wrap">
   <p class="credit">ข้อเสนอโดย ดร.นน เพื่อการพิจารณาของ สนข. และประชาชน</p>
-  <p>13 ธ.ค. 2569 · ราคาเป็นประมาณการ ภาพประกอบเป็นบุคคลสมมติ</p>
+  <p>29 ธ.ค. 2569 · ราคาเป็นประมาณการ ภาพประกอบเป็นบุคคลสมมติ · แผนที่ใช้พิกัดจากตารางเดินรถ สนข.</p>
 </footer>
 </body>
 </html>

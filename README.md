@@ -39,6 +39,8 @@ Each fact class used to be restated across several documents with no owner, so t
 | Evaluation gates, the 100-point rubric, the team shape | `05-vendor-scorecard.md` | `04` (gates), site |
 | Every THB figure and every person-day | `06-cost-estimate.md` | `00` matrix, `07`, site, `app/data/briefing.json` |
 | The draft reply to the DG | `07-draft-reply-to-dg-th.md` | site |
+| Operating rules, timeline, budget and stated reasons for register-first | `09-measure-background.md` | `00`, `01`, site, `app/data/briefing.json` |
+| Station coordinates, line shapes and last-mile stops | `app/data/network.json`, built by `tools/build-network.py` from the OTP GTFS feed | homepage map |
 | Executable truth for the 15 reason codes | `app/engine.js` | `01`, `04` Annex ก, `app/engine.test.js` |
 | Every cost figure quoted anywhere in the package | `tools/cost_model.py` | `06`, `00`, `07`, site |
 

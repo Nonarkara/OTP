@@ -8,7 +8,7 @@ One question per page, one page per question, each fact stated once. A new page 
 
 | Page | Question | Enters on | Ends on |
 |---|---|---|---|
-| `/` | What should สนข. do, for how much? | The cast, then the headline | The three decisions, in amber |
+| `/` | Which lines does 17–45 cover, and what should สนข. do? | The eight-line map | The three decisions, in amber, below the map |
 | `/ride.html` | What happens to a passenger? | The scene | The amount paid, then the button |
 | `/report.html` | How do you know? | The title panel | The appendices, closed until opened |
 | `/demo.html` | Does it work? | The request | The result, then the staff queue |
@@ -17,14 +17,14 @@ One question per page, one page per question, each fact stated once. A new page 
 ## Layout
 
 - 1248 px wrap, 24 px side padding (16 on phones). Spacing 4 8 12 16 24 32 48.
-- The homepage and the ride open on one framed panel. Below it, each section has its heading on the left and its content on the right, under a 3 px navy rule.
+- The homepage opens on the eight-line map, full width, under a 48 px bar. The advisory sits below the map. The ride opens on one framed panel. Below a page's opening, each section has its heading on the left and its content on the right, under a 3 px navy rule.
 - Reading order, tab order and source order are the same at every width.
-- First phone screen (390 x 844): the homepage shows the headline, both prices and the decisions. The ride shows its button. `app/tools/check-visual.mjs` measures this.
+- First phone screen (390 x 844): the homepage shows the map and the line filters. The ride shows its button. `app/tools/check-visual.mjs` measures this.
 - Prose stops at 65ch. Isolated primary actions are 44 px high, dense controls 32 px. One amber button per screen.
 
 ## Type
 
-Anuphan for Thai, Jost for figures and Latin, both served from this site. Web sizes 13 16 20 24 32 40; table text may be 14. The slides have their own canvas and scale: 13 18 22 28 36 44 56. Line height is at least 1.5 for Thai body text.
+Anuphan for Thai, Jost for figures and Latin, both served from this site. The homepage map uses Prompt for Thai labels and controls, asked for on 29 December 2026. Web sizes 13 16 20 24 32 40; table text may be 14. The slides have their own canvas and scale: 13 18 22 28 36 44 56. Line height is at least 1.5 for Thai body text.
 
 ## Colour
 
@@ -52,6 +52,7 @@ Plain Thai that says what is proposed, what is still undecided and who decides i
 
 ## Allow
 - font "Anuphan": non-looped Thai face.
+- font "Prompt": Thai face on the homepage map, 29 December 2026.
 - font "Jost": Latin and tabular figures.
 - colour #f6f4ef: paper.
 - colour #1b2440: navy frame and field.

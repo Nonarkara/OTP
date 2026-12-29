@@ -50,7 +50,7 @@ const SURFACES = [
 ];
 // First-screen checks at 390 px and above. At 320 px the ride still needs its first action.
 const FIRST_SCREEN = {
-  overview: ['.say h1', '.prices div:first-child', '.prices div:last-child', '.decide h2'],
+  overview: ['#map', '#line-filters'],
   ride: ['#ride-title', '#go'],
   demo: ['.demo-title', '#run-example'],
 };
@@ -66,7 +66,7 @@ const GATED_S1 = new Set([
   'TH-02', 'SP-12', 'SP-03', 'MSH-02', 'SP-01', 'AX-02', 'AX-06', 'LG-01', 'FM-01', 'CH-01',
 ]);
 // Page height at 390 px, in screens.
-const SCREENS = { overview: 3, ride: 3, report: 13, demo: 3, deck: 3 };
+const SCREENS = { overview: 5, ride: 3, report: 13, demo: 3, deck: 3 };
 
 function findChrome() {
   if (CHROME && existsSync(CHROME)) return CHROME;
