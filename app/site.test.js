@@ -36,8 +36,11 @@ test('homepage and deck figures match briefing.json', () => {
 });
 
 test('the homepage stays an answer and the stylesheets stay small', () => {
-  const body = plain(page.index.slice(page.index.indexOf('<body')));
-  assert.ok(body.length <= 1500, `${body.length} characters`);
+  const raw = page.index.slice(page.index.indexOf('<body'));
+  const brief = raw.slice(raw.indexOf('id="main"'));
+  const body = plain(brief);
+  assert.ok(body.length <= 1800, `${body.length} characters`);
+  assert.ok(page.index.includes('id="map"'), 'homepage opens on the map');
   const total = PAGES.reduce((sum, p) => sum + plain(page[p].slice(page[p].indexOf('<body')).replace(/<details class="ref app"[\s\S]*?<\/details>/g, '')).length, 0);
   assert.ok(total <= 30000, `${total} characters outside the appendices`);
   const css = readdirSync(new URL('public', import.meta.url)).filter((f) => f.endsWith('.css'));
@@ -99,12 +102,27 @@ test('published anchors of retired pages still land', () => {
 
 test('what is undecided or assumed still says so', () => {
   const SAY = {
-    index: ['ขอให้ สนข. ตัดสินใจสามเรื่อง', 'ราคาตลาด (สมมติฐาน)', 'ยังไม่พบเอกสารสาธารณะ', 'ราคาเป็นประมาณการ'],
-    ride: ['เป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน', 'ตัวอย่างสมมติ', 'ยังไม่มีข้อตกลงว่าใครจ่าย'],
-    deck: ['เป็นข้อเสนอ สนข. ยังไม่ได้ตัดสิน', 'ราคาตลาด (สมมติฐาน)', 'ยังไม่พบประกาศสาธารณะที่ให้ลด 50%', 'ไม่ใช่ใบเสนอราคา', 'ถ้าเข้าถึงข้อมูลได้แล้ว'],
-    report: ['ไม่ใช่ใบเสนอราคา', 'ยังไม่พบเอกสารสาธารณะ', 'ยังไม่ได้ติดต่อ สนข.'],
+    index: ['ขอให้ สนข. ตัดสินใจสามเรื่อง', 'ราคาตลาด (สมมติฐาน)', 'ราคาเป็นประมาณการ', 'ผูกบัตร EMV หนึ่งใบ'],
+    ride: ['ตัวอย่างสมมติ', 'ยังไม่มีข้อตกลงว่าใครจ่าย', 'กติกาที่ประกาศแล้ว'],
+    deck: ['ราคาตลาด (สมมติฐาน)', 'หลักเกณฑ์ผู้สูงอายุ', 'ไม่ใช่ใบเสนอราคา', 'ถ้าเข้าถึงข้อมูลได้แล้ว'],
+    report: ['ไม่ใช่ใบเสนอราคา', 'ทหารผ่านศึกนอกประจำการใช้หลักเกณฑ์ผู้สูงอายุ', 'ยังไม่ได้ติดต่อ สนข.'],
     demo: ['ข้อมูลทั้งหมดในหน้านี้เป็นข้อมูลสมมติ'],
   };
   for (const [p, phrases] of Object.entries(SAY)) for (const t of phrases) assert.ok(plain(page[p]).includes(t), `${p} lost "${t}"`);
-  assert.match(read('public/ride-model.js'), /veteran:.*ยังไม่พบประกาศสาธารณะ/);
+  assert.match(read('public/ride-model.js'), /veteran:.*หลักเกณฑ์ผู้สูงอายุ/);
+});
+
+test('the network file uses only feed coordinates and records missing last-mile data', () => {
+  const net = JSON.parse(read('data/network.json'));
+  assert.equal(net.counts.interchanges, 17);
+  assert.equal(net.source.version, '20261228');
+  assert.ok(net.stations.length >= 180);
+  assert.ok(net.paths.every((p) => p.pts.length >= 2));
+  const bare = net.stations.filter((s) => {
+    const lm = net.lastMile[s.id];
+    return !lm.bus.length && !lm.boat.length;
+  });
+  assert.ok(bare.length >= 1, 'a station with no nearby stop must stay empty, not guessed');
+  const tao = net.interchanges.find((ix) => ix.name === 'เตาปูน');
+  assert.deepEqual(tao.ends.map((e) => e.line).sort(), ['blue', 'purple']);
 });

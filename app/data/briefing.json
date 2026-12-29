@@ -38,8 +38,8 @@
     {
       "k_th": "ค่าโดยสาร",
       "k_en": "Fare",
-      "v": "แรกเข้าไม่เกิน 17 บาท สูงสุด 45 บาทต่อเที่ยว",
-      "v_en": "17 THB max entry, 45 THB max per trip"
+      "v": "แรกเข้าไม่เกิน 17 บาท สูงสุด 45 บาทต่อเที่ยว หรือเหมาจ่าย 40 บาทตลอดวันบนสายสีม่วงและสายสีแดง เลือกได้อย่างเดียว",
+      "v_en": "17 THB max entry and 45 THB max per trip, or 40 THB all day on the Purple and Red lines; one product only"
     },
     {
       "k_th": "สายที่ครอบคลุม",
@@ -56,8 +56,8 @@
     {
       "k_th": "กลุ่มที่ต้องตรวจ",
       "k_en": "Groups to verify",
-      "v": "ผู้มีอายุ 60 ปีขึ้นไป (ลด 50%) และทหารผ่านศึกนอกประจำการ (ลด 50% ตามคำขอของ ผอ. ยังไม่พบประกาศสาธารณะ)",
-      "v_en": "60+ (50% reduction) and off-duty veterans (50% per the DG's request; no public announcement found)"
+      "v": "ผู้มีอายุ 60 ปีขึ้นไปใช้อัตราผู้สูงอายุ และทหารผ่านศึกนอกประจำการใช้หลักเกณฑ์ผู้สูงอายุ ค่าโดยสารร่วมสูงสุดไม่เกิน 45 บาท",
+      "v_en": "Passengers aged 60+ use the senior fare; off-duty veterans use the same rule; the common fare is still capped at 45 baht"
     }
   ],
   "scheme_src": "เอกสาร 00 ตารางฐาน ข้อ 1 (Thai PBS 573299 และสรุปกฎหมายของ กสม.; ประกาศ otp.go.th/post/view/13799 เปิดไม่ได้ขณะตรวจทาน)",
@@ -488,12 +488,33 @@
       "07-draft-reply-to-dg-th.md",
       "ร่างข้อความถึง ผอ.",
       "Draft reply to the DG"
+    ],
+    [
+      "09-measure-background.md",
+      "ที่มาและกติกาของมาตรการ",
+      "Measure background and rules"
     ]
   ],
   "sources": [
     [
       "ข่าว Thai PBS 573299 วันเริ่ม สายที่ครอบคลุม และการคืนเงินของโครงการ",
       "https://www.thaipbs.or.th/news/content/573299"
+    ],
+    [
+      "มติคณะรัฐมนตรี 3 พฤศจิกายน 2569 มาตรการค่าโดยสารร่วม",
+      "https://www.thaigov.go.th/th/news/170840"
+    ],
+    [
+      "เว็บไซต์มาตรการรถไฟฟ้า 17-45 และคำถามที่พบบ่อย",
+      "https://www.xn--17-45-ibr5ca7a6l1hkc.th/faq"
+    ],
+    [
+      "FAQ มาตรการ รฟม. รวมจุดเชื่อมต่อ 17 จุด และบัตรเดบิต 6 ธนาคาร",
+      "https://mrta-eservice.mrta.co.th/hc/th/articles/18704617010063"
+    ],
+    [
+      "ตารางเดินรถนำทาง สนข. รุ่น 20261228",
+      "https://namtang-api.otp.go.th/download/namtang-gtfs.zip"
     ],
     [
       "กสม. สรุปพระราชบัญญัติตั๋วร่วม พ.ศ. 2568",
