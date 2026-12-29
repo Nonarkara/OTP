@@ -24,7 +24,7 @@ One question per page, one page per question, each fact stated once. A new page 
 
 ## Type
 
-Anuphan for Thai, Jost for figures and Latin, both served from this site. Web sizes 13 16 20 24 32 40; table text may be 14. The slides have their own canvas and scale: 13 18 22 28 36 44 56. Line height is at least 1.5 for Thai body text.
+Anuphan for Thai, Jost for figures and Latin, both served from this site. The homepage map uses Prompt for Thai labels and controls, asked for on 29 December 2026. Web sizes 13 16 20 24 32 40; table text may be 14. The slides have their own canvas and scale: 13 18 22 28 36 44 56. Line height is at least 1.5 for Thai body text.
 
 ## Colour
 
@@ -52,6 +52,7 @@ Plain Thai that says what is proposed, what is still undecided and who decides i
 
 ## Allow
 - font "Anuphan": non-looped Thai face.
+- font "Prompt": Thai face on the homepage map, 29 December 2026.
 - font "Jost": Latin and tabular figures.
 - colour #f6f4ef: paper.
 - colour #1b2440: navy frame and field.

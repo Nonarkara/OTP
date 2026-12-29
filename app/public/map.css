@@ -1,53 +1,66 @@
-/* Map-first homepage: the map is the first screen; the advisory follows. */
-body.map-home { background: #e7e2d6; }
-body.map-home .mast {
-  position: sticky; top: 0; z-index: 10; height: 48px; background: var(--paper);
-  border-bottom: 1px solid var(--rule);
-}
+/* Map-first homepage. Prompt is the map face the owner asked for on 29 Dec 2026. */
+@font-face { font-family: "Prompt"; font-weight: 400; font-display: swap; src: url(/fonts/prompt-400-thai.woff2) format("woff2"); unicode-range: U+0E01-0E5B; }
+@font-face { font-family: "Prompt"; font-weight: 400; font-display: swap; src: url(/fonts/prompt-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Prompt"; font-weight: 600; font-display: swap; src: url(/fonts/prompt-600-thai.woff2) format("woff2"); unicode-range: U+0E01-0E5B; }
+@font-face { font-family: "Prompt"; font-weight: 600; font-display: swap; src: url(/fonts/prompt-600-latin.woff2) format("woff2"); }
+body.map-home { background: #e7e4dc; }
+body.map-home .mast { position: sticky; top: 0; z-index: 10; height: 48px; background: var(--paper); border-bottom: 1px solid var(--rule); }
 body.map-home .mast .wrap { height: 48px; flex-wrap: nowrap; }
 body.map-home .mast a { min-height: 44px; }
-.map-hero { position: relative; height: calc(100dvh - 48px); min-height: 520px; background: #e4efe4; }
-#map { display: block; width: 100%; height: 100%; }
-#map circle { cursor: pointer; }
-#map circle:focus { outline: none; stroke: #161616; stroke-width: 2.5; }
-.filters {
-  position: absolute; top: 76px; left: 8px; right: 8px; display: flex; gap: 4px;
-  overflow-x: auto; padding-bottom: 2px;
-}
-.filters button {
-  flex: 0 0 auto; min-height: 32px; padding: 0 8px; border: 1px solid #1b2440;
-  background: #f6f4ef; color: #161616; font: 500 13px/1.5 var(--th); cursor: pointer;
-}
+.map-hero { position: relative; height: calc(100dvh - 48px); min-height: 520px; background: #e7ebe4; }
+#map { touch-action: none; }
+#map { display: block; width: 100%; height: 100%; cursor: grab; }
+#map:active { cursor: grabbing; }
 #map-title {
-  position: absolute; top: 48px; left: 8px; z-index: 2; margin: 0;
-  padding: 2px 6px; background: rgb(246 244 239 / .92); color: #1b2440;
-  font: 700 16px/1.5 var(--th);
+  position: absolute; top: 44px; left: 8px; z-index: 2; margin: 0;
+  font: 600 16px/1.5 "Prompt", sans-serif; color: #1b2440;
 }
-.pick-station { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.5; }
-.pick-station select { min-height: 44px; max-width: min(11rem, 46vw); font: 400 16px/1.5 var(--th); }
-.filters button[aria-pressed="true"] { background: #1b2440; color: #fff; }
-.filters i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; vertical-align: 1px; }
+.filters { position: absolute; top: 72px; left: 8px; right: 56px; display: flex; gap: 4px; overflow-x: auto; }
+.zoom { position: absolute; top: 72px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { width: 44px; height: 44px; border: 0; background: rgb(246 244 239 / .92); font: 600 20px/1 "Jost", sans-serif; cursor: pointer; }
+.filters button {
+  flex: 0 0 auto; min-height: 32px; padding: 0 8px; border: 0; border-bottom: 2px solid transparent;
+  background: rgb(246 244 239 / .88); color: #161616; font: 500 13px/1.5 "Prompt", sans-serif; cursor: pointer;
+}
+.filters button[aria-pressed="true"] { border-bottom-color: #1b2440; font-weight: 600; }
+.filters i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; }
 .map-foot {
   position: absolute; left: 0; right: 0; bottom: 0; height: 52px;
-  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 4px 8px; background: rgb(246 244 239 / .94); border-top: 1px solid #d6d1c6;
-  font-size: 13px; line-height: 1.5;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 0 8px; background: rgb(246 244 239 / .94);
+  font: 400 13px/1.5 "Prompt", sans-serif;
 }
 .map-foot p { margin: 0; max-width: none; }
-#station-panel {
-  position: absolute; right: 8px; bottom: 64px; width: min(320px, calc(100% - 16px));
-  max-height: min(46vh, 360px); overflow: auto; padding: 8px 12px;
-  background: #f6f4ef; border: 1px solid #1b2440;
+.pick-station { display: flex; align-items: center; gap: 8px; }
+.pick-station select {
+  min-height: 44px; max-width: min(12rem, 48vw); border: 0; border-bottom: 1px solid #1b2440;
+  background: transparent; font: 400 16px/1.5 "Prompt", sans-serif;
 }
-#station-panel h2 { font-size: 20px; }
-#station-panel h3 { margin-top: 8px; }
+#station-panel {
+  position: absolute; right: 8px; bottom: 60px; width: min(300px, calc(100% - 16px));
+  max-height: min(42vh, 340px); overflow: auto; padding: 8px 0 8px 12px;
+  background: rgb(246 244 239 / .94);
+}
+.sheet-handle {
+  display: block; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent;
+  text-align: left; font: 600 20px/1.5 "Prompt", sans-serif; color: #1b2440; cursor: pointer;
+}
+#station-panel h3 { margin: 8px 0 0; font: 600 16px/1.5 "Prompt", sans-serif; }
 #station-panel ul { margin: 4px 0 0; padding-left: 1.1em; }
-#station-panel p { margin: 4px 0 0; }
+#station-panel p, #station-panel li { margin: 4px 0 0; font: 400 13px/1.5 "Prompt", sans-serif; }
+#station-panel .num { font-family: "Jost", sans-serif; }
 .brief { background: var(--paper); padding-top: 8px; }
-  @media (max-width: 600px) {
+@media (max-width: 600px) {
   .map-hero { min-height: 0; height: calc(100dvh - 48px); }
-  #station-panel { left: 8px; right: 8px; width: auto; max-height: 38vh; bottom: 56px; }
-  .map-foot { font-size: 12px; }
-  .pick-station select { max-width: 42vw; }
+  #station-panel {
+    left: 0; right: 0; bottom: 52px; width: auto; height: 25dvh; max-height: none;
+    padding: 0 12px 8px; overflow: hidden;
+  }
+  #station-panel:not(.expanded) .sheet-body h3,
+  #station-panel:not(.expanded) .sheet-body ul,
+  #station-panel:not(.expanded) .sheet-body .src { display: none; }
+  #station-panel.expanded { height: 62dvh; overflow: auto; }
+  .map-foot { font-size: 13px; }
   #map-status { display: none; }
+  .pick-station select { max-width: 46vw; }
 }

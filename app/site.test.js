@@ -41,6 +41,9 @@ test('the homepage stays an answer and the stylesheets stay small', () => {
   const body = plain(brief);
   assert.ok(body.length <= 1800, `${body.length} characters`);
   assert.ok(page.index.includes('id="map"'), 'homepage opens on the map');
+  const base = JSON.parse(read('data/basemap.json'));
+  assert.ok(base.river.length > 10 && base.roads.length > 100, 'basemap is missing river or roads');
+  assert.equal(base.source.attribution, '© OpenStreetMap contributors');
   const total = PAGES.reduce((sum, p) => sum + plain(page[p].slice(page[p].indexOf('<body')).replace(/<details class="ref app"[\s\S]*?<\/details>/g, '')).length, 0);
   assert.ok(total <= 30000, `${total} characters outside the appendices`);
   const css = readdirSync(new URL('public', import.meta.url)).filter((f) => f.endsWith('.css'));
